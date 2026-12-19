@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-19T16:50:30Z",
+ "audited_at": "2026-12-19T19:33:34Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -3641,6 +3641,35 @@
    "contract_clauses": 0,
    "holes": 0,
    "head_sha": "2026-12-19T10:38:35Z"
+  },
+  "safdafang-rattle-crypto": {
+   "rt_files": 16,
+   "rs_dialect_files": 0,
+   "antt_files": 34,
+   "bazel_files": 4,
+   "has_specs": true,
+   "has_proofs": true,
+   "has_lemmas": false,
+   "has_antt_project": false,
+   "has_module_bazel": true,
+   "module_name": "rattle_crypto",
+   "rattle_targets": [
+    "//:rattle_crypto",
+    "//aead:crypto_aead",
+    "//ct:crypto_ct",
+    "//hkdf:crypto_hkdf"
+   ],
+   "proved_false_targets": [],
+   "unproved_modules": [],
+   "has_foreign_shims": false,
+   "has_rust_dialect": false,
+   "axioms": [],
+   "native_extensions": [],
+   "mounts": [],
+   "contract_clauses": 7,
+   "holes": 0,
+   "head_sha": "2026-12-19T19:22:27Z",
+   "tier": "end-to-end"
   },
   "samg-coder-rattle": {
    "tier": "not-applicable",

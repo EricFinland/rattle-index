@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-19T16:50:07Z",
+ "fetched_at": "2026-12-19T19:33:27Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -778,6 +778,13 @@
   "relationalproof-rattlewire": {
    "v0.1.0-alpha.1": {
     "commit": "b678b645fb0e7b06bc32ab7ffa7a737b227b9c71",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "safdafang-rattle-crypto": {
+   "v0.1.0": {
+    "commit": "28eea12e533e615806e48d8e7c7c8d76a3e0201f",
     "first_seen": "2026-12-19",
     "date": "2026-12-19"
    }

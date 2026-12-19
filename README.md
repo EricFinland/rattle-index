@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://safdafang.github.io/rattle-index"><img src="https://img.shields.io/badge/site-rattle--index-b84a27?style=flat-square" alt="Site"></a>
-  <a href="index.json"><img src="https://img.shields.io/badge/entries-161-1a1d22?style=flat-square" alt="Entries"></a>
-  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-71-1b7a4b?style=flat-square" alt="Proved"></a>
+  <a href="index.json"><img src="https://img.shields.io/badge/entries-162-1a1d22?style=flat-square" alt="Entries"></a>
+  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-72-1b7a4b?style=flat-square" alt="Proved"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-334ec2?style=flat-square" alt="CC0 1.0"></a>
 </p>
 
@@ -14,7 +14,7 @@
   <a href="https://safdafang.github.io/rattle-index">Browse the site</a> &middot; <a href="https://safdafang.github.io/rattle-index/verification/">Verification matrix</a> &middot; <a href="index.json">index.json</a> &middot; <a href="CONTRIBUTING.md">Add a project</a>
 </p>
 
-Tracking **161** projects (149 Rattle, 57 AnTT, 71 statically proved without axioms or `proved = False`).
+Tracking **162** projects (150 Rattle, 57 AnTT, 72 statically proved without axioms or `proved = False`).
 The index links to upstream repositories and never hosts, mirrors or vendors external code.
 
 ## Categories
@@ -23,7 +23,7 @@ The index links to upstream repositories and never hosts, mirrors or vendors ext
 - [Proof libraries and mathematics](#proof-libraries-and-mathematics) (2)
 - [Verification and auditing](#verification-and-auditing) (8)
 - [Compilers, VMs and runtimes](#compilers-vms-and-runtimes) (19)
-- [Cryptography and security](#cryptography-and-security) (5)
+- [Cryptography and security](#cryptography-and-security) (6)
 - [Networking and web](#networking-and-web) (8)
 - [Databases and storage](#databases-and-storage) (4)
 - [Compression and archives](#compression-and-archives) (1)
@@ -111,6 +111,7 @@ _Hashes, ciphers, signatures, post-quantum schemes, TLS and security-critical ve
 | [btc-pq-antt](https://github.com/quantumkets385/btc-pq-antt) | AnTT | Proof lib | AnTT proved | 0 | none | Executable AnTT models contrasting unkeyed versus key-bound multi-key SHRINCS state storage for Bitcoin BIP-363, bundled with an Apple Silicon build script. |
 | [coldrattle](https://github.com/augustesirois/coldrattle) | AnTT | Proof lib | AnTT proved | 0 | Apache-2.0 | Post-quantum Solana vault specification and proofs in AnTT using SHA-256 Winternitz one-time signatures, verified down to deployed sBPF bytecode over svm-antt. |
 | [rattle-base32](https://github.com/dalangdalang934/rattle-base32) | Rattle | Crate | End-to-end | 0 | MIT | RFC 4648 Base32 secret decoder and RFC 6238 TOTP dynamic-truncation crate proving digest index bounds and modulo code range constraints in AnTT. |
+| [rattle-crypto](https://github.com/safdafang/rattle-crypto) | Rattle | Crate | End-to-end | 0 | other | Eleven-crate verified cryptography workspace in Rattle with zero unsafe or axioms, implementing constant-time primitives, Curve25519 key exchange and signatures, ChaCha20-Poly1305 AEAD, BLAKE3, and SHA-2 digests, MACs, and KDFs. |
 | [rattle-sha256sum](https://github.com/quantumkets385/rattle-sha256sum) | Rattle | App | End-to-end | 0 | none | Zero-unsafe, sha256sum-compatible FIPS 180-4 digest utility written in Rattle and compiled with whole-program O3 into a compact static-PIE Linux executable. |
 | [sidewinder](https://github.com/oddurs/sidewinder) | Rattle | Crate | End-to-end | 0 | MIT | Zero-panic, total RFC 8439 ChaCha20 stream cipher crates (scalar and x86-64 AVX2) proved functionally equivalent to a pure AnTT spec with checked test vectors. |
 
@@ -343,4 +344,4 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-19T16:50:30Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-19T19:33:53Z`. Do not edit `README.md` or `index.json` by hand.

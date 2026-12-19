@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-19T16:50:30Z",
-  "meta_fetched_at": "2026-12-19T16:50:07Z",
-  "audited_at": "2026-12-19T16:50:30Z",
+  "generated_at": "2026-12-19T19:33:53Z",
+  "meta_fetched_at": "2026-12-19T19:33:27Z",
+  "audited_at": "2026-12-19T19:33:34Z",
   "compat": null,
   "site": "https://safdafang.github.io/rattle-index",
   "source": "https://github.com/safdafang/rattle-index",
@@ -37,7 +37,7 @@
       "id": "crypto-and-security",
       "title": "Cryptography and security",
       "scope": "Hashes, ciphers, signatures, post-quantum schemes, TLS and security-critical verified primitives.",
-      "count": 5
+      "count": 6
     },
     {
       "id": "networking",
@@ -7044,6 +7044,82 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 1,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "safdafang-rattle-crypto",
+      "name": "rattle-crypto",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "aead",
+        "blake3",
+        "chacha20-poly1305",
+        "ed25519",
+        "hkdf",
+        "hmac",
+        "poly1305",
+        "sha256",
+        "sha512",
+        "x25519"
+      ],
+      "description": "Eleven-crate verified cryptography workspace in Rattle with zero unsafe or axioms, implementing constant-time primitives, Curve25519 key exchange and signatures, ChaCha20-Poly1305 AEAD, BLAKE3, and SHA-2 digests, MACs, and KDFs.",
+      "repo": "https://github.com/safdafang/rattle-crypto",
+      "url": "https://github.com/safdafang/rattle-crypto",
+      "page": "https://safdafang.github.io/rattle-index/e/safdafang-rattle-crypto/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.1.0",
+      "tag_count": 1,
+      "default_branch": "main",
+      "last_commit": "2026-12-19T19:22:27Z",
+      "created": "2026-12-19T19:22:28Z",
+      "stars": 0,
+      "license": "other",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_crypto",
+        "targets": [
+          "//:rattle_crypto"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "v0.1.0",
+        "pinned": true,
+        "commit": "28eea12e533e615806e48d8e7c7c8d76a3e0201f",
+        "snippet": "bazel_dep(name = \"rattle_crypto\")\ngit_override(\n    module_name = \"rattle_crypto\",\n    remote = \"https://github.com/safdafang/rattle-crypto.git\",\n    commit = \"28eea12e533e615806e48d8e7c7c8d76a3e0201f\",\n)\n# In BUILD.bazel deps: \"@rattle_crypto//:rattle_crypto\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 16,
+        "rs_dialect_files": 0,
+        "antt_files": 34,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 7,
         "holes": 0
       },
       "compat": null

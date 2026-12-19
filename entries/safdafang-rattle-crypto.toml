@@ -1,0 +1,17 @@
+id = "safdafang-rattle-crypto"
+name = "rattle-crypto"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["aead", "blake3", "chacha20-poly1305", "ed25519", "hkdf", "hmac", "poly1305", "sha256", "sha512", "x25519"]
+repo = "https://github.com/safdafang/rattle-crypto"
+description = "Eleven-crate verified cryptography workspace in Rattle with zero unsafe or axioms, implementing constant-time primitives, Curve25519 key exchange and signatures, ChaCha20-Poly1305 AEAD, BLAKE3, and SHA-2 digests, MACs, and KDFs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_crypto"
+targets = ["//:rattle_crypto"]
+
+[native]
+foreign_shims = false
