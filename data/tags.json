@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-19T20:11:27Z",
+ "fetched_at": "2026-12-19T20:12:05Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -290,6 +290,11 @@
     "first_seen": "2026-12-19",
     "date": "2026-12-19"
    },
+   "plugin-0.1.0": {
+    "commit": "7de0915f3466bc389894d124aedc45ed8d9aa50a",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "pilot-1.0": {
     "commit": "34eaabae591b82a80f07e6eb2b2bd9c3c4ed15c6",
     "first_seen": "2026-12-19",
@@ -507,6 +512,16 @@
    }
   },
   "momiji-rs-sasso-rattle": {
+   "experiment-32": {
+    "commit": "0b8a4e48258d4b22ec8c17f268aab6bf5f0ff7fd",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-31": {
+    "commit": "b0f8511c41b6b6fc5a2fe8d1baee306e8afa2757",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "experiment-30": {
     "commit": "5a44672b5aacc56db37ece05b600007552cdcf86",
     "first_seen": "2026-12-19",
@@ -814,6 +829,11 @@
    }
   },
   "rattlesolana-rattle-svm": {
+   "v0.4.0": {
+    "commit": "f8f0eee584b57490a6821973b0a8f91bdc2fa01c",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "v0.3.0": {
     "commit": "c19be2022495b8b2002fab32c4e3bf03b11c07f0",
     "first_seen": "2026-12-19",
@@ -831,6 +851,11 @@
    }
   },
   "relationalproof-akashi": {
+   "v0.1.0-poc.20": {
+    "commit": "d0d3f2f93a924d6a851861c9f0339c989e3f6146",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "v0.1.0-poc.19": {
     "commit": "8ff3cbb2921b7b53a54ab9ece56eeb2af360de7f",
     "first_seen": "2026-12-19",

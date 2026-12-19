@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-19T20:11:35Z",
+ "audited_at": "2026-12-19T20:12:30Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -56,7 +56,7 @@
   "aeyakovenko-percolator-antt": {
    "rt_files": 0,
    "rs_dialect_files": 0,
-   "antt_files": 161,
+   "antt_files": 163,
    "bazel_files": 0,
    "has_specs": false,
    "has_proofs": false,
@@ -80,7 +80,7 @@
    ],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:31:53Z",
+   "head_sha": "2026-12-19T20:10:39Z",
    "tier": "antt-proved"
   },
   "aeyakovenko-svm-antt": {
@@ -110,7 +110,7 @@
    ],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:16:00Z",
+   "head_sha": "2026-12-19T19:55:57Z",
    "tier": "antt-proved"
   },
   "andersonlimahw-rattle-verified-systems-poc": {
@@ -147,7 +147,7 @@
   "anshuldesai-rjq": {
    "rt_files": 10,
    "rs_dialect_files": 3,
-   "antt_files": 42,
+   "antt_files": 44,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -169,9 +169,9 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 22,
+   "contract_clauses": 31,
    "holes": 0,
-   "head_sha": "2026-12-19T19:25:52Z",
+   "head_sha": "2026-12-19T20:11:07Z",
    "tier": "end-to-end"
   },
   "apenugon-rattle-beancount": {
@@ -343,10 +343,10 @@
   "asdat-games-rattle-economy": {
    "rt_files": 1,
    "rs_dialect_files": 0,
-   "antt_files": 0,
+   "antt_files": 1,
    "bazel_files": 1,
    "has_specs": false,
-   "has_proofs": false,
+   "has_proofs": true,
    "has_lemmas": false,
    "has_antt_project": false,
    "has_module_bazel": false,
@@ -363,16 +363,16 @@
    "mounts": [],
    "contract_clauses": 1,
    "holes": 0,
-   "head_sha": "2026-12-19T12:13:11Z",
+   "head_sha": "2026-12-19T19:38:13Z",
    "tier": "end-to-end"
   },
   "asdat-rattle-ledger": {
    "rt_files": 1,
    "rs_dialect_files": 0,
-   "antt_files": 0,
+   "antt_files": 1,
    "bazel_files": 1,
    "has_specs": false,
-   "has_proofs": false,
+   "has_proofs": true,
    "has_lemmas": false,
    "has_antt_project": false,
    "has_module_bazel": false,
@@ -389,7 +389,7 @@
    "mounts": [],
    "contract_clauses": 1,
    "holes": 0,
-   "head_sha": "2026-12-19T12:13:11Z",
+   "head_sha": "2026-12-19T19:38:13Z",
    "tier": "end-to-end"
   },
   "astrocodelp-stellarfirm-rattle-lab": {
@@ -902,7 +902,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:31:03Z",
+   "head_sha": "2026-12-19T20:08:14Z",
    "tier": "end-to-end"
   },
   "crutcher-jattle": {
@@ -931,7 +931,7 @@
    "mounts": [],
    "contract_clauses": 52,
    "holes": 0,
-   "head_sha": "2026-12-19T19:26:37Z",
+   "head_sha": "2026-12-19T19:36:29Z",
    "tier": "partial"
   },
   "cs21b043-rattle-bench": {
@@ -1478,7 +1478,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:27:39Z"
+   "head_sha": "2026-12-19T20:11:41Z"
   },
   "euansmith2-learn-rattle": {
    "tier": "not-applicable",
@@ -1574,7 +1574,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T10:48:54Z"
+   "head_sha": "2026-12-19T19:39:37Z"
   },
   "fkodom-rattlings": {
    "rt_files": 252,
@@ -2074,7 +2074,7 @@
    "mounts": [],
    "contract_clauses": 23,
    "holes": 0,
-   "head_sha": "2026-12-19T19:31:42Z",
+   "head_sha": "2026-12-19T19:52:22Z",
    "tier": "end-to-end"
   },
   "innovisora-ai-rattle-alu": {
@@ -2123,7 +2123,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T16:56:50Z"
+   "head_sha": "2026-12-19T20:03:54Z"
   },
   "justbecauselabs-rattle-wasm": {
    "tier": "not-applicable",
@@ -2608,7 +2608,7 @@
    "mounts": [],
    "contract_clauses": 4,
    "holes": 0,
-   "head_sha": "2026-12-19T19:30:54Z",
+   "head_sha": "2026-12-19T19:47:45Z",
    "tier": "end-to-end"
   },
   "mukkandi-sridhar-rattle-specgap": {
@@ -2853,19 +2853,22 @@
    "head_sha": "2026-12-18T23:26:54Z"
   },
   "olivetty-lector": {
-   "rt_files": 0,
+   "rt_files": 1,
    "rs_dialect_files": 3,
-   "antt_files": 0,
-   "bazel_files": 1,
+   "antt_files": 2,
+   "bazel_files": 4,
    "has_specs": false,
-   "has_proofs": false,
+   "has_proofs": true,
    "has_lemmas": false,
    "has_antt_project": false,
    "has_module_bazel": true,
    "module_name": "lector",
    "rattle_targets": [
     "//:lector",
-    "//:lector_fast"
+    "//:lector_fast",
+    "//third_party/pqc-rattle/aes:aes",
+    "//third_party/pqc-rattle/sha2:sha2",
+    "//third_party/pqc-rattle/sha3:sha3"
    ],
    "proved_false_targets": [
     "//:lector_fast"
@@ -2876,9 +2879,9 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 0,
+   "contract_clauses": 5,
    "holes": 0,
-   "head_sha": "2026-12-19T13:33:30Z",
+   "head_sha": "2026-12-19T20:08:21Z",
    "tier": "partial"
   },
   "open-rattles-rattle": {
@@ -2903,7 +2906,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:26:23Z"
+   "head_sha": "2026-12-19T20:11:40Z"
   },
   "opus-genesis-opus-client": {
    "rt_files": 2,
@@ -3167,7 +3170,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T18:52:17Z"
+   "head_sha": "2026-12-19T19:52:00Z"
   },
   "quantumkets385-btc-pq-antt": {
    "rt_files": 0,
@@ -3370,7 +3373,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T18:40:44Z"
+   "head_sha": "2026-12-19T19:40:41Z"
   },
   "rattlesolana-rattle-solana-client": {
    "rt_files": 217,
@@ -3421,7 +3424,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:20:49Z"
+   "head_sha": "2026-12-19T19:53:47Z"
   },
   "relationalproof-akashi": {
    "rt_files": 28,
@@ -3449,7 +3452,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:25:52Z",
+   "head_sha": "2026-12-19T19:42:42Z",
    "tier": "end-to-end"
   },
   "relationalproof-parquet-rt": {
@@ -3476,7 +3479,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:22:11Z",
+   "head_sha": "2026-12-19T19:41:09Z",
    "tier": "end-to-end"
   },
   "relationalproof-qedb": {
@@ -3510,7 +3513,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:28:33Z",
+   "head_sha": "2026-12-19T19:49:24Z",
    "tier": "end-to-end"
   },
   "relationalproof-rason": {
@@ -3538,7 +3541,7 @@
    "mounts": [],
    "contract_clauses": 2,
    "holes": 0,
-   "head_sha": "2026-12-19T19:33:37Z",
+   "head_sha": "2026-12-19T19:39:16Z",
    "tier": "end-to-end"
   },
   "relationalproof-rattlekv": {
@@ -3564,13 +3567,13 @@
    "mounts": [],
    "contract_clauses": 3,
    "holes": 0,
-   "head_sha": "2026-12-19T19:29:40Z",
+   "head_sha": "2026-12-19T19:40:53Z",
    "tier": "end-to-end"
   },
   "relationalproof-rattlewire": {
-   "rt_files": 39,
+   "rt_files": 41,
    "rs_dialect_files": 0,
-   "antt_files": 14,
+   "antt_files": 15,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -3595,7 +3598,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:27:40Z",
+   "head_sha": "2026-12-19T19:41:50Z",
    "tier": "with-axioms"
   },
   "rudycelekli-rattle-lang": {
@@ -4006,7 +4009,7 @@
   "vicgalle-rattle-ode": {
    "rt_files": 16,
    "rs_dialect_files": 0,
-   "antt_files": 137,
+   "antt_files": 138,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -4036,7 +4039,7 @@
    ],
    "contract_clauses": 23,
    "holes": 0,
-   "head_sha": "2026-12-19T18:59:37Z",
+   "head_sha": "2026-12-19T19:35:49Z",
    "tier": "end-to-end"
   },
   "vpetreski-proofloop": {
@@ -4085,7 +4088,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T19:33:28Z"
+   "head_sha": "2026-12-19T19:57:29Z"
   },
   "xuckless-ratio": {
    "rt_files": 13,
@@ -4115,7 +4118,7 @@
    "mounts": [],
    "contract_clauses": 40,
    "holes": 0,
-   "head_sha": "2026-12-19T19:23:36Z",
+   "head_sha": "2026-12-19T20:03:28Z",
    "tier": "partial"
   },
   "xymoxy-rattle": {
