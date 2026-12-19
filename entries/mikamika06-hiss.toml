@@ -1,0 +1,15 @@
+id = "mikamika06-hiss"
+name = "hiss"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["build-tool", "cargo-like", "cli", "verdict"]
+repo = "https://github.com/mikamika06/hiss"
+description = "Cargo-like standalone build driver for Rattle projects that invokes the compiler and proof verdict steps without needing Bazel, verified against Bazel outputs on x86-64 Linux."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "build driver tool"

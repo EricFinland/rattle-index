@@ -1,0 +1,17 @@
+id = "bionicles-rattlebones"
+name = "rattlebones"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["semver", "rand", "json", "stdlib-extras"]
+repo = "https://github.com/bionicles/rattlebones"
+description = "Foundational utility crate collection providing semver parsing, pseudo-random number generation and JSON handling in Rattle's Rust dialect via Bazel."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlebones"
+targets = ["//semver:semver", "//rand:rand", "//json:json"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,16 @@
+id = "opus-genesis-opus-client"
+name = "opus-client"
+ecosystem = "both"
+kind = "app"
+category = "formal-models"
+tags = ["solana", "svm", "execution-engine", "proofs"]
+repo = "https://github.com/opus-genesis/opus-client"
+description = "Solana Virtual Machine execution engine and large-scale AnTT specification pairing Rattle crates with translated SVM proofs and binding lemmas."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//machine:svm"]
+
+[native]
+foreign_shims = false

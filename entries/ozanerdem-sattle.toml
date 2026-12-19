@@ -1,0 +1,17 @@
+id = "ozanerdem-sattle"
+name = "sattle"
+ecosystem = "rattle"
+kind = "app"
+category = "math-and-science"
+tags = ["sat-solver", "strategies", "logic"]
+repo = "https://github.com/ozanerdem/sattle"
+description = "Programmable SAT solver written in Rattle separating core solving techniques from composable search strategies inspired by Tactix (currently proved = False)."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "sattle"
+targets = ["//:sattle"]
+
+[native]
+foreign_shims = false

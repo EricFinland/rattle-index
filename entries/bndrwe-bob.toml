@@ -1,0 +1,17 @@
+id = "bndrwe-bob"
+name = "bob"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["ray-tracing", "3d", "cad", "glb", "stl", "agents"]
+repo = "https://github.com/Bndrwe/bob"
+description = "Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "bob"
+targets = ["//:bob"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "zwade-antt-vscode"
+name = "antt-vscode"
+ecosystem = "antt"
+kind = "editor"
+category = "editor-support"
+tags = ["vscode", "extension", "syntax-highlighting"]
+repo = "https://github.com/zwade/antt-vscode"
+description = "Visual Studio Code language extension providing syntax support for standalone .antt proof assistant files."
+platforms = ["linux", "macos", "windows"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "VS Code extension"

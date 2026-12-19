@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-candles"
+name = "rattle-candles"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["ohlcv", "trading", "fixed-point", "time-series"]
+repo = "https://github.com/dalangdalang934/rattle-candles"
+description = "Fixed-point OHLCV candlestick aggregator turning ordered trade streams into epoch-aligned time buckets with AnTT boundary contracts and no synthetic empty bars."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_candles"
+targets = ["//:rattle_candles"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,16 @@
+id = "zwade-rattle"
+name = "rattle (zwade macOS cache fork)"
+ecosystem = "antt"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["macos", "mach-o", "cache"]
+repo = "https://github.com/zwade/rattle"
+description = "Targeted fork fixing AnTT's proof-cache build ID lookup on macOS by reading Mach-O LC_UUID headers via current_exe() instead of Linux /proc/self/exe."
+platforms = ["macos"]
+upstream_fork = "Fixes AnTT on-disk proof caching on macOS via Mach-O LC_UUID build ID reading"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS"

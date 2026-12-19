@@ -1,0 +1,701 @@
+{
+ "version": 1,
+ "fetched_at": "2026-12-19T14:02:34Z",
+ "entries": {
+  "aarondcarr-rattle-automata": {
+   "build-3237c1496": {
+    "commit": "15ee90ba9e51a6d5ae2e923cd578c907b7dbcb7b",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "anshuldesai-rjq": {
+   "v0.2.0": {
+    "commit": "fb0e6ce314a97c00b33eafcab5b24be1e4f16d45",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.2": {
+    "commit": "bdadd5d7aa0e54b1a41ef1a11659be9472714ed1",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.1": {
+    "commit": "a20142d3c061916babac8ceddc85b9660881f325",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0": {
+    "commit": "7998d1236ea67f4d992e02d80c12dfe8e0e4d39a",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "bastianmillan-rattlesnake": {
+   "v0.1.0": {
+    "commit": "6fd568f46d4cdd02161ae38ecf0bbd8c6437a68f",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "beig-rules-awesome-rattle": {
+   "v1.2.0": {
+    "commit": "2317d51882246ffa0def903f2062a381c84d27ad",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v1.1.0": {
+    "commit": "a6321370378816aa17dcc65f051dc3f6985f4a99",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v1.0.0": {
+    "commit": "cfbddd45f1cc61b2ceebdb9f594503f0490d1337",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "beig-rules-rattle-examples-fa": {
+   "v0.3.0": {
+    "commit": "96564b88cb6d7961ffedff11672859dff68242d8",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.2.0": {
+    "commit": "af40399e0bf3770c4cdeb0a54c11c0ff9be5f4e2",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0": {
+    "commit": "c1f5f8f5be5b9201a2b6002fda4d564bc90dd304",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "cs21b043-rattle-bench": {
+   "rattle-3237c1496": {
+    "commit": "d21b3b83f40ebed8be336708bba34515d7056074",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "cs21b043-setup-rattle": {
+   "v1.0.1": {
+    "commit": "2493a80d48cb7b0377bb3b6fe09bbdcc2cbb7a22",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v1.0.0": {
+    "commit": "12b6a8f410b6f1ac0ed2be0d442db5b492d58d8e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v1": {
+    "commit": "2493a80d48cb7b0377bb3b6fe09bbdcc2cbb7a22",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "dalangdalang934-rattle-amm": {
+   "v0.1.0": {
+    "commit": "9dcbcf8775ec31a9b9b87d1bc34f23d69c7d6f67",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-base32": {
+   "v0.1.0": {
+    "commit": "26c56ee8d078ecf68a5a8d4503712276fe3fe1da",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-candles": {
+   "v0.1.0": {
+    "commit": "2841c3be1957be2577a7aad4ae382e49b49346c0",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-cycles": {
+   "v0.1.0": {
+    "commit": "96ce32884aab3c5cc4197dc7acaf4f17a04f9047",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-finance": {
+   "v0.1.0": {
+    "commit": "116fdde33bc3250d779b3ecdd39e484051f8ffd0",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-funding": {
+   "v0.1.0": {
+    "commit": "707df1f40b255bda00f58d4da142a4b284d65bdc",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-fx": {
+   "v0.1.0": {
+    "commit": "cc020f29cd8a919911a8fba995444d0bd045812f",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-grid": {
+   "v0.1.0": {
+    "commit": "fcb69404e7cae1810fec4d455f291225d493f7ae",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-orderbook": {
+   "v0.1.0": {
+    "commit": "f0eaf744bc61846a31dea5b295055d7daad7bcc7",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-perps": {
+   "v0.1.0": {
+    "commit": "aa803bfa03a6323404bd551eaa7c8ce0fb52ca6e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-risk": {
+   "v0.1.0": {
+    "commit": "9deb1d13bcd8fad5b5e118c7a15b99d26c64296e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "dalangdalang934-rattle-vpvr": {
+   "v0.1.0": {
+    "commit": "69c6960fb0738f07877921afc4dddb36fce5c545",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "decryptu-rattle-prebuilt": {
+   "build-3237c1496": {
+    "commit": "055b735aa81301c2d9a488e7e9ec064c0fec4c8b",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "decryptu-rattledex": {
+   "v0.1.0": {
+    "commit": "dc6f66836274862c995371dde9d1c8142ac3f7f2",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "ephemeral6-openscilang": {
+   "v0.1.1": {
+    "commit": "3c57032e676ce1484b68b89765d66ec0b6769baf",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0": {
+    "commit": "632932ed225563f7d32418b4a7a57e151ee62c39",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "research-1.0": {
+    "commit": "f4e56f22cad843b014bd5a9672d88fbcb3f2b52f",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "pilot-1.0": {
+    "commit": "34eaabae591b82a80f07e6eb2b2bd9c3c4ed15c6",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "paired-01": {
+    "commit": "314fd23ac09ded6432f4a389890c8ada676fb76f",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "mcp-0.1.0": {
+    "commit": "94c8f76304646d2a8656094ab2ea21e545adc90e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "casebook-01": {
+    "commit": "a8588d6ace3670e6d8b74677a0f1fce1e3d57eb6",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "atlas-2026-12-19": {
+    "commit": "2125d8e20c1ec2b72c1e7e1c86552f0add06f572",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "euansmith2-rattle-assure": {
+   "v0.2.0": {
+    "commit": "9392e0f0d39f5263e3aaf4b9ecea819251272595",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "v0.1.0": {
+    "commit": "3bfbcc1b917db14762276b59bacfe8fd32894a8b",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "fkodom-rattlings": {
+   "rattle-3237c14": {
+    "commit": "d877896242b18fa079b73c70882405efc3940387",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "flisk-sh-codeql-rattle": {
+   "1.0.1": {
+    "commit": "809fb2960d687f6bc4b6c508202a3cecd230027a",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "1.0.0": {
+    "commit": "809fb2960d687f6bc4b6c508202a3cecd230027a",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "v1.0.2": {
+    "commit": "f586eac12d28ee4b8b32f348911f1f1a87ef8951",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "gizmax-rattle-skill": {
+   "v1.0.0": {
+    "commit": "b778b4940e1821368d6e46aa711a426ff7827694",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "iluebbe-coilback": {
+   "toolchain-3237c14": {
+    "commit": "d150040eb64f3781ef5ceb3e23c5d89757e1a092",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "image-rt-rattle-png": {
+   "v0.1.0": {
+    "commit": "1d87de948047acd4969ce68d3178a6c8fd9f8751",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "innovisora-ai-rattle-alu": {
+   "v0.1.0": {
+    "commit": "3c35f5dfe8525398a6d533b5fc74de671d002f7c",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "justbecauselabs-rattle-wasm": {
+   "v0.2.0": {
+    "commit": "296f8053b213695970ca73b9b6ba85028b080544",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0": {
+    "commit": "4c005c0649fe18583365b5a0c1fcd4d1b7678301",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "mikamika06-hiss": {
+   "v0.1.1": {
+    "commit": "0c1c81b0eb0a1175f245d5efeb5548161b3e2fbf",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "v0.1.0": {
+    "commit": "0bcd39ea9ecda0919605b00e9571348c0e0ec783",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "mikamika06-lanternwold": {
+   "v0.1.1": {
+    "commit": "3f43e6c95d05f46a39e1886559c6f9c1d58f1bb4",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "v0.1.0": {
+    "commit": "d9b92fbec5e379749747458d015ac248c022f3c9",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "mikamika06-rattle-wasm": {
+   "v0.1.0": {
+    "commit": "f96a367f10e12a466566d5af5021a575fe243e32",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "mikamika06-rattleup": {
+   "x86-run-3237c14": {
+    "commit": "447252e354c0505d4d2e61003aa9652b365cd364",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "rattle-3237c1496": {
+    "commit": "edf242683021372e290339dc8c8d426eb3317d33",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "antt-3237c1496": {
+    "commit": "78c79a088b09d71741f2d24b19258fc145dd116e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "momiji-rs-sasso-rattle": {
+   "experiment-15": {
+    "commit": "d67d202c51301c85dce9c114bb22dadd098cf4ef",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-14": {
+    "commit": "212edeff2b8a587e5bc400dd55e32ac6ff27a14f",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-13": {
+    "commit": "1113470bc14315dd865e2cf77bd4de0c64ef56ab",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-12": {
+    "commit": "7f7fa7a473508a0fa088fd6d57739cdb488e6f8e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-11": {
+    "commit": "dded53e359b5f6728e01f90dcd9038c2ba1b2edd",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-10": {
+    "commit": "93306a5875ef21445105cb7e82b7a38d22359fd3",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-09": {
+    "commit": "8723a1741fecec873d38cda70a429082be874e9a",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-08": {
+    "commit": "722e56ac542f7f3bff514df03af3c45bb3f321bf",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-07": {
+    "commit": "39293ca2dac4251e033dcfba11e1f7f0bc20328f",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-06": {
+    "commit": "a2afed197562796584cad258741a902cef1cdf0d",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-05": {
+    "commit": "5dcc81807eb3b7de599719817b06052cb4c93409",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-04": {
+    "commit": "b25e3e712650eb84a4dbfc06486b642d0f2ffc30",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-03": {
+    "commit": "2aed8195e71d177cd79415cf90fe96cbc67b475e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-02": {
+    "commit": "96417149974b52cc8a00f18d9405a6cc620fb70f",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-01": {
+    "commit": "b4bad258f05754462abccf843a33078401ebfac6",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "new1direction-rattle": {
+   "v0.2.0": {
+    "commit": "6d0deff1337b8ac3192cd492352e4ea25e4cff53",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0": {
+    "commit": "f22aa832fa25b644fa312f84c715efae5d2fbaca",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "ngomes82-evenstep": {
+   "v0.8.3": {
+    "commit": "83cea21344b1445a6fe209d66d61080ac7befb86",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.8.1": {
+    "commit": "d1a29080fc5d181fe75ce1a459f2fa3a193a656e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1": {
+    "commit": "ef7dae7ea649983b61df6d193fe8f97324e95c18",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "ngomes82-rattle-rng": {
+   "v0.1.0-preview.3": {
+    "commit": "1d4959cd917bdd8e574df05ec7993c5e63c7cb16",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0-preview.2": {
+    "commit": "ec4b1152668f22954ac65d3ce7cb76542c2aeba7",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0-preview.1": {
+    "commit": "81d19c587a535a2ec9a0ed54a68a97f7f6e6cb31",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "ngomes82-rattle-toolchain": {
+   "v0.1": {
+    "commit": "0f464ae9e6d7ec2fd49f39a058e315738676e0a8",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "ohernandezdev-rattlekit": {
+   "v0.1.3": {
+    "commit": "be30e9cefd63a820aef61bcf3cb34bd2c3cec5b4",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "v0.1.2": {
+    "commit": "17b4a231771fb26eefe911d0ff19d22990458208",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "punnerud-rattle": {
+   "stage1-arm64-macos-2026-12-19": {
+    "commit": "6527661a357e42ae8c26f4c2307e26d6fa09c786",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "ralpberry-labs-rattle": {
+   "extras-v0.1.0": {
+    "commit": "d2106e102bf87268ca67b317a12759ae1927d44e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "rattle-tools-rattle-toolchain": {
+   "v0.1.0": {
+    "commit": "5a06aaff04bdc929dce4c0c53eb7274b9ca88cbe",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "rattle-tools-setup-rattle": {
+   "v1.0.3": {
+    "commit": "04c1b83591a5d5435658aaa8b92043b7b97a53cb",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v1.0.2": {
+    "commit": "caf5995011ab5dae2812528533b1b2c9cb1fb469",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v1.0.1": {
+    "commit": "d104382b822ef12cadbe103bd9e3f41067b6df1c",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v1.0.0": {
+    "commit": "1161062d99f5157abcb876c7be297021bdcd4895",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v1": {
+    "commit": "04c1b83591a5d5435658aaa8b92043b7b97a53cb",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "rattlebarbor-rattlebrain": {
+   "v0.1.0": {
+    "commit": "933d46e75f3851f197e30b625b3deb1a45673a26",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "rattlesolana-rattle-svm": {
+   "v0.1.0": {
+    "commit": "ce7a846900be39582605a644287c6009efa28140",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "relationalproof-akashi": {
+   "v0.1.0-poc.5": {
+    "commit": "c94457ca89470519dfb9d8f991cbd3742c0e071f",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0-poc.4": {
+    "commit": "f2d39c3382ff747493abea802803e8a143b8c6db",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0-poc.3": {
+    "commit": "1134f5853655cf3a1a17cf4535d0584d2f640e9e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0-poc.2": {
+    "commit": "e4027b635f1eb7665486dfd8f87aeb6764c5c48d",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0-poc.1": {
+    "commit": "f938a456f4c6dc773692a81efbc82401f43cb985",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "relationalproof-parquet-rt": {
+   "v0.1.0-alpha.1": {
+    "commit": "ced5cf440862b147fb6b7c2efb586b81b30744f9",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "relationalproof-qedb": {
+   "v0.1.0-alpha.1": {
+    "commit": "62b58f91cb3938cd96e62f0617762e618f09f9cb",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "relationalproof-rason": {
+   "v0.1.0-alpha.1": {
+    "commit": "0f8854b0a8080ba093faeb504692be49ca8b0c7a",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "relationalproof-rattlekv": {
+   "v0.1.0-poc.1": {
+    "commit": "a4c8dfbbd8f6299b7eea104d985b285c24960310",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "relationalproof-rattlewire": {
+   "v0.1.0-alpha.1": {
+    "commit": "b678b645fb0e7b06bc32ab7ffa7a737b227b9c71",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "ticklect-pocket-snake": {
+   "v1.0.0": {
+    "commit": "d685d8c49d8a49f74abd2ec18aca42e42ca1e011",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "ungter-fireworks": {
+   "proof-binaries": {
+    "commit": "60e37963e1b59c921dcee6ac52cbded4579abcc8",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "xymoxy-rattle": {
+   "v0.1.1-arm64-macos": {
+    "commit": "969cb55f1a3e3bc4d8764c8b89bb8a3e29353dc7",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0-arm64-macos": {
+    "commit": "6256fe28c2f308285c2bfe4492859ff621335b7e",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "zdgsd-rattle-doctor": {
+   "antt-v0.0.0": {
+    "commit": "8e4d4aee09f9601f09e317041fa37544b4baf820",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.1": {
+    "commit": "5c4a65314215a1ff76c0c4b357a4a2ca2721ea14",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   },
+   "v0.1.0": {
+    "commit": "1491e4d70ca7f3e4c129be92df433f7c458fd84a",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  },
+  "zdgsd-rattle-json": {
+   "v0.1.0": {
+    "commit": "9ff71e995c8016cda01b219808921e89da9b0005",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "zdgsd-rattle-pm": {
+   "v0.1.0": {
+    "commit": "4d72dfda19c819fd9f47412cdaa7e8330c9080d3",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "zeroae-antt": {
+   "v0.0.261219": {
+    "commit": "8e3d0ab0ade7a4b3e4c825a2b4f842baba5a11ac",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "zods-labs-rattle-svm": {
+   "m0": {
+    "commit": "6c3d7f95819b7d35b7dc78df187b838a5796df22",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-18"
+   }
+  }
+ }
+}

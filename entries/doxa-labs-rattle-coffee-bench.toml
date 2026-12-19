@@ -1,0 +1,15 @@
+id = "doxa-labs-rattle-coffee-bench"
+name = "rattle-coffee-bench"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["benchmarks", "performance", "bootstrap", "analysis"]
+repo = "https://github.com/doxa-labs/rattle-coffee-bench"
+description = "Empirical benchmark notes, scripts and raw measurements for a bootstrapped Rattle compiler, documenting both wins and regressions openly."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark write-up and scripts"

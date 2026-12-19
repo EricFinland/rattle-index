@@ -1,0 +1,15 @@
+id = "gizmax-rattle-skill"
+name = "rattle-skill"
+ecosystem = "both"
+kind = "tool"
+category = "agent-tooling"
+tags = ["skills", "claude-code", "codex", "scaffolding"]
+repo = "https://github.com/gizmax/rattle-skill"
+description = "Reusable agent skill bundle, reference guides and project generator helping Claude Code and Codex author Rattle crates and discharge AnTT proof obligations."
+platforms = ["linux", "macos", "windows"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "agent skill documentation package"

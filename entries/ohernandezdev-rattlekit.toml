@@ -1,0 +1,15 @@
+id = "ohernandezdev-rattlekit"
+name = "rattlekit"
+ecosystem = "both"
+kind = "editor"
+category = "editor-support"
+tags = ["lsp", "linter", "vscode", "neovim", "helix", "zed", "jetbrains"]
+repo = "https://github.com/ohernandezdev/rattlekit"
+description = "Multi-editor tooling bundle providing the rattle-ls language server (reporting open compiler proof goals inline), a static linter and integrations for major editors including VS Code, Neovim, Zed, Helix, JetBrains and Emacs."
+platforms = ["linux", "macos", "windows"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "LSP and editor plugin suite"

@@ -1,0 +1,17 @@
+id = "asdat-games-rattle-economy"
+name = "rattle-economy"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["game-economy", "conservation", "z3", "state-machine"]
+repo = "https://github.com/asdat-games/rattle-economy"
+description = "Minimal crafting and trading state machine in Rattle enforcing coin and material conservation across crafting, selling and dismantling transitions."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:economy"]
+subdir = "economy"
+
+[native]
+foreign_shims = false

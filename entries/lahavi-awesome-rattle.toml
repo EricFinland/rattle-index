@@ -1,0 +1,15 @@
+id = "lahavi-awesome-rattle"
+name = "awesome-rattle (lahavi)"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "resources", "directory"]
+repo = "https://github.com/lahavi/awesome-rattle"
+description = "Curated markdown directory indexing guides, discussions, tooling and community links for Rattle and AnTT."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

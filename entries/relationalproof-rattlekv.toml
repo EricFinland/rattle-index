@@ -1,0 +1,17 @@
+id = "relationalproof-rattlekv"
+name = "RattleKV"
+ecosystem = "rattle"
+kind = "app"
+category = "databases"
+tags = ["redis", "resp2", "key-value", "in-memory", "event-loop"]
+repo = "https://github.com/relationalproof/RattleKV"
+description = "In-memory key-value server implementing a Redis RESP2 subset (strings, hashes, sets, lists) over a Linux event loop with AnTT-proved storage operations and Redis 7.2 differential tests."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlekv"
+targets = ["//:rattlekv"]
+
+[native]
+foreign_shims = false

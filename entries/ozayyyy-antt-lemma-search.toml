@@ -1,0 +1,15 @@
+id = "ozayyyy-antt-lemma-search"
+name = "AnTT-lemma-search"
+ecosystem = "antt"
+kind = "tool"
+category = "proof-libraries"
+tags = ["hoogle", "loogle", "mathlib", "search", "cli"]
+repo = "https://github.com/ozayyyy/AnTT-lemma-search"
+description = "Hoogle and Loogle-inspired theorem search CLI and browser UI indexing AnTT's stdlib and 230k translated Mathlib lemmas for lookup via identifier, type signature or goal shape."
+platforms = ["linux", "macos", "windows"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "standalone search utility"

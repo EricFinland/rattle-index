@@ -1,0 +1,16 @@
+id = "zeroae-antt"
+name = "@zeroae/antt"
+ecosystem = "antt"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["npm", "prebuilt", "lsp", "formatter"]
+repo = "https://github.com/zeroae/antt"
+description = "Unofficial npm distribution bundling precompiled AnTT checker, formatter and language server binaries along with the AnTT standard library and documentation."
+platforms = ["linux", "macos"]
+
+[native]
+foreign_shims = false
+tools = ["node"]
+
+[compat]
+skip = "npm binary package"

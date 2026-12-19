@@ -1,0 +1,17 @@
+id = "mikolalysenko-ratgnix"
+name = "ratgnix"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["reverse-proxy", "http2", "http3", "quic", "tls", "nginx"]
+repo = "https://github.com/mikolalysenko/ratgnix"
+description = "Nginx-compatible reverse proxy and load balancer written across sixty-three Rattle files supporting HTTP/1.1, HTTP/2, HTTP/3, QUIC and TLS with panic-freedom proofs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ratgnix"
+targets = ["//:ratgnix"]
+
+[native]
+foreign_shims = false

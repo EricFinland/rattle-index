@@ -1,0 +1,16 @@
+id = "ungter-fireworks"
+name = "fireworks (CertHead)"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["llm", "quantization", "int6", "greedy-decoding", "ieee754"]
+repo = "https://github.com/Ungter/fireworks"
+description = "Certified quantized greedy-decoding proxy (CertHead) pairing a Rattle crate with AnTT IEEE-754 proofs guaranteeing that INT6 screening preserves the winning argmax token."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:certhead"]
+
+[native]
+foreign_shims = false

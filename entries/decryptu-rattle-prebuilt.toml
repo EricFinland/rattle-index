@@ -1,0 +1,15 @@
+id = "decryptu-rattle-prebuilt"
+name = "rattle-prebuilt"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["prebuilt", "binary", "compiler", "bootstrap"]
+repo = "https://github.com/Decryptu/rattle-prebuilt"
+description = "Unofficial pre-bootstrapped x86-64 Linux archive of Anthropic's Rattle compiler and source tree distributed as a single zstd tarball to skip the multi-hour bootstrap."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "prebuilt compiler archive"

@@ -1,0 +1,15 @@
+id = "cs21b043-rattle-bench"
+name = "rattle-bench (CS21B043)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["benchmarks", "c", "rust", "java", "python"]
+repo = "https://github.com/CS21B043/rattle-bench"
+description = "Reproducible GitHub Actions benchmark suite comparing compiled Rattle binaries against C, Rust, Java and Python across classic algorithmic kernels."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "multi-language benchmark repository"

@@ -1,0 +1,15 @@
+id = "zdgsd-rattle-pm"
+name = "rattle-pm"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-manager", "lockfile", "cli"]
+repo = "https://github.com/Zdgsd/rattle-pm"
+description = "Lockfile-first prototype package manager for Rattle scaffolding crates, fetching git dependencies by tag and exposing local store paths for Bazel."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "package manager CLI prototype"

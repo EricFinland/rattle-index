@@ -1,0 +1,17 @@
+id = "aeyakovenko-svm-antt"
+name = "svm-antt"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "formal-models"
+tags = ["solana", "svm", "sbpf", "runtime-model"]
+repo = "https://github.com/aeyakovenko/svm-antt"
+description = "Standalone AnTT formalization of the Solana runtime and sBPF v3 ISA, covering accounts, CPI, SPL state transitions and shared verification lemmas ported from lean-svm."
+platforms = []
+
+[build]
+system = "antt"
+mount = "svm"
+native_extensions = ["nat"]
+
+[native]
+foreign_shims = false

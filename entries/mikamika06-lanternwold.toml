@@ -1,0 +1,17 @@
+id = "mikamika06-lanternwold"
+name = "lanternwold"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["voxel", "3d", "terminal", "browser", "rust-dialect"]
+repo = "https://github.com/mikamika06/lanternwold"
+description = "Terminal and browser 3D voxel sandbox authored in Rattle's Rust dialect, passing full memory-safety proof verdicts with frame-identical output to rustc."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "lanternwold"
+targets = ["//:wold"]
+
+[native]
+foreign_shims = false

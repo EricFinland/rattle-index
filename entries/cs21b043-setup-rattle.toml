@@ -1,0 +1,15 @@
+id = "cs21b043-setup-rattle"
+name = "setup-rattle (CS21B043)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["github-action", "ci", "toolchain", "checksum"]
+repo = "https://github.com/CS21B043/setup-rattle"
+description = "GitHub Action downloading a hash-verified, reproducibly bootstrapped Rattle binary onto Linux x86-64 CI machines so workflows can run upstream Bazel proof builds."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "GitHub Action"

@@ -1,0 +1,16 @@
+id = "ephemeral6-openscilang"
+name = "OpenSciLang"
+ecosystem = "both"
+kind = "tool"
+category = "math-and-science"
+tags = ["science", "counterexamples", "formal-methods", "browser"]
+repo = "https://github.com/Ephemeral6/OpenSciLang"
+description = "Interactive framework combining Rattle, AnTT and Python replay tooling to formalize scientific claims and search for counterexamples in the browser or offline."
+platforms = []
+
+[native]
+foreign_shims = false
+tools = ["python3"]
+
+[compat]
+skip = "multi-language web and Python toolkit"

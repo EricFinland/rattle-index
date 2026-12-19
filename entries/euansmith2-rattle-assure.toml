@@ -1,0 +1,16 @@
+id = "euansmith2-rattle-assure"
+name = "rattle-assure"
+ecosystem = "both"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["ci-gate", "proof-audit", "sarif", "mcp", "claude-code"]
+repo = "https://github.com/EuanSmith2/rattle-assure"
+description = "Cross-platform CLI, GitHub Action and MCP plugin that detects weakened contracts, dropped #[total] marks, added axioms and proved = False regressions in diffs."
+platforms = ["linux", "macos", "windows"]
+
+[native]
+foreign_shims = false
+tools = ["python3"]
+
+[compat]
+skip = "Python static audit tool"

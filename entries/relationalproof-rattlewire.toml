@@ -1,0 +1,17 @@
+id = "relationalproof-rattlewire"
+name = "RattleWire"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http", "websocket", "epoll", "io-uring", "server"]
+repo = "https://github.com/relationalproof/RattleWire"
+description = "Modular HTTP/1.1 and WebSocket server stack separating protocol logic (wire-core, wire-server) from native epoll or hosted io_uring event loops."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlewire"
+targets = ["//:rattlewire"]
+
+[native]
+foreign_shims = true

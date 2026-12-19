@@ -1,0 +1,16 @@
+id = "rudycelekli-rattle-lang"
+name = "rattle-lang (rudycelekli fork)"
+ecosystem = "both"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["community-fork", "quickstart", "smoke-tests"]
+repo = "https://github.com/rudycelekli/rattle-lang"
+description = "Independent continuation fork of anthropics/rattle adding reproducible build documentation, contributor quickstarts and automated smoke tests."
+platforms = ["linux"]
+upstream_fork = "Reproducible build guides, smoke tests and contributor quickstart"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

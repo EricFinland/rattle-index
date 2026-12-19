@@ -1,0 +1,17 @@
+id = "andersonlimahw-rattle-verified-systems-poc"
+name = "rattle-verified-systems-poc"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["ring-buffer", "ledger", "parser", "laws"]
+repo = "https://github.com/Andersonlimahw/rattle-verified-systems-poc"
+description = "Three compact systems proofs pairing Rattle implementations (bounded queue, transfer ledger and header parser) with twenty AnTT laws rechecked by the slow core checker on ARM64."
+platforms = ["linux", "macos"]
+
+[build]
+system = "bazel"
+module = "verified_systems"
+targets = ["//:systems"]
+
+[native]
+foreign_shims = false

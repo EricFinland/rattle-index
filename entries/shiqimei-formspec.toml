@@ -1,0 +1,17 @@
+id = "shiqimei-formspec"
+name = "formspec"
+ecosystem = "both"
+kind = "app"
+category = "formal-models"
+tags = ["dsl", "requirements", "specs", "code-generation"]
+repo = "https://github.com/shiqimei/formspec"
+description = "Requirements specification DSL implemented in Rattle that encodes domain units and business rules, runs concrete scenarios and generates AnTT contracts to verify implementations."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "formspec"
+targets = ["//:formspec"]
+
+[native]
+foreign_shims = false

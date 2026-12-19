@@ -1,0 +1,16 @@
+id = "ngomes82-rattle-rng"
+name = "rattle-rng"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["rng", "splitmix", "deterministic", "parallel"]
+repo = "https://github.com/ngomes82/rattle-rng"
+description = "Parallel-friendly SplitMix32 and SplitMix64 pseudorandom number crate supporting O(1) indexed seeks and lock-free distributed sampling with verified AnTT math."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:rattle_rng"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "tomasvotruba-php-parser-in-rattle"
+name = "php-parser-in-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "text-and-parsing"
+tags = ["php", "parser", "ast", "rust-dialect"]
+repo = "https://github.com/TomasVotruba/php-parser-in-rattle"
+description = "Experimental PHP parser and AST dumper ported from php-parser-in-rust into Rattle's Rust dialect with proved and unproved Bazel binary targets."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "php_parser_in_rattle"
+targets = ["//:php_parser_in_rattle"]
+
+[native]
+foreign_shims = false

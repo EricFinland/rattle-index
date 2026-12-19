@@ -1,0 +1,16 @@
+id = "pete-builds-rattle-workshop"
+name = "rattle-workshop"
+ecosystem = "both"
+kind = "learning-resource"
+category = "toolchains-and-builds"
+tags = ["docker", "container", "bootstrap", "workshop"]
+repo = "https://github.com/pete-builds/rattle-workshop"
+description = "Reproducible Docker container recipe and troubleshooting notes for bootstrapping the upstream Rattle compiler once and iterating on verified crates such as base64."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+tools = ["docker"]
+
+[compat]
+skip = "Docker container workshop"

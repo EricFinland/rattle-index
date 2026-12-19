@@ -1,0 +1,18 @@
+id = "bndrwe-andrewframes"
+name = "andrewframes"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["motion-graphics", "video", "renderer", "cli"]
+repo = "https://github.com/Bndrwe/andrewframes"
+description = "Declarative text-to-video motion graphics renderer written in Rattle, compiling to a compact static executable with no browser or Node runtime required."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "uses custom shell build pipeline outside standard Bazel module"

@@ -1,0 +1,16 @@
+id = "drpaneas-rattlebyexample"
+name = "rattlebyexample"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["tutorial", "examples", "offline-docs", "book"]
+repo = "https://github.com/drpaneas/rattlebyexample"
+description = "Interactive offline-capable tutorial site teaching Rattle and AnTT contracts through sixty-five annotated example programs and setup guides."
+platforms = []
+
+[native]
+foreign_shims = false
+tools = ["node"]
+
+[compat]
+skip = "static documentation site"

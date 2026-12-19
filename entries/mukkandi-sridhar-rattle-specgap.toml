@@ -1,0 +1,16 @@
+id = "mukkandi-sridhar-rattle-specgap"
+name = "rattle-specgap"
+ecosystem = "both"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["differential-testing", "kernel-audit", "spec-gap"]
+repo = "https://github.com/Mukkandi-Sridhar/rattle-specgap"
+description = "Auditing harness performing differential testing between AnTT's fast and proved kernels while surfacing gaps between formal specifications and developer intent."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+tools = ["python3"]
+
+[compat]
+skip = "Python auditing harness"

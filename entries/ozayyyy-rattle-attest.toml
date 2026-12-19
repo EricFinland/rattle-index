@@ -1,0 +1,16 @@
+id = "ozayyyy-rattle-attest"
+name = "Rattle-Attest"
+ecosystem = "both"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["sbom", "attestation", "axioms", "ci-gate"]
+repo = "https://github.com/ozayyyy/Rattle-Attest"
+description = "Proof SBOM and CI gate that parses verdict axiom artifacts and AnTT JSON reports to diff trust bases and fail builds on newly introduced axioms or FFI boundaries."
+platforms = ["linux", "macos", "windows"]
+
+[native]
+foreign_shims = false
+tools = ["python3"]
+
+[compat]
+skip = "Python CI attestation tool"

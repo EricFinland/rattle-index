@@ -1,0 +1,16 @@
+id = "justbecauselabs-rattle-wasm"
+name = "rattle-wasm (ray tracer port)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "graphics-and-media"
+tags = ["ray-tracing", "wasm", "browser", "demo"]
+repo = "https://github.com/justbecauselabs/rattle-wasm"
+description = "Browser showcase translating eight modules of upstream Rattle's verified path tracer to WebAssembly with pixel-by-pixel traversal checks and interactive benchmarks."
+platforms = []
+
+[native]
+foreign_shims = false
+tools = ["cargo"]
+
+[compat]
+skip = "browser Wasm showcase"

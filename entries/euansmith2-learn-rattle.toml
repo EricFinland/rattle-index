@@ -1,0 +1,15 @@
+id = "euansmith2-learn-rattle"
+name = "learn-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["guide", "beginner", "rust-comparison"]
+repo = "https://github.com/EuanSmith2/learn-rattle"
+description = "Plain-English introductory site explaining Rattle's design, how it compares to Rust, local installation steps and agent-assisted proof workflows."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "documentation website"

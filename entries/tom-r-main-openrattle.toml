@@ -1,0 +1,16 @@
+id = "tom-r-main-openrattle"
+name = "OpenRattle (fork)"
+ecosystem = "both"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["community-fork", "compiler", "x86-model"]
+repo = "https://github.com/Tom-R-Main/OpenRattle"
+description = "Independent Apache 2.0 community continuation fork tracking upstream anthropics/rattle commit 3237c1496 for ongoing compiler, AnTT and x86-model development."
+platforms = ["linux"]
+upstream_fork = "Community-maintained continuation fork tracking upstream-main"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

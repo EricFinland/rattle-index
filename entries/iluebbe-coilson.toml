@@ -1,0 +1,17 @@
+id = "iluebbe-coilson"
+name = "coilson"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "rfc8259", "parser", "serializer"]
+repo = "https://github.com/iluebbe/coilson"
+description = "Formally verified RFC 8259 JSON reader and writer preserving exact decimal digit strings, backed by twenty-two AnTT specification and proof files."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coilson"
+targets = ["//coilson:coilson", "//:coilson_cli"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "oddurs-sidewinder"
+name = "sidewinder"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["chacha20", "avx2", "rfc8439", "simd", "cipher"]
+repo = "https://github.com/oddurs/sidewinder"
+description = "Zero-panic, total RFC 8439 ChaCha20 stream cipher crates (scalar and x86-64 AVX2) proved functionally equivalent to a pure AnTT spec with checked test vectors."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "sidewinder"
+targets = ["//avx2:chacha20_avx2", "//scalar:chacha20_scalar"]
+
+[native]
+foreign_shims = false

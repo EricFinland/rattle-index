@@ -1,0 +1,16 @@
+id = "samg-coder-rattle"
+name = "rattle (SamG-Coder GPU/Win64 fork)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["spir-v", "gpu", "shaders", "windows"]
+repo = "https://github.com/SamG-Coder/rattle"
+description = "Fork adding an experimental Win64 host backend and a direct Rattle-to-SPIR-V compiler for vertex, fragment and compute GPU shaders."
+platforms = ["windows", "linux"]
+upstream_fork = "Experimental Win64 backend and Rattle-to-SPIR-V GPU shader compiler"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

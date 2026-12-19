@@ -1,0 +1,15 @@
+id = "mikamika06-rattle-wasm"
+name = "rattle-wasm (backend)"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["wasm", "backend", "compiler", "browser"]
+repo = "https://github.com/mikamika06/rattle-wasm"
+description = "Out-of-tree WebAssembly code generator compiled with Rattle itself that lowers Rattle programs to Wasm modules runnable in Node and browsers."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "alternative compiler backend"

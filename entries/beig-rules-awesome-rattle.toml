@@ -1,0 +1,15 @@
+id = "beig-rules-awesome-rattle"
+name = "awesome-rattle (Beig-Rules)"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["guide", "tutorial", "persian", "awesome-list", "examples"]
+repo = "https://github.com/Beig-Rules/awesome-rattle"
+description = "Bilingual English and Persian field guide covering Rattle installation, contracts, AnTT proofs and runnable Bazel examples."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "multi-example guide repository"

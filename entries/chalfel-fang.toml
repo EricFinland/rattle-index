@@ -1,0 +1,17 @@
+id = "chalfel-fang"
+name = "fang"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["postgresql", "scram-sha-256", "wire-protocol", "driver"]
+repo = "https://github.com/chalfel/fang"
+description = "Zero-dependency PostgreSQL wire protocol v3 driver implementing SCRAM-SHA-256 authentication, prepared statements and pipelining with memory-safety proofs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "fang"
+targets = ["//:fang"]
+
+[native]
+foreign_shims = false

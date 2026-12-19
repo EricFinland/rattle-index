@@ -1,0 +1,16 @@
+id = "i098-rattle-wasm"
+name = "rattle.wasm (i098 fork)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["wasm", "wasm64", "wasi", "backend"]
+repo = "https://github.com/i098/rattle.wasm"
+description = "Experimental compiler fork adding a wasm64-wasi target and baseline differential oracle to anthropics/rattle."
+platforms = ["linux"]
+upstream_fork = "Adds experimental wasm64-wasi build target and baseline oracle"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

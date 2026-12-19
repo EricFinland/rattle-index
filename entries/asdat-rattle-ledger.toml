@@ -1,0 +1,17 @@
+id = "asdat-rattle-ledger"
+name = "rattle-ledger"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["payments", "refunds", "ledger", "z3"]
+repo = "https://github.com/asdat/rattle-ledger"
+description = "Two-account payment and refund state-transition kernel verifying that cumulative refunds never exceed the original payment amount."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:ledger"]
+subdir = "ledger"
+
+[native]
+foreign_shims = false

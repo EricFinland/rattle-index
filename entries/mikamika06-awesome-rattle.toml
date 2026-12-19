@@ -1,0 +1,15 @@
+id = "mikamika06-awesome-rattle"
+name = "awesome-rattle (mikamika06)"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "papers", "resources"]
+repo = "https://github.com/mikamika06/awesome-rattle"
+description = "Community-curated index of research papers, tutorials, prebuilt toolchains and third-party repositories for Rattle and AnTT."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

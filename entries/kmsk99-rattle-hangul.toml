@@ -1,0 +1,17 @@
+id = "kmsk99-rattle-hangul"
+name = "rattle-hangul"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["korean", "hangul", "unicode", "nlp"]
+repo = "https://github.com/kmsk99/rattle-hangul"
+description = "Complete verified port of toss/es-hangul covering Hangul jamo assembly, choseong search, particle selection, pronunciation rules and romanization across thirty-six AnTT proofs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_hangul"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

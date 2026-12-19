@@ -1,0 +1,17 @@
+id = "apenugon-rattle-dinero"
+name = "rattle-dinero"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["money", "currency", "dinero", "finance"]
+repo = "https://github.com/apenugon/rattle-dinero"
+description = "Monetary arithmetic library mirroring the Dinero.js v2 API on top of rattle-fin, eliminating rounding and overflow flaws with machine-checked AnTT contracts."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_dinero"
+targets = ["//:rattle_dinero"]
+
+[native]
+foreign_shims = false

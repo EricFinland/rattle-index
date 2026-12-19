@@ -1,0 +1,15 @@
+id = "ezra-zhao-rattle-cheatsheet"
+name = "rattle-cheatsheet"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["cheatsheet", "chinese", "faq", "contracts"]
+repo = "https://github.com/Ezra-Zhao/rattle-cheatsheet"
+description = "One-page Chinese quick-reference guide summarizing Rattle contracts, AnTT proof checking, the formal x86 processor model and common developer questions."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "markdown cheatsheet"

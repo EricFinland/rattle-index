@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-grid"
+name = "rattle-grid"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["grid-trading", "fixed-point", "orders"]
+repo = "https://github.com/dalangdalang934/rattle-grid"
+description = "Arithmetic and geometric grid order planner computing price levels, maker fee budgets and per-order allocation with AnTT contracts for strictly increasing tick spacing."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_grid"
+targets = ["//:rattle_grid"]
+
+[native]
+foreign_shims = false

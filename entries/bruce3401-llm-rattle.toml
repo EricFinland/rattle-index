@@ -1,0 +1,17 @@
+id = "bruce3401-llm-rattle"
+name = "llm.rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "math-and-science"
+tags = ["llm", "llama", "avx512", "int8", "simd", "inference"]
+repo = "https://github.com/bruce3401/llm.rattle"
+description = "Compact Llama inference runner for llama2.c float and quantized checkpoints written without unsafe blocks, combining full memory-safety verification with a formally proved AVX-512 INT8 VNNI dot-product kernel."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "llm_rattle"
+targets = ["//:llm"]
+
+[native]
+foreign_shims = false

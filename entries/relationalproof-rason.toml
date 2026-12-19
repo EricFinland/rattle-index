@@ -1,0 +1,17 @@
+id = "relationalproof-rason"
+name = "rason"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "parser", "serializer", "zero-copy", "derive"]
+repo = "https://github.com/relationalproof/rason"
+description = "JSON codec library supporting zero-copy borrowed strings, struct derive decoding and exact numeric spelling preservation with AnTT proofs on core parsing routines."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rason"
+targets = ["//:rason"]
+
+[native]
+foreign_shims = false

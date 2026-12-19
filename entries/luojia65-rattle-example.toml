@@ -1,0 +1,18 @@
+id = "luojia65-rattle-example"
+name = "rattle-example"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["starter", "bazel", "template", "examples"]
+repo = "https://github.com/luojia65/rattle-example"
+description = "Minimal external Bazel workspace demonstrating custom repository rules and proof layout for standalone Rattle projects."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "custom rattle_repository template"

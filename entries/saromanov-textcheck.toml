@@ -1,0 +1,15 @@
+id = "saromanov-textcheck"
+name = "textcheck"
+ecosystem = "rattle"
+kind = "app"
+category = "text-and-parsing"
+tags = ["utf-8", "streaming", "validator", "cli", "benchmarks"]
+repo = "https://github.com/saromanov/textcheck"
+description = "Constant-memory streaming UTF-8 validator and line-ending counter with verified state-transition contracts, benchmarked against identical Rust and Go implementations."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "multi-language benchmark repo"

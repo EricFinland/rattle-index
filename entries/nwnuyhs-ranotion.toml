@@ -1,0 +1,16 @@
+id = "nwnuyhs-ranotion"
+name = "ranotion"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["notes", "notion-clone", "web-app", "rust-dialect"]
+repo = "https://github.com/nwnuyhs/ranotion"
+description = "Block-based personal notes application featuring a slash-command editor and a backend service compiled in Rattle's Rust dialect."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:ranotion"]
+
+[native]
+foreign_shims = false

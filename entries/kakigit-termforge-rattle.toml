@@ -1,0 +1,17 @@
+id = "kakigit-termforge-rattle"
+name = "termforge-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["terminal", "3d", "software-rasterizer", "rust-dialect"]
+repo = "https://github.com/KakiGit/termforge-rattle"
+description = "Single-file software 3D rasterizer demo in Rattle's Rust dialect rendering a rotating low-poly crystal directly in terminal half-block cells at a fixed timestep."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "termforge_rattle"
+targets = ["//:termforge_rattle"]
+
+[native]
+foreign_shims = false

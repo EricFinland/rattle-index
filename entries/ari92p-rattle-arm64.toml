@@ -1,0 +1,16 @@
+id = "ari92p-rattle-arm64"
+name = "rattle-arm64 (ari92p fork)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["arm64", "macos", "apple-silicon", "mach-o"]
+repo = "https://github.com/ari92p/rattle-arm64"
+description = "Experimental compiler fork adding an ARM64 emitter and native Mach-O code generation for Apple Silicon, lowering typed reference MIR with conditionals and comparisons."
+platforms = ["macos"]
+upstream_fork = "Experimental native macOS ARM64 / Mach-O backend with control-flow and comparison lowering"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS ARM64"

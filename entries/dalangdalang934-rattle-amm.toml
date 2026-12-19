@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-amm"
+name = "rattle-amm"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["amm", "defi", "fixed-point", "liquidity"]
+repo = "https://github.com/dalangdalang934/rattle-amm"
+description = "Offline 8-decimal fixed-point constant-product AMM library and CLI computing swaps, mints and burns with AnTT contracts on reserve-product monotonicity."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_amm"
+targets = ["//:rattle_amm"]
+
+[native]
+foreign_shims = false

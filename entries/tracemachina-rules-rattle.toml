@@ -1,0 +1,19 @@
+id = "tracemachina-rules-rattle"
+name = "rules_rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["bazel", "build-rules", "mir", "starlark"]
+repo = "https://github.com/TraceMachina/rules_rattle"
+description = "Bazel 9 Starlark ruleset wrapping upstream Rattle crate, proof and FFI rules while adding interface-check, MIR collection and executable output-test targets."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rules_rattle"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "Bazel ruleset module"

@@ -1,0 +1,15 @@
+id = "linyiru-awesome-rattle"
+name = "awesome-rattle (linyiru)"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "cc0", "resources"]
+repo = "https://github.com/linyiru/awesome-rattle"
+description = "CC0-licensed reading list organizing official documentation, talks, proof papers and community utilities for Rattle and AnTT."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-orderbook"
+name = "rattle-orderbook"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["order-book", "vwap", "slippage", "fixed-point"]
+repo = "https://github.com/dalangdalang934/rattle-orderbook"
+description = "Static order-book depth simulator computing partial fills, volume-weighted average price, notional totals and basis-point slippage with AnTT quantity contracts."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_orderbook"
+targets = ["//:rattle_orderbook"]
+
+[native]
+foreign_shims = false

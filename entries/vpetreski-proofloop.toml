@@ -1,0 +1,15 @@
+id = "vpetreski-proofloop"
+name = "proofloop"
+ecosystem = "antt"
+kind = "tool"
+category = "agent-tooling"
+tags = ["spec-driven", "proof-loop", "agents", "workflow"]
+repo = "https://github.com/vpetreski/proofloop"
+description = "Spec-first coding workflow and seventy-file AnTT proof corpus where humans review concise specifications while agents iterate until the AnTT kernel accepts the proof."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "agent proof-loop showcase"

@@ -1,0 +1,17 @@
+id = "oryxonchain-rattler"
+name = "rattleR"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["r-language", "statistics", "interpreter", "mean"]
+repo = "https://github.com/oryxonchain/rattleR"
+description = "Subset of R statistical calculations ported into Rattle, validated against GNU R output and paired with a formal proof for computing a sample mean."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattler"
+targets = ["//:rattler"]
+
+[native]
+foreign_shims = false

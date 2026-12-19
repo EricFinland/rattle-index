@@ -1,0 +1,16 @@
+id = "ozayyyy-specguard"
+name = "SpecGuard"
+ecosystem = "both"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["linter", "contracts", "sarif", "vacuous-proofs"]
+repo = "https://github.com/ozayyyy/SpecGuard"
+description = "Static contract linter flagging vacuous or misleading Rattle specifications, accidental pattern-binder captures, proved = False targets and FFI trust boundaries with SARIF output."
+platforms = ["linux", "macos", "windows"]
+
+[native]
+foreign_shims = false
+tools = ["python3"]
+
+[compat]
+skip = "Python contract linter"

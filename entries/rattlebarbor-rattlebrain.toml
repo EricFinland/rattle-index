@@ -1,0 +1,17 @@
+id = "rattlebarbor-rattlebrain"
+name = "rattlebrain"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["spiking-neural-network", "simulation", "rust-dialect", "crypto"]
+repo = "https://github.com/rattlebarbor/rattlebrain"
+description = "Spiking neural network simulation of 7,424 leaky integrate-and-fire neurons written in Rattle's Rust dialect and compiled with O3 for paper-trading experiments."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlebrain"
+targets = ["//:rattlebrain"]
+
+[native]
+foreign_shims = false

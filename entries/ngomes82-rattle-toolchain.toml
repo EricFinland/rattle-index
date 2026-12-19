@@ -1,0 +1,16 @@
+id = "ngomes82-rattle-toolchain"
+name = "rattle-toolchain (ngomes82)"
+ecosystem = "both"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["docker", "ubuntu", "bootstrap", "toolchain"]
+repo = "https://github.com/ngomes82/rattle-toolchain"
+description = "Ubuntu 24.04 Docker recipe and proof-smoke workflow for building and packaging pinned Rattle and AnTT toolchains on Linux amd64."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+tools = ["docker"]
+
+[compat]
+skip = "Docker build recipe"

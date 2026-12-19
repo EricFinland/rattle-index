@@ -1,0 +1,17 @@
+id = "constantine3-rjaq"
+name = "rjaq"
+ecosystem = "rattle"
+kind = "app"
+category = "text-and-parsing"
+tags = ["jaq", "jq", "json", "cli", "interpreter"]
+repo = "https://github.com/Constantine3/rjaq"
+description = "Standalone command-line interpreter for the jaq JSON filter language implemented across plain Rattle modules with no Rust runtime dependency."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rjaq"
+targets = ["//:rjaq"]
+
+[native]
+foreign_shims = false

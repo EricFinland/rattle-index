@@ -1,0 +1,16 @@
+id = "wcygan-rattle"
+name = "rattle (wcygan AArch64 fork)"
+ecosystem = "both"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["aarch64", "arm64", "macos", "linux", "wal"]
+repo = "https://github.com/wcygan/rattle"
+description = "Compiler fork exploring AArch64 Linux ELF and macOS Mach-O emitters, a Lean arm64 processor model, mir-dump diagnostics and verified KV/WAL experiments."
+platforms = ["linux", "macos"]
+upstream_fork = "AArch64 ELF and macOS Mach-O emitters, Lean arm64-model and verified WAL experiments"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

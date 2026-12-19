@@ -1,0 +1,16 @@
+id = "freakynit-rattle-args"
+name = "rattle-args"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["cli", "argparse", "flags", "rust-dialect"]
+repo = "https://github.com/freakynit/rattle-args"
+description = "Zero-dependency command-line argument parsing crate in Rattle's Rust dialect handling short flags, grouped options, long key-value pairs and positional arguments."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:rattle_args"]
+
+[native]
+foreign_shims = false

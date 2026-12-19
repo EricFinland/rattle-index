@@ -1,0 +1,17 @@
+id = "rattlesolana-rattle-solana-client"
+name = "Rattle-Solana-Client"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["solana", "validator", "blockchain"]
+repo = "https://github.com/RattleSolana/Rattle-Solana-Client"
+description = "Experimental Solana validator client library written across more than two hundred plain Rattle source modules targeting verified machine-code builds."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlesol"
+targets = ["//:lib"]
+
+[native]
+foreign_shims = false

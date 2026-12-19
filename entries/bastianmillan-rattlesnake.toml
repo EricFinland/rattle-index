@@ -1,0 +1,17 @@
+id = "bastianmillan-rattlesnake"
+name = "rattlesnake"
+ecosystem = "rattle"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["solana", "sbpf", "interpreter", "vm", "differential-testing"]
+repo = "https://github.com/BastianMIllan/rattlesnake"
+description = "Solana sBPF virtual machine interpreter implemented in Rattle and proved equivalent to a formal sBPF semantics, differentially tested against Agave 4.3.2."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlesnake"
+targets = ["//vm:rattlesnake"]
+
+[native]
+foreign_shims = false

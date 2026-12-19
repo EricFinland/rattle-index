@@ -1,0 +1,16 @@
+id = "swmmbobswmm6-swmm5-xsect-rattle"
+name = "swmm5-xsect-rattle"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["hydrology", "swmm", "floating-point", "engineering"]
+repo = "https://github.com/SWMMBobSWMM6/swmm5-xsect-rattle"
+description = "Port of EPA SWMM 5.2.4 circular conduit cross-section geometry routines to Rattle with AnTT specifications checked bit-for-bit against EPA's reference C implementation."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:swmm_xsect"]
+
+[native]
+foreign_shims = false

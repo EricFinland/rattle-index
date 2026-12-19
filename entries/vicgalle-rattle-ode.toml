@@ -1,0 +1,16 @@
+id = "vicgalle-rattle-ode"
+name = "rattle-ode"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["ode", "numerical-analysis", "floating-point", "error-bounds"]
+repo = "https://github.com/vicgalle/rattle-ode"
+description = "Ordinary differential equation stepper crates in Rattle paired with sixty-seven AnTT modules establishing numerical error bounds and accuracy theorems for floating-point integration."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:steppers"]
+
+[native]
+foreign_shims = false

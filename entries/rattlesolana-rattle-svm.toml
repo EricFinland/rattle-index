@@ -1,0 +1,16 @@
+id = "rattlesolana-rattle-svm"
+name = "Rattle-Svm"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["solana", "sbpf", "compiler", "wasm"]
+repo = "https://github.com/RattleSolana/Rattle-Svm"
+description = "Standalone compiler translating .rt Rattle programs directly into deployable Solana sBPF v3 .so executables without LLVM or rustc, with Linux, macOS, Windows and Wasm builds."
+platforms = ["linux", "macos", "windows"]
+
+[native]
+foreign_shims = false
+tools = ["cargo"]
+
+[compat]
+skip = "Rust compiler targeting Solana sBPF"

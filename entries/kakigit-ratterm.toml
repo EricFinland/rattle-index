@@ -1,0 +1,16 @@
+id = "kakigit-ratterm"
+name = "ratterm"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["terminal", "tui", "ansi", "truecolor", "crossterm"]
+repo = "https://github.com/KakiGit/ratterm"
+description = "Single-file, zero-dependency terminal I/O library inspired by crossterm offering RAII raw mode, alternate screens, 24-bit color styling, mouse capture and synchronized updates."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "src/ratterm.rt"
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "chalfel-venom"
+name = "venom"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http", "epoll", "zero-copy", "server"]
+repo = "https://github.com/chalfel/venom"
+description = "Throughput-oriented HTTP/1.1 server crate built on epoll, SO_REUSEPORT and zero-copy request parsing with full memory-safety verification."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "venom"
+targets = ["//:venom"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "innovisora-ai-rattle-alu"
+name = "rattle-alu"
+ecosystem = "rattle"
+kind = "tool"
+category = "domain-specific"
+tags = ["fpga", "verilog", "xls", "hardware", "sat"]
+repo = "https://github.com/innovisora-ai/rattle-alu"
+description = "Hardware compilation demo translating an 8-bit Rattle ALU from reference MIR into Google XLS IR and combinational Verilog with Verilator, Yosys and SAT equivalence checks."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "FPGA synthesis pipeline requiring XLS and Yosys"

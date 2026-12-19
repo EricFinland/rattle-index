@@ -1,0 +1,17 @@
+id = "relationalproof-parquet-rt"
+name = "parquet-rt"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["parquet", "columnar", "arrow", "serialization"]
+repo = "https://github.com/relationalproof/parquet-rt"
+description = "In-memory Apache Parquet reader and writer for x86-64 Linux exposing typed and physical column APIs with checked contracts, arrow-rs benchmarks and interop tests."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "parquet_rt"
+targets = ["//parquet:parquet", "//:pqrt"]
+
+[native]
+foreign_shims = false

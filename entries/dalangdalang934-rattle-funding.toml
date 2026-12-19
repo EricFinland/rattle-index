@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-funding"
+name = "rattle-funding"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["funding-rate", "futures", "perpetuals", "fixed-point"]
+repo = "https://github.com/dalangdalang934/rattle-funding"
+description = "Fixed-point calculator for perpetual premium indices, eight-hour funding rates and annualized futures basis with AnTT contracts on signed clamping."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_funding"
+targets = ["//:rattle_funding"]
+
+[native]
+foreign_shims = false

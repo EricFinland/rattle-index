@@ -1,0 +1,16 @@
+id = "ralpberry-labs-rattle"
+name = "rattle (Ralpberry-Labs fork)"
+ecosystem = "both"
+kind = "fork"
+category = "agent-tooling"
+tags = ["vscode", "mcp", "cache-checker", "extras"]
+repo = "https://github.com/Ralpberry-Labs/rattle"
+description = "Fork of anthropics/rattle bundling an extras suite: a VS Code syntax extension for .rt files, an MCP proving-loop server for agents and a stale AnTT cache checker."
+platforms = ["linux"]
+upstream_fork = "Adds VS Code extension, MCP proving-loop server and AnTT cache checker"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

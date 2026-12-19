@@ -1,0 +1,17 @@
+id = "relationalproof-akashi"
+name = "akashi"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http", "web-framework", "radix-tree", "router"]
+repo = "https://github.com/relationalproof/akashi"
+description = "Hono-style HTTP web framework built around a compressed binary radix router proved in AnTT to match linear registration-order dispatch."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "akashi"
+targets = ["//:akashi"]
+
+[native]
+foreign_shims = false

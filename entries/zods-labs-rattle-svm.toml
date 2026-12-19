@@ -1,0 +1,16 @@
+id = "zods-labs-rattle-svm"
+name = "rattle-svm (ZODs-Labs)"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "formal-models"
+tags = ["solana", "svm", "semantics", "validators"]
+repo = "https://github.com/ZODs-Labs/rattle-svm"
+description = "Large AnTT specification corpus (over one hundred modules) modeling Solana runtime semantics and validating the model against real validator behavior."
+platforms = []
+
+[build]
+system = "antt"
+mount = "Solana"
+
+[native]
+foreign_shims = false

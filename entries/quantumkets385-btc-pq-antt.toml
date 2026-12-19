@@ -1,0 +1,17 @@
+id = "quantumkets385-btc-pq-antt"
+name = "btc-pq-antt"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "crypto-and-security"
+tags = ["bitcoin", "bip-363", "post-quantum", "shrincs"]
+repo = "https://github.com/quantumkets385/btc-pq-antt"
+description = "Executable AnTT models contrasting unkeyed versus key-bound multi-key SHRINCS state storage for Bitcoin BIP-363, bundled with an Apple Silicon build script."
+platforms = ["linux", "macos"]
+
+[build]
+system = "antt"
+mount = "btcpq"
+native_extensions = ["nat"]
+
+[native]
+foreign_shims = false

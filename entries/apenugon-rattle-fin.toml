@@ -1,0 +1,17 @@
+id = "apenugon-rattle-fin"
+name = "rattle-fin"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["finance", "accounting", "money", "double-entry", "settlement"]
+repo = "https://github.com/apenugon/rattle-fin"
+description = "Foundational suite of verified financial crates covering 128-bit monetary math, penny-preserving allocation, double-entry ledgers, lot booking and debt settlement with zero axioms."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_fin"
+targets = ["//:rattle_fin"]
+
+[native]
+foreign_shims = false

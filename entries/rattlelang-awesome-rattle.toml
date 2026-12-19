@@ -1,0 +1,15 @@
+id = "rattlelang-awesome-rattle"
+name = "awesome-rattle (rattlelang)"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "cc0", "resources"]
+repo = "https://github.com/rattlelang/awesome-rattle"
+description = "CC0-licensed curated list of Rattle and AnTT crates, tools and guided pointers into upstream specifications and proofs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

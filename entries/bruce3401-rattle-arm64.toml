@@ -1,0 +1,16 @@
+id = "bruce3401-rattle-arm64"
+name = "rattle-arm64 (bruce3401 fork)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["arm64", "macos", "apple-silicon", "mach-o"]
+repo = "https://github.com/bruce3401/rattle-arm64"
+description = "Fork of anthropics/rattle exploring a native macOS Apple Silicon backend that lowers typed reference MIR directly to ARM64 assembly and Mach-O executables."
+platforms = ["macos"]
+upstream_fork = "Native macOS Apple Silicon ARM64 assembly and Mach-O backend for typed MIR"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS ARM64"

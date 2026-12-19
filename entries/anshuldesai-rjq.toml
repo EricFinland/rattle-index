@@ -1,0 +1,17 @@
+id = "anshuldesai-rjq"
+name = "rjq"
+ecosystem = "rattle"
+kind = "app"
+category = "text-and-parsing"
+tags = ["jq", "json", "cli", "rust-dialect"]
+repo = "https://github.com/AnshulDesai/rjq"
+description = "Drop-in replacement for jq 1.8 written in Rattle's Rust dialect for compiler-proved memory safety while remaining compatible with stock rustc and passing jq's upstream test suite."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rjq"
+targets = ["//:rjq"]
+
+[native]
+foreign_shims = false

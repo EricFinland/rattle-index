@@ -1,0 +1,17 @@
+id = "pmarreck-rattle"
+name = "rattle (pmarreck Nix fork)"
+ecosystem = "both"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["nix", "reproducible-builds", "bootstrap", "determinism"]
+repo = "https://github.com/pmarreck/rattle"
+description = "Research fork adding a Nix-based bootstrap pipeline, stage-by-stage determinism reports and a verified byte codec experiment on x86-64 Linux."
+platforms = ["linux"]
+upstream_fork = "Nix bootstrap scripts, determinism reports and verified byte codec tests"
+
+[native]
+foreign_shims = false
+tools = ["nix"]
+
+[compat]
+skip = "compiler fork"

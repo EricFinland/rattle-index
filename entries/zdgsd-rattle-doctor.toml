@@ -1,0 +1,15 @@
+id = "zdgsd-rattle-doctor"
+name = "rattle-doctor"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["diagnostics", "wsl2", "preflight", "bash"]
+repo = "https://github.com/Zdgsd/rattle-doctor"
+description = "Zero-dependency read-only Bash preflight script checking CPU AVX2 flags, RAM, Bash version and WSL2 host readiness before starting a Rattle bootstrap."
+platforms = ["linux", "windows"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "Bash diagnostic script"

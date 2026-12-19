@@ -1,0 +1,17 @@
+id = "olivetty-lector"
+name = "lector"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["tls13", "https", "markdown", "web-reader", "agents"]
+repo = "https://github.com/olivetty/lector"
+description = "Single-binary HTML-to-Markdown fetcher built in Rattle with its own pure-Rattle TLS 1.3 stack (no OpenSSL or C), stripping hidden page text while proving memory safety."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "lector"
+targets = ["//:lector"]
+
+[native]
+foreign_shims = false

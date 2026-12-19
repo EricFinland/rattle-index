@@ -1,0 +1,16 @@
+id = "xymoxy-rattle"
+name = "rattle (xymoxy Apple Silicon fork)"
+ecosystem = "both"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["arm64", "macos", "apple-silicon", "self-hosted", "simd"]
+repo = "https://github.com/xymoxy/rattle"
+description = "Self-hosted native arm64-macos fork featuring a pure-Rattle 64-bit Mach-O and ad-hoc codesign emitter, SIMD VectorOp codegen and embedded AnTT formal prover."
+platforms = ["macos"]
+upstream_fork = "Self-hosted native arm64-macos backend with Mach-O codesigning, SIMD and embedded AnTT prover"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS ARM64"

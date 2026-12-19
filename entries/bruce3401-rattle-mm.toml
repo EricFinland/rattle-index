@@ -1,0 +1,18 @@
+id = "bruce3401-rattle-mm"
+name = "rattle-mm"
+ecosystem = "both"
+kind = "proof-lib"
+category = "domain-specific"
+tags = ["market-making", "order-book", "glft", "quant"]
+repo = "https://github.com/bruce3401/rattle-mm"
+description = "Market-making and order-book microstructure research kernels comparing fixed-spread and GLFT quoting, accompanied by AnTT proofs of core integer identities."
+platforms = ["linux", "macos"]
+
+[build]
+system = "antt"
+mount = "L1"
+project_file = "proofs/antt-project.json"
+native_extensions = ["nat"]
+
+[native]
+foreign_shims = false

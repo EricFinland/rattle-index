@@ -1,0 +1,16 @@
+id = "aarondcarr-rattle-automata"
+name = "rattle-automata"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["cellular-automaton", "stack-machine", "verified-compiler"]
+repo = "https://github.com/aarondcarr/rattle-automata"
+description = "Two verified Rattle executables: a rule-proved cellular automaton and a tiny stack-machine compiler proved to match its source semantics, with an unofficial prebuilt Linux compiler attached as a release."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:automata"]
+
+[native]
+foreign_shims = false

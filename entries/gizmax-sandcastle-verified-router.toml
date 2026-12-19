@@ -1,0 +1,17 @@
+id = "gizmax-sandcastle-verified-router"
+name = "sandcastle-verified-router"
+ecosystem = "both"
+kind = "crate"
+category = "agent-tooling"
+tags = ["model-routing", "budget", "policy", "contracts"]
+repo = "https://github.com/gizmax/sandcastle-verified-router"
+description = "Cost-bounded LLM routing policy library expressing budget exhaustion rules as six Rattle contracts alongside offline shadow replay checks."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:policy"]
+subdir = "rattle/policy"
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "flisk-sh-codeql-rattle"
+name = "codeql-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["sarif", "code-scanning", "github-action", "static-analysis"]
+repo = "https://github.com/flisk-sh/codeql-rattle"
+description = "Static Rattle and Bazel analyzer published as a GitHub Marketplace action that flags proved = False targets, unproved lists and axioms in SARIF for GitHub Code Scanning."
+platforms = ["linux", "macos", "windows"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "SARIF static analysis action"

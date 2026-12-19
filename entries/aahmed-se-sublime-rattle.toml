@@ -1,0 +1,15 @@
+id = "aahmed-se-sublime-rattle"
+name = "sublime-rattle"
+ecosystem = "both"
+kind = "editor"
+category = "editor-support"
+tags = ["sublime-text", "syntax-highlighting", "grammar"]
+repo = "https://github.com/aahmed-se/sublime-rattle"
+description = "Sublime Text 4 syntax package extending the built-in Rust grammar to highlight .rt sources alongside embedded AnTT contract blocks without needing a compiler."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor syntax package"

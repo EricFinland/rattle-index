@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-vpvr"
+name = "rattle-vpvr"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["volume-profile", "vpvr", "ohlcv", "fixed-point"]
+repo = "https://github.com/dalangdalang934/rattle-vpvr"
+description = "Fixed-point Volume Profile Visible Range calculator bucketing OHLCV bars to identify the Point of Control and 70% value area without floating-point drift."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_vpvr"
+targets = ["//:rattle_vpvr"]
+
+[native]
+foreign_shims = false

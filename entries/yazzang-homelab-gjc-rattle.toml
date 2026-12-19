@@ -1,0 +1,16 @@
+id = "yazzang-homelab-gjc-rattle"
+name = "gjc-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "benchmarks"
+tags = ["avx2", "simd", "hot-paths", "benchmarks"]
+repo = "https://github.com/yazzang-homelab/gjc-rattle"
+description = "Verified AVX2 SIMD hot-path library ported from gajae-code with controlled comparative benchmarks against Bun/TypeScript and Rust memchr baselines."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:gjc_hot"]
+
+[native]
+foreign_shims = false

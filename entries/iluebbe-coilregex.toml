@@ -1,0 +1,17 @@
+id = "iluebbe-coilregex"
+name = "coilregex"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["regex", "pattern-matching", "automata"]
+repo = "https://github.com/iluebbe/coilregex"
+description = "Regular expression matcher written in plain Rattle with eighteen AnTT specification and proof modules proving leftmost-longest match semantics."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coilregex"
+targets = ["//coilregex:coilregex", "//:coilregex_cli"]
+
+[native]
+foreign_shims = false

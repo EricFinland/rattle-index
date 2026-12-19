@@ -1,0 +1,16 @@
+id = "rattlelang-rattle"
+name = "rattle (rattlelang community fork)"
+ecosystem = "both"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["community-fork", "compiler", "ci"]
+repo = "https://github.com/rattlelang/rattle"
+description = "Community-maintained continuation fork tracking upstream anthropics/rattle with open contribution workflows and cross-platform AnTT verdict checks."
+platforms = ["linux", "macos"]
+upstream_fork = "Community maintenance fork with roadmap, PR scope checks and Linux/Apple Silicon AnTT CI"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

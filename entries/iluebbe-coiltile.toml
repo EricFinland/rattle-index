@@ -1,0 +1,17 @@
+id = "iluebbe-coiltile"
+name = "coiltile"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["qr-code", "iso18004", "svg", "reed-solomon"]
+repo = "https://github.com/iluebbe/coiltile"
+description = "ISO/IEC 18004 QR code encoder and SVG CLI built atop coilmend with forty AnTT proof files proving that decoding recovers the encoded payload."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coiltile"
+targets = ["//coiltile:coiltile", "//:coiltile_cli"]
+
+[native]
+foreign_shims = false

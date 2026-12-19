@@ -1,0 +1,15 @@
+id = "muncleuscles-rattle-json-ratchets"
+name = "rattle-json-ratchets"
+ecosystem = "both"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["json", "rfc8259", "soundness", "arena"]
+repo = "https://github.com/MuncleUscles/rattle-json-ratchets"
+description = "Benchmark and soundness arena pitting verified RFC 8259 JSON parsers written with Rattle and AnTT against competing formalization stacks."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "multi-stack benchmark harness"

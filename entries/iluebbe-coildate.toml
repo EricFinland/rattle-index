@@ -1,0 +1,17 @@
+id = "iluebbe-coildate"
+name = "coildate"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["date", "calendar", "gregorian", "iso8601"]
+repo = "https://github.com/iluebbe/coildate"
+description = "Proved Gregorian calendar date arithmetic, weekday lookup and ISO formatting crate with exact AnTT functional specifications."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coildate"
+targets = ["//coildate:coildate", "//:coildate_cli"]
+
+[native]
+foreign_shims = false

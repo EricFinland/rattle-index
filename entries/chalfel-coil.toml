@@ -1,0 +1,17 @@
+id = "chalfel-coil"
+name = "coil"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["async", "epoll", "executor", "timers", "channels", "tcp"]
+repo = "https://github.com/chalfel/coil"
+description = "Thread-per-core asynchronous runtime library for Rattle featuring an epoll reactor, tasks, timers, channels and TCP streams with compiler-checked memory safety."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coil"
+targets = ["//:coil"]
+
+[native]
+foreign_shims = false

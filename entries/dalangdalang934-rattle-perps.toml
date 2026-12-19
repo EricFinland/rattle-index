@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-perps"
+name = "rattle-perps"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["perpetuals", "margin", "liquidation", "fixed-point"]
+repo = "https://github.com/dalangdalang934/rattle-perps"
+description = "Offline fixed-point isolated and cross-margin calculator for linear perpetual futures computing maintenance margin, ROE and liquidation prices with AnTT arithmetic contracts."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_perps"
+targets = ["//:rattle_perps"]
+
+[native]
+foreign_shims = false

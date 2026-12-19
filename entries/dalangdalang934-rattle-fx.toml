@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-fx"
+name = "rattle-fx"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["forex", "fx", "margin", "fixed-point"]
+repo = "https://github.com/dalangdalang934/rattle-fx"
+description = "Offline foreign-exchange triangulation, spread decomposition in basis points and leveraged margin library using 8-decimal integer ticks and widened u128 arithmetic."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_fx"
+targets = ["//:rattle_fx"]
+
+[native]
+foreign_shims = false

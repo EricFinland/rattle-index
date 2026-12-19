@@ -1,0 +1,17 @@
+id = "image-rt-rattle-png"
+name = "rattle-png"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["png", "image-codec", "simd", "paeth", "crc32", "zlib"]
+repo = "https://github.com/image-rt/rattle-png"
+description = "RGB8 and RGBA8 PNG encoder/decoder library and CLI built on Rattle's verified zlib, proving reversibility of all five scanline filters including 16-lane SIMD Paeth and CRC-32."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_png"
+targets = ["//pngcodec:pngcodec", "//:rpng"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,16 @@
+id = "open-rattles-rattle"
+name = "Open Rattles (community fork)"
+ecosystem = "both"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["community-fork", "rfc", "ui", "ci"]
+repo = "https://github.com/open-rattles/rattle"
+description = "Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments."
+platforms = ["linux"]
+upstream_fork = "Community fork with RFC governance, CI gate structure and early UI library work (66+ commits ahead)"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

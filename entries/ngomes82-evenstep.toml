@@ -1,0 +1,16 @@
+id = "ngomes82-evenstep"
+name = "evenstep"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["physics", "2d", "aabb", "deterministic", "simulation"]
+repo = "https://github.com/ngomes82/evenstep"
+description = "Headless 60 Hz deterministic 2D rigid-body physics crate featuring dynamic AABB broad-phase trees and CSV replay traces for cross-target verification."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:evenstep"]
+
+[native]
+foreign_shims = false

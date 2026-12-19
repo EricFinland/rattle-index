@@ -1,0 +1,15 @@
+id = "saromanov-rattle-matmul"
+name = "rattle-matmul"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["matmul", "avx2", "loop-invariants", "benchmarks"]
+repo = "https://github.com/saromanov/rattle-matmul"
+description = "Verified 256x256 i32 matrix multiplication study in Rattle featuring AnTT loop invariants, AVX2 disassembly inspection and controlled performance runs."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark harness without root Bazel module"

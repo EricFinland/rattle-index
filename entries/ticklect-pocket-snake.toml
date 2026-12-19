@@ -1,0 +1,16 @@
+id = "ticklect-pocket-snake"
+name = "pocket-snake"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["game", "snake", "wasm", "rust-dialect", "html"]
+repo = "https://github.com/Ticklect/pocket-snake"
+description = "Self-contained 84 KB browser handheld Snake game whose gameplay logic targets both Rattle's Rust dialect for native memory-safety checks and WebAssembly via rustc."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:pocket_snake"]
+
+[native]
+foreign_shims = false

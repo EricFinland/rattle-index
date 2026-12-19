@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-finance"
+name = "rattle-finance"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["finance", "pnl", "dca", "drawdown", "fixed-point"]
+repo = "https://github.com/dalangdalang934/rattle-finance"
+description = "Twelve-command offline fixed-point library for spot cost basis, net P&L, break-even prices, DCA schedules, moving averages and drawdown calculations."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_finance"
+targets = ["//:rattle_finance"]
+
+[native]
+foreign_shims = false

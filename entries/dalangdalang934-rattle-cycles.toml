@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-cycles"
+name = "rattle-cycles"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["perpetuals", "pnl", "fixed-point", "trading"]
+repo = "https://github.com/dalangdalang934/rattle-cycles"
+description = "Deterministic flat-to-flat position lifecycle reconstructor splitting zero-crossing flip orders into separate accounting cycles without fixed-point rounding drift."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_cycles"
+targets = ["//:rattle_cycles"]
+
+[native]
+foreign_shims = false

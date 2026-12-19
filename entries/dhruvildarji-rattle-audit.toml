@@ -1,0 +1,15 @@
+id = "dhruvildarji-rattle-audit"
+name = "rattle-audit"
+ecosystem = "both"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["auditor", "mutation-testing", "contracts", "trust-base"]
+repo = "https://github.com/dhruvildarji/rattle-audit"
+description = "Trust-base auditor and mutation tester (rattle-audit and rattle-mutate) highlighting remaining human-review obligations and weak contracts that still admit mutated implementations."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "audit tool repository with demo fixture"

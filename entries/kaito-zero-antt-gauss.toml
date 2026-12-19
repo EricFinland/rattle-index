@@ -1,0 +1,15 @@
+id = "kaito-zero-antt-gauss"
+name = "antt-gauss"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "proof-libraries"
+tags = ["mathematics", "induction", "gauss-sum"]
+repo = "https://github.com/kaito-zero/antt-gauss"
+description = "Compact standalone AnTT formalization proving Gauss's arithmetic series sum formula via structural induction."
+platforms = []
+
+[build]
+system = "antt"
+
+[native]
+foreign_shims = false

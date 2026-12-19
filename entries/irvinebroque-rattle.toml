@@ -1,0 +1,16 @@
+id = "irvinebroque-rattle"
+name = "rattle (irvinebroque Wasm fork)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["wasm", "cloudflare-workers", "emscripten", "backend"]
+repo = "https://github.com/irvinebroque/rattle"
+description = "Compiler fork adding experimental wasm32 and Emscripten build targets capable of running upstream Rattle programs such as the ray tracer directly on Cloudflare Workers."
+platforms = ["linux"]
+upstream_fork = "Experimental --target wasm32 and Emscripten backend with Cloudflare Workers runner"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting WebAssembly"

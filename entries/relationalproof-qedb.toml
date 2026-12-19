@@ -1,0 +1,17 @@
+id = "relationalproof-qedb"
+name = "qedb"
+ecosystem = "rattle"
+kind = "app"
+category = "databases"
+tags = ["sql", "b-tree", "wal", "snapshot-isolation", "embedded"]
+repo = "https://github.com/relationalproof/qedb"
+description = "Embedded and CLI SQL database engine combining a B+ tree, write-ahead log and snapshot isolation with machine-checked contracts on core storage invariants."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "qedb"
+targets = ["//:qedb_embed", "//:qedb"]
+
+[native]
+foreign_shims = false

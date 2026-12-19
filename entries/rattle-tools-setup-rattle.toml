@@ -1,0 +1,15 @@
+id = "rattle-tools-setup-rattle"
+name = "setup-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["github-action", "ci", "toolchain", "bazel"]
+repo = "https://github.com/rattle-tools/setup-rattle"
+description = "Composite GitHub Action that downloads a checksum-verified precompiled Rattle toolchain and matching Bazel binary on Ubuntu runners and wires --override_module automatically."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "GitHub Action"

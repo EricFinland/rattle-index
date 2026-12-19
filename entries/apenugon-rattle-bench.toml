@@ -1,0 +1,20 @@
+id = "apenugon-rattle-bench"
+name = "rattle-bench"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["benchmarks", "rust-comparison", "primitives", "o3"]
+repo = "https://github.com/apenugon/rattle-bench"
+description = "Benchmark suite measuring fourteen axiom-free verified Rattle utility primitives compiled with whole-program O3 against popular crates.io packages and Rust std."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_bench"
+targets = ["//:rattle_bench"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark harness depending on local external crates"

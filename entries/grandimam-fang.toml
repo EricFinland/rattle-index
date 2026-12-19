@@ -1,0 +1,17 @@
+id = "grandimam-fang"
+name = "fang (web framework)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "http", "flask-like", "router"]
+repo = "https://github.com/grandimam/fang"
+description = "Flask-inspired HTTP web framework pairing a formally verified core crate (request parsing, route matching and response serialization) with AnTT specifications."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "fang"
+targets = ["//core:fang_core"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-toolchain"
+name = "rattle-toolchain"
+ecosystem = "both"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["toolchain", "prebuilt", "docker", "ci", "bazel"]
+repo = "https://github.com/rattle-tools/rattle-toolchain"
+description = "Community binary distribution of the bootstrapped Rattle compiler and Bazel integration with SHA-256 checksums, Dockerfiles and examples to bypass the multi-hour bootstrap."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain packaging repository"

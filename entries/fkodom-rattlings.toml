@@ -1,0 +1,19 @@
+id = "fkodom-rattlings"
+name = "rattlings"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["exercises", "rustlings", "tutorial", "proofs"]
+repo = "https://github.com/fkodom/rattlings"
+description = "Rustlings-style interactive exercise suite with over two hundred fifty .rt and three hundred forty .antt files guiding learners from basic syntax to writing AnTT proofs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlings"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "interactive exercise suite with intentionally broken drills"

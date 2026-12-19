@@ -1,0 +1,16 @@
+id = "orbitalronin94-rattle"
+name = "Rattle Ronin (fork)"
+ecosystem = "rattle"
+kind = "fork"
+category = "os-and-system"
+tags = ["linux-distro", "alpine", "uefi", "reproducible"]
+repo = "https://github.com/orbitalronin94/rattle"
+description = "Fork of anthropics/rattle building a reproducible Alpine-based UEFI Linux distribution and signed core APK tooling around Rattle binaries."
+platforms = ["linux"]
+upstream_fork = "Alpine UEFI Linux distribution bootstrap and signed RONIN Core packaging"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork and OS image builder"

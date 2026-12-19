@@ -1,0 +1,17 @@
+id = "iluebbe-coilmend"
+name = "coilmend"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["reed-solomon", "ecc", "galois-field", "error-correction"]
+repo = "https://github.com/iluebbe/coilmend"
+description = "Byte-oriented Reed-Solomon error-correcting code crate with eighteen AnTT proof files guaranteeing error detection and recovery up to the code's capacity."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coilmend"
+targets = ["//coilmend:coilmend", "//:coilmend_cli"]
+
+[native]
+foreign_shims = false

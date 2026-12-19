@@ -1,0 +1,17 @@
+id = "iluebbe-coilcsv"
+name = "coilcsv"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["csv", "rfc4180", "parser", "round-trip"]
+repo = "https://github.com/iluebbe/coilcsv"
+description = "Formally verified RFC 4180 CSV parser and serializer with custom delimiters, proving that parsing serialized records recovers the original table."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coilcsv"
+targets = ["//coilcsv:coilcsv", "//:coilcsv_cli"]
+
+[native]
+foreign_shims = false

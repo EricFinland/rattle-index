@@ -1,0 +1,15 @@
+id = "beig-rules-rattle-examples-fa"
+name = "rattle-examples-fa"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["examples", "contracts", "persian", "tutorial"]
+repo = "https://github.com/Beig-Rules/rattle-examples-fa"
+description = "Seven contract-first Rattle and AnTT example crates with bilingual Persian and English walkthroughs, verified in CI."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "collection of standalone tutorial examples"

@@ -1,0 +1,15 @@
+id = "astrocodelp-stellarfirm-rattle-lab"
+name = "stellarfirm-rattle-lab"
+ecosystem = "both"
+kind = "tool"
+category = "agent-tooling"
+tags = ["benchmarks", "patches", "reproducible", "agents"]
+repo = "https://github.com/astrocodelp/stellarfirm-rattle-lab"
+description = "Collection of reproducible AnTT benchmarks, agent utilities and fork-friendly patch series with reproduction scripts for working around upstream Rattle issues."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "multi-project lab and patch collection"

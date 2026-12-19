@@ -1,0 +1,17 @@
+id = "apenugon-rattle-beancount"
+name = "rattle-beancount"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["accounting", "beancount", "double-entry", "finance"]
+repo = "https://github.com/apenugon/rattle-beancount"
+description = "Plain-text accounting and lot-booking crate implementing the Beancount core in Rattle while delegating exact monetary arithmetic and ledger checks to verified rattle-fin primitives."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_beancount"
+targets = ["//:rattle_beancount"]
+
+[native]
+foreign_shims = false

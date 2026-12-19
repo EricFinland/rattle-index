@@ -1,0 +1,18 @@
+id = "thetradoor-rattle-contract-review"
+name = "rattle-contract-review"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["contract-diff", "git-symlinks", "parser", "review"]
+repo = "https://github.com/TheTradoor/rattle-contract-review"
+description = "Contract diffing tool using Rattle's own syntax parser compiled as a Rattle binary plus a Python Git wrapper that follows symlinks so edited contracts cannot hide from diffs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_contract_review"
+targets = ["//:contract_scan"]
+
+[native]
+foreign_shims = false
+tools = ["python3"]

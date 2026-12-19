@@ -1,0 +1,17 @@
+id = "iluebbe-coilroute"
+name = "coilroute"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["graphs", "shortest-path", "dijkstra", "algorithms"]
+repo = "https://github.com/iluebbe/coilroute"
+description = "Weighted directed graph shortest-path crate proving both path validity and global cost optimality in AnTT."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coilroute"
+targets = ["//coilroute:coilroute", "//:coilroute_cli"]
+
+[native]
+foreign_shims = false

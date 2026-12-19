@@ -1,0 +1,17 @@
+id = "iluebbe-coildiff"
+name = "coildiff"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["diff", "lcs", "edit-script", "algorithms"]
+repo = "https://github.com/iluebbe/coildiff"
+description = "Generic minimal edit-script diff library for arbitrary comparable slices, verified in AnTT both for script validity and strict minimality."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coildiff"
+targets = ["//coildiff:coildiff", "//:coildiff_cli"]
+
+[native]
+foreign_shims = false

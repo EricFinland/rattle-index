@@ -1,0 +1,17 @@
+id = "boracomet-rattly"
+name = "rattly"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "http", "router", "jwt", "rbac", "rust-dialect"]
+repo = "https://github.com/boracomet/rattly"
+description = "Gin-inspired HTTP web framework in Rattle's Rust dialect using only std, providing URL routing, request middleware, JSON encoding, HTML templates, cookies, JWT auth and role-based access control (currently proved = False)."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_web"
+targets = ["//:rattle_web"]
+
+[native]
+foreign_shims = false

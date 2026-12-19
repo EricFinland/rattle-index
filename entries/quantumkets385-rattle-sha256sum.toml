@@ -1,0 +1,16 @@
+id = "quantumkets385-rattle-sha256sum"
+name = "rattle-sha256sum"
+ecosystem = "rattle"
+kind = "app"
+category = "crypto-and-security"
+tags = ["sha256", "fips-180-4", "cli", "zero-unsafe", "o3"]
+repo = "https://github.com/quantumkets385/rattle-sha256sum"
+description = "Zero-unsafe, sha256sum-compatible FIPS 180-4 digest utility written in Rattle and compiled with whole-program O3 into a compact static-PIE Linux executable."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:rattle_sha256sum"]
+
+[native]
+foreign_shims = false

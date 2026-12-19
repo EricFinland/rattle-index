@@ -1,0 +1,16 @@
+id = "new1direction-rattle"
+name = "rattle (New1Direction hardened fork)"
+ecosystem = "both"
+kind = "fork"
+category = "verification-and-auditing"
+tags = ["macos", "rattle-gate", "docker", "spec-locking", "ci"]
+repo = "https://github.com/New1Direction/rattle"
+description = "Hardened fork combining Apple Silicon AnTT caching, Stage-5 Linux container builds and rattle-gate for spec-locking, adversarial spec-hacking tests and repair loops."
+platforms = ["linux", "macos"]
+upstream_fork = "Adds rattle-gate adversarial spec locker, macOS AnTT LC_UUID cache, OOM guard and GHCR images"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

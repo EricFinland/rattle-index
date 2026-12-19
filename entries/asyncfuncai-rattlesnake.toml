@@ -1,0 +1,16 @@
+id = "asyncfuncai-rattlesnake"
+name = "rattlesnake (virtual list)"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["virtual-list", "ui", "scroll", "port"]
+repo = "https://github.com/AsyncFuncAI/rattlesnake"
+description = "Port of MyGo's fixed-height virtual list viewport calculation kernel into a Rattle library crate with independent regression tests."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:rattlesnake_core"]
+
+[native]
+foreign_shims = false

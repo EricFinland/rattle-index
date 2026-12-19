@@ -1,0 +1,15 @@
+id = "mikamika06-rattle-by-example"
+name = "rattle-by-example (mikamika06)"
+ecosystem = "both"
+kind = "learning-resource"
+category = "learning"
+tags = ["guide", "examples", "rust-developers", "architecture"]
+repo = "https://github.com/mikamika06/rattle-by-example"
+description = "Unofficial documentation site mapping the upstream release architecture (source, MIR, proofs, x86-model) with Rust-to-Rattle comparisons and annotated programs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "static guide site"

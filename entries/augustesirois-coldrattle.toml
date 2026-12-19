@@ -1,0 +1,17 @@
+id = "augustesirois-coldrattle"
+name = "coldrattle"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "crypto-and-security"
+tags = ["solana", "post-quantum", "wots", "sha256", "vault"]
+repo = "https://github.com/augustesirois/coldrattle"
+description = "Post-quantum Solana vault specification and proofs in AnTT using SHA-256 Winternitz one-time signatures, verified down to deployed sBPF bytecode over svm-antt."
+platforms = []
+
+[build]
+system = "antt"
+mount = "cold"
+native_extensions = ["nat"]
+
+[native]
+foreign_shims = false

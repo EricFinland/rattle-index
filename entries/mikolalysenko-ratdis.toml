@@ -1,0 +1,17 @@
+id = "mikolalysenko-ratdis"
+name = "ratdis"
+ecosystem = "rattle"
+kind = "app"
+category = "databases"
+tags = ["redis", "resp2", "resp3", "cache", "raft", "sharding"]
+repo = "https://github.com/mikolalysenko/ratdis"
+description = "Redis-compatible string cache supporting RESP2/RESP3, 16,384 hash slots sharded across up to 64 owners, disk journaling and three-voter durability with thirty-four AnTT proof files."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ratdis"
+targets = ["//:ratdis"]
+
+[native]
+foreign_shims = false

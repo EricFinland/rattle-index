@@ -1,0 +1,15 @@
+id = "mikamika06-elf-in-browser"
+name = "elf-in-browser"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["elf", "x86-64", "wasm", "emulator", "browser"]
+repo = "https://github.com/mikamika06/elf-in-browser"
+description = "Client-side WebAssembly x86-64 user-mode emulator letting browsers execute unmodified static Linux executables emitted by the Rattle compiler without a server."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "browser x86-64 emulator"

@@ -1,0 +1,17 @@
+id = "asyncfuncai-io"
+name = "io"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["coding-agent", "differential-testing", "port"]
+repo = "https://github.com/AsyncFuncAI/io"
+description = "Partial port of the oi coding agent's core routines into Rattle with differential tests and performance measurements against the upstream implementation."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:iocore"]
+subdir = "core"
+
+[native]
+foreign_shims = false

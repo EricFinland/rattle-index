@@ -1,0 +1,17 @@
+id = "zdgsd-rattle-json"
+name = "rattle-json"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "parser", "serializer", "rattle-pm"]
+repo = "https://github.com/Zdgsd/rattle-json"
+description = "JSON parser and serializer crate packaged as the first library for the rattle-pm prototype (currently built with proved = False while proofs are being added)."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle-json"
+targets = ["//:json"]
+
+[native]
+foreign_shims = false

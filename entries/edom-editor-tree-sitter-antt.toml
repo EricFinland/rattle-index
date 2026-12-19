@@ -1,0 +1,16 @@
+id = "edom-editor-tree-sitter-antt"
+name = "tree-sitter-antt"
+ecosystem = "antt"
+kind = "editor"
+category = "editor-support"
+tags = ["tree-sitter", "grammar", "rust-binding", "parser"]
+repo = "https://github.com/edom-editor/tree-sitter-antt"
+description = "Packaged distribution of upstream AnTT's tree-sitter grammar with pre-generated C parser sources and a Rust crate binding for embedding in editors."
+platforms = ["linux", "macos", "windows"]
+
+[native]
+foreign_shims = false
+tools = ["cargo"]
+
+[compat]
+skip = "tree-sitter grammar crate"

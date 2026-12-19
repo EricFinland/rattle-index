@@ -1,0 +1,19 @@
+id = "momiji-rs-sasso-rattle"
+name = "sasso-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["sass", "scss", "parser", "benchmarks"]
+repo = "https://github.com/momiji-rs/sasso-rattle"
+description = "Comparative benchmark repository porting parts of the sasso SCSS/SassScript compiler into Rattle with AnTT contracts and measurements against Rust and Dart Sass."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "sasso_rattle"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "multi-language Sass benchmark suite"

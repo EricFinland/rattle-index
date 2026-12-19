@@ -1,0 +1,244 @@
+url,decision,why
+https://github.com/01mf02/jaq,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/732857315/nncoss,excluded,incidental: large WASM neural network framework with 2 small Rattle files
+https://github.com/aahmed-se/sublime-rattle,included,entry aahmed-se-sublime-rattle
+https://github.com/aallan/agentlanguages,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/aarondcarr/rattle-automata,included,entry aarondcarr-rattle-automata
+https://github.com/aeyakovenko/lean-svm,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/aeyakovenko/percolator-antt,included,entry aeyakovenko-percolator-antt
+https://github.com/aeyakovenko/percolator-lean,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/aeyakovenko/percolator-antt,included,entry aeyakovenko-percolator-antt
+https://github.com/aeyakovenko/svm-antt,included,entry aeyakovenko-svm-antt
+https://github.com/Andersonlimahw/rattle-verified-systems-poc,included,entry andersonlimahw-rattle-verified-systems-poc
+https://github.com/AnshulDesai/rjq,included,entry anshuldesai-rjq
+https://github.com/anthropics/claude-config,excluded,"not found (deleted, private or renamed away)"
+https://github.com/apenugon/rattle-beancount,included,entry apenugon-rattle-beancount
+https://github.com/apenugon/rattle-bench,included,entry apenugon-rattle-bench
+https://github.com/apenugon/rattle-dinero,included,entry apenugon-rattle-dinero
+https://github.com/apenugon/rattle-fin,included,entry apenugon-rattle-fin
+https://github.com/apenugon/rattle-spliit,included,entry apenugon-rattle-spliit
+https://github.com/Archiet-Ltd/archiet-guard,excluded,not-rattle: separate MBSE tool that only references Rattle in marketing
+https://github.com/ari92p/rattle-arm64,included,entry ari92p-rattle-arm64
+https://github.com/asdat-games/rattle-economy,included,entry asdat-games-rattle-economy
+https://github.com/asdat/rattle-ledger,included,entry asdat-rattle-ledger
+https://github.com/ashbrabaker/rattle,excluded,fork-without-changes: adds only ASCII snake mascot to CLI
+https://github.com/astrocodelp/stellarfirm-rattle-lab,included,entry astrocodelp-stellarfirm-rattle-lab
+https://github.com/AsyncFuncAI/io,included,entry asyncfuncai-io
+https://github.com/AsyncFuncAI/rattlesnake,included,entry asyncfuncai-rattlesnake
+https://github.com/augustesirois/coldrattle,included,entry augustesirois-coldrattle
+https://github.com/ayarodionov/Behest,excluded,other-language: BEAM language design proposal with incidental Rattle sample
+https://github.com/Base27-CVNSS/virat,excluded,fork-without-changes: Vietnamese README translation fork
+https://github.com/BastianMIllan/rattlesnake,included,entry bastianmillan-rattlesnake
+https://github.com/bazelbuild/bazelisk,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/beancount/beancount,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/Beig-Rules/awesome-rattle,included,entry beig-rules-awesome-rattle
+https://github.com/Beig-Rules/rattle-examples-fa,included,entry beig-rules-rattle-examples-fa
+https://github.com/bionicles/rattlebones,included,entry bionicles-rattlebones
+https://github.com/Bndrwe/andrewframes,included,entry bndrwe-andrewframes
+https://github.com/Bndrwe/bob,included,entry bndrwe-bob
+https://github.com/boracomet/rattly,included,entry boracomet-rattly
+https://github.com/bosleon/rattle,excluded,not-a-project: spam link fork
+https://github.com/bruce3401/llm.rattle,included,entry bruce3401-llm-rattle
+https://github.com/bruce3401/rattle-arm64,included,entry bruce3401-rattle-arm64
+https://github.com/bruce3401/rattle-mm,included,entry bruce3401-rattle-mm
+https://github.com/chalfel/coil,included,entry chalfel-coil
+https://github.com/chalfel/fang,included,entry chalfel-fang
+https://github.com/chalfel/venom,included,entry chalfel-venom
+https://github.com/christopherkarani/rattle-editors,included,entry christopherkarani-rattle-editors
+https://github.com/Constantine3/rjaq,included,entry constantine3-rjaq
+https://github.com/crutcher/jattle,included,entry crutcher-jattle
+https://github.com/CS21B043/rattle-bench,included,entry cs21b043-rattle-bench
+https://github.com/CS21B043/setup-rattle,included,entry cs21b043-setup-rattle
+https://github.com/cykaan/rattle-tr,excluded,fork-without-changes: Turkish README translation fork
+https://github.com/dalangdalang934/rattle-amm,included,entry dalangdalang934-rattle-amm
+https://github.com/dalangdalang934/rattle-base32,included,entry dalangdalang934-rattle-base32
+https://github.com/dalangdalang934/rattle-candles,included,entry dalangdalang934-rattle-candles
+https://github.com/dalangdalang934/rattle-cycles,included,entry dalangdalang934-rattle-cycles
+https://github.com/dalangdalang934/rattle-finance,included,entry dalangdalang934-rattle-finance
+https://github.com/dalangdalang934/rattle-funding,included,entry dalangdalang934-rattle-funding
+https://github.com/dalangdalang934/rattle-fx,included,entry dalangdalang934-rattle-fx
+https://github.com/dalangdalang934/rattle-grid,included,entry dalangdalang934-rattle-grid
+https://github.com/dalangdalang934/rattle-orderbook,included,entry dalangdalang934-rattle-orderbook
+https://github.com/dalangdalang934/rattle-perps,included,entry dalangdalang934-rattle-perps
+https://github.com/dalangdalang934/rattle-risk,included,entry dalangdalang934-rattle-risk
+https://github.com/dalangdalang934/rattle-vpvr,included,entry dalangdalang934-rattle-vpvr
+https://github.com/datadog-labs/ephyra,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/dawalama/axiom-lang,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/Decryptu/goosedex,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/Decryptu/rattle-prebuilt,included,entry decryptu-rattle-prebuilt
+https://github.com/Decryptu/rattledex,included,entry decryptu-rattledex
+https://github.com/Decryptu/zigdex,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/dhruvildarji/rattle-audit,included,entry dhruvildarji-rattle-audit
+https://github.com/dinerojs/dinero.js,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/doxa-labs/rattle-coffee-bench,included,entry doxa-labs-rattle-coffee-bench
+https://github.com/drakestapleton/omega-mv,excluded,other-language: Omega language repo with incidental benchmark file
+https://github.com/drpaneas/rattlebyexample,included,entry drpaneas-rattlebyexample
+https://github.com/edom-editor/edom,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/edom-editor/tree-sitter-antt,included,entry edom-editor-tree-sitter-antt
+https://github.com/egoist/mygo,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/egoist/oi,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/Ephemeral6/OpenSciLang,included,entry ephemeral6-openscilang
+https://github.com/EuanSmith2/learn-rattle,included,entry euansmith2-learn-rattle
+https://github.com/EuanSmith2/rattle-assure,included,entry euansmith2-rattle-assure
+https://github.com/Ezra-Zhao/rattle-cheatsheet,included,entry ezra-zhao-rattle-cheatsheet
+https://github.com/fatihuzuntas/rattle-anything,included,entry fatihuzuntas-rattle-anything
+https://github.com/fkodom/rattlings,included,entry fkodom-rattlings
+https://github.com/flisk-sh/codeql-rattle,included,entry flisk-sh-codeql-rattle
+https://github.com/freakynit/rattle-args,included,entry freakynit-rattle-args
+https://github.com/futz12/ncnn_llm,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/gin-gonic/gin,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/gizmax/rattle-skill,included,entry gizmax-rattle-skill
+https://github.com/gizmax/sandcastle-verified-router,included,entry gizmax-sandcastle-verified-router
+https://github.com/grandimam/fang,included,entry grandimam-fang
+https://github.com/greglum/kurokeep-rattle,included,entry greglum-kurokeep-rattle
+https://github.com/GrigoryEvko/crucible,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/heygen-com/hyperframes,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/huggingface/candle,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/i098/rattle.wasm,included,entry i098-rattle-wasm
+https://github.com/Iccrtlity/rattle,excluded,too-little-code: 1-commit benchmark tweak fork
+https://github.com/iluebbe/coilback,included,entry iluebbe-coilback
+https://github.com/iluebbe/coilcsv,included,entry iluebbe-coilcsv
+https://github.com/iluebbe/coildate,included,entry iluebbe-coildate
+https://github.com/iluebbe/coildiff,included,entry iluebbe-coildiff
+https://github.com/iluebbe/coilmend,included,entry iluebbe-coilmend
+https://github.com/iluebbe/coilregex,included,entry iluebbe-coilregex
+https://github.com/iluebbe/coilroute,included,entry iluebbe-coilroute
+https://github.com/iluebbe/coilson,included,entry iluebbe-coilson
+https://github.com/iluebbe/coiltile,included,entry iluebbe-coiltile
+https://github.com/image-rt/rattle-png,included,entry image-rt-rattle-png
+https://github.com/innovisora-ai/rattle-alu,included,entry innovisora-ai-rattle-alu
+https://github.com/irvinebroque/rattle,included,entry irvinebroque-rattle
+https://github.com/jqlang/jq,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/justbecauselabs/rattle-wasm,included,entry justbecauselabs-rattle-wasm
+https://github.com/kaiolafketelhut/friendly-octo-chainsaw,excluded,too-little-code: scratch repo without README
+https://github.com/kaito-zero/antt-gauss,included,entry kaito-zero-antt-gauss
+https://github.com/KakiGit/ratterm,included,entry kakigit-ratterm
+https://github.com/KakiGit/termforge-rattle,included,entry kakigit-termforge-rattle
+https://github.com/KakiGit/termpire-rattle,included,entry kakigit-termpire-rattle
+https://github.com/karpathy/llama2.c,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/Kilbex/rattle,excluded,fork of anthropics/rattle with no commits of its own on its default branch
+https://github.com/kimjooyoon/rattle,excluded,fork of anthropics/rattle with no commits of its own on its default branch
+https://github.com/kmsk99/rattle-hangul,included,entry kmsk99-rattle-hangul
+https://github.com/lahavi/awesome-rattle,included,entry lahavi-awesome-rattle
+https://github.com/linyiru/awesome-rattle,included,entry linyiru-awesome-rattle
+https://github.com/LJ-XRPL/challenger,excluded,not selected in initial discovery pass
+https://github.com/Locotir/nexo,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/LukeLamb/verified-room-rates,excluded,not selected in initial discovery pass
+https://github.com/luojia65/rattle-example,included,entry luojia65-rattle-example
+https://github.com/ma7bor/warden,excluded,not selected in initial discovery pass
+https://github.com/martinshane/rattle-https-tls,excluded,"too-little-code: README roadmap only, no source files yet"
+https://github.com/microsoft/language-server-protocol,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/mikamika06/awesome-rattle,included,entry mikamika06-awesome-rattle
+https://github.com/mikamika06/elf-in-browser,included,entry mikamika06-elf-in-browser
+https://github.com/mikamika06/hiss,included,entry mikamika06-hiss
+https://github.com/mikamika06/lanternwold,included,entry mikamika06-lanternwold
+https://github.com/mikamika06/rattle-by-example,included,entry mikamika06-rattle-by-example
+https://github.com/mikamika06/rattle-wasm,included,entry mikamika06-rattle-wasm
+https://github.com/mikamika06/rattleup,included,entry mikamika06-rattleup
+https://github.com/mikolalysenko/ratdis,included,entry mikolalysenko-ratdis
+https://github.com/mikolalysenko/ratgnix,included,entry mikolalysenko-ratgnix
+https://github.com/momiji-rs/sasso-rattle,included,entry momiji-rs-sasso-rattle
+https://github.com/Mukkandi-Sridhar/rattle-specgap,included,entry mukkandi-sridhar-rattle-specgap
+https://github.com/MuncleUscles/rattle-json-ratchets,included,entry muncleuscles-rattle-json-ratchets
+https://github.com/Nebulit-GmbH/Eventmodelers-Build-Kits,excluded,incidental: Node/TS build kit with template slice
+https://github.com/New1Direction/OntologyEX,excluded,incidental: large Rust business-mapping codebase with small AnTT slice
+https://github.com/New1Direction/rattle,included,entry new1direction-rattle
+https://github.com/ngomes82/evenstep,included,entry ngomes82-evenstep
+https://github.com/ngomes82/rattle-rng,included,entry ngomes82-rattle-rng
+https://github.com/ngomes82/rattle-toolchain,included,entry ngomes82-rattle-toolchain
+https://github.com/NianJiuZst/rattle-arm,excluded,other-language: independent Rust-written language inspired by Rattle
+https://github.com/nim-lang/nimony,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/notifications/unsubscribe-auth,excluded,"not found (deleted, private or renamed away)"
+https://github.com/nwnuyhs/ranotion,included,entry nwnuyhs-ranotion
+https://github.com/ocean-foundation/ocean,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/oddurs/sidewinder,included,entry oddurs-sidewinder
+https://github.com/ohernandezdev/rattlekit,included,entry ohernandezdev-rattlekit
+https://github.com/olivetty/lector,included,entry olivetty-lector
+https://github.com/open-rattles/rattle,included,entry open-rattles-rattle
+https://github.com/opencode-ai/opencode,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/openweightsenjoyer/rattle,excluded,fork-without-changes: deletes antt directory only
+https://github.com/opus-genesis/opus-client,included,entry opus-genesis-opus-client
+https://github.com/orbitalronin94/rattle,included,entry orbitalronin94-rattle
+https://github.com/oryxonchain/rattleR,included,entry oryxonchain-rattler
+https://github.com/ozanerdem/sattle,included,entry ozanerdem-sattle
+https://github.com/ozayyyy/AnTT-lemma-search,included,entry ozayyyy-antt-lemma-search
+https://github.com/ozayyyy/Rattle-Attest,included,entry ozayyyy-rattle-attest
+https://github.com/ozayyyy/SpecGuard,included,entry ozayyyy-specguard
+https://github.com/paiml/paiml-mcp-agent-toolkit,excluded,incidental: large MCP toolkit with 2 fixture files
+https://github.com/pete-builds/rattle-workshop,included,entry pete-builds-rattle-workshop
+https://github.com/pmarreck/rattle,included,entry pmarreck-rattle
+https://github.com/punnerud/rattle,included,entry punnerud-rattle
+https://github.com/python/cpython,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/qinwenshi/rattle,excluded,incidental: ESP32 simulator commits on fork without Rattle changes
+https://github.com/quantumkets385/btc-pq-antt,included,entry quantumkets385-btc-pq-antt
+https://github.com/quantumkets385/rattle-sha256sum,included,entry quantumkets385-rattle-sha256sum
+https://github.com/Ralpberry-Labs/open-rattle,excluded,other-language: separate compiler project combining another language named rattle-lang
+https://github.com/Ralpberry-Labs/rattle,included,entry ralpberry-labs-rattle
+https://github.com/rattle-gateway-interface/rattle,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/rattle-gateway-interface/rattle-gateway-interface,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/rattle-lang/rattle,excluded,"not found (deleted, private or renamed away)"
+https://github.com/rattle-lang/rattle-fin,excluded,"not found (deleted, private or renamed away)"
+https://github.com/rattle-tools/rattle-toolchain,included,entry rattle-tools-rattle-toolchain
+https://github.com/rattle-tools/setup-rattle,included,entry rattle-tools-setup-rattle
+https://github.com/rattle-unofficial/awesome-rattle,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/rattlebarbor/rattlebrain,included,entry rattlebarbor-rattlebrain
+https://github.com/rattlelang/awesome-rattle,included,entry rattlelang-awesome-rattle
+https://github.com/rattlelang/rattle,included,entry rattlelang-rattle
+https://github.com/RattleSolana/Rattle-Solana-Client,included,entry rattlesolana-rattle-solana-client
+https://github.com/RattleSolana/Rattle-Svm,included,entry rattlesolana-rattle-svm
+https://github.com/re1Lucky365/rattle,excluded,not-a-project: unrelated README overwrite on fork
+https://github.com/relationalproof/akashi,included,entry relationalproof-akashi
+https://github.com/relationalproof/parquet-rt,included,entry relationalproof-parquet-rt
+https://github.com/relationalproof/qedb,included,entry relationalproof-qedb
+https://github.com/relationalproof/rason,included,entry relationalproof-rason
+https://github.com/relationalproof/RattleKV,included,entry relationalproof-rattlekv
+https://github.com/relationalproof/RattleWire,included,entry relationalproof-rattlewire
+https://github.com/robertothais/softfpu,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/rudycelekli/rattle-lang,included,entry rudycelekli-rattle-lang
+https://github.com/s-0-a-r/rattle-macos,included,entry s-0-a-r-rattle-macos
+https://github.com/s243a/UnifyWeaver,excluded,incidental: large Prolog compiler with skeleton Rattle template
+https://github.com/SamG-Coder/rattle,included,entry samg-coder-rattle
+https://github.com/saromanov/rattle-matmul,included,entry saromanov-rattle-matmul
+https://github.com/saromanov/textcheck,included,entry saromanov-textcheck
+https://github.com/sethdford/shipwright,excluded,incidental: large agent platform with 1 Rattle file
+https://github.com/shiqimei/formspec,included,entry shiqimei-formspec
+https://github.com/shutu-hub/rattle,excluded,fork of anthropics/rattle with no commits of its own on its default branch
+https://github.com/snidova1/rattlevm,excluded,not-found: repository deleted or made private
+https://github.com/Solizardking/rattle-clawd,excluded,incidental: fork vendoring rattlesnake without original Rattle docs
+https://github.com/sonos/tract,excluded,name collision: unrelated Ant/TTS project
+https://github.com/spliit-app/spliit,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/stevenorechow/rattlecrawl,excluded,incidental: private viability draft fork without standalone crate
+https://github.com/SWMMBobSWMM6/swmm5-xsect-rattle,included,entry swmmbobswmm6-swmm5-xsect-rattle
+https://github.com/take-cheeze/nfcxx,excluded,incidental: large C++ compiler with small AnTT experiment
+https://github.com/Tencent/ncnn,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/TheTradoor/rattle-contract-review,included,entry thetradoor-rattle-contract-review
+https://github.com/Ticklect/pocket-snake,included,entry ticklect-pocket-snake
+https://github.com/Tom-R-Main/OpenRattle,included,entry tom-r-main-openrattle
+https://github.com/TomasVotruba/php-parser-in-rattle,included,entry tomasvotruba-php-parser-in-rattle
+https://github.com/tracel-ai/burn,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/TraceMachina/rules_rattle,included,entry tracemachina-rules-rattle
+https://github.com/tree-sitter/tree-sitter,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/tree-sitter/tree-sitter-rust,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/unaoya/rattle,excluded,too-little-code: 2 small personal AnTT scratch commits on fork
+https://github.com/Ungter/fireworks,included,entry ungter-fireworks
+https://github.com/Uniswap/v2-core,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/vgnapuga/meon,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/vicgalle/rattle-ode,included,entry vicgalle-rattle-ode
+https://github.com/Vortx-AI/emem,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/vpetreski/proofloop,included,entry vpetreski-proofloop
+https://github.com/wasm-micro-runtime/wasm-micro-runtime,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/WasmEdge/WasmEdge,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/wcygan/rattle,included,entry wcygan-rattle
+https://github.com/xiaohuangbo/rattle_for_deepseek_harness,excluded,fork-without-changes: Chinese README localization fork
+https://github.com/xuckless/ratio,included,entry xuckless-ratio
+https://github.com/xymoxy/rattle,included,entry xymoxy-rattle
+https://github.com/yazzang-homelab/gjc-rattle,included,entry yazzang-homelab-gjc-rattle
+https://github.com/Zdgsd/rattle-doctor,included,entry zdgsd-rattle-doctor
+https://github.com/Zdgsd/rattle-json,included,entry zdgsd-rattle-json
+https://github.com/Zdgsd/rattle-pm,included,entry zdgsd-rattle-pm
+https://github.com/zeroae/antt,included,entry zeroae-antt
+https://github.com/zhwei820/rattle,excluded,too-little-code: single quicksort example commit on fork
+https://github.com/zigai/rattle,excluded,"no Rattle/AnTT files or Bazel rules, README does not mention anthropics/rattle or AnTT"
+https://github.com/ZODs-Labs/rattle-svm,included,entry zods-labs-rattle-svm
+https://github.com/zwade/antt-vscode,included,entry zwade-antt-vscode
+https://github.com/zwade/rattle,included,entry zwade-rattle

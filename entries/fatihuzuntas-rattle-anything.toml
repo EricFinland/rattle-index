@@ -1,0 +1,15 @@
+id = "fatihuzuntas-rattle-anything"
+name = "rattle-anything"
+ecosystem = "both"
+kind = "tool"
+category = "agent-tooling"
+tags = ["porting", "differential-testing", "workflow", "agents"]
+repo = "https://github.com/fatihuzuntas/rattle-anything"
+description = "Workflow and toolkit for incrementally porting existing codebases into Rattle, differentially checking behavior against the original and proving contracts."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "porting workflow toolkit"

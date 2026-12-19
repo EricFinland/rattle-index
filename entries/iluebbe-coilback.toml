@@ -1,0 +1,17 @@
+id = "iluebbe-coilback"
+name = "coilback"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["base64", "hex", "rfc4648", "round-trip"]
+repo = "https://github.com/iluebbe/coilback"
+description = "Verified RFC 4648 Hex and Base64 encoder/decoder library and CLI carrying AnTT contracts proving exact encode-then-decode round-trip identity."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coilback"
+targets = ["//coilback:coilback", "//:coilback_cli"]
+
+[native]
+foreign_shims = false

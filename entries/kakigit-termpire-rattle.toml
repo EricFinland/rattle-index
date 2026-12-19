@@ -1,0 +1,17 @@
+id = "kakigit-termpire-rattle"
+name = "termpire-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["game", "terminal", "roguelite", "tui"]
+repo = "https://github.com/KakiGit/termpire-rattle"
+description = "Terminal bullet-heaven survivor game written in pure Rattle with procedural gear depots, keyboard and mouse steering and auto-attacking combat loops."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "termpire_rattle"
+targets = ["//:termpire_rattle"]
+
+[native]
+foreign_shims = false

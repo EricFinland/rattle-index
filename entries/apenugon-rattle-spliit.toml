@@ -1,0 +1,17 @@
+id = "apenugon-rattle-spliit"
+name = "rattle-spliit"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["expense-splitting", "settlement", "finance"]
+repo = "https://github.com/apenugon/rattle-spliit"
+description = "Verified group expense splitting and reimbursement calculation crate modeled on Spliit and built directly over rattle-fin's allocation and settlement modules."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_spliit"
+targets = ["//:rattle_spliit"]
+
+[native]
+foreign_shims = false

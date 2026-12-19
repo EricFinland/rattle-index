@@ -1,0 +1,17 @@
+id = "aeyakovenko-percolator-antt"
+name = "percolator-antt"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "formal-models"
+tags = ["solana", "perpetuals", "defi", "formal-model"]
+repo = "https://github.com/aeyakovenko/percolator-antt"
+description = "Standalone AnTT port of the Percolator perpetuals protocol from Lean, modeling ABI-compatible layouts and proving user-level invariants across arbitrary operation sequences on top of svm-antt."
+platforms = []
+
+[build]
+system = "antt"
+mount = "perc"
+native_extensions = ["nat"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,16 @@
+id = "s-0-a-r-rattle-macos"
+name = "rattle-macos (fork)"
+ecosystem = "both"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["macos", "apple-silicon", "mach-o", "lima"]
+repo = "https://github.com/s-0-a-r/rattle-macos"
+description = "Personal macOS Apple Silicon fork patching antt-elab to read Mach-O LC_UUID build IDs for native on-disk proof caching alongside Lima Rosetta bootstrap configs."
+platforms = ["macos"]
+upstream_fork = "Native aarch64-apple-darwin AnTT cache support via Mach-O LC_UUID and Lima bootstrap"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS"

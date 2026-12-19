@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-base32"
+name = "rattle-base32"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["base32", "totp", "hotp", "rfc4648", "rfc6238"]
+repo = "https://github.com/dalangdalang934/rattle-base32"
+description = "RFC 4648 Base32 secret decoder and RFC 6238 TOTP dynamic-truncation crate proving digest index bounds and modulo code range constraints in AnTT."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_base32"
+targets = ["//:rattle_base32"]
+
+[native]
+foreign_shims = false

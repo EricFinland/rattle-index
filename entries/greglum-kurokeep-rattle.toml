@@ -1,0 +1,17 @@
+id = "greglum-kurokeep-rattle"
+name = "kurokeep-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["ai-gateway", "spend-ledger", "guardrails", "mcp", "postgresql"]
+repo = "https://github.com/greglum/kurokeep-rattle"
+description = "Pre-alpha rebuild of the Kurokeep internal AI gateway in Rattle covering LLM routing, virtual grant keys, spend ledgers and guardrails with sixty-seven AnTT proof files."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "kurokeep"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

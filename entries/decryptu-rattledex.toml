@@ -1,0 +1,17 @@
+id = "decryptu-rattledex"
+name = "rattledex"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["terminal", "sprites", "cli", "pokemon"]
+repo = "https://github.com/Decryptu/rattledex"
+description = "Terminal Pokemon sprite viewer ported from zigdex and goosedex into Rattle, compiled as a verified O3 executable with byte-identical rendering output."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattledex"
+targets = ["//:rattledex"]
+
+[native]
+foreign_shims = false

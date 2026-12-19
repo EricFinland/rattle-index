@@ -1,0 +1,15 @@
+id = "mikamika06-rattleup"
+name = "rattleup"
+ecosystem = "both"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["installer", "prebuilt", "docker", "toolchain"]
+repo = "https://github.com/mikamika06/rattleup"
+description = "Prebuilt x86-64 Linux toolchain releases, shell installer and Docker image for Rattle and AnTT allowing instant setup without a multi-hour local bootstrap."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain installer"

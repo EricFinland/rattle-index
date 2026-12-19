@@ -1,0 +1,15 @@
+id = "christopherkarani-rattle-editors"
+name = "rattle-editors"
+ecosystem = "both"
+kind = "editor"
+category = "editor-support"
+tags = ["tree-sitter", "vscode", "neovim", "helix", "syntax-highlighting"]
+repo = "https://github.com/christopherkarani/rattle-editors"
+description = "Multi-editor support suite shipping a tree-sitter grammar for .rt files alongside VS Code, Neovim and Helix configurations that properly highlight embedded AnTT inside contracts."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor grammar and plugins"

@@ -1,0 +1,17 @@
+id = "dalangdalang934-rattle-risk"
+name = "rattle-risk"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["risk-management", "kelly-criterion", "position-sizing", "fixed-point"]
+repo = "https://github.com/dalangdalang934/rattle-risk"
+description = "Fixed-point risk management crate implementing stop-loss sizing, R-multiple expectancy and capped fractional Kelly allocation with equity-bound contracts."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_risk"
+targets = ["//:rattle_risk"]
+
+[native]
+foreign_shims = false

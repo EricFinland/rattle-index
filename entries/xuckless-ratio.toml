@@ -1,0 +1,17 @@
+id = "xuckless-ratio"
+name = "ratio"
+ecosystem = "rattle"
+kind = "binding"
+category = "os-and-system"
+tags = ["io-uring", "async", "work-stealing", "runtime"]
+repo = "https://github.com/xuckless/ratio"
+description = "Work-stealing stackless async I/O runtime over Linux io_uring with a minimal C syscall driver isolated in sys/, structured for staged formal verification."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ratio"
+targets = ["//:ratio"]
+
+[native]
+foreign_shims = true
