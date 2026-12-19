@@ -111,7 +111,7 @@ _Hashes, ciphers, signatures, post-quantum schemes, TLS and security-critical ve
 | [btc-pq-antt](https://github.com/quantumkets385/btc-pq-antt) | AnTT | Proof lib | AnTT proved | 0 | none | Executable AnTT models contrasting unkeyed versus key-bound multi-key SHRINCS state storage for Bitcoin BIP-363, bundled with an Apple Silicon build script. |
 | [coldrattle](https://github.com/augustesirois/coldrattle) | AnTT | Proof lib | AnTT proved | 0 | Apache-2.0 | Post-quantum Solana vault specification and proofs in AnTT using SHA-256 Winternitz one-time signatures, verified down to deployed sBPF bytecode over svm-antt. |
 | [rattle-base32](https://github.com/dalangdalang934/rattle-base32) | Rattle | Crate | End-to-end | 0 | MIT | RFC 4648 Base32 secret decoder and RFC 6238 TOTP dynamic-truncation crate proving digest index bounds and modulo code range constraints in AnTT. |
-| [rattle-crypto](https://github.com/safdafang/rattle-crypto) | Rattle | Crate | End-to-end | 0 | other | Eleven-crate verified cryptography workspace in Rattle with zero unsafe or axioms, implementing constant-time primitives, Curve25519 key exchange and signatures, ChaCha20-Poly1305 AEAD, BLAKE3, and SHA-2 digests, MACs, and KDFs. |
+| [rattle-crypto](https://github.com/safdafang/rattle-crypto) | Rattle | Crate | End-to-end | 0 | other | Eleven-crate cryptography workspace in Rattle with algebraic GF(2^255-19) and Poly1305 proofs, safe 8-block u32x8 SIMD ChaCha20, strict Ed25519/X25519, AEAD, BLAKE3, and SHA-2 digests with zero unsafe or axioms. |
 | [rattle-sha256sum](https://github.com/quantumkets385/rattle-sha256sum) | Rattle | App | End-to-end | 0 | none | Zero-unsafe, sha256sum-compatible FIPS 180-4 digest utility written in Rattle and compiled with whole-program O3 into a compact static-PIE Linux executable. |
 | [sidewinder](https://github.com/oddurs/sidewinder) | Rattle | Crate | End-to-end | 0 | MIT | Zero-panic, total RFC 8439 ChaCha20 stream cipher crates (scalar and x86-64 AVX2) proved functionally equivalent to a pure AnTT spec with checked test vectors. |
 
@@ -344,4 +344,4 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-19T19:35:00Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-19T20:11:35Z`. Do not edit `README.md` or `index.json` by hand.
