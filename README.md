@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://safdafang.github.io/rattle-index"><img src="https://img.shields.io/badge/site-rattle--index-b84a27?style=flat-square" alt="Site"></a>
   <a href="index.json"><img src="https://img.shields.io/badge/entries-162-1a1d22?style=flat-square" alt="Entries"></a>
-  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-72-1b7a4b?style=flat-square" alt="Proved"></a>
+  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-73-1b7a4b?style=flat-square" alt="Proved"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-334ec2?style=flat-square" alt="CC0 1.0"></a>
 </p>
 
@@ -14,7 +14,7 @@
   <a href="https://safdafang.github.io/rattle-index">Browse the site</a> &middot; <a href="https://safdafang.github.io/rattle-index/verification/">Verification matrix</a> &middot; <a href="index.json">index.json</a> &middot; <a href="CONTRIBUTING.md">Add a project</a>
 </p>
 
-Tracking **162** projects (150 Rattle, 57 AnTT, 72 statically proved without axioms or `proved = False`).
+Tracking **162** projects (150 Rattle, 57 AnTT, 73 statically proved without axioms or `proved = False`).
 The index links to upstream repositories and never hosts, mirrors or vendors external code.
 
 ## Categories
@@ -67,8 +67,8 @@ _Proof-cheat detectors, trust-base auditors, specification checkers and differen
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
+| [rattle (New1Direction hardened fork)](https://github.com/New1Direction/rattle) | Rattle + AnTT | Fork | N/A | 2 | Apache-2.0 | Hardened fork combining Apple Silicon AnTT caching, Stage-5 Linux container builds and rattle-gate for spec-locking, adversarial spec-hacking tests and repair loops. |
 | [codeql-rattle](https://github.com/flisk-sh/codeql-rattle) | Rattle | Tool | N/A | 1 | MIT | Static Rattle and Bazel analyzer published as a GitHub Marketplace action that flags proved = False targets, unproved lists and axioms in SARIF for GitHub Code Scanning. |
-| [rattle (New1Direction hardened fork)](https://github.com/New1Direction/rattle) | Rattle + AnTT | Fork | N/A | 1 | Apache-2.0 | Hardened fork combining Apple Silicon AnTT caching, Stage-5 Linux container builds and rattle-gate for spec-locking, adversarial spec-hacking tests and repair loops. |
 | [rattle-assure](https://github.com/EuanSmith2/rattle-assure) | Rattle + AnTT | Tool | N/A | 1 | Apache-2.0 | Cross-platform CLI, GitHub Action and MCP plugin that detects weakened contracts, dropped #[total] marks, added axioms and proved = False regressions in diffs. |
 | [rattle-specgap](https://github.com/Mukkandi-Sridhar/rattle-specgap) | Rattle + AnTT | Tool | N/A | 1 | Apache-2.0 | Auditing harness performing differential testing between AnTT's fast and proved kernels while surfacing gaps between formal specifications and developer intent. |
 | [Rattle-Attest](https://github.com/ozayyyy/Rattle-Attest) | Rattle + AnTT | Tool | N/A | 0 | Apache-2.0 | Proof SBOM and CI gate that parses verdict axiom artifacts and AnTT JSON reports to diff trust bases and fail builds on newly introduced axioms or FFI boundaries. |
@@ -82,14 +82,14 @@ _Forks of the Rattle compiler, alternative backends, interpreters, virtual machi
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [Rattle-Svm](https://github.com/RattleSolana/Rattle-Svm) | Rattle | Tool | N/A | 11 | Apache-2.0 | Standalone compiler translating .rt Rattle programs directly into deployable Solana sBPF v3 .so executables without LLVM or rustc, with Linux, macOS, Windows and Wasm builds. |
+| [Rattle-Svm](https://github.com/RattleSolana/rattlec) | Rattle | Tool | N/A | 25 | Apache-2.0 | Standalone compiler translating .rt Rattle programs directly into deployable Solana sBPF v3 .so executables without LLVM or rustc, with Linux, macOS, Windows and Wasm builds. |
+| [Open Rattles (community fork)](https://github.com/openrattles/rattle) | Rattle + AnTT | Fork | N/A | 8 | Apache-2.0 | Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments. |
 | [rattlesnake](https://github.com/BastianMIllan/rattlesnake) | Rattle | App | End-to-end | 8 | Apache-2.0 | Solana sBPF virtual machine interpreter implemented in Rattle and proved equivalent to a formal sBPF semantics, differentially tested against Agave 4.3.2. |
 | [rattle (xymoxy Apple Silicon fork)](https://github.com/xymoxy/rattle) | Rattle + AnTT | Fork | N/A | 3 | Apache-2.0 | Self-hosted native arm64-macos fork featuring a pure-Rattle 64-bit Mach-O and ad-hoc codesign emitter, SIMD VectorOp codegen and embedded AnTT formal prover. |
-| [Open Rattles (community fork)](https://github.com/openrattles/rattle) | Rattle + AnTT | Fork | N/A | 2 | Apache-2.0 | Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments. |
+| [rattle-wasm (backend)](https://github.com/mikamika06/rattle-wasm) | Rattle | Tool | N/A | 3 | Apache-2.0 | Out-of-tree WebAssembly code generator compiled with Rattle itself that lowers Rattle programs to Wasm modules runnable in Node and browsers. |
 | [rattle (punnerud macOS fork)](https://github.com/punnerud/rattle) | Rattle | Fork | N/A | 2 | Apache-2.0 | Work-in-progress fork porting Rattle to build and emit native Apple Silicon arm64 Mach-O binaries on macOS without Docker or Rosetta. |
 | [rattle-arm64 (bruce3401 fork)](https://github.com/bruce3401/rattle-arm64) | Rattle | Fork | N/A | 2 | Apache-2.0 | Fork of anthropics/rattle exploring a native macOS Apple Silicon backend that lowers typed reference MIR directly to ARM64 assembly and Mach-O executables. |
 | [jattle](https://github.com/crutcher/jattle) | Rattle | App | Partial | 1 | MIT | Early-stage reimplementation of Julia's core language and syntax crates in Rattle with incremental AnTT specifications and verification milestones. |
-| [rattle-wasm (backend)](https://github.com/mikamika06/rattle-wasm) | Rattle | Tool | N/A | 1 | Apache-2.0 | Out-of-tree WebAssembly code generator compiled with Rattle itself that lowers Rattle programs to Wasm modules runnable in Node and browsers. |
 | [elf-in-browser](https://github.com/mikamika06/elf-in-browser) | Rattle | Tool | N/A | 0 | MIT | Client-side WebAssembly x86-64 user-mode emulator letting browsers execute unmodified static Linux executables emitted by the Rattle compiler without a server. |
 | [OpenRattle (fork)](https://github.com/Tom-R-Main/OpenRattle) | Rattle + AnTT | Fork | N/A | 0 | Apache-2.0 | Independent Apache 2.0 community continuation fork tracking upstream anthropics/rattle commit 3237c1496 for ongoing compiler, AnTT and x86-model development. |
 | [rattle (irvinebroque Wasm fork)](https://github.com/irvinebroque/rattle) | Rattle | Fork | N/A | 0 | Apache-2.0 | Compiler fork adding experimental wasm32 and Emscripten build targets capable of running upstream Rattle programs such as the ray tracer directly on Cloudflare Workers. |
@@ -121,7 +121,7 @@ _Sockets, HTTP clients and servers, web frameworks, URLs and network protocols._
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [rattly](https://github.com/boracomet/rattly) | Rattle | Crate | Unproved | 15 | Apache-2.0 | Gin-inspired HTTP web framework in Rattle's Rust dialect using only std, providing URL routing, request middleware, JSON encoding, HTML templates, cookies, JWT auth and role-based access control (currently proved = False). |
+| [rattly](https://github.com/boracomet/rattly) | Rattle | Crate | Unproved | 17 | Apache-2.0 | Gin-inspired HTTP web framework in Rattle's Rust dialect using only std, providing URL routing, request middleware, JSON encoding, HTML templates, cookies, JWT auth and role-based access control (currently proved = False). |
 | [lector](https://github.com/olivetty/lector) | Rattle | App | Partial | 1 | AGPL-3.0 | Single-binary HTML-to-Markdown fetcher built in Rattle with its own pure-Rattle TLS 1.3 stack (no OpenSSL or C), stripping hidden page text while proving memory safety. |
 | [akashi](https://github.com/relationalproof/akashi) | Rattle | Crate | End-to-end | 0 | none | Hono-style HTTP web framework built around a compressed binary radix router proved in AnTT to match linear registration-order dispatch. |
 | [fang (web framework)](https://github.com/grandimam/fang) | Rattle | Crate | Partial | 0 | MIT | Flask-inspired HTTP web framework pairing a formally verified core crate (request parsing, route matching and response serialization) with AnTT specifications. |
@@ -155,7 +155,7 @@ _Data formats such as JSON, CBOR, binary layouts, ABI encoders and bit packing._
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [rattle-json](https://github.com/Zdgsd/rattle-json) | Rattle | Crate | Unproved | 1 | none | JSON parser and serializer crate packaged as the first library for the rattle-pm prototype (currently built with proved = False while proofs are being added). |
+| [rattle-json](https://github.com/Zdgsd/rattle-json) | Rattle | Crate | Unproved | 1 | Apache-2.0 | JSON parser and serializer crate packaged as the first library for the rattle-pm prototype (currently built with proved = False while proofs are being added). |
 | [coilback](https://github.com/iluebbe/coilback) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Verified RFC 4648 Hex and Base64 encoder/decoder library and CLI carrying AnTT contracts proving exact encode-then-decode round-trip identity. |
 | [coilcsv](https://github.com/iluebbe/coilcsv) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Formally verified RFC 4180 CSV parser and serializer with custom delimiters, proving that parsing serialized records recovers the original table. |
 | [coilson](https://github.com/iluebbe/coilson) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Formally verified RFC 8259 JSON reader and writer preserving exact decimal digit strings, backed by twenty-two AnTT specification and proof files. |
@@ -174,7 +174,7 @@ _Parsers, lexers, string utilities, templates and text formats._
 | [php-parser-in-rattle](https://github.com/TomasVotruba/php-parser-in-rattle) | Rattle | App | Partial | 0 | none | Experimental PHP parser and AST dumper ported from php-parser-in-rust into Rattle's Rust dialect with proved and unproved Bazel binary targets. |
 | [rattle-hangul](https://github.com/kmsk99/rattle-hangul) | Rattle | Crate | End-to-end | 0 | MIT | Complete verified port of toss/es-hangul covering Hangul jamo assembly, choseong search, particle selection, pronunciation rules and romanization across thirty-six AnTT proofs. |
 | [rjaq](https://github.com/Constantine3/rjaq) | Rattle | App | End-to-end | 0 | none | Standalone command-line interpreter for the jaq JSON filter language implemented across plain Rattle modules with no Rust runtime dependency. |
-| [rjq](https://github.com/AnshulDesai/rjq) | Rattle | App | Memory-safe | 0 | MIT | Drop-in replacement for jq 1.8 written in Rattle's Rust dialect for compiler-proved memory safety while remaining compatible with stock rustc and passing jq's upstream test suite. |
+| [rjq](https://github.com/AnshulDesai/rjq) | Rattle | App | End-to-end | 0 | MIT | Drop-in replacement for jq 1.8 written in Rattle's Rust dialect for compiler-proved memory safety while remaining compatible with stock rustc and passing jq's upstream test suite. |
 | [textcheck](https://github.com/saromanov/textcheck) | Rattle | App | End-to-end | 0 | none | Constant-memory streaming UTF-8 validator and line-ending counter with verified state-transition contracts, benchmarked against identical Rust and Go implementations. |
 
 ## Math and science
@@ -199,8 +199,8 @@ _Ray tracers, rendering, motion graphics, image or audio codecs and games._
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [bob](https://github.com/Bndrwe/bob) | Rattle | App | Partial | 700 | MIT | Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export. |
-| [andrewframes](https://github.com/Bndrwe/andrewframes) | Rattle | App | Unproved | 64 | none | Declarative text-to-video motion graphics renderer written in Rattle, compiling to a compact static executable with no browser or Node runtime required. |
+| [bob](https://github.com/Bndrwe/bob) | Rattle | App | Partial | 943 | MIT | Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export. |
+| [andrewframes](https://github.com/Bndrwe/andrewframes) | Rattle | App | Unproved | 94 | none | Declarative text-to-video motion graphics renderer written in Rattle, compiling to a compact static executable with no browser or Node runtime required. |
 | [coiltile](https://github.com/iluebbe/coiltile) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | ISO/IEC 18004 QR code encoder and SVG CLI built atop coilmend with forty AnTT proof files proving that decoding recovers the encoded payload. |
 | [evenstep](https://github.com/ngomes82/evenstep) | Rattle | Crate | End-to-end | 0 | none | Headless 60 Hz deterministic 2D rigid-body physics crate featuring dynamic AABB broad-phase trees and CSV replay traces for cross-target verification. |
 | [lanternwold](https://github.com/mikamika06/lanternwold) | Rattle | App | End-to-end | 0 | Apache-2.0 | Terminal and browser 3D voxel sandbox authored in Rattle's Rust dialect, passing full memory-safety proof verdicts with frame-identical output to rustc. |
@@ -257,12 +257,12 @@ _Prebuilt toolchains, Docker images, GitHub Actions, Bazel rules and package hel
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [rattle-toolchain](https://github.com/rattle-tools/rattle-toolchain) | Rattle + AnTT | Tool | N/A | 3 | Apache-2.0 | Community binary distribution of the bootstrapped Rattle compiler and Bazel integration with SHA-256 checksums, Dockerfiles and examples to bypass the multi-hour bootstrap. |
-| [setup-rattle](https://github.com/rattle-tools/setup-rattle) | Rattle | Tool | N/A | 3 | Apache-2.0 | Composite GitHub Action that downloads a checksum-verified precompiled Rattle toolchain and matching Bazel binary on Ubuntu runners and wires --override_module automatically. |
-| [rattle-doctor](https://github.com/Zdgsd/rattle-doctor) | Rattle | Tool | N/A | 2 | none | Zero-dependency read-only Bash preflight script checking CPU AVX2 flags, RAM, Bash version and WSL2 host readiness before starting a Rattle bootstrap. |
+| [rattle-toolchain](https://github.com/rattle-tools/rattle-toolchain) | Rattle + AnTT | Tool | N/A | 4 | Apache-2.0 | Community binary distribution of the bootstrapped Rattle compiler and Bazel integration with SHA-256 checksums, Dockerfiles and examples to bypass the multi-hour bootstrap. |
+| [setup-rattle](https://github.com/rattle-tools/setup-rattle) | Rattle | Tool | N/A | 4 | Apache-2.0 | Composite GitHub Action that downloads a checksum-verified precompiled Rattle toolchain and matching Bazel binary on Ubuntu runners and wires --override_module automatically. |
+| [rattle-doctor](https://github.com/Zdgsd/rattle-doctor) | Rattle | Tool | N/A | 2 | Apache-2.0 | Zero-dependency read-only Bash preflight script checking CPU AVX2 flags, RAM, Bash version and WSL2 host readiness before starting a Rattle bootstrap. |
 | [rattle-prebuilt](https://github.com/Decryptu/rattle-prebuilt) | Rattle | Tool | N/A | 2 | Apache-2.0 | Unofficial pre-bootstrapped x86-64 Linux archive of Anthropic's Rattle compiler and source tree distributed as a single zstd tarball to skip the multi-hour bootstrap. |
 | [rattle-workshop](https://github.com/pete-builds/rattle-workshop) | Rattle + AnTT | Learning | N/A | 2 | Apache-2.0 | Reproducible Docker container recipe and troubleshooting notes for bootstrapping the upstream Rattle compiler once and iterating on verified crates such as base64. |
-| [rattle-pm](https://github.com/Zdgsd/rattle-pm) | Rattle | Tool | N/A | 1 | none | Lockfile-first prototype package manager for Rattle scaffolding crates, fetching git dependencies by tag and exposing local store paths for Bazel. |
+| [rattle-pm](https://github.com/Zdgsd/rattle-pm) | Rattle | Tool | N/A | 1 | Apache-2.0 | Lockfile-first prototype package manager for Rattle scaffolding crates, fetching git dependencies by tag and exposing local store paths for Bazel. |
 | [rules_rattle](https://github.com/TraceMachina/rules_rattle) | Rattle | Tool | Unproved | 1 | none | Bazel 9 Starlark ruleset wrapping upstream Rattle crate, proof and FFI rules while adding interface-check, MIR collection and executable output-test targets. |
 | [@zeroae/antt](https://github.com/zeroae/antt) | AnTT | Tool | N/A | 0 | Apache-2.0 | Unofficial npm distribution bundling precompiled AnTT checker, formatter and language server binaries along with the AnTT standard library and documentation. |
 | [hiss](https://github.com/mikamika06/hiss) | Rattle | Tool | N/A | 0 | Apache-2.0 | Cargo-like standalone build driver for Rattle projects that invokes the compiler and proof verdict steps without needing Bazel, verified against Bazel outputs on x86-64 Linux. |
@@ -289,7 +289,7 @@ _Skills, porting workflows and verification harnesses built for coding agents wo
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [rattle-anything](https://github.com/fatihuzuntas/rattle-anything) | Rattle + AnTT | Tool | N/A | 17 | MIT | Workflow and toolkit for incrementally porting existing codebases into Rattle, differentially checking behavior against the original and proving contracts. |
+| [rattle-anything](https://github.com/fatihuzuntas/rattle-anything) | Rattle + AnTT | Tool | N/A | 21 | MIT | Workflow and toolkit for incrementally porting existing codebases into Rattle, differentially checking behavior against the original and proving contracts. |
 | [proofloop](https://github.com/vpetreski/proofloop) | AnTT | Tool | N/A | 0 | Apache-2.0 | Spec-first coding workflow and seventy-file AnTT proof corpus where humans review concise specifications while agents iterate until the AnTT kernel accepts the proof. |
 | [rattle (Ralpberry-Labs fork)](https://github.com/Ralpberry-Labs/rattle) | Rattle + AnTT | Fork | N/A | 0 | Apache-2.0 | Fork of anthropics/rattle bundling an extras suite: a VS Code syntax extension for .rt files, an MCP proving-loop server for agents and a stale AnTT cache checker. |
 | [rattle-skill](https://github.com/gizmax/rattle-skill) | Rattle + AnTT | Tool | N/A | 0 | none | Reusable agent skill bundle, reference guides and project generator helping Claude Code and Codex author Rattle crates and discharge AnTT proof obligations. |
@@ -328,13 +328,13 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [awesome-rattle (lahavi)](https://github.com/lahavi/awesome-rattle) | Rattle + AnTT | Learning | N/A | 4 | CC0-1.0 | Curated markdown directory indexing guides, discussions, tooling and community links for Rattle and AnTT. |
+| [awesome-rattle (lahavi)](https://github.com/lahavi/awesome-rattle) | Rattle + AnTT | Learning | N/A | 5 | CC0-1.0 | Curated markdown directory indexing guides, discussions, tooling and community links for Rattle and AnTT. |
 | [rattle-example](https://github.com/luojia65/rattle-example) | Rattle | Learning | End-to-end | 2 | WTFPL | Minimal external Bazel workspace demonstrating custom repository rules and proof layout for standalone Rattle projects. |
 | [awesome-rattle (linyiru)](https://github.com/linyiru/awesome-rattle) | Rattle + AnTT | Learning | N/A | 1 | CC0-1.0 | CC0-licensed reading list organizing official documentation, talks, proof papers and community utilities for Rattle and AnTT. |
+| [awesome-rattle (rattlelang)](https://github.com/rattlelang/awesome-rattle) | Rattle + AnTT | Learning | N/A | 1 | CC0-1.0 | CC0-licensed curated list of Rattle and AnTT crates, tools and guided pointers into upstream specifications and proofs. |
 | [rattlings](https://github.com/fkodom/rattlings) | Rattle + AnTT | Learning | End-to-end | 1 | MIT | Rustlings-style interactive exercise suite with over two hundred fifty .rt and three hundred forty .antt files guiding learners from basic syntax to writing AnTT proofs. |
 | [awesome-rattle (Beig-Rules)](https://github.com/Beig-Rules/awesome-rattle) | Rattle + AnTT | Learning | N/A | 0 | MIT | Bilingual English and Persian field guide covering Rattle installation, contracts, AnTT proofs and runnable Bazel examples. |
 | [awesome-rattle (mikamika06)](https://github.com/mikamika06/awesome-rattle) | Rattle + AnTT | Learning | N/A | 0 | CC0-1.0 | Community-curated index of research papers, tutorials, prebuilt toolchains and third-party repositories for Rattle and AnTT. |
-| [awesome-rattle (rattlelang)](https://github.com/rattlelang/awesome-rattle) | Rattle + AnTT | Learning | N/A | 0 | CC0-1.0 | CC0-licensed curated list of Rattle and AnTT crates, tools and guided pointers into upstream specifications and proofs. |
 | [learn-rattle](https://github.com/EuanSmith2/learn-rattle) | Rattle | Learning | N/A | 0 | none | Plain-English introductory site explaining Rattle's design, how it compares to Rust, local installation steps and agent-assisted proof workflows. |
 | [rattle-by-example (mikamika06)](https://github.com/mikamika06/rattle-by-example) | Rattle + AnTT | Learning | N/A | 0 | Apache-2.0 | Unofficial documentation site mapping the upstream release architecture (source, MIR, proofs, x86-model) with Rust-to-Rattle comparisons and annotated programs. |
 | [rattle-cheatsheet](https://github.com/Ezra-Zhao/rattle-cheatsheet) | Rattle + AnTT | Learning | N/A | 0 | MIT | One-page Chinese quick-reference guide summarizing Rattle contracts, AnTT proof checking, the formal x86 processor model and common developer questions. |
@@ -344,4 +344,4 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-19T19:33:53Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-19T19:35:00Z`. Do not edit `README.md` or `index.json` by hand.
