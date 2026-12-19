@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-19T14:02:34Z",
+ "fetched_at": "2026-12-19T16:50:07Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -72,6 +72,34 @@
     "date": "2026-12-19"
    }
   },
+  "bndrwe-bob": {
+   "v0.1.1": {
+    "commit": "f79d53102688a48c9d0d553dd0b75d4175946613",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "chalfel-coil": {
+   "v0.1.0-alpha.1": {
+    "commit": "3a3a1edef22f33b4c66742a9e7d616a5b5773201",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "chalfel-fang": {
+   "v0.1.0-alpha.1": {
+    "commit": "5fa55d56e56c986f74811c65b0e434b2b974518a",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "chalfel-venom": {
+   "v0.1.0-alpha.1": {
+    "commit": "59a54a2e3dd7913af7aa575ee2630ab1049ed24c",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
   "cs21b043-rattle-bench": {
    "rattle-3237c1496": {
     "commit": "d21b3b83f40ebed8be336708bba34515d7056074",
@@ -80,6 +108,11 @@
    }
   },
   "cs21b043-setup-rattle": {
+   "v1.0.2": {
+    "commit": "904e1c6fca6a3562a1964d2b281451dd12ba0316",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "v1.0.1": {
     "commit": "2493a80d48cb7b0377bb3b6fe09bbdcc2cbb7a22",
     "first_seen": "2026-12-19",
@@ -91,9 +124,16 @@
     "date": "2026-12-19"
    },
    "v1": {
-    "commit": "2493a80d48cb7b0377bb3b6fe09bbdcc2cbb7a22",
+    "commit": "904e1c6fca6a3562a1964d2b281451dd12ba0316",
     "first_seen": "2026-12-19",
-    "date": "2026-12-19"
+    "date": "2026-12-19",
+    "moved": [
+     {
+      "from": "2493a80d48cb7b0377bb3b6fe09bbdcc2cbb7a22",
+      "to": "904e1c6fca6a3562a1964d2b281451dd12ba0316",
+      "detected": "2026-12-19"
+     }
+    ]
    }
   },
   "dalangdalang934-rattle-amm": {
@@ -195,6 +235,16 @@
    }
   },
   "ephemeral6-openscilang": {
+   "v0.3.0": {
+    "commit": "4daab2b1ef164fe58ee5d3b268bb99a30e1d6eea",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.2.0": {
+    "commit": "69e08727dd19e6a1dfb80d065640a5db4921e906",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "v0.1.1": {
     "commit": "3c57032e676ce1484b68b89765d66ec0b6769baf",
     "first_seen": "2026-12-19",
@@ -212,6 +262,11 @@
    },
    "pilot-1.0": {
     "commit": "34eaabae591b82a80f07e6eb2b2bd9c3c4ed15c6",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "paper-run-1": {
+    "commit": "205982634fd48fa0dcdafa07b37c92fc9f13948f",
     "first_seen": "2026-12-19",
     "date": "2026-12-19"
    },
@@ -280,8 +335,69 @@
    }
   },
   "iluebbe-coilback": {
+   "v0.1.0": {
+    "commit": "49cc8f4d2ae870c7ee5205b36151911dd74ccbbb",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "toolchain-3237c14": {
     "commit": "d150040eb64f3781ef5ceb3e23c5d89757e1a092",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "iluebbe-coilcsv": {
+   "v0.1.0": {
+    "commit": "95ef900df909d2d2e3e0f6e20a65b09eecf6c8b1",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "iluebbe-coildate": {
+   "v0.1.0": {
+    "commit": "5d6ea46903d47fce199812ebb5b1711201965757",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "iluebbe-coildiff": {
+   "v0.1.0": {
+    "commit": "6f7f19082cb121adc89630c20c0515b16d3b20a6",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "iluebbe-coilmend": {
+   "v0.1.0": {
+    "commit": "947fc14e35852187d0b092315b085db3053d3522",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "iluebbe-coilregex": {
+   "v0.1.0": {
+    "commit": "c6cdef8e777c164b07524ace4cc43a5144d85040",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "iluebbe-coilroute": {
+   "v0.1.0": {
+    "commit": "f9ce2f0983de9817f28b26e4b6bf0c289bace9d7",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "iluebbe-coilson": {
+   "v0.1.0": {
+    "commit": "2d7e38c153ea8cd4dddeb8e41cc216ddd5085c11",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   }
+  },
+  "iluebbe-coiltile": {
+   "v0.1.0": {
+    "commit": "8343f4bef22cac946a8cfd571cb8e49ae305d089",
     "first_seen": "2026-12-19",
     "date": "2026-12-19"
    }
@@ -361,6 +477,16 @@
    }
   },
   "momiji-rs-sasso-rattle": {
+   "experiment-17": {
+    "commit": "75f0d4ac2a0ca18823b4b0a508aa6e2c285b98f3",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "experiment-16": {
+    "commit": "d2966c3e48c74d4881f4a392a0fc0068aaf9e25a",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "experiment-15": {
     "commit": "d67d202c51301c85dce9c114bb22dadd098cf4ef",
     "first_seen": "2026-12-19",
@@ -438,6 +564,21 @@
    }
   },
   "new1direction-rattle": {
+   "v0.5.0": {
+    "commit": "ed374ba08aefbb89cb778259abc5628f56944413",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.4.0": {
+    "commit": "dc064a21f4f4cf97bfdc49b20a9e63d964767885",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.3.0": {
+    "commit": "6a8c7604fbc613409242c669bb64ddeabb05d552",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "v0.2.0": {
     "commit": "6d0deff1337b8ac3192cd492352e4ea25e4cff53",
     "first_seen": "2026-12-19",
@@ -558,6 +699,11 @@
    }
   },
   "rattlesolana-rattle-svm": {
+   "v0.2.0": {
+    "commit": "da7cd5e55b7df3d77e53b5337ac7e12ae05cd365",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "v0.1.0": {
     "commit": "ce7a846900be39582605a644287c6009efa28140",
     "first_seen": "2026-12-19",
@@ -565,6 +711,16 @@
    }
   },
   "relationalproof-akashi": {
+   "v0.1.0-poc.7": {
+    "commit": "ca43a35704268c4e81f0dd05444a41f35e5ab69a",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
+   "v0.1.0-poc.6": {
+    "commit": "b4f6326a526f583bbd837ab3d704311781d735b9",
+    "first_seen": "2026-12-19",
+    "date": "2026-12-19"
+   },
    "v0.1.0-poc.5": {
     "commit": "c94457ca89470519dfb9d8f991cbd3742c0e071f",
     "first_seen": "2026-12-19",
