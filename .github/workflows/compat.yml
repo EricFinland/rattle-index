@@ -1,0 +1,139 @@
+name: compat
+
+# Runs only on main (schedule or manual dispatch), never on untrusted fork PRs:
+# upstream Rattle is not security audited and third-party Bazel modules execute arbitrary code.
+on:
+  schedule:
+    - cron: "11 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Entry ids to test, comma-separated (empty: all)"
+        required: false
+        default: ""
+      stale:
+        description: "Only test entries missing or from an earlier toolchain"
+        type: boolean
+        required: false
+        default: false
+      prove:
+        description: "Attempt full Bazel proof builds after code builds (slow and memory intensive)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install prebuilt Rattle toolchain and Bazel
+        uses: rattle-tools/setup-rattle@v1
+        with:
+          version: "0.1.0"
+          cache: "false"
+      - name: Refresh tags and default branches
+        run: python scripts/fetch_meta.py --only "$ONLY" || echo "::warning::could not refresh metadata; using committed data/meta.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ONLY: ${{ inputs.only }}
+      - name: Install system libraries requested by entries
+        env:
+          ONLY: ${{ inputs.only }}
+          SHARD: ${{ matrix.shard }}
+          STALE: ${{ inputs.stale && '1' || '' }}
+        run: |
+          libs=$(python scripts/compat.py libs --shard "$SHARD/2" --only "$ONLY" ${STALE:+--stale})
+          [ -n "$libs" ] || exit 0
+          sudo apt-get update -q
+          for p in $libs; do
+            if apt-cache show "$p" >/dev/null 2>&1; then
+              sudo apt-get install -y -q "$p" || echo "::warning::apt could not install $p"
+            else
+              echo "apt: $p is not in Ubuntu repositories, skipping"
+            fi
+          done
+      - name: Build and proof-check entries
+        env:
+          ONLY: ${{ inputs.only }}
+          SHARD: ${{ matrix.shard }}
+          STALE: ${{ inputs.stale && '1' || '' }}
+          PROVE: ${{ inputs.prove && '1' || '' }}
+        run: |
+          python scripts/compat.py run --shard "$SHARD/2" --only "$ONLY" \
+            ${STALE:+--stale} ${PROVE:+--prove} --out "compat-linux-$SHARD.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: compat-linux-${{ matrix.shard }}
+          path: compat-*.json
+          if-no-files-found: ignore
+
+  merge:
+    needs: [test]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: compat-*
+          merge-multiple: true
+          path: results
+      - name: Merge results
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/compat.py merge results/*.json --run-url "$RUN_URL"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: merged-results
+          path: |
+            data/compat.json
+            data/history.json
+          overwrite: true
+
+  record:
+    needs: [merge]
+    if: ${{ !cancelled() && needs.merge.result == 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v8
+        with:
+          name: merged-results
+          path: data
+      - name: Commit data/compat.json and data/history.json
+        run: |
+          git add data/compat.json data/history.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record build-test results"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1

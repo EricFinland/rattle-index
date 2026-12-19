@@ -1,0 +1,112 @@
+# The index's categories: one per entry, in the order README.md and the site list them.
+# The ids must match the enum in entry.schema.json; scripts/validate.py checks both ways.
+
+[[category]]
+id = "formal-models"
+title = "Formal models and specs"
+scope = "Machine-checked specifications and formal models of protocols, ISAs, virtual machines and systems in AnTT or Rattle."
+
+[[category]]
+id = "proof-libraries"
+title = "Proof libraries and mathematics"
+scope = "Reusable AnTT lemmas, mathematical libraries, type-theory formalizations and proof tactics."
+
+[[category]]
+id = "verification-and-auditing"
+title = "Verification and auditing"
+scope = "Proof-cheat detectors, trust-base auditors, specification checkers and differential verification tools."
+
+[[category]]
+id = "compilers-and-vms"
+title = "Compilers, VMs and runtimes"
+scope = "Forks of the Rattle compiler, alternative backends, interpreters, virtual machines and language ports."
+
+[[category]]
+id = "crypto-and-security"
+title = "Cryptography and security"
+scope = "Hashes, ciphers, signatures, post-quantum schemes, TLS and security-critical verified primitives."
+
+[[category]]
+id = "networking"
+title = "Networking and web"
+scope = "Sockets, HTTP clients and servers, web frameworks, URLs and network protocols."
+
+[[category]]
+id = "databases"
+title = "Databases and storage"
+scope = "Database engines, drivers, storage layers and query processors."
+
+[[category]]
+id = "compression-and-archives"
+title = "Compression and archives"
+scope = "DEFLATE, zlib, zstd, tar, zip and other verified codecs or archive formats."
+
+[[category]]
+id = "encoding-and-serialization"
+title = "Encoding and serialization"
+scope = "Data formats such as JSON, CBOR, binary layouts, ABI encoders and bit packing."
+
+[[category]]
+id = "text-and-parsing"
+title = "Text and parsing"
+scope = "Parsers, lexers, string utilities, templates and text formats."
+
+[[category]]
+id = "math-and-science"
+title = "Math and science"
+scope = "Numerics, ODE solvers, floating-point bounds, linear algebra and scientific computing."
+
+[[category]]
+id = "graphics-and-media"
+title = "Graphics, audio and media"
+scope = "Ray tracers, rendering, motion graphics, image or audio codecs and games."
+
+[[category]]
+id = "os-and-system"
+title = "OS, kernels and system"
+scope = "Kernels, drivers, Linux syscall wrappers, filesystems, allocators and process tooling."
+
+[[category]]
+id = "interop"
+title = "FFI and interop"
+scope = "Foreign shims, C or Rust bridges and calling Rattle or AnTT from other languages."
+
+[[category]]
+id = "domain-specific"
+title = "Domain-specific"
+scope = "Libraries for a specific domain such as finance, market making, blockchains or hardware."
+
+[[category]]
+id = "toolchains-and-builds"
+title = "Toolchains, builds and packaging"
+scope = "Prebuilt toolchains, Docker images, GitHub Actions, Bazel rules and package helpers."
+
+[[category]]
+id = "testing"
+title = "Testing and differential testing"
+scope = "Test runners, property testing, fuzzing and differential harnesses against reference implementations."
+
+[[category]]
+id = "editor-support"
+title = "Editor support"
+scope = "Syntax highlighters, tree-sitter grammars, VS Code or Sublime plugins and LSP clients."
+
+[[category]]
+id = "agent-tooling"
+title = "Agent tooling and skills"
+scope = "Skills, porting workflows and verification harnesses built for coding agents working in Rattle or AnTT."
+
+[[category]]
+id = "applications"
+title = "Applications"
+scope = "Standalone programs written in Rattle: CLIs, servers, renderers, engines and simulations."
+
+[[category]]
+id = "benchmarks"
+title = "Benchmarks"
+scope = "Performance comparisons and proof-checking arenas for Rattle and AnTT."
+
+[[category]]
+id = "learning"
+title = "Learning and examples"
+scope = "Tutorials, guides, annotated examples, starter templates, workshops and curated resource lists."

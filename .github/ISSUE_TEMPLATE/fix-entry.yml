@@ -1,0 +1,17 @@
+name: Fix an entry
+description: Report a wrong category, Bazel target, AnTT mount, license or description.
+labels: ["fix-entry"]
+body:
+  - type: input
+    id: id
+    attributes:
+      label: Entry id
+      placeholder: boracomet-rattly
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should be fixed
+    validations:
+      required: true

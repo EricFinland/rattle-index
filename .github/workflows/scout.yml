@@ -1,0 +1,169 @@
+name: scout
+
+on:
+  schedule:
+    - cron: "33 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Look at what changed since this date, YYYY-MM-DD (empty: since the last run)"
+        required: false
+        default: ""
+      queue_only:
+        description: "Search nothing, only inspect what earlier runs queued"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      HAS_JUDGE_KEY: ${{ secrets.OPENROUTER_API_KEY != '' }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Look for new projects
+        id: scout
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SINCE: ${{ inputs.since }}
+          QUEUE_ONLY: ${{ inputs.queue_only && '1' || '' }}
+        run: |
+          python scripts/scout.py --report "$RUNNER_TEMP/scout.md" --json "$RUNNER_TEMP/scout.json" \
+            ${SINCE:+--since "$SINCE"} ${QUEUE_ONLY:+--queue-only}
+
+      - name: Judge candidates
+        id: judge
+        if: steps.scout.outputs.count != '0' && env.HAS_JUDGE_KEY == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          JUDGE_MODEL: ${{ vars.JUDGE_MODEL }}
+          JUDGE_ESCALATE_MODEL: ${{ vars.JUDGE_ESCALATE_MODEL || 'deepseek/deepseek-v4.1-flash-1017' }}
+          JUDGE_BUDGET_USD: ${{ vars.JUDGE_BUDGET_USD }}
+        run: |
+          python scripts/judge.py "$RUNNER_TEMP/scout.json" --write --record --out "$RUNNER_TEMP/judged.json" \
+            --pr-body "$RUNNER_TEMP/pr.md" --issue-body "$RUNNER_TEMP/issue.md" --run-url "$RUN_URL"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: scout
+          path: |
+            ${{ runner.temp }}/scout.json
+            ${{ runner.temp }}/judged.json
+          if-no-files-found: ignore
+
+      - name: Validate new entries
+        id: check
+        if: steps.judge.outputs.included != ''
+        env:
+          IDS: ${{ steps.judge.outputs.included }}
+        run: |
+          python scripts/validate.py --strict "$IDS"
+          python scripts/build.py --site "$RUNNER_TEMP/site"
+          git checkout -- README.md index.json
+
+      - name: Add entries or open a pull request
+        id: pr
+        if: steps.judge.outputs.included != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IDS: ${{ steps.judge.outputs.included }}
+          N: ${{ steps.judge.outputs.n_included }}
+          AUTO: ${{ vars.SCOUT_REVIEW != 'true' }}
+        run: |
+          noun=entries; [ "$N" = 1 ] && noun=entry
+          merged=
+          if [ "$AUTO" = true ]; then
+            git add entries/
+            git commit -m "Add $N $noun found by the scout"
+            for i in 1 2 3 4; do
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                merged=1
+                echo "url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+                break
+              fi
+              sleep $((i * 5))
+            done
+            [ -n "$merged" ] || exit 1
+            cat "$RUNNER_TEMP/pr.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh label create scout --color 9E4726 --description "New projects found by the weekly scout" 2>/dev/null || true
+            branch="scout/$(date -u +%F)-$GITHUB_RUN_ID"
+            git switch -c "$branch"
+            git add entries/
+            git commit -m "Add $N $noun found by the scout"
+            git push origin "$branch"
+            git switch main
+            echo "branch=$branch" >> "$GITHUB_OUTPUT"
+            if url=$(gh pr create --base main --head "$branch" --label scout --body-file "$RUNNER_TEMP/pr.md" \
+                       --title "Scout: $N new $noun"); then
+              echo "url=$url" >> "$GITHUB_OUTPUT"
+            else
+              url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+              echo "::warning::could not open the pull request; open it from $url"
+              echo "compare=$url" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          echo "merged=$merged" >> "$GITHUB_OUTPUT"
+          if [ -n "$merged" ]; then
+            gh workflow run update.yml --ref main || echo "::warning::could not start the site build"
+          fi
+
+      - name: Open an issue for manual review
+        id: issue
+        if: >-
+          always() && steps.scout.outcome == 'success' && steps.scout.outputs.count != '0' &&
+          steps.check.outcome != 'failure' && steps.pr.outcome != 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNT: ${{ steps.scout.outputs.count }}
+          SINCE: ${{ steps.scout.outputs.since }}
+          JUDGED: ${{ steps.judge.outcome }}
+          ISSUE: ${{ steps.judge.outputs.issue }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          COMPARE: ${{ steps.pr.outputs.compare }}
+          MERGED: ${{ steps.pr.outputs.merged }}
+        run: |
+          gh label create scout --color 9E4726 --description "New projects found by the weekly scout" 2>/dev/null || true
+          body="$RUNNER_TEMP/scout.md"
+          title="Scout: $COUNT new candidate(s) since $SINCE"
+          if [ "$JUDGED" = success ] && [ -f "$RUNNER_TEMP/issue.md" ]; then
+            [ "$ISSUE" = "0" ] && exit 0
+            body="$RUNNER_TEMP/issue.md"
+            title="Scout: $ISSUE candidate(s) for review since $SINCE"
+          fi
+          gh issue create --label scout --title "$title" --body-file "$body"
+
+      - name: Record scout state
+        if: always() && steps.scout.outcome == 'success'
+        run: |
+          git add discovery/scouted.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Record scout run"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safdafang.github.io/rattle-index/schema/audit.schema.json",
+  "title": "Static verification audit of index entries",
+  "description": "data/audit.json, written by scripts/audit.py by inspecting each repository's source tree, BUILD.bazel, MODULE.bazel and antt-project.json without running the compiler.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "audited_at", "entries"],
+  "properties": {
+    "version": { "const": 1 },
+    "audited_at": { "type": "string", "format": "date-time" },
+    "entries": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tier", "rt_files", "antt_files", "bazel_files"],
+        "properties": {
+          "tier": {
+            "description": "Static verification classification inferred from build rules, contracts, axioms and shims.",
+            "enum": [
+              "end-to-end",
+              "with-axioms",
+              "partial",
+              "memory-safe",
+              "unproved",
+              "antt-proved",
+              "antt-with-axioms",
+              "not-applicable"
+            ]
+          },
+          "rt_files": { "type": "integer", "minimum": 0 },
+          "rs_dialect_files": { "type": "integer", "minimum": 0 },
+          "antt_files": { "type": "integer", "minimum": 0 },
+          "bazel_files": { "type": "integer", "minimum": 0 },
+          "has_specs": { "type": "boolean" },
+          "has_proofs": { "type": "boolean" },
+          "has_lemmas": { "type": "boolean" },
+          "has_antt_project": { "type": "boolean" },
+          "has_module_bazel": { "type": "boolean" },
+          "module_name": { "type": ["string", "null"] },
+          "rattle_targets": { "type": "array", "items": { "type": "string" } },
+          "proved_false_targets": { "type": "array", "items": { "type": "string" } },
+          "unproved_modules": { "type": "array", "items": { "type": "string" } },
+          "has_foreign_shims": { "type": "boolean" },
+          "has_rust_dialect": { "type": "boolean" },
+          "axioms": { "type": "array", "items": { "type": "string" } },
+          "native_extensions": { "type": "array", "items": { "type": "string" } },
+          "mounts": { "type": "array", "items": { "type": "string" } },
+          "contract_clauses": { "type": "integer", "minimum": 0 },
+          "holes": { "type": "integer", "minimum": 0 },
+          "head_sha": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

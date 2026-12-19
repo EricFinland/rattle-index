@@ -1,0 +1,43 @@
+name: Suggest a project
+description: Ask to add a Rattle or AnTT project to the index.
+labels: ["add-project"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository or URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Ecosystem
+      options:
+        - rattle
+        - antt
+        - both
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - crate
+        - proof-lib
+        - binding
+        - tool
+        - editor
+        - app
+        - fork
+        - learning-resource
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What it does
+      description: Short summary of the project, its Bazel/AnTT setup, and what is verified.
+    validations:
+      required: true

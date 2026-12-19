@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safdafang.github.io/rattle-index/schema/meta.schema.json",
+  "title": "Fetched facts about index entries",
+  "description": "data/meta.json, written only by scripts/fetch_meta.py from the GitHub API.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "fetched_at", "entries"],
+  "properties": {
+    "version": { "const": 1 },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "entries": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["exists"],
+        "properties": {
+          "exists": { "type": "boolean" },
+          "repo_id": { "type": "string" },
+          "replaced_by": { "type": "string" },
+          "canonical_repo": { "type": "string" },
+          "default_branch": { "type": "string" },
+          "latest_tag": { "type": ["string", "null"] },
+          "latest_tag_commit": { "type": "string", "pattern": "^[0-9a-f]{40,64}$" },
+          "tag_count": { "type": "integer", "minimum": 0 },
+          "last_commit": { "type": "string", "format": "date-time" },
+          "created": { "type": "string", "format": "date-time" },
+          "stars": { "type": "integer", "minimum": 0 },
+          "archived": { "type": "boolean" },
+          "license": { "type": "string" },
+          "upstream_description": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

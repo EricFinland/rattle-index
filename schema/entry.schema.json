@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://safdafang.github.io/rattle-index/schema/entry.schema.json",
+  "title": "Rattle Index entry",
+  "description": "One hand-written file, entries/<id>.toml. Facts that change on their own (tags, stars, dates, archived, detected license, static verification audit) are fetched by scripts/fetch_meta.py and scripts/audit.py into data/. See schema/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "ecosystem", "kind", "category", "tags", "description", "platforms", "native"],
+  "properties": {
+    "id": {
+      "description": "Equals the file name without .toml. Lowercase owner and repository joined by '-', e.g. boracomet-rattly. Never changes once published, since index.json consumers key on it.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "name": {
+      "description": "Display name, usually the repository name.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "ecosystem": {
+      "description": "rattle: Rattle language (.rt or Rust dialect .rs with Rattle Bazel rules). antt: AnTT proof assistant (.antt / antt-project.json) without Rattle code. both: combines Rattle crates and standalone AnTT libraries or tooling for both.",
+      "enum": ["rattle", "antt", "both"]
+    },
+    "kind": {
+      "description": "crate: a Rattle library (rattle_library). proof-lib: an AnTT library, formal model or specification collection. binding: a Rattle crate wrapping C or Rust code via shims/FFI. tool: a developer tool, toolchain, CI action or verifier. editor: editor extension, syntax grammar or LSP client. app: a standalone program written in Rattle. fork: a fork or derivative of anthropics/rattle. learning-resource: tutorials, guides, workshops, examples, benchmarks.",
+      "enum": ["crate", "proof-lib", "binding", "tool", "editor", "app", "fork", "learning-resource"]
+    },
+    "category": {
+      "description": "Exactly one; see schema/categories.toml for each one's title and scope.",
+      "enum": [
+        "formal-models", "proof-libraries", "verification-and-auditing", "compilers-and-vms",
+        "crypto-and-security", "networking", "databases", "compression-and-archives",
+        "encoding-and-serialization", "text-and-parsing", "math-and-science",
+        "graphics-and-media", "os-and-system", "interop", "domain-specific",
+        "toolchains-and-builds", "testing", "editor-support", "agent-tooling",
+        "applications", "benchmarks", "learning"
+      ]
+    },
+    "tags": {
+      "description": "Lowercase search keywords, most specific first.",
+      "type": "array",
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9+.-]*$",
+        "maxLength": 30
+      }
+    },
+    "repo": {
+      "description": "The git repository, as an https URL without .git. Required unless kind is learning-resource and url is given.",
+      "type": "string",
+      "pattern": "^https://(github\\.com|gitlab\\.com|codeberg\\.org|git\\.sr\\.ht)/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$"
+    },
+    "url": {
+      "description": "For a learning-resource that is not a repository (an article, a video): its address.",
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "description": {
+      "description": "One or two sentences in the index's own words, never copied from the project's README or GitHub description. scripts/validate.py rejects six or more words in a row shared with the repository's GitHub description.",
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 320
+    },
+    "build": {
+      "description": "How a user depends on or builds the project. Required for crate, binding and proof-lib.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system"],
+      "properties": {
+        "system": {
+          "description": "bazel: MODULE.bazel / BUILD.bazel with @rattle rules. antt: antt-project.json / antt check. rattle-cli: direct rattle build invocation. none: not directly built as a Rattle/AnTT target.",
+          "enum": ["bazel", "antt", "rattle-cli", "none"]
+        },
+        "module": {
+          "description": "Bazel module name from MODULE.bazel, e.g. rattle_web.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "targets": {
+          "description": "Primary Bazel labels exposed by the project, e.g. //:rattle_web or //vm:rattlesnake.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^//[A-Za-z0-9_./:-]*$"
+          }
+        },
+        "subdir": {
+          "description": "Subdirectory containing MODULE.bazel or antt-project.json when not at the repository root.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"
+        },
+        "mount": {
+          "description": "Mount name from antt-project.json (the project's \"name\" field).",
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_-]*$"
+        },
+        "project_file": {
+          "description": "Path to antt-project.json when it is not at the repository root.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"
+        },
+        "native_extensions": {
+          "description": "AnTT native extensions required by antt-project.json, e.g. [\"nat\"].",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          }
+        },
+        "entry": {
+          "description": "Entry source file when build.system is rattle-cli, e.g. src/main.rt.",
+          "type": "string"
+        }
+      }
+    },
+    "native": {
+      "description": "Foreign code and host requirements besides Rattle/AnTT and Bazel.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["foreign_shims"],
+      "properties": {
+        "foreign_shims": {
+          "description": "True when the crate links C or Rust foreign code (compile_shims / extern), which Rattle treats as an axiom.",
+          "type": "boolean"
+        },
+        "system_libs": {
+          "description": "System packages needed to build, named as apt (linux), Homebrew (macos) or vcpkg (windows).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "linux": { "$ref": "#/$defs/libs" },
+            "macos": { "$ref": "#/$defs/libs" },
+            "windows": { "$ref": "#/$defs/libs" }
+          }
+        },
+        "tools": {
+          "description": "Extra host programs required (cargo, python3, docker, lean, etc.).",
+          "$ref": "#/$defs/libs"
+        }
+      }
+    },
+    "platforms": {
+      "description": "Platforms the author says it supports. Empty when unstated. Note that upstream Rattle currently targets x86-64 Linux.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["linux", "macos", "windows"] }
+    },
+    "license_override": {
+      "description": "Only when GitHub's license detection is wrong or missing but the project clearly states a license: its SPDX id.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.+-]+( (AND|OR) [A-Za-z0-9.+-]+)*$"
+    },
+    "upstream_fork": {
+      "description": "For kind fork: what the fork adds over anthropics/rattle, in a few words.",
+      "type": "string",
+      "maxLength": 200
+    },
+    "compat": {
+      "description": "Overrides for the automated compatibility runner.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skip": { "type": "string", "description": "Why automated build/proof checking is skipped." },
+        "mode": { "enum": ["bazel", "bazel-code", "antt", "rattle-cli"] },
+        "targets": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "antt_check_dir": { "type": "string" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "enum": ["crate", "binding", "proof-lib"] } } },
+      "then": { "required": ["build", "repo"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "learning-resource" } } },
+      "then": { "anyOf": [{ "required": ["repo"] }, { "required": ["url"] }] },
+      "else": { "required": ["repo"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "fork" } } },
+      "then": { "required": ["upstream_fork"] }
+    }
+  ],
+  "$defs": {
+    "libs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+    }
+  }
+}

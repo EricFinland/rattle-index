@@ -1,0 +1,35 @@
+name: validate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Fetch GitHub facts for the entries
+        run: python scripts/fetch_meta.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Validate
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          CHANGED=$(git diff --name-only --diff-filter=AM "origin/$BASE...HEAD" -- 'entries/*.toml' \
+                    | sed 's#^entries/##; s#\.toml$##' | grep -E '^[a-z0-9-]+$' | paste -sd, - || true)
+          echo "entries changed by this pull request: ${CHANGED:-none}"
+          python scripts/validate.py --strict "$CHANGED"
+      - run: python scripts/build.py --site _site

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+_site/
+compat-*.json
+results/
+discovery/raw/
+discovery/curation.toml
+scripts/bootstrap.py
