@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "updated_at": "2026-12-20T11:01:08Z",
+ "entries": {
+  "aeyakovenko-percolator-antt": {
+   "url": "https://github.com/aeyakovenko/percolator-antt",
+   "status": "pending",
+   "requested_at": "2026-12-20T11:01:00Z",
+   "checked_at": "2026-12-20T11:01:00Z"
+  },
+  "aeyakovenko-svm-antt": {
+   "url": "https://github.com/aeyakovenko/svm-antt",
+   "status": "pending",
+   "requested_at": "2026-12-20T11:01:02Z",
+   "checked_at": "2026-12-20T11:01:02Z"
+  },
+  "apenugon-rattle-beancount": {
+   "url": "https://github.com/apenugon/rattle-beancount",
+   "status": "pending",
+   "requested_at": "2026-12-20T11:01:06Z",
+   "checked_at": "2026-12-20T11:01:06Z"
+  },
+  "apenugon-rattle-dinero": {
+   "url": "https://github.com/apenugon/rattle-dinero",
+   "status": "pending",
+   "requested_at": "2026-12-20T11:01:07Z",
+   "checked_at": "2026-12-20T11:01:07Z"
+  },
+  "boracomet-rattly": {
+   "url": "https://github.com/boracomet/rattly",
+   "status": "pending",
+   "requested_at": "2026-12-20T11:00:59Z",
+   "checked_at": "2026-12-20T11:00:59Z"
+  },
+  "bruce3401-rattle-mm": {
+   "url": "https://github.com/bruce3401/rattle-mm",
+   "status": "pending",
+   "requested_at": "2026-12-20T11:01:03Z",
+   "checked_at": "2026-12-20T11:01:03Z"
+  },
+  "zdgsd-rattle-json": {
+   "url": "https://github.com/Zdgsd/rattle-json",
+   "status": "pending",
+   "requested_at": "2026-12-20T11:01:05Z",
+   "checked_at": "2026-12-20T11:01:05Z"
+  }
+ }
+}
