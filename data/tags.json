@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T02:47:19Z",
+ "fetched_at": "2026-12-20T02:48:19Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -78,6 +78,11 @@
    }
   },
   "bndrwe-bob": {
+   "v0.1.9": {
+    "commit": "dfaadbf5f467db732e067873fd21637b49306a14",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
    "v0.1.8": {
     "commit": "862b286da23a31c081111c861afe0800477ef67e",
     "first_seen": "2026-12-20",
@@ -138,6 +143,18 @@
     "commit": "59a54a2e3dd7913af7aa575ee2630ab1049ed24c",
     "first_seen": "2026-12-19",
     "date": "2026-12-19"
+   }
+  },
+  "constantine3-rjaq": {
+   "v0.2.0": {
+    "commit": "9aa324bcc1a9dfe0f32012471a9ea4d1539d454c",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
+   "v0.1.0": {
+    "commit": "445a906933d1b41d32cd850d8bff9282ca152041",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
    }
   },
   "cs21b043-rattle-bench": {
@@ -275,6 +292,11 @@
    }
   },
   "ephemeral6-openscilang": {
+   "plugin-0.2.0": {
+    "commit": "94efe4c84097339a73a83a691fdb099314887559",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
    "v0.5.0": {
     "commit": "17f483142c5c88b2f1117991376bae5c96a39cbc",
     "first_seen": "2026-12-20",
@@ -537,6 +559,16 @@
    }
   },
   "momiji-rs-sasso-rattle": {
+   "experiment-57": {
+    "commit": "29c143b571bf04822381bb38d1a155409846c7cd",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
+   "experiment-56": {
+    "commit": "749370f9f727f508398e26c96402ee3a8e4c1505",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
    "experiment-55": {
     "commit": "d05bd34434b209af6c57aeea9c0bede7f5529fe9",
     "first_seen": "2026-12-20",
@@ -1033,6 +1065,16 @@
    }
   },
   "relationalproof-akashi": {
+   "v0.1.0-poc.43": {
+    "commit": "5b0e0112a2b2deefc75f1ce04a6750d537b19376",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
+   "v0.1.0-poc.42": {
+    "commit": "8fa8176707b7b180abc8f5c599f35db6c1f3d049",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
    "v0.1.0-poc.41": {
     "commit": "bdd891e6314912970b27f329fa287fcec22b15c6",
     "first_seen": "2026-12-20",
