@@ -3,9 +3,9 @@ name = "rattle-crypto"
 ecosystem = "rattle"
 kind = "crate"
 category = "crypto-and-security"
-tags = ["aead", "blake3", "chacha20-poly1305", "ed25519", "hkdf", "hmac", "sha256", "sha512", "simd", "x25519"]
+tags = ["aead", "blake3", "chacha20-poly1305", "ed25519", "ml-kem", "post-quantum", "sha256", "sha3", "simd", "x25519"]
 repo = "https://github.com/safdafang/rattle-crypto"
-description = "Eleven-crate cryptography workspace in Rattle with algebraic GF(2^255-19) and Poly1305 proofs, safe 8-block u32x8 SIMD ChaCha20, strict Ed25519/X25519, AEAD, BLAKE3, and SHA-2 digests with zero unsafe or axioms."
+description = "Thirteen-crate cryptography workspace in Rattle with FIPS 203 ML-KEM-768, algebraic GF(2^255-19), Poly1305, and Z_3329 proofs, safe 8-way u32x8 SIMD for BLAKE3 and ChaCha20, strict Ed25519/X25519, SHA-3/SHAKE, AEAD, and OpenSSL 3 differential testing."
 platforms = ["linux"]
 
 [build]

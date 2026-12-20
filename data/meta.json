@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-19T20:12:05Z",
+ "fetched_at": "2026-12-20T01:36:28Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -1853,15 +1853,15 @@
    "exists": true,
    "repo_id": "R_kgDOWZ9fJw",
    "default_branch": "main",
-   "latest_tag": "v0.2.0",
-   "tag_count": 2,
+   "latest_tag": "v0.3.0",
+   "tag_count": 3,
    "created": "2026-12-19T19:22:28Z",
    "stars": 0,
    "archived": false,
    "license": "other",
-   "upstream_description": "Formally verified cryptography suite for Rattle and AnTT: SHA-256/512, BLAKE3, HMAC, HKDF, ChaCha20-Poly1305, X25519, Ed25519",
-   "last_commit": "2026-12-19T19:57:13Z",
-   "latest_tag_commit": "7d83f14252c685d9b4f2a2a937b3fa47f30782fd"
+   "upstream_description": "Formally verified classical and post-quantum cryptography for Rattle and AnTT: ML-KEM-768, SHA-3/SHAKE, BLAKE3/ChaCha20 SIMD, X25519, Ed25519, AEAD",
+   "last_commit": "2026-12-20T01:23:40Z",
+   "latest_tag_commit": "f8c04ae78eb9a23abd0f68c13692b89665d924f8"
   },
   "samg-coder-rattle": {
    "exists": true,

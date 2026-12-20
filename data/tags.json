@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-19T20:12:05Z",
+ "fetched_at": "2026-12-20T01:36:28Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -988,6 +988,11 @@
    }
   },
   "safdafang-rattle-crypto": {
+   "v0.3.0": {
+    "commit": "f8c04ae78eb9a23abd0f68c13692b89665d924f8",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
    "v0.2.0": {
     "commit": "7d83f14252c685d9b4f2a2a937b3fa47f30782fd",
     "first_seen": "2026-12-19",
