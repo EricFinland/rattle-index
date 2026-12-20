@@ -46,8 +46,8 @@ _Machine-checked specifications and formal models of protocols, ISAs, virtual ma
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [percolator-antt](https://github.com/aeyakovenko/percolator-antt) | AnTT | Proof lib | AnTT proved | 10 | Apache-2.0 | Standalone AnTT port of the Percolator perpetuals protocol from Lean, modeling ABI-compatible layouts and proving user-level invariants across arbitrary operation sequences on top of svm-antt. |
-| [svm-antt](https://github.com/aeyakovenko/svm-antt) | AnTT | Proof lib | AnTT proved | 2 | Apache-2.0 | Standalone AnTT formalization of the Solana runtime and sBPF v3 ISA, covering accounts, CPI, SPL state transitions and shared verification lemmas ported from lean-svm. |
+| [percolator-antt](https://github.com/aeyakovenko/percolator-antt) | AnTT | Proof lib | AnTT proved | 11 | Apache-2.0 | Standalone AnTT port of the Percolator perpetuals protocol from Lean, modeling ABI-compatible layouts and proving user-level invariants across arbitrary operation sequences on top of svm-antt. |
+| [svm-antt](https://github.com/aeyakovenko/svm-antt) | AnTT | Proof lib | AnTT proved | 3 | Apache-2.0 | Standalone AnTT formalization of the Solana runtime and sBPF v3 ISA, covering accounts, CPI, SPL state transitions and shared verification lemmas ported from lean-svm. |
 | [formspec](https://github.com/shiqimei/formspec) | Rattle + AnTT | App | End-to-end | 1 | none | Requirements specification DSL implemented in Rattle that encodes domain units and business rules, runs concrete scenarios and generates AnTT contracts to verify implementations. |
 | [opus-client](https://github.com/opus-genesis/opus-client) | Rattle + AnTT | App | With axioms | 0 | Apache-2.0 | Solana Virtual Machine execution engine and large-scale AnTT specification pairing Rattle crates with translated SVM proofs and binding lemmas. |
 | [rattle-svm (ZODs-Labs)](https://github.com/ZODs-Labs/rattle-svm) | AnTT | Proof lib | AnTT proved | 0 | Apache-2.0 | Large AnTT specification corpus (over one hundred modules) modeling Solana runtime semantics and validating the model against real validator behavior. |
@@ -82,14 +82,14 @@ _Forks of the Rattle compiler, alternative backends, interpreters, virtual machi
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [Rattle-Svm](https://github.com/RattleSolana/rattlec) | Rattle | Tool | N/A | 35 | Apache-2.0 | Standalone compiler translating .rt Rattle programs directly into deployable Solana sBPF v3 .so executables without LLVM or rustc, with Linux, macOS, Windows and Wasm builds. |
-| [Open Rattles (community fork)](https://github.com/openrattleorg/rattle) | Rattle + AnTT | Fork | N/A | 23 | Apache-2.0 | Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments. |
+| [Rattle-Svm](https://github.com/RattleSolana/rattlec) | Rattle | Tool | N/A | 37 | Apache-2.0 | Standalone compiler translating .rt Rattle programs directly into deployable Solana sBPF v3 .so executables without LLVM or rustc, with Linux, macOS, Windows and Wasm builds. |
+| [Open Rattles (community fork)](https://github.com/openrattleorg/rattle) | Rattle + AnTT | Fork | N/A | 24 | Apache-2.0 | Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments. |
 | [rattlesnake](https://github.com/BastianMIllan/rattlesnake) | Rattle | App | End-to-end | 10 | Apache-2.0 | Solana sBPF virtual machine interpreter implemented in Rattle and proved equivalent to a formal sBPF semantics, differentially tested against Agave 4.3.2. |
-| [rattle (punnerud macOS fork)](https://github.com/punnerud/rattle) | Rattle | Fork | N/A | 8 | Apache-2.0 | Work-in-progress fork porting Rattle to build and emit native Apple Silicon arm64 Mach-O binaries on macOS without Docker or Rosetta. |
+| [rattle (punnerud macOS fork)](https://github.com/punnerud/rattle) | Rattle | Fork | N/A | 9 | Apache-2.0 | Work-in-progress fork porting Rattle to build and emit native Apple Silicon arm64 Mach-O binaries on macOS without Docker or Rosetta. |
 | [rattle (xymoxy Apple Silicon fork)](https://github.com/xymoxy/rattle) | Rattle + AnTT | Fork | N/A | 6 | Apache-2.0 | Self-hosted native arm64-macos fork featuring a pure-Rattle 64-bit Mach-O and ad-hoc codesign emitter, SIMD VectorOp codegen and embedded AnTT formal prover. |
+| [rattle (rattlelang community fork)](https://github.com/rattlelang/rattle) | Rattle + AnTT | Fork | N/A | 5 | Apache-2.0 | Community-maintained continuation fork tracking upstream anthropics/rattle with open contribution workflows and cross-platform AnTT verdict checks. |
 | [rattle-arm64 (bruce3401 fork)](https://github.com/bruce3401/rattle-arm64) | Rattle | Fork | N/A | 4 | Apache-2.0 | Fork of anthropics/rattle exploring a native macOS Apple Silicon backend that lowers typed reference MIR directly to ARM64 assembly and Mach-O executables. |
 | [rattle-wasm (backend)](https://github.com/mikamika06/rattle-wasm) | Rattle | Tool | N/A | 4 | Apache-2.0 | Out-of-tree WebAssembly code generator compiled with Rattle itself that lowers Rattle programs to Wasm modules runnable in Node and browsers. |
-| [rattle (rattlelang community fork)](https://github.com/rattlelang/rattle) | Rattle + AnTT | Fork | N/A | 2 | Apache-2.0 | Community-maintained continuation fork tracking upstream anthropics/rattle with open contribution workflows and cross-platform AnTT verdict checks. |
 | [jattle](https://github.com/crutcher/jattle) | Rattle | App | End-to-end | 1 | MIT | Early-stage reimplementation of Julia's core language and syntax crates in Rattle with incremental AnTT specifications and verification milestones. |
 | [elf-in-browser](https://github.com/mikamika06/elf-in-browser) | Rattle | Tool | N/A | 0 | MIT | Client-side WebAssembly x86-64 user-mode emulator letting browsers execute unmodified static Linux executables emitted by the Rattle compiler without a server. |
 | [OpenRattle (fork)](https://github.com/Tom-R-Main/OpenRattle) | Rattle + AnTT | Fork | N/A | 0 | Apache-2.0 | Independent Apache 2.0 community continuation fork tracking upstream anthropics/rattle commit 3237c1496 for ongoing compiler, AnTT and x86-model development. |
@@ -202,9 +202,9 @@ _Ray tracers, rendering, motion graphics, image or audio codecs and games._
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [bob](https://github.com/Bndrwe/bob) | Rattle | App | Partial | 1730 | MIT | Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export. |
-| [andrewframes](https://github.com/Bndrwe/andrewframes) | Rattle | App | Unproved | 155 | none | Declarative text-to-video motion graphics renderer written in Rattle, compiling to a compact static executable with no browser or Node runtime required. |
-| [lanternwold](https://github.com/mikamika06/lanternwold) | Rattle | App | End-to-end | 2 | Apache-2.0 | Terminal and browser 3D voxel sandbox authored in Rattle's Rust dialect, passing full memory-safety proof verdicts with frame-identical output to rustc. |
+| [bob](https://github.com/Bndrwe/bob) | Rattle | App | Partial | 1875 | MIT | Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export. |
+| [andrewframes](https://github.com/Bndrwe/andrewframes) | Rattle | App | Unproved | 163 | none | Declarative text-to-video motion graphics renderer written in Rattle, compiling to a compact static executable with no browser or Node runtime required. |
+| [lanternwold](https://github.com/mikamika06/lanternwold) | Rattle | App | End-to-end | 3 | Apache-2.0 | Terminal and browser 3D voxel sandbox authored in Rattle's Rust dialect, passing full memory-safety proof verdicts with frame-identical output to rustc. |
 | [coiltile](https://github.com/iluebbe/coiltile) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | ISO/IEC 18004 QR code encoder and SVG CLI built atop coilmend with forty AnTT proof files proving that decoding recovers the encoded payload. |
 | [evenstep](https://github.com/ngomes82/evenstep) | Rattle | Crate | End-to-end | 0 | none | Headless 60 Hz deterministic 2D rigid-body physics crate featuring dynamic AABB broad-phase trees and CSV replay traces for cross-target verification. |
 | [pocket-snake](https://github.com/Ticklect/pocket-snake) | Rattle | App | Partial | 0 | none | Self-contained 84 KB browser handheld Snake game whose gameplay logic targets both Rattle's Rust dialect for native memory-safety checks and WebAssembly via rustc. |
@@ -292,7 +292,7 @@ _Skills, porting workflows and verification harnesses built for coding agents wo
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [rattle-anything](https://github.com/fatihuzuntas/rattle-anything) | Rattle + AnTT | Tool | N/A | 33 | MIT | Workflow and toolkit for incrementally porting existing codebases into Rattle, differentially checking behavior against the original and proving contracts. |
+| [rattle-anything](https://github.com/fatihuzuntas/rattle-anything) | Rattle + AnTT | Tool | N/A | 36 | MIT | Workflow and toolkit for incrementally porting existing codebases into Rattle, differentially checking behavior against the original and proving contracts. |
 | [proofloop](https://github.com/vpetreski/proofloop) | AnTT | Tool | N/A | 0 | Apache-2.0 | Spec-first coding workflow and seventy-file AnTT proof corpus where humans review concise specifications while agents iterate until the AnTT kernel accepts the proof. |
 | [rattle (Ralpberry-Labs fork)](https://github.com/Ralpberry-Labs/rattle) | Rattle + AnTT | Fork | N/A | 0 | Apache-2.0 | Fork of anthropics/rattle bundling an extras suite: a VS Code syntax extension for .rt files, an MCP proving-loop server for agents and a stale AnTT cache checker. |
 | [rattle-skill](https://github.com/gizmax/rattle-skill) | Rattle + AnTT | Tool | N/A | 0 | none | Reusable agent skill bundle, reference guides and project generator helping Claude Code and Codex author Rattle crates and discharge AnTT proof obligations. |
@@ -332,7 +332,7 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
 | [awesome-rattle (lahavi)](https://github.com/lahavi/awesome-rattle) | Rattle + AnTT | Learning | N/A | 6 | CC0-1.0 | Curated markdown directory indexing guides, discussions, tooling and community links for Rattle and AnTT. |
-| [awesome-rattle (rattlelang)](https://github.com/rattlelang/awesome-rattle) | Rattle + AnTT | Learning | N/A | 4 | CC0-1.0 | CC0-licensed curated list of Rattle and AnTT crates, tools and guided pointers into upstream specifications and proofs. |
+| [awesome-rattle (rattlelang)](https://github.com/rattlelang/awesome-rattle) | Rattle + AnTT | Learning | N/A | 6 | CC0-1.0 | CC0-licensed curated list of Rattle and AnTT crates, tools and guided pointers into upstream specifications and proofs. |
 | [awesome-rattle (linyiru)](https://github.com/linyiru/awesome-rattle) | Rattle + AnTT | Learning | N/A | 2 | CC0-1.0 | CC0-licensed reading list organizing official documentation, talks, proof papers and community utilities for Rattle and AnTT. |
 | [rattle-example](https://github.com/luojia65/rattle-example) | Rattle | Learning | End-to-end | 2 | WTFPL | Minimal external Bazel workspace demonstrating custom repository rules and proof layout for standalone Rattle projects. |
 | [rattlings](https://github.com/fkodom/rattlings) | Rattle + AnTT | Learning | End-to-end | 2 | MIT | Rustlings-style interactive exercise suite with over two hundred fifty .rt and three hundred forty .antt files guiding learners from basic syntax to writing AnTT proofs. |
@@ -347,4 +347,4 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-20T10:55:06Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-20T10:55:36Z`. Do not edit `README.md` or `index.json` by hand.

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T10:54:58Z",
+ "fetched_at": "2026-12-20T10:55:33Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -369,6 +369,11 @@
    },
    "mcp-0.2.0": {
     "commit": "03341dfa65c6769a9084e1436c7ac6ab350db51a",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
+   "agent-kit-1.0.1": {
+    "commit": "97041fcf304b311af470903d46fdb1dcde8930f0",
     "first_seen": "2026-12-20",
     "date": "2026-12-20"
    },
@@ -1053,6 +1058,11 @@
    }
   },
   "punnerud-rattle": {
+   "rattle-native-aarch64-macos-2026-12-20": {
+    "commit": "07a12b43d647f6d9bffb1625e9fc3f532fa7367e",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
    "stage2-x86_64-linux-2026-12-19": {
     "commit": "9b80a34b649aa14e64b82b2c9500079e2be75c67",
     "first_seen": "2026-12-20",
