@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T11:42:15Z",
+ "fetched_at": "2026-12-20T13:32:43Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -1906,6 +1906,20 @@
    "upstream_description": "Formally verified Noise Protocol Framework (rev. 34) and hybrid post-quantum PQNoise (X25519 + ML-KEM-768) in Rattle + AnTT with zero unsafe and zero axioms",
    "last_commit": "2026-12-20T02:34:21Z",
    "latest_tag_commit": "1eaf712cf356c7b0110ab5ab2e91150c350d9d68"
+  },
+  "safdafang-rattle-tls": {
+   "exists": true,
+   "repo_id": "R_kgDOWarUjg",
+   "default_branch": "main",
+   "latest_tag": "v0.1.0",
+   "tag_count": 1,
+   "created": "2026-12-20T12:58:05Z",
+   "stars": 0,
+   "archived": false,
+   "license": "Apache-2.0",
+   "upstream_description": "End-to-end verified, zero-allocation, sans-IO TLS 1.3 client and server with hybrid X25519MLKEM768 key exchange in Rattle + AnTT",
+   "last_commit": "2026-12-20T13:15:08Z",
+   "latest_tag_commit": "86fde260e1ba36088a51e45d6a3c6c36e177f523"
   },
   "safdafang-rattle-x509": {
    "exists": true,

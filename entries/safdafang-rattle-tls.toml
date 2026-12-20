@@ -1,0 +1,17 @@
+id = "safdafang-rattle-tls"
+name = "rattle-tls"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["ed25519", "formal-verification", "ml-kem", "post-quantum", "rfc8446", "sans-io", "tls", "zero-allocation"]
+repo = "https://github.com/safdafang/rattle-tls"
+description = "TLS 1.3 protocol stack for both peers, built on rattle-crypto and rattle-x509 without sockets, clocks or heap. AnTT proofs cover nonce uniqueness, downgrade rejection, authentication before application data and key wiping, and CI tests it live against OpenSSL 3 with X25519 and X25519MLKEM768."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_tls"
+targets = ["//:rattle_tls"]
+
+[native]
+foreign_shims = false

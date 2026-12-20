@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-20T11:42:19Z",
-  "meta_fetched_at": "2026-12-20T11:42:15Z",
-  "audited_at": "2026-12-20T11:42:19Z",
+  "generated_at": "2026-12-20T13:32:54Z",
+  "meta_fetched_at": "2026-12-20T13:32:43Z",
+  "audited_at": "2026-12-20T13:32:52Z",
   "compat": null,
   "site": "https://safdafang.github.io/rattle-index",
   "source": "https://github.com/safdafang/rattle-index",
@@ -37,7 +37,7 @@
       "id": "crypto-and-security",
       "title": "Cryptography and security",
       "scope": "Hashes, ciphers, signatures, post-quantum schemes, TLS and security-critical verified primitives.",
-      "count": 8
+      "count": 9
     },
     {
       "id": "networking",
@@ -9034,6 +9034,80 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "safdafang-rattle-tls",
+      "name": "rattle-tls",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "ed25519",
+        "formal-verification",
+        "ml-kem",
+        "post-quantum",
+        "rfc8446",
+        "sans-io",
+        "tls",
+        "zero-allocation"
+      ],
+      "description": "TLS 1.3 protocol stack for both peers, built on rattle-crypto and rattle-x509 without sockets, clocks or heap. AnTT proofs cover nonce uniqueness, downgrade rejection, authentication before application data and key wiping, and CI tests it live against OpenSSL 3 with X25519 and X25519MLKEM768.",
+      "repo": "https://github.com/safdafang/rattle-tls",
+      "url": "https://github.com/safdafang/rattle-tls",
+      "page": "https://safdafang.github.io/rattle-index/e/safdafang-rattle-tls/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.1.0",
+      "tag_count": 1,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T13:15:08Z",
+      "created": "2026-12-20T12:58:05Z",
+      "stars": 0,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_tls",
+        "targets": [
+          "//:rattle_tls"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "v0.1.0",
+        "pinned": true,
+        "commit": "86fde260e1ba36088a51e45d6a3c6c36e177f523",
+        "snippet": "bazel_dep(name = \"rattle_tls\")\ngit_override(\n    module_name = \"rattle_tls\",\n    remote = \"https://github.com/safdafang/rattle-tls.git\",\n    commit = \"86fde260e1ba36088a51e45d6a3c6c36e177f523\",\n)\n# In BUILD.bazel deps: \"@rattle_tls//:rattle_tls\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 8,
+        "rs_dialect_files": 0,
+        "antt_files": 16,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 40,
         "holes": 0
       },
       "compat": null
