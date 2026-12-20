@@ -82,8 +82,8 @@ _Forks of the Rattle compiler, alternative backends, interpreters, virtual machi
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [Rattle-Svm](https://github.com/RattleSolana/rattlec) | Rattle | Tool | N/A | 37 | Apache-2.0 | Standalone compiler translating .rt Rattle programs directly into deployable Solana sBPF v3 .so executables without LLVM or rustc, with Linux, macOS, Windows and Wasm builds. |
-| [Open Rattles (community fork)](https://github.com/openrattleorg/rattle) | Rattle + AnTT | Fork | N/A | 26 | Apache-2.0 | Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments. |
+| [Rattle-Svm](https://github.com/RattleSolana/rattlec) | Rattle | Tool | N/A | 39 | Apache-2.0 | Standalone compiler translating .rt Rattle programs directly into deployable Solana sBPF v3 .so executables without LLVM or rustc, with Linux, macOS, Windows and Wasm builds. |
+| [Open Rattles (community fork)](https://github.com/openrattleorg/rattle) | Rattle + AnTT | Fork | N/A | 28 | Apache-2.0 | Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments. |
 | [rattlesnake](https://github.com/BastianMIllan/rattlesnake) | Rattle | App | End-to-end | 10 | Apache-2.0 | Solana sBPF virtual machine interpreter implemented in Rattle and proved equivalent to a formal sBPF semantics, differentially tested against Agave 4.3.2. |
 | [rattle (punnerud macOS fork)](https://github.com/punnerud/rattle) | Rattle | Fork | N/A | 9 | Apache-2.0 | Work-in-progress fork porting Rattle to build and emit native Apple Silicon arm64 Mach-O binaries on macOS without Docker or Rosetta. |
 | [rattle (xymoxy Apple Silicon fork)](https://github.com/xymoxy/rattle) | Rattle + AnTT | Fork | N/A | 6 | Apache-2.0 | Self-hosted native arm64-macos fork featuring a pure-Rattle 64-bit Mach-O and ad-hoc codesign emitter, SIMD VectorOp codegen and embedded AnTT formal prover. |
@@ -124,7 +124,7 @@ _Sockets, HTTP clients and servers, web frameworks, URLs and network protocols._
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [rattly](https://github.com/boracomet/rattly) | Rattle | Crate | Unproved | 23 | Apache-2.0 | Gin-inspired HTTP web framework in Rattle's Rust dialect using only std, providing URL routing, request middleware, JSON encoding, HTML templates, cookies, JWT auth and role-based access control (currently proved = False). |
+| [rattly](https://github.com/boracomet/rattly) | Rattle | Crate | Unproved | 24 | Apache-2.0 | Gin-inspired HTTP web framework in Rattle's Rust dialect using only std, providing URL routing, request middleware, JSON encoding, HTML templates, cookies, JWT auth and role-based access control (currently proved = False). |
 | [lector](https://github.com/olivetty/lector) | Rattle | App | Partial | 1 | AGPL-3.0 | Single-binary HTML-to-Markdown fetcher built in Rattle with its own pure-Rattle TLS 1.3 stack (no OpenSSL or C), stripping hidden page text while proving memory safety. |
 | [akashi](https://github.com/relationalproof/akashi) | Rattle | Crate | End-to-end | 0 | none | Hono-style HTTP web framework built around a compressed binary radix router proved in AnTT to match linear registration-order dispatch. |
 | [fang (web framework)](https://github.com/grandimam/fang) | Rattle | Crate | Partial | 0 | MIT | Flask-inspired HTTP web framework pairing a formally verified core crate (request parsing, route matching and response serialization) with AnTT specifications. |
@@ -204,8 +204,8 @@ _Ray tracers, rendering, motion graphics, image or audio codecs and games._
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [bob](https://github.com/Bndrwe/bob) | Rattle | App | Partial | 1924 | MIT | Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export. |
-| [andrewframes](https://github.com/Bndrwe/andrewframes) | Rattle | App | Unproved | 165 | none | Declarative text-to-video motion graphics renderer written in Rattle, compiling to a compact static executable with no browser or Node runtime required. |
+| [bob](https://github.com/Bndrwe/bob) | Rattle | App | Partial | 2012 | MIT | Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export. |
+| [andrewframes](https://github.com/Bndrwe/andrewframes) | Rattle | App | Unproved | 171 | none | Declarative text-to-video motion graphics renderer written in Rattle, compiling to a compact static executable with no browser or Node runtime required. |
 | [lanternwold](https://github.com/mikamika06/lanternwold) | Rattle | App | End-to-end | 3 | Apache-2.0 | Terminal and browser 3D voxel sandbox authored in Rattle's Rust dialect, passing full memory-safety proof verdicts with frame-identical output to rustc. |
 | [coiltile](https://github.com/iluebbe/coiltile) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | ISO/IEC 18004 QR code encoder and SVG CLI built atop coilmend with forty AnTT proof files proving that decoding recovers the encoded payload. |
 | [evenstep](https://github.com/ngomes82/evenstep) | Rattle | Crate | End-to-end | 0 | none | Headless 60 Hz deterministic 2D rigid-body physics crate featuring dynamic AABB broad-phase trees and CSV replay traces for cross-target verification. |
@@ -294,7 +294,7 @@ _Skills, porting workflows and verification harnesses built for coding agents wo
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [rattle-anything](https://github.com/fatihuzuntas/rattle-anything) | Rattle + AnTT | Tool | N/A | 37 | MIT | Workflow and toolkit for incrementally porting existing codebases into Rattle, differentially checking behavior against the original and proving contracts. |
+| [rattle-anything](https://github.com/fatihuzuntas/rattle-anything) | Rattle + AnTT | Tool | N/A | 39 | MIT | Workflow and toolkit for incrementally porting existing codebases into Rattle, differentially checking behavior against the original and proving contracts. |
 | [proofloop](https://github.com/vpetreski/proofloop) | AnTT | Tool | N/A | 0 | Apache-2.0 | Spec-first coding workflow and seventy-file AnTT proof corpus where humans review concise specifications while agents iterate until the AnTT kernel accepts the proof. |
 | [rattle (Ralpberry-Labs fork)](https://github.com/Ralpberry-Labs/rattle) | Rattle + AnTT | Fork | N/A | 0 | Apache-2.0 | Fork of anthropics/rattle bundling an extras suite: a VS Code syntax extension for .rt files, an MCP proving-loop server for agents and a stale AnTT cache checker. |
 | [rattle-skill](https://github.com/gizmax/rattle-skill) | Rattle + AnTT | Tool | N/A | 0 | none | Reusable agent skill bundle, reference guides and project generator helping Claude Code and Codex author Rattle crates and discharge AnTT proof obligations. |
@@ -333,11 +333,12 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
+| [awesome-rattle (rattlelang)](https://github.com/rattlelang/awesome-rattle) | Rattle + AnTT | Learning | N/A | 7 | CC0-1.0 | CC0-licensed curated list of Rattle and AnTT crates, tools and guided pointers into upstream specifications and proofs. |
 | [awesome-rattle (lahavi)](https://github.com/lahavi/awesome-rattle) | Rattle + AnTT | Learning | N/A | 6 | CC0-1.0 | Curated markdown directory indexing guides, discussions, tooling and community links for Rattle and AnTT. |
-| [awesome-rattle (rattlelang)](https://github.com/rattlelang/awesome-rattle) | Rattle + AnTT | Learning | N/A | 6 | CC0-1.0 | CC0-licensed curated list of Rattle and AnTT crates, tools and guided pointers into upstream specifications and proofs. |
 | [awesome-rattle (linyiru)](https://github.com/linyiru/awesome-rattle) | Rattle + AnTT | Learning | N/A | 2 | CC0-1.0 | CC0-licensed reading list organizing official documentation, talks, proof papers and community utilities for Rattle and AnTT. |
 | [rattle-example](https://github.com/luojia65/rattle-example) | Rattle | Learning | End-to-end | 2 | WTFPL | Minimal external Bazel workspace demonstrating custom repository rules and proof layout for standalone Rattle projects. |
 | [rattlings](https://github.com/fkodom/rattlings) | Rattle + AnTT | Learning | End-to-end | 2 | MIT | Rustlings-style interactive exercise suite with over two hundred fifty .rt and three hundred forty .antt files guiding learners from basic syntax to writing AnTT proofs. |
+| [rattlebyexample](https://github.com/drpaneas/rattlebyexample) | Rattle + AnTT | Learning | N/A | 1 | none | Interactive offline-capable tutorial site teaching Rattle and AnTT contracts through sixty-five annotated example programs and setup guides. |
 | [awesome-rattle (Beig-Rules)](https://github.com/Beig-Rules/awesome-rattle) | Rattle + AnTT | Learning | N/A | 0 | MIT | Bilingual English and Persian field guide covering Rattle installation, contracts, AnTT proofs and runnable Bazel examples. |
 | [awesome-rattle (mikamika06)](https://github.com/mikamika06/awesome-rattle) | Rattle + AnTT | Learning | N/A | 0 | CC0-1.0 | Community-curated index of research papers, tutorials, prebuilt toolchains and third-party repositories for Rattle and AnTT. |
 | [learn-rattle](https://github.com/EuanSmith2/learn-rattle) | Rattle | Learning | N/A | 0 | none | Plain-English introductory site explaining Rattle's design, how it compares to Rust, local installation steps and agent-assisted proof workflows. |
@@ -345,8 +346,7 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 | [rattle-cheatsheet](https://github.com/Ezra-Zhao/rattle-cheatsheet) | Rattle + AnTT | Learning | N/A | 0 | MIT | One-page Chinese quick-reference guide summarizing Rattle contracts, AnTT proof checking, the formal x86 processor model and common developer questions. |
 | [rattle-examples-fa](https://github.com/Beig-Rules/rattle-examples-fa) | Rattle + AnTT | Learning | N/A | 0 | MIT | Seven contract-first Rattle and AnTT example crates with bilingual Persian and English walkthroughs, verified in CI. |
 | [rattle-verified-systems-poc](https://github.com/Andersonlimahw/rattle-verified-systems-poc) | Rattle + AnTT | Learning | End-to-end | 0 | none | Three compact systems proofs pairing Rattle implementations (bounded queue, transfer ledger and header parser) with twenty AnTT laws rechecked by the slow core checker on ARM64. |
-| [rattlebyexample](https://github.com/drpaneas/rattlebyexample) | Rattle + AnTT | Learning | N/A | 0 | none | Interactive offline-capable tutorial site teaching Rattle and AnTT contracts through sixty-five annotated example programs and setup guides. |
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-20T13:32:54Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-20T13:33:44Z`. Do not edit `README.md` or `index.json` by hand.

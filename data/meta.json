@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T13:32:43Z",
+ "fetched_at": "2026-12-20T13:33:37Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -300,7 +300,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-18T21:44:32Z",
-   "stars": 165,
+   "stars": 171,
    "archived": false,
    "license": "none",
    "upstream_description": "HyperFrames rewritten in 100% Rattle. Motion graphics from a text file, rendered by one small binary: Up to 77% faster than HyperFrames, no Chrome, no Node.",
@@ -313,7 +313,7 @@
    "latest_tag": "v0.1.10",
    "tag_count": 10,
    "created": "2026-12-18T20:56:48Z",
-   "stars": 1924,
+   "stars": 2012,
    "archived": false,
    "license": "MIT",
    "upstream_description": "3D modeling, lighting and path tracing for AI agents. One 1.08 MB file, no dependencies.",
@@ -327,7 +327,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T00:02:47Z",
-   "stars": 23,
+   "stars": 24,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "🐍 A Gin-style web framework for Rattle: routing, middleware, JSON, templates, sessions, JWT, RBAC and CRUD on std alone. Early stage, contributions welcome.",
@@ -452,7 +452,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "julia in rattle ?",
-   "last_commit": "2026-12-20T11:41:47Z"
+   "last_commit": "2026-12-20T13:10:32Z"
   },
   "cs21b043-rattle-bench": {
    "exists": true,
@@ -711,7 +711,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T03:36:28Z",
-   "stars": 0,
+   "stars": 1,
    "archived": false,
    "license": "none",
    "upstream_description": "Learn Anthropic’s Rattle through 78 illustrated examples, from Hello World to contracts and proofs. Independent guide with offline exercises.",
@@ -791,11 +791,11 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T08:55:58Z",
-   "stars": 37,
+   "stars": 39,
    "archived": false,
    "license": "MIT",
    "upstream_description": "Port code to Rattle, compare it against the original, then prove its contracts. Unofficial; not affiliated with Anthropic.",
-   "last_commit": "2026-12-20T09:14:52Z"
+   "last_commit": "2026-12-20T11:52:14Z"
   },
   "fkodom-rattlings": {
    "exists": true,
@@ -915,7 +915,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Hex and Base64 (RFC 4648) in Rattle, with proved contracts: decoding gives back what was encoded",
-   "last_commit": "2026-12-19T10:31:01Z",
+   "last_commit": "2026-12-20T13:05:47Z",
    "latest_tag_commit": "49cc8f4d2ae870c7ee5205b36151911dd74ccbbb"
   },
   "iluebbe-coilcsv": {
@@ -957,7 +957,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "The shortest diff of two lists in Rattle, with a proof that it is right and that none is shorter",
-   "last_commit": "2026-12-19T13:10:45Z",
+   "last_commit": "2026-12-20T13:05:47Z",
    "latest_tag_commit": "6f7f19082cb121adc89630c20c0515b16d3b20a6"
   },
   "iluebbe-coilmend": {
@@ -985,7 +985,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Regular expressions in Rattle, with a proof that a search finds the first match and its longest end",
-   "last_commit": "2026-12-19T13:10:49Z",
+   "last_commit": "2026-12-20T13:05:47Z",
    "latest_tag_commit": "c6cdef8e777c164b07524ace4cc43a5144d85040"
   },
   "iluebbe-coilroute": {
@@ -1295,7 +1295,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": "A minimal Redis-compatible cache in Rattle, with checked contracts and reproducible benchmarks.",
-   "last_commit": "2026-12-19T20:22:24Z"
+   "last_commit": "2026-12-20T12:57:37Z"
   },
   "mikolalysenko-ratgnix": {
    "exists": true,
@@ -1369,15 +1369,15 @@
    "exists": true,
    "repo_id": "R_kgDOWYw-nA",
    "default_branch": "main",
-   "latest_tag": "v0.8.9",
-   "tag_count": 9,
+   "latest_tag": "v0.8.10",
+   "tag_count": 10,
    "created": "2026-12-18T17:40:04Z",
    "stars": 0,
    "archived": false,
    "license": "none",
    "upstream_description": "A headless 2D physics engine in Rattle for experiments in deterministic simulation and AI-assisted optimization.",
-   "last_commit": "2026-12-20T06:26:13Z",
-   "latest_tag_commit": "946d0ba38ba93c3f4b9469667a37f65b555ff733"
+   "last_commit": "2026-12-20T12:53:44Z",
+   "latest_tag_commit": "1b4e3c77403247c0d02122ae0410b1b96db048b6"
   },
   "ngomes82-rattle-rng": {
    "exists": true,
@@ -1467,11 +1467,11 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T09:20:21Z",
-   "stars": 26,
+   "stars": 28,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Open Rattle: the most actively maintained fork of Rattle, a Rust-like language for AI coding whose programs carry machine-checked proofs. Open to contributions from humans and AI agents. Not affiliated with Anthropic.",
-   "last_commit": "2026-12-20T10:57:47Z",
+   "last_commit": "2026-12-20T13:29:13Z",
    "canonical_repo": "https://github.com/openrattleorg/rattle"
   },
   "opus-genesis-opus-client": {
@@ -1589,7 +1589,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-20T04:29:10Z"
+   "last_commit": "2026-12-20T12:45:48Z"
   },
   "punnerud-rattle": {
    "exists": true,
@@ -1694,7 +1694,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T10:05:15Z",
-   "stars": 6,
+   "stars": 7,
    "archived": false,
    "license": "CC0-1.0",
    "upstream_description": "🪇 Rattle and AnTT projects, libraries, tools and learning resources, with links straight to the source.",
@@ -1733,7 +1733,7 @@
    "latest_tag": "v0.4.0",
    "tag_count": 4,
    "created": "2026-12-19T00:00:09Z",
-   "stars": 37,
+   "stars": 39,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
@@ -1849,7 +1849,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-20T11:12:29Z"
+   "last_commit": "2026-12-20T12:44:10Z"
   },
   "safdafang-rattle-crypto": {
    "exists": true,

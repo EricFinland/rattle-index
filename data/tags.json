@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T13:32:43Z",
+ "fetched_at": "2026-12-20T13:33:37Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -975,6 +975,11 @@
    }
   },
   "ngomes82-evenstep": {
+   "v0.8.10": {
+    "commit": "1b4e3c77403247c0d02122ae0410b1b96db048b6",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
+   },
    "v0.8.9": {
     "commit": "946d0ba38ba93c3f4b9469667a37f65b555ff733",
     "first_seen": "2026-12-20",

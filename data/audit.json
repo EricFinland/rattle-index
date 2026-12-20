@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-20T13:32:52Z",
+ "audited_at": "2026-12-20T13:33:44Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -906,9 +906,9 @@
    "tier": "end-to-end"
   },
   "crutcher-jattle": {
-   "rt_files": 60,
+   "rt_files": 62,
    "rs_dialect_files": 0,
-   "antt_files": 105,
+   "antt_files": 109,
    "bazel_files": 2,
    "has_specs": true,
    "has_proofs": true,
@@ -929,7 +929,7 @@
    "mounts": [],
    "contract_clauses": 50,
    "holes": 0,
-   "head_sha": "2026-12-20T11:41:47Z",
+   "head_sha": "2026-12-20T13:10:32Z",
    "tier": "end-to-end"
   },
   "cs21b043-rattle-bench": {
@@ -1572,7 +1572,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T09:14:52Z"
+   "head_sha": "2026-12-20T11:52:14Z"
   },
   "fkodom-rattlings": {
    "rt_files": 252,
@@ -1826,7 +1826,7 @@
    "mounts": [],
    "contract_clauses": 5,
    "holes": 0,
-   "head_sha": "2026-12-19T10:31:01Z",
+   "head_sha": "2026-12-20T13:05:47Z",
    "tier": "end-to-end"
   },
   "iluebbe-coilcsv": {
@@ -1907,7 +1907,7 @@
    "mounts": [],
    "contract_clauses": 5,
    "holes": 0,
-   "head_sha": "2026-12-19T13:10:45Z",
+   "head_sha": "2026-12-20T13:05:47Z",
    "tier": "end-to-end"
   },
   "iluebbe-coilmend": {
@@ -1961,7 +1961,7 @@
    "mounts": [],
    "contract_clauses": 27,
    "holes": 0,
-   "head_sha": "2026-12-19T13:10:49Z",
+   "head_sha": "2026-12-20T13:05:47Z",
    "tier": "end-to-end"
   },
   "iluebbe-coilroute": {
@@ -2525,9 +2525,9 @@
    "head_sha": "2026-12-19T16:11:31Z"
   },
   "mikolalysenko-ratdis": {
-   "rt_files": 37,
+   "rt_files": 42,
    "rs_dialect_files": 0,
-   "antt_files": 99,
+   "antt_files": 104,
    "bazel_files": 1,
    "has_specs": true,
    "has_proofs": true,
@@ -2545,9 +2545,9 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 29,
+   "contract_clauses": 40,
    "holes": 0,
-   "head_sha": "2026-12-19T20:22:24Z",
+   "head_sha": "2026-12-20T12:57:37Z",
    "tier": "end-to-end"
   },
   "mikolalysenko-ratgnix": {
@@ -2682,7 +2682,7 @@
    "head_sha": "2026-12-19T21:09:29Z"
   },
   "ngomes82-evenstep": {
-   "rt_files": 28,
+   "rt_files": 29,
    "rs_dialect_files": 0,
    "antt_files": 3,
    "bazel_files": 2,
@@ -2705,7 +2705,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T06:26:13Z",
+   "head_sha": "2026-12-20T12:53:44Z",
    "tier": "end-to-end"
   },
   "ngomes82-rattle-rng": {
@@ -2904,7 +2904,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T10:57:47Z"
+   "head_sha": "2026-12-20T13:29:13Z"
   },
   "opus-genesis-opus-client": {
    "rt_files": 2,
@@ -3148,7 +3148,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T04:29:10Z"
+   "head_sha": "2026-12-20T12:45:48Z"
   },
   "punnerud-rattle": {
    "tier": "not-applicable",
@@ -3651,7 +3651,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T11:12:29Z"
+   "head_sha": "2026-12-20T12:44:10Z"
   },
   "safdafang-rattle-crypto": {
    "rt_files": 24,
