@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://safdafang.github.io/rattle-index"><img src="https://img.shields.io/badge/site-rattle--index-b84a27?style=flat-square" alt="Site"></a>
-  <a href="index.json"><img src="https://img.shields.io/badge/entries-164-1a1d22?style=flat-square" alt="Entries"></a>
-  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-77-1b7a4b?style=flat-square" alt="Proved"></a>
+  <a href="index.json"><img src="https://img.shields.io/badge/entries-165-1a1d22?style=flat-square" alt="Entries"></a>
+  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-78-1b7a4b?style=flat-square" alt="Proved"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-334ec2?style=flat-square" alt="CC0 1.0"></a>
 </p>
 
@@ -14,7 +14,7 @@
   <a href="https://safdafang.github.io/rattle-index">Browse the site</a> &middot; <a href="https://safdafang.github.io/rattle-index/verification/">Verification matrix</a> &middot; <a href="index.json">index.json</a> &middot; <a href="CONTRIBUTING.md">Add a project</a>
 </p>
 
-Tracking **164** projects (152 Rattle, 57 AnTT, 77 statically proved without axioms or `proved = False`).
+Tracking **165** projects (153 Rattle, 57 AnTT, 78 statically proved without axioms or `proved = False`).
 The index links to upstream repositories and never hosts, mirrors or vendors external code.
 
 ## Categories
@@ -24,7 +24,7 @@ The index links to upstream repositories and never hosts, mirrors or vendors ext
 - [Verification and auditing](#verification-and-auditing) (8)
 - [Compilers, VMs and runtimes](#compilers-vms-and-runtimes) (19)
 - [Cryptography and security](#cryptography-and-security) (7)
-- [Networking and web](#networking-and-web) (8)
+- [Networking and web](#networking-and-web) (9)
 - [Databases and storage](#databases-and-storage) (4)
 - [Compression and archives](#compression-and-archives) (2)
 - [Encoding and serialization](#encoding-and-serialization) (7)
@@ -128,6 +128,7 @@ _Sockets, HTTP clients and servers, web frameworks, URLs and network protocols._
 | [fang (web framework)](https://github.com/grandimam/fang) | Rattle | Crate | Partial | 0 | MIT | Flask-inspired HTTP web framework pairing a formally verified core crate (request parsing, route matching and response serialization) with AnTT specifications. |
 | [kurokeep-rattle](https://github.com/greglum/kurokeep-rattle) | Rattle | App | End-to-end | 0 | other | Pre-alpha rebuild of the Kurokeep internal AI gateway in Rattle covering LLM routing, virtual grant keys, spend ledgers and guardrails with sixty-seven AnTT proof files. |
 | [ratgnix](https://github.com/mikolalysenko/ratgnix) | Rattle | App | End-to-end | 0 | none | Nginx-compatible reverse proxy and load balancer written across sixty-three Rattle files supporting HTTP/1.1, HTTP/2, HTTP/3, QUIC and TLS with panic-freedom proofs. |
+| [rattle-dns](https://github.com/safdafang/rattle-dns) | Rattle | Crate | End-to-end | 0 | other | Modular DNS packet codec workspace in Rattle covering RFC 1035, AAAA, SRV, and EDNS0 on fixed slices, with AnTT proofs ruling out compression pointer loops, enforcing 63/255-byte limits, header/name/question round-trip theorems, O3 benchmarks, and CVE fuzzing. |
 | [RattleWire](https://github.com/relationalproof/RattleWire) | Rattle | Crate | With axioms | 0 | none | Modular HTTP/1.1 and WebSocket server stack separating protocol logic (wire-core, wire-server) from native epoll or hosted io_uring event loops. |
 | [venom](https://github.com/chalfel/venom) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Throughput-oriented HTTP/1.1 server crate built on epoll, SO_REUSEPORT and zero-copy request parsing with full memory-safety verification. |
 
@@ -346,4 +347,4 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-20T08:44:00Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-20T10:55:06Z`. Do not edit `README.md` or `index.json` by hand.

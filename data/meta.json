@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T08:43:51Z",
+ "fetched_at": "2026-12-20T10:54:58Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -1864,6 +1864,20 @@
    "upstream_description": "Formally verified classical and post-quantum cryptography for Rattle and AnTT: ML-KEM-768, SHA-3/SHAKE, BLAKE3/ChaCha20 SIMD, X25519, Ed25519, AEAD",
    "last_commit": "2026-12-20T01:23:40Z",
    "latest_tag_commit": "f8c04ae78eb9a23abd0f68c13692b89665d924f8"
+  },
+  "safdafang-rattle-dns": {
+   "exists": true,
+   "repo_id": "R_kgDOWaj-Rg",
+   "default_branch": "main",
+   "latest_tag": "v0.1.0",
+   "tag_count": 1,
+   "created": "2026-12-20T10:42:07Z",
+   "stars": 0,
+   "archived": false,
+   "license": "other",
+   "upstream_description": "Formally verified zero-allocation DNS wire-format parser, validator, and serializer in Rattle and AnTT (RFC 1035, AAAA, EDNS0)",
+   "last_commit": "2026-12-20T10:41:46Z",
+   "latest_tag_commit": "890ab1a10ba549b42c5f5bcc24bab60d025d1d7b"
   },
   "safdafang-rattle-lz4": {
    "exists": true,

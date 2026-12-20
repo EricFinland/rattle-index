@@ -1,0 +1,17 @@
+id = "safdafang-rattle-dns"
+name = "rattle-dns"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["dns", "edns0", "formal-verification", "rfc1035", "wire-format", "zero-allocation"]
+repo = "https://github.com/safdafang/rattle-dns"
+description = "Modular DNS packet codec workspace in Rattle covering RFC 1035, AAAA, SRV, and EDNS0 on fixed slices, with AnTT proofs ruling out compression pointer loops, enforcing 63/255-byte limits, header/name/question round-trip theorems, O3 benchmarks, and CVE fuzzing."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_dns"
+targets = ["//:rattle_dns"]
+
+[native]
+foreign_shims = false

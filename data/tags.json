@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T08:43:51Z",
+ "fetched_at": "2026-12-20T10:54:58Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -1433,6 +1433,13 @@
     "commit": "28eea12e533e615806e48d8e7c7c8d76a3e0201f",
     "first_seen": "2026-12-19",
     "date": "2026-12-19"
+   }
+  },
+  "safdafang-rattle-dns": {
+   "v0.1.0": {
+    "commit": "890ab1a10ba549b42c5f5bcc24bab60d025d1d7b",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
    }
   },
   "safdafang-rattle-lz4": {

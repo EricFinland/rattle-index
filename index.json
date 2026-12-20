@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-20T08:44:00Z",
-  "meta_fetched_at": "2026-12-20T08:43:51Z",
-  "audited_at": "2026-12-20T08:43:59Z",
+  "generated_at": "2026-12-20T10:55:06Z",
+  "meta_fetched_at": "2026-12-20T10:54:58Z",
+  "audited_at": "2026-12-20T10:55:06Z",
   "compat": null,
   "site": "https://safdafang.github.io/rattle-index",
   "source": "https://github.com/safdafang/rattle-index",
@@ -43,7 +43,7 @@
       "id": "networking",
       "title": "Networking and web",
       "scope": "Sockets, HTTP clients and servers, web frameworks, URLs and network protocols.",
-      "count": 8
+      "count": 9
     },
     {
       "id": "databases",
@@ -7312,6 +7312,78 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 40,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "safdafang-rattle-dns",
+      "name": "rattle-dns",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "networking",
+      "tags": [
+        "dns",
+        "edns0",
+        "formal-verification",
+        "rfc1035",
+        "wire-format",
+        "zero-allocation"
+      ],
+      "description": "Modular DNS packet codec workspace in Rattle covering RFC 1035, AAAA, SRV, and EDNS0 on fixed slices, with AnTT proofs ruling out compression pointer loops, enforcing 63/255-byte limits, header/name/question round-trip theorems, O3 benchmarks, and CVE fuzzing.",
+      "repo": "https://github.com/safdafang/rattle-dns",
+      "url": "https://github.com/safdafang/rattle-dns",
+      "page": "https://safdafang.github.io/rattle-index/e/safdafang-rattle-dns/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.1.0",
+      "tag_count": 1,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T10:41:46Z",
+      "created": "2026-12-20T10:42:07Z",
+      "stars": 0,
+      "license": "other",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_dns",
+        "targets": [
+          "//:rattle_dns"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "v0.1.0",
+        "pinned": true,
+        "commit": "890ab1a10ba549b42c5f5bcc24bab60d025d1d7b",
+        "snippet": "bazel_dep(name = \"rattle_dns\")\ngit_override(\n    module_name = \"rattle_dns\",\n    remote = \"https://github.com/safdafang/rattle-dns.git\",\n    commit = \"890ab1a10ba549b42c5f5bcc24bab60d025d1d7b\",\n)\n# In BUILD.bazel deps: \"@rattle_dns//:rattle_dns\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 5,
+        "rs_dialect_files": 0,
+        "antt_files": 9,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 31,
         "holes": 0
       },
       "compat": null

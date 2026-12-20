@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-20T08:43:59Z",
+ "audited_at": "2026-12-20T10:55:06Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -3680,6 +3680,35 @@
    "contract_clauses": 6,
    "holes": 0,
    "head_sha": "2026-12-20T01:23:40Z",
+   "tier": "end-to-end"
+  },
+  "safdafang-rattle-dns": {
+   "rt_files": 5,
+   "rs_dialect_files": 0,
+   "antt_files": 9,
+   "bazel_files": 4,
+   "has_specs": true,
+   "has_proofs": true,
+   "has_lemmas": false,
+   "has_antt_project": false,
+   "has_module_bazel": true,
+   "module_name": "rattle_dns",
+   "rattle_targets": [
+    "//:rattle_dns",
+    "//benches:dns_bench",
+    "//name:dns_name",
+    "//wire:dns_wire"
+   ],
+   "proved_false_targets": [],
+   "unproved_modules": [],
+   "has_foreign_shims": false,
+   "has_rust_dialect": false,
+   "axioms": [],
+   "native_extensions": [],
+   "mounts": [],
+   "contract_clauses": 31,
+   "holes": 0,
+   "head_sha": "2026-12-20T10:41:46Z",
    "tier": "end-to-end"
   },
   "safdafang-rattle-lz4": {
