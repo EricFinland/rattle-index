@@ -1,0 +1,17 @@
+id = "safdafang-rattle-lz4"
+name = "rattle-lz4"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["compression", "formal-verification", "lz4", "lz4-frame", "xxh32", "zero-allocation"]
+repo = "https://github.com/safdafang/rattle-lz4"
+description = "Zero-allocation LZ4 workspace in Rattle covering XXH32, LZ4 Block with overlapping RLE copy, and Frame Format v1.6.4, with AnTT proofs for decompression-bomb bounds, overflow-free size bounds, literal round-trip soundness, O3 benchmarks, and liblz4 differential fuzzing."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_lz4"
+targets = ["//:rattle_lz4"]
+
+[native]
+foreign_shims = false

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T02:48:19Z",
+ "fetched_at": "2026-12-20T08:43:11Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -1331,6 +1331,13 @@
     "commit": "28eea12e533e615806e48d8e7c7c8d76a3e0201f",
     "first_seen": "2026-12-19",
     "date": "2026-12-19"
+   }
+  },
+  "safdafang-rattle-lz4": {
+   "v0.1.0": {
+    "commit": "d27b10f4089dd2f9b490d2959242344778289ca7",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
    }
   },
   "safdafang-rattle-noise": {

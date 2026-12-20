@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://safdafang.github.io/rattle-index"><img src="https://img.shields.io/badge/site-rattle--index-b84a27?style=flat-square" alt="Site"></a>
-  <a href="index.json"><img src="https://img.shields.io/badge/entries-163-1a1d22?style=flat-square" alt="Entries"></a>
-  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-75-1b7a4b?style=flat-square" alt="Proved"></a>
+  <a href="index.json"><img src="https://img.shields.io/badge/entries-164-1a1d22?style=flat-square" alt="Entries"></a>
+  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-76-1b7a4b?style=flat-square" alt="Proved"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-334ec2?style=flat-square" alt="CC0 1.0"></a>
 </p>
 
@@ -14,7 +14,7 @@
   <a href="https://safdafang.github.io/rattle-index">Browse the site</a> &middot; <a href="https://safdafang.github.io/rattle-index/verification/">Verification matrix</a> &middot; <a href="index.json">index.json</a> &middot; <a href="CONTRIBUTING.md">Add a project</a>
 </p>
 
-Tracking **163** projects (151 Rattle, 57 AnTT, 75 statically proved without axioms or `proved = False`).
+Tracking **164** projects (152 Rattle, 57 AnTT, 76 statically proved without axioms or `proved = False`).
 The index links to upstream repositories and never hosts, mirrors or vendors external code.
 
 ## Categories
@@ -26,7 +26,7 @@ The index links to upstream repositories and never hosts, mirrors or vendors ext
 - [Cryptography and security](#cryptography-and-security) (7)
 - [Networking and web](#networking-and-web) (8)
 - [Databases and storage](#databases-and-storage) (4)
-- [Compression and archives](#compression-and-archives) (1)
+- [Compression and archives](#compression-and-archives) (2)
 - [Encoding and serialization](#encoding-and-serialization) (7)
 - [Text and parsing](#text-and-parsing) (7)
 - [Math and science](#math-and-science) (9)
@@ -149,6 +149,7 @@ _DEFLATE, zlib, zstd, tar, zip and other verified codecs or archive formats._
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
 | [coilmend](https://github.com/iluebbe/coilmend) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Byte-oriented Reed-Solomon error-correcting code crate with eighteen AnTT proof files guaranteeing error detection and recovery up to the code's capacity. |
+| [rattle-lz4](https://github.com/safdafang/rattle-lz4) | Rattle | Crate | End-to-end | 0 | other | Zero-allocation LZ4 workspace in Rattle covering XXH32, LZ4 Block with overlapping RLE copy, and Frame Format v1.6.4, with AnTT proofs for decompression-bomb bounds, overflow-free size bounds, literal round-trip soundness, O3 benchmarks, and liblz4 differential fuzzing. |
 
 ## Encoding and serialization
 
@@ -345,4 +346,4 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-20T02:48:32Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-20T08:43:20Z`. Do not edit `README.md` or `index.json` by hand.

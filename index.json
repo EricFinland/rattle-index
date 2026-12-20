@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-20T02:48:32Z",
-  "meta_fetched_at": "2026-12-20T02:48:19Z",
-  "audited_at": "2026-12-20T02:48:32Z",
+  "generated_at": "2026-12-20T08:43:20Z",
+  "meta_fetched_at": "2026-12-20T08:43:11Z",
+  "audited_at": "2026-12-20T08:43:20Z",
   "compat": null,
   "site": "https://safdafang.github.io/rattle-index",
   "source": "https://github.com/safdafang/rattle-index",
@@ -55,7 +55,7 @@
       "id": "compression-and-archives",
       "title": "Compression and archives",
       "scope": "DEFLATE, zlib, zstd, tar, zip and other verified codecs or archive formats.",
-      "count": 1
+      "count": 2
     },
     {
       "id": "encoding-and-serialization",
@@ -8092,6 +8092,78 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 1,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "safdafang-rattle-lz4",
+      "name": "rattle-lz4",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "compression-and-archives",
+      "tags": [
+        "compression",
+        "formal-verification",
+        "lz4",
+        "lz4-frame",
+        "xxh32",
+        "zero-allocation"
+      ],
+      "description": "Zero-allocation LZ4 workspace in Rattle covering XXH32, LZ4 Block with overlapping RLE copy, and Frame Format v1.6.4, with AnTT proofs for decompression-bomb bounds, overflow-free size bounds, literal round-trip soundness, O3 benchmarks, and liblz4 differential fuzzing.",
+      "repo": "https://github.com/safdafang/rattle-lz4",
+      "url": "https://github.com/safdafang/rattle-lz4",
+      "page": "https://safdafang.github.io/rattle-index/e/safdafang-rattle-lz4/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.1.0",
+      "tag_count": 1,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T08:26:55Z",
+      "created": "2026-12-20T08:27:03Z",
+      "stars": 0,
+      "license": "other",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_lz4",
+        "targets": [
+          "//:rattle_lz4"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "v0.1.0",
+        "pinned": true,
+        "commit": "d27b10f4089dd2f9b490d2959242344778289ca7",
+        "snippet": "bazel_dep(name = \"rattle_lz4\")\ngit_override(\n    module_name = \"rattle_lz4\",\n    remote = \"https://github.com/safdafang/rattle-lz4.git\",\n    commit = \"d27b10f4089dd2f9b490d2959242344778289ca7\",\n)\n# In BUILD.bazel deps: \"@rattle_lz4//:rattle_lz4\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 6,
+        "rs_dialect_files": 0,
+        "antt_files": 12,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 22,
         "holes": 0
       },
       "compat": null
