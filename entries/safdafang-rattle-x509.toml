@@ -1,0 +1,17 @@
+id = "safdafang-rattle-x509"
+name = "rattle-x509"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["asn1", "der", "ed25519", "formal-verification", "pki", "rfc5280", "x509", "zero-allocation"]
+repo = "https://github.com/safdafang/rattle-x509"
+description = "Four-crate X.509 v3 certificate parser and Ed25519 chain validator built on rattle-crypto with strict ITU-T X.690 DER decoding, AnTT proofs for cursor advancement, MAX_DER_DEPTH = 32, canonical DER lengths, fail-closed verification, O3 benchmarks, and OpenSSL 3 differential testing."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_x509"
+targets = ["//:rattle_x509"]
+
+[native]
+foreign_shims = false

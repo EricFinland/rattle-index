@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://safdafang.github.io/rattle-index"><img src="https://img.shields.io/badge/site-rattle--index-b84a27?style=flat-square" alt="Site"></a>
-  <a href="index.json"><img src="https://img.shields.io/badge/entries-165-1a1d22?style=flat-square" alt="Entries"></a>
-  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-78-1b7a4b?style=flat-square" alt="Proved"></a>
+  <a href="index.json"><img src="https://img.shields.io/badge/entries-166-1a1d22?style=flat-square" alt="Entries"></a>
+  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-79-1b7a4b?style=flat-square" alt="Proved"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-334ec2?style=flat-square" alt="CC0 1.0"></a>
 </p>
 
@@ -14,7 +14,7 @@
   <a href="https://safdafang.github.io/rattle-index">Browse the site</a> &middot; <a href="https://safdafang.github.io/rattle-index/verification/">Verification matrix</a> &middot; <a href="index.json">index.json</a> &middot; <a href="CONTRIBUTING.md">Add a project</a>
 </p>
 
-Tracking **165** projects (153 Rattle, 57 AnTT, 78 statically proved without axioms or `proved = False`).
+Tracking **166** projects (154 Rattle, 57 AnTT, 79 statically proved without axioms or `proved = False`).
 The index links to upstream repositories and never hosts, mirrors or vendors external code.
 
 ## Categories
@@ -23,7 +23,7 @@ The index links to upstream repositories and never hosts, mirrors or vendors ext
 - [Proof libraries and mathematics](#proof-libraries-and-mathematics) (2)
 - [Verification and auditing](#verification-and-auditing) (8)
 - [Compilers, VMs and runtimes](#compilers-vms-and-runtimes) (19)
-- [Cryptography and security](#cryptography-and-security) (7)
+- [Cryptography and security](#cryptography-and-security) (8)
 - [Networking and web](#networking-and-web) (9)
 - [Databases and storage](#databases-and-storage) (4)
 - [Compression and archives](#compression-and-archives) (2)
@@ -114,6 +114,7 @@ _Hashes, ciphers, signatures, post-quantum schemes, TLS and security-critical ve
 | [rattle-crypto](https://github.com/safdafang/rattle-crypto) | Rattle | Crate | End-to-end | 0 | other | Thirteen-crate cryptography workspace in Rattle with FIPS 203 ML-KEM-768, algebraic GF(2^255-19), Poly1305, and Z_3329 proofs, safe 8-way u32x8 SIMD for BLAKE3 and ChaCha20, strict Ed25519/X25519, SHA-3/SHAKE, AEAD, and OpenSSL 3 differential testing. |
 | [rattle-noise](https://github.com/safdafang/rattle-noise) | Rattle | Crate | End-to-end | 0 | other | Five-crate Noise Protocol Framework (rev. 34) workspace over rattle-crypto covering 14 interactive and PSK patterns plus X25519 + ML-KEM-768 hybrid PQNoise, with AnTT proofs for 64-bit nonce monotonicity, FSM turn safety, split/rekey zeroization, 28 cacophony test vectors, and OpenSSL 3 differential testing. |
 | [rattle-sha256sum](https://github.com/quantumkets385/rattle-sha256sum) | Rattle | App | End-to-end | 0 | none | Zero-unsafe, sha256sum-compatible FIPS 180-4 digest utility written in Rattle and compiled with whole-program O3 into a compact static-PIE Linux executable. |
+| [rattle-x509](https://github.com/safdafang/rattle-x509) | Rattle | Crate | End-to-end | 0 | other | Four-crate X.509 v3 certificate parser and Ed25519 chain validator built on rattle-crypto with strict ITU-T X.690 DER decoding, AnTT proofs for cursor advancement, MAX_DER_DEPTH = 32, canonical DER lengths, fail-closed verification, O3 benchmarks, and OpenSSL 3 differential testing. |
 | [sidewinder](https://github.com/oddurs/sidewinder) | Rattle | Crate | End-to-end | 0 | MIT | Zero-panic, total RFC 8439 ChaCha20 stream cipher crates (scalar and x86-64 AVX2) proved functionally equivalent to a pure AnTT spec with checked test vectors. |
 
 ## Networking and web
@@ -347,4 +348,4 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-20T11:01:09Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-20T11:41:22Z`. Do not edit `README.md` or `index.json` by hand.

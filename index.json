@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-20T11:01:09Z",
-  "meta_fetched_at": "2026-12-20T11:00:59Z",
-  "audited_at": "2026-12-20T11:00:59Z",
+  "generated_at": "2026-12-20T11:41:22Z",
+  "meta_fetched_at": "2026-12-20T11:41:14Z",
+  "audited_at": "2026-12-20T11:41:21Z",
   "compat": null,
   "site": "https://safdafang.github.io/rattle-index",
   "source": "https://github.com/safdafang/rattle-index",
@@ -37,7 +37,7 @@
       "id": "crypto-and-security",
       "title": "Cryptography and security",
       "scope": "Hashes, ciphers, signatures, post-quantum schemes, TLS and security-critical verified primitives.",
-      "count": 7
+      "count": 8
     },
     {
       "id": "networking",
@@ -9287,6 +9287,80 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "safdafang-rattle-x509",
+      "name": "rattle-x509",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "asn1",
+        "der",
+        "ed25519",
+        "formal-verification",
+        "pki",
+        "rfc5280",
+        "x509",
+        "zero-allocation"
+      ],
+      "description": "Four-crate X.509 v3 certificate parser and Ed25519 chain validator built on rattle-crypto with strict ITU-T X.690 DER decoding, AnTT proofs for cursor advancement, MAX_DER_DEPTH = 32, canonical DER lengths, fail-closed verification, O3 benchmarks, and OpenSSL 3 differential testing.",
+      "repo": "https://github.com/safdafang/rattle-x509",
+      "url": "https://github.com/safdafang/rattle-x509",
+      "page": "https://safdafang.github.io/rattle-index/e/safdafang-rattle-x509/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.1.0",
+      "tag_count": 1,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T11:23:52Z",
+      "created": "2026-12-20T11:24:03Z",
+      "stars": 0,
+      "license": "other",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_x509",
+        "targets": [
+          "//:rattle_x509"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "v0.1.0",
+        "pinned": true,
+        "commit": "d30989c00548fd90301cf5318e64be1f63b81ef6",
+        "snippet": "bazel_dep(name = \"rattle_x509\")\ngit_override(\n    module_name = \"rattle_x509\",\n    remote = \"https://github.com/safdafang/rattle-x509.git\",\n    commit = \"d30989c00548fd90301cf5318e64be1f63b81ef6\",\n)\n# In BUILD.bazel deps: \"@rattle_x509//:rattle_x509\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 6,
+        "rs_dialect_files": 0,
+        "antt_files": 11,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 51,
         "holes": 0
       },
       "compat": null
