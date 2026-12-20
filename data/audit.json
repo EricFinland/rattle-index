@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-20T08:43:20Z",
+ "audited_at": "2026-12-20T08:43:59Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -653,7 +653,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T02:32:34Z",
+   "head_sha": "2026-12-20T05:46:12Z",
    "tier": "partial"
   },
   "boracomet-rattly": {
@@ -880,7 +880,7 @@
    "head_sha": "2026-12-18T22:08:35Z"
   },
   "constantine3-rjaq": {
-   "rt_files": 54,
+   "rt_files": 65,
    "rs_dialect_files": 0,
    "antt_files": 1,
    "bazel_files": 1,
@@ -902,14 +902,14 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T02:47:11Z",
+   "head_sha": "2026-12-20T08:05:40Z",
    "tier": "end-to-end"
   },
   "crutcher-jattle": {
-   "rt_files": 22,
+   "rt_files": 56,
    "rs_dialect_files": 0,
-   "antt_files": 54,
-   "bazel_files": 3,
+   "antt_files": 93,
+   "bazel_files": 2,
    "has_specs": true,
    "has_proofs": true,
    "has_lemmas": true,
@@ -917,23 +917,20 @@
    "has_module_bazel": true,
    "module_name": "jattle",
    "rattle_targets": [
-    "//crates/check:check",
     "//crates/nat:nat",
-    "//tests/driver:driver_unproved"
+    "//crates/show:show"
    ],
-   "proved_false_targets": [
-    "//tests/driver:driver_unproved"
-   ],
+   "proved_false_targets": [],
    "unproved_modules": [],
    "has_foreign_shims": false,
    "has_rust_dialect": false,
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 38,
+   "contract_clauses": 49,
    "holes": 0,
-   "head_sha": "2026-12-20T02:21:31Z",
-   "tier": "partial"
+   "head_sha": "2026-12-20T08:37:39Z",
+   "tier": "end-to-end"
   },
   "cs21b043-rattle-bench": {
    "tier": "not-applicable",
@@ -1431,7 +1428,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T01:53:45Z"
+   "head_sha": "2026-12-20T08:39:29Z"
   },
   "edom-editor-tree-sitter-antt": {
    "tier": "not-applicable",
@@ -1479,7 +1476,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T02:46:44Z"
+   "head_sha": "2026-12-20T08:37:30Z"
   },
   "euansmith2-learn-rattle": {
    "tier": "not-applicable",
@@ -1602,7 +1599,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T21:49:39Z",
+   "head_sha": "2026-12-20T03:42:27Z",
    "tier": "end-to-end"
   },
   "flisk-sh-codeql-rattle": {
@@ -1803,7 +1800,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T02:16:05Z"
+   "head_sha": "2026-12-20T04:48:59Z"
   },
   "iluebbe-coilback": {
    "rt_files": 4,
@@ -2376,7 +2373,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T15:53:24Z"
+   "head_sha": "2026-12-20T08:09:57Z"
   },
   "mikamika06-elf-in-browser": {
    "tier": "not-applicable",
@@ -2452,7 +2449,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T15:54:32Z",
+   "head_sha": "2026-12-20T06:43:15Z",
    "tier": "end-to-end"
   },
   "mikamika06-rattle-by-example": {
@@ -2501,7 +2498,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T16:13:46Z"
+   "head_sha": "2026-12-20T06:44:07Z"
   },
   "mikamika06-rattleup": {
    "tier": "not-applicable",
@@ -2634,7 +2631,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T00:58:14Z"
+   "head_sha": "2026-12-20T04:56:52Z"
   },
   "muncleuscles-rattle-json-ratchets": {
    "tier": "not-applicable",
@@ -2685,7 +2682,7 @@
    "head_sha": "2026-12-19T21:09:29Z"
   },
   "ngomes82-evenstep": {
-   "rt_files": 27,
+   "rt_files": 28,
    "rs_dialect_files": 0,
    "antt_files": 3,
    "bazel_files": 2,
@@ -2708,7 +2705,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T00:07:32Z",
+   "head_sha": "2026-12-20T06:26:13Z",
    "tier": "end-to-end"
   },
   "ngomes82-rattle-rng": {
@@ -2789,9 +2786,9 @@
    "tier": "memory-safe"
   },
   "oddurs-sidewinder": {
-   "rt_files": 5,
+   "rt_files": 7,
    "rs_dialect_files": 0,
-   "antt_files": 26,
+   "antt_files": 33,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -2800,9 +2797,9 @@
    "has_module_bazel": true,
    "module_name": "sidewinder",
    "rattle_targets": [
+    "//aead:chacha20_poly1305_aead",
     "//avx2:chacha20_avx2",
     "//bench:chacha20_bench",
-    "//simd8:chacha20_simd8",
     "//spec:chacha20_spec"
    ],
    "proved_false_targets": [],
@@ -2824,9 +2821,9 @@
     "native",
     "std"
    ],
-   "contract_clauses": 24,
+   "contract_clauses": 28,
    "holes": 0,
-   "head_sha": "2026-12-19T23:07:11Z",
+   "head_sha": "2026-12-20T04:10:55Z",
    "tier": "end-to-end"
   },
   "ohernandezdev-rattlekit": {
@@ -2907,7 +2904,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T02:47:29Z"
+   "head_sha": "2026-12-20T08:43:37Z"
   },
   "opus-genesis-opus-client": {
    "rt_files": 2,
@@ -3000,11 +2997,11 @@
    "tier": "end-to-end"
   },
   "ozanerdem-sattle": {
-   "rt_files": 3,
+   "rt_files": 13,
    "rs_dialect_files": 0,
-   "antt_files": 1,
-   "bazel_files": 3,
-   "has_specs": false,
+   "antt_files": 14,
+   "bazel_files": 4,
+   "has_specs": true,
    "has_proofs": true,
    "has_lemmas": false,
    "has_antt_project": false,
@@ -3012,12 +3009,15 @@
    "module_name": "sattle",
    "rattle_targets": [
     "//:sattle",
-    "//examples/strategies:strategies",
-    "//toolchain/smoke:smoke"
+    "//cnf:cnf",
+    "//dimacs:dimacs",
+    "//dimacs:read_source",
+    "//rup:rup"
    ],
    "proved_false_targets": [
     "//:sattle",
-    "//examples/strategies:strategies"
+    "//dimacs:dimacs",
+    "//dimacs:read_source"
    ],
    "unproved_modules": [],
    "has_foreign_shims": false,
@@ -3025,9 +3025,9 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 1,
+   "contract_clauses": 18,
    "holes": 0,
-   "head_sha": "2026-12-20T02:39:30Z",
+   "head_sha": "2026-12-20T05:48:34Z",
    "tier": "partial"
   },
   "ozayyyy-antt-lemma-search": {
@@ -3148,7 +3148,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T18:40:51Z"
+   "head_sha": "2026-12-20T04:29:10Z"
   },
   "punnerud-rattle": {
    "tier": "not-applicable",
@@ -3172,7 +3172,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T02:26:24Z"
+   "head_sha": "2026-12-20T08:02:18Z"
   },
   "quantumkets385-btc-pq-antt": {
    "rt_files": 0,
@@ -3277,7 +3277,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T14:12:52Z"
+   "head_sha": "2026-12-20T06:43:19Z"
   },
   "rattle-tools-setup-rattle": {
    "tier": "not-applicable",
@@ -3301,7 +3301,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T21:41:15Z"
+   "head_sha": "2026-12-20T07:06:50Z"
   },
   "rattlebarbor-rattlebrain": {
    "rt_files": 0,
@@ -3571,7 +3571,7 @@
    "mounts": [],
    "contract_clauses": 3,
    "holes": 0,
-   "head_sha": "2026-12-20T01:53:00Z",
+   "head_sha": "2026-12-20T02:58:38Z",
    "tier": "end-to-end"
   },
   "relationalproof-rattlewire": {
@@ -4150,7 +4150,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T02:30:37Z"
+   "head_sha": "2026-12-20T04:28:59Z"
   },
   "xuckless-ratio": {
    "rt_files": 15,
@@ -4342,7 +4342,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-19T07:32:43Z"
+   "head_sha": "2026-12-20T03:53:49Z"
   },
   "zods-labs-rattle-svm": {
    "rt_files": 0,
