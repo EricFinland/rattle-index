@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-20T01:37:33Z",
+ "audited_at": "2026-12-20T02:47:26Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -3679,6 +3679,35 @@
    "contract_clauses": 6,
    "holes": 0,
    "head_sha": "2026-12-20T01:23:40Z",
+   "tier": "end-to-end"
+  },
+  "safdafang-rattle-noise": {
+   "rt_files": 8,
+   "rs_dialect_files": 0,
+   "antt_files": 15,
+   "bazel_files": 4,
+   "has_specs": true,
+   "has_proofs": true,
+   "has_lemmas": false,
+   "has_antt_project": false,
+   "has_module_bazel": true,
+   "module_name": "rattle_noise",
+   "rattle_targets": [
+    "//:rattle_noise",
+    "//benches:noise_bench",
+    "//cipher:noise_cipher",
+    "//pqnoise:noise_pq"
+   ],
+   "proved_false_targets": [],
+   "unproved_modules": [],
+   "has_foreign_shims": false,
+   "has_rust_dialect": false,
+   "axioms": [],
+   "native_extensions": [],
+   "mounts": [],
+   "contract_clauses": 19,
+   "holes": 0,
+   "head_sha": "2026-12-20T02:34:21Z",
    "tier": "end-to-end"
   },
   "samg-coder-rattle": {

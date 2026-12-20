@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-20T01:37:34Z",
-  "meta_fetched_at": "2026-12-20T01:37:07Z",
-  "audited_at": "2026-12-20T01:37:33Z",
+  "generated_at": "2026-12-20T02:47:26Z",
+  "meta_fetched_at": "2026-12-20T02:47:19Z",
+  "audited_at": "2026-12-20T02:47:26Z",
   "compat": null,
   "site": "https://safdafang.github.io/rattle-index",
   "source": "https://github.com/safdafang/rattle-index",
@@ -37,7 +37,7 @@
       "id": "crypto-and-security",
       "title": "Cryptography and security",
       "scope": "Hashes, ciphers, signatures, post-quantum schemes, TLS and security-critical verified primitives.",
-      "count": 6
+      "count": 7
     },
     {
       "id": "networking",
@@ -8202,6 +8202,79 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "safdafang-rattle-noise",
+      "name": "rattle-noise",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "chacha20-poly1305",
+        "formal-verification",
+        "ml-kem",
+        "noise-protocol",
+        "post-quantum",
+        "wireguard",
+        "x25519"
+      ],
+      "description": "Five-crate Noise Protocol Framework (rev. 34) workspace over rattle-crypto covering 14 interactive and PSK patterns plus X25519 + ML-KEM-768 hybrid PQNoise, with AnTT proofs for 64-bit nonce monotonicity, FSM turn safety, split/rekey zeroization, 28 cacophony test vectors, and OpenSSL 3 differential testing.",
+      "repo": "https://github.com/safdafang/rattle-noise",
+      "url": "https://github.com/safdafang/rattle-noise",
+      "page": "https://safdafang.github.io/rattle-index/e/safdafang-rattle-noise/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.1.0",
+      "tag_count": 1,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T02:34:21Z",
+      "created": "2026-12-20T02:34:30Z",
+      "stars": 0,
+      "license": "other",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_noise",
+        "targets": [
+          "//:rattle_noise"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "v0.1.0",
+        "pinned": true,
+        "commit": "1eaf712cf356c7b0110ab5ab2e91150c350d9d68",
+        "snippet": "bazel_dep(name = \"rattle_noise\")\ngit_override(\n    module_name = \"rattle_noise\",\n    remote = \"https://github.com/safdafang/rattle-noise.git\",\n    commit = \"1eaf712cf356c7b0110ab5ab2e91150c350d9d68\",\n)\n# In BUILD.bazel deps: \"@rattle_noise//:rattle_noise\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 8,
+        "rs_dialect_files": 0,
+        "antt_files": 15,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 19,
         "holes": 0
       },
       "compat": null

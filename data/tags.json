@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T01:37:07Z",
+ "fetched_at": "2026-12-20T02:47:19Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -1289,6 +1289,13 @@
     "commit": "28eea12e533e615806e48d8e7c7c8d76a3e0201f",
     "first_seen": "2026-12-19",
     "date": "2026-12-19"
+   }
+  },
+  "safdafang-rattle-noise": {
+   "v0.1.0": {
+    "commit": "1eaf712cf356c7b0110ab5ab2e91150c350d9d68",
+    "first_seen": "2026-12-20",
+    "date": "2026-12-20"
    }
   },
   "ticklect-pocket-snake": {

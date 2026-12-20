@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-20T01:37:07Z",
+ "fetched_at": "2026-12-20T02:47:19Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -1863,6 +1863,20 @@
    "upstream_description": "Formally verified classical and post-quantum cryptography for Rattle and AnTT: ML-KEM-768, SHA-3/SHAKE, BLAKE3/ChaCha20 SIMD, X25519, Ed25519, AEAD",
    "last_commit": "2026-12-20T01:23:40Z",
    "latest_tag_commit": "f8c04ae78eb9a23abd0f68c13692b89665d924f8"
+  },
+  "safdafang-rattle-noise": {
+   "exists": true,
+   "repo_id": "R_kgDOWaPEow",
+   "default_branch": "main",
+   "latest_tag": "v0.1.0",
+   "tag_count": 1,
+   "created": "2026-12-20T02:34:30Z",
+   "stars": 0,
+   "archived": false,
+   "license": "other",
+   "upstream_description": "Formally verified Noise Protocol Framework (rev. 34) and hybrid post-quantum PQNoise (X25519 + ML-KEM-768) in Rattle + AnTT with zero unsafe and zero axioms",
+   "last_commit": "2026-12-20T02:34:21Z",
+   "latest_tag_commit": "1eaf712cf356c7b0110ab5ab2e91150c350d9d68"
   },
   "samg-coder-rattle": {
    "exists": true,

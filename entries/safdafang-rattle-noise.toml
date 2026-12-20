@@ -1,0 +1,17 @@
+id = "safdafang-rattle-noise"
+name = "rattle-noise"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["chacha20-poly1305", "formal-verification", "ml-kem", "noise-protocol", "post-quantum", "wireguard", "x25519"]
+repo = "https://github.com/safdafang/rattle-noise"
+description = "Five-crate Noise Protocol Framework (rev. 34) workspace over rattle-crypto covering 14 interactive and PSK patterns plus X25519 + ML-KEM-768 hybrid PQNoise, with AnTT proofs for 64-bit nonce monotonicity, FSM turn safety, split/rekey zeroization, 28 cacophony test vectors, and OpenSSL 3 differential testing."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_noise"
+targets = ["//:rattle_noise"]
+
+[native]
+foreign_shims = false
