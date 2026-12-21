@@ -1,0 +1,16 @@
+id = "razvangeangu-rattle"
+name = "rattle (razvangeangu)"
+ecosystem = "rattle"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["dev-container", "quick-start"]
+repo = "https://github.com/razvangeangu/rattle"
+description = "Fork that adds a container for trying the language on Mac and Windows computers."
+platforms = []
+upstream_fork = "Adds a quick-start container"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

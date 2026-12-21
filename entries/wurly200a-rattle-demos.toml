@@ -1,0 +1,15 @@
+id = "wurly200a-rattle-demos"
+name = "rattle-demos (wurly200a)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["bootstrap", "contracts", "japanese"]
+repo = "https://github.com/wurly200a/rattle-demos"
+description = "One small program shown in three stages to reveal how code, contracts and proofs evolve together, with Japanese articles."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

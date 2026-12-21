@@ -1,0 +1,15 @@
+id = "blackomw-rattle-prebuilt"
+name = "rattle-prebuilt (blackomw)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["prebuilt-toolchain", "docker", "wsl2"]
+repo = "https://github.com/blackomw/rattle-prebuilt"
+description = "Prebuilt toolchain for Linux, WSL 2 and Docker with a hello-world program and a sample proof. Documentation in Chinese and English."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

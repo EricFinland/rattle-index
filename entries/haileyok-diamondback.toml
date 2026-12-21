@@ -1,0 +1,17 @@
+id = "haileyok-diamondback"
+name = "diamondback (haileyok)"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["atproto", "bluesky", "pds", "memory-safety"]
+repo = "https://github.com/haileyok/diamondback"
+description = "Personal Data Server for the AT Protocol handling accounts and repositories, with a proof of memory safety."
+platforms = []
+
+[build]
+system = "bazel"
+module = "diamondback"
+targets = ["//crates/diamondback:diamondback", "//crates/car:car"]
+
+[native]
+foreign_shims = false

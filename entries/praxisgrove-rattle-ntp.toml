@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-ntp"
+name = "rattle-ntp"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["ntp", "time-synchronization", "clock-selection"]
+repo = "https://github.com/PraxisGrove/rattle-ntp"
+description = "NTP version 4 packets with correct handling of the 2036 rollover and selection among several clocks."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_ntp"
+targets = ["//:rattle_ntp"]
+
+[native]
+foreign_shims = false

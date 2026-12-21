@@ -1,0 +1,15 @@
+id = "mikamika06-rattle-playground"
+name = "rattle-playground (mikamika06)"
+ecosystem = "rattle"
+kind = "tool"
+category = "learning"
+tags = ["online-playground", "browser", "compiler-service"]
+repo = "https://github.com/mikamika06/rattle-playground"
+description = "Online playground in which visitors write, verify and run Rattle programs from the browser."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

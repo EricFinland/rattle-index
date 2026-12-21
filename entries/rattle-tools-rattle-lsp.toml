@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-lsp"
+name = "rattle-lsp (rattle-tools)"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["language-server", "outline", "completion"]
+repo = "https://github.com/rattle-tools/rattle-lsp"
+description = "Lightweight lexical language server with outlines, completion and optional build diagnostics."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

@@ -1,0 +1,16 @@
+id = "jiayaoqijia-rattle-arm"
+name = "rattle-arm (jiayaoqijia)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["apple-silicon", "arm-linux", "arm64", "port"]
+repo = "https://github.com/jiayaoqijia/rattle-arm"
+description = "Research port that builds, proves and runs programs natively on Apple Silicon and ARM Linux. Proofs stop before the machine code."
+platforms = ["macos", "linux"]
+upstream_fork = "Native ARM64 support for macOS and Linux"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

@@ -1,0 +1,15 @@
+id = "boolplatforms-rattle-vs-extention"
+name = "rattle-vs-extention"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["vscode", "snippets", "proof-checking"]
+repo = "https://github.com/BoolPlatforms/rattle-vs-extention"
+description = "VS Code extension from Bool Platforms for editing Rattle and checking AnTT proofs, usable before a compiler is installed."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

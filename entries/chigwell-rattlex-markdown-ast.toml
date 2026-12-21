@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-markdown-ast"
+name = "rattlex-markdown-ast"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["markdown", "ast", "document-model", "rattlex"]
+repo = "https://github.com/chigwell/rattlex-markdown-ast"
+description = "Flat node-vector document model shared by the rxmd Markdown parser and its HTML renderer, usable without either."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattlex_markdown_ast"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "az9713-rattle-demos"
+name = "rattle-demos (az9713)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["documentation", "demos", "examples"]
+repo = "https://github.com/az9713/rattle-demos"
+description = "Unofficial documentation for Rattle combined with a few demo projects."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

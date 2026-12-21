@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-kafka"
+name = "rattle-kafka"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["kafka", "redpanda", "record-batch", "codec"]
+repo = "https://github.com/PraxisGrove/rattle-kafka"
+description = "Kafka wire protocol and record batch codec with compression, for use over any transport."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_kafka"
+targets = ["//:rattle_kafka"]
+
+[native]
+foreign_shims = false

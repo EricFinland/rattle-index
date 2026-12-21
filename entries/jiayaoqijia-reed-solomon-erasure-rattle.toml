@@ -1,0 +1,17 @@
+id = "jiayaoqijia-reed-solomon-erasure-rattle"
+name = "reed-solomon-erasure-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["reed-solomon", "erasure-coding", "gf256"]
+repo = "https://github.com/jiayaoqijia/reed-solomon-erasure-rattle"
+description = "Fixed 2+2 Reed-Solomon erasure code over GF(256). A proof shows any two of the four shards are enough to rebuild the data; research code, not audited."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "reed_solomon_erasure_rattle"
+targets = ["//reed_solomon_erasure:reed_solomon_erasure"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-form-urlencoded-rattle"
+name = "form_urlencoded-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["query-string", "html-forms", "url"]
+repo = "https://github.com/jiayaoqijia/form_urlencoded-rattle"
+description = "Query string and HTML form codec, verified against the application/x-www-form-urlencoded algorithms in the URL standard."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "form_urlencoded_rattle"
+targets = ["//form_urlencoded:form_urlencoded"]
+
+[native]
+foreign_shims = false

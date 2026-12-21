@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-redis"
+name = "rattle-redis"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["redis", "resp", "wire-protocol"]
+repo = "https://github.com/PraxisGrove/rattle-redis"
+description = "Speaks both generations of the Redis protocol and helps to assemble commands."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_redis"
+targets = ["//:rattle_redis"]
+
+[native]
+foreign_shims = false

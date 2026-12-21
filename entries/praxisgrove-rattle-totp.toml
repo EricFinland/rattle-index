@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-totp"
+name = "rattle-totp"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["totp", "hotp", "two-factor", "otpauth"]
+repo = "https://github.com/PraxisGrove/rattle-totp"
+description = "One-time passwords for two-factor login with setup links and protection against replays."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_totp"
+targets = ["//:rattle_totp"]
+
+[native]
+foreign_shims = false

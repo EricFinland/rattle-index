@@ -1,0 +1,15 @@
+id = "sedose-playground-rattle"
+name = "playground-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["first-programs", "playground"]
+repo = "https://github.com/Sedose/playground-rattle"
+description = "Personal playground holding two small first programs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

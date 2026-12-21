@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-wasm"
+name = "rattle-wasm (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "compilers-and-vms"
+tags = ["webassembly", "interpreter", "fuel-metering"]
+repo = "https://github.com/PraxisGrove/rattle-wasm"
+description = "Parses, validates and runs WebAssembly modules on a deterministic stack machine with metered fuel."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_wasm"
+targets = ["//:rattle_wasm"]
+
+[native]
+foreign_shims = false

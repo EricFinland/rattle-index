@@ -1,0 +1,18 @@
+id = "saromanov-ratgrep"
+name = "ratgrep"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["grep", "ripgrep", "search", "cli"]
+repo = "https://github.com/saromanov/ratgrep"
+description = "File search command that reimplements ripgrep's options and matching behaviour as a single binary."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

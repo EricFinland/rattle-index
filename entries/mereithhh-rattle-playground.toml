@@ -1,0 +1,15 @@
+id = "mereithhh-rattle-playground"
+name = "rattle-playground (Mereithhh)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["cloud-playground", "guided-tour", "demos"]
+repo = "https://github.com/Mereithhh/rattle-playground"
+description = "Online workbench with a ten-minute tour and playable demos of proved programs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

@@ -1,0 +1,15 @@
+id = "cole-robertson-laravel-rattle"
+name = "laravel-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["laravel", "rust", "web-framework", "macros"]
+repo = "https://github.com/cole-robertson/laravel-rattle"
+description = "Technology preview that builds Laravel Rust applications as native Rattle executables."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

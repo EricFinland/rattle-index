@@ -1,0 +1,17 @@
+id = "ritonchain-terminal-zero"
+name = "terminal-zero"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["finance-terminal", "market-data", "self-hosted", "news"]
+repo = "https://github.com/RitOnchain/terminal-zero"
+description = "Self-hosted financial terminal in the spirit of Bloomberg's, combining dozens of free data feeds in a single lightweight page."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "terminal_zero"
+targets = ["//crates/server:terminal_zero", "//crates/json:tz_json"]
+
+[native]
+foreign_shims = false

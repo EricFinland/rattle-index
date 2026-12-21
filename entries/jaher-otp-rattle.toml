@@ -1,0 +1,16 @@
+id = "jaher-otp-rattle"
+name = "otp-rattle"
+ecosystem = "both"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["erlang", "beam", "otp", "virtual-machine"]
+repo = "https://github.com/jaher/otp-rattle"
+description = "BEAM virtual machine with core Erlang/OTP behaviours, loading real bytecode and backed by formal invariants."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//crates/beam_vm:beam_vm", "//crates/otp_runtime:otp_runtime", "//crates/otp_behaviours:otp_behaviours"]
+
+[native]
+foreign_shims = false

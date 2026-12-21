@@ -1,0 +1,18 @@
+id = "katepallewarprathmesh-sketch-prooflock"
+name = "ProofLock"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["spending-limits", "ai-agents", "policy-gate", "payments"]
+repo = "https://github.com/katepallewarprathmesh-sketch/ProofLock"
+description = "Gate placed in front of payment providers that approves or blocks money-moving actions requested by AI agents, with a proved decision core."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "prooflock_gate"
+targets = ["//:vault", "//:prooflock_daemon"]
+subdir = "kernel-rattle"
+
+[native]
+foreign_shims = false

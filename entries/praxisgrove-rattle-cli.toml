@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-cli"
+name = "rattle-cli (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["cli", "argument-parsing", "subcommands"]
+repo = "https://github.com/PraxisGrove/rattle-cli"
+description = "Declarative argument parser with flags, options, subcommands and generated help, built without procedural macros."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_cli"
+targets = ["//:rattle_cli"]
+
+[native]
+foreign_shims = false

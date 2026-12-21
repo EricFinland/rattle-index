@@ -1,0 +1,15 @@
+id = "jsl-rattle-book"
+name = "rattle-book (jsl)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["book", "compiler-internals", "proofs"]
+repo = "https://github.com/jsl/rattle-book"
+description = "Book on the ideas behind the compiler, titled Proofs All the Way Down."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

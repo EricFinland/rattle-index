@@ -1,0 +1,15 @@
+id = "kaarneio-tree-sitter-antt"
+name = "tree-sitter-antt (kaarneio)"
+ecosystem = "antt"
+kind = "editor"
+category = "editor-support"
+tags = ["tree-sitter", "grammar", "proof-assistant"]
+repo = "https://github.com/kaarneio/tree-sitter-antt"
+description = "Packages the upstream Tree-sitter grammar for .antt files for use in editors."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

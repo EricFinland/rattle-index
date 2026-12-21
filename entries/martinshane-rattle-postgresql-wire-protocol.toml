@@ -1,0 +1,17 @@
+id = "martinshane-rattle-postgresql-wire-protocol"
+name = "rattle-postgresql-wire-protocol"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["postgresql", "wire-protocol", "codec"]
+repo = "https://github.com/martinshane/rattle-postgresql-wire-protocol"
+description = "Encoder and decoder for PostgreSQL protocol messages, including nullable row values and errors, under checked contracts."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_pgwire"
+targets = ["//cli:pg_cli", "//pg_wire:pg_wire", "//consumer:consumer"]
+
+[native]
+foreign_shims = false

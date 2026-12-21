@@ -1,0 +1,15 @@
+id = "doguabaris-rattle-vs-rust"
+name = "Rattle-vs-Rust (doguabaris)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["rust", "algorithms", "timing-data"]
+repo = "https://github.com/doguabaris/Rattle-vs-Rust"
+description = "Times five algorithms in Rattle and Rust on a single machine and publishes every measurement."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

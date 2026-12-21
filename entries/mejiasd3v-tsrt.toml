@@ -1,0 +1,18 @@
+id = "mejiasd3v-tsrt"
+name = "TsRT"
+ecosystem = "rattle"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["typescript", "compiler", "subset"]
+repo = "https://github.com/mejiasd3v/TsRT"
+description = "Experimental compiler for a small subset of TypeScript, written in Rattle."
+platforms = []
+
+[build]
+system = "rattle-cli"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "built by the repository's own scripts"

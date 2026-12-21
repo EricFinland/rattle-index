@@ -1,0 +1,16 @@
+id = "asdat-rattle-booking"
+name = "rattle-booking"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["booking", "intervals", "overlap"]
+repo = "https://github.com/asdat/rattle-booking"
+description = "Minimal calendar for a single resource with a contract that two bookings never overlap."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//booking:booking"]
+
+[native]
+foreign_shims = false

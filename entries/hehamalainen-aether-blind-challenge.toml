@@ -1,0 +1,15 @@
+id = "hehamalainen-aether-blind-challenge"
+name = "aether-blind-challenge"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["specification-review", "ai-agents", "rust"]
+repo = "https://github.com/hehamalainen/aether-blind-challenge"
+description = "Experiment in which separate AI sessions attack a specification before its Rust implementation may be accepted."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

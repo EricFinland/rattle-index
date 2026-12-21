@@ -1,0 +1,16 @@
+id = "pingdotgg-ts-rattle"
+name = "ts-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["typescript", "compiler", "type-checker", "ai-generated"]
+repo = "https://github.com/pingdotgg/ts-rattle"
+description = "TypeScript 7's compiler carried over to Rattle as a stress test of an AI model. The authors warn against using it for real work."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//crates/support/xxh3:xxh3", "//crates/support/jsnum:jsnum", "//crates/support/checked:checked"]
+
+[native]
+foreign_shims = false

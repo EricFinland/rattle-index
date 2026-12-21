@@ -1,0 +1,17 @@
+id = "elecnix-pest"
+name = "pest"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["coding-agent", "sessions", "journaling", "crash-recovery"]
+repo = "https://github.com/elecnix/pest"
+description = "Headless coding agent that keeps a very large number of sessions on disk and recovers them provably after a crash."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//framing:framing", "//recovery:recovery"]
+subdir = "rattle"
+
+[native]
+foreign_shims = false

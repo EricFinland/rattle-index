@@ -1,0 +1,17 @@
+id = "quinneydavid-exunique"
+name = "exunique"
+ecosystem = "rattle"
+kind = "app"
+category = "crypto-and-security"
+tags = ["http", "request-smuggling", "path-confusion", "proxy"]
+repo = "https://github.com/quinneydavid/exunique"
+description = "Front-end filter that forwards an HTTP request only when it can be read in a single way, stopping smuggling attacks by proof."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "safereq"
+targets = ["//oracle:safereq", "//core:safereq_core"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "lean-client-lean-rattle"
+name = "lean-rattle"
+ecosystem = "antt"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["solana", "sbpf", "lean", "benchmark"]
+repo = "https://github.com/Lean-Client/lean-rattle"
+description = "Experimental compiler from Rattle's typed intermediate code to Solana's sBPF, with benchmarks against Lean and Rust."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,15 @@
+id = "th0rgal-native-benchmarks"
+name = "native-benchmarks"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["lean", "c", "rust", "machine-code"]
+repo = "https://github.com/Th0rgal/native-benchmarks"
+description = "Performance races between native code from Lean, C, Rust, Rattle and Python, with reproducible scripts."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

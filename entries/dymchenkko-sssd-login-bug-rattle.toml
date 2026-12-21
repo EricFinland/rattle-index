@@ -1,0 +1,15 @@
+id = "dymchenkko-sssd-login-bug-rattle"
+name = "sssd-login-bug-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["sssd", "authentication", "case-study"]
+repo = "https://github.com/dymchenkko/sssd-login-bug-rattle"
+description = "Explains a real SSSD login mix-up between two users of the same name and replays it with proofs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

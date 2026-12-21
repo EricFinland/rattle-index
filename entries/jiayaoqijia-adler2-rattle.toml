@@ -1,0 +1,17 @@
+id = "jiayaoqijia-adler2-rattle"
+name = "adler2-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["adler32", "checksum", "zlib"]
+repo = "https://github.com/jiayaoqijia/adler2-rattle"
+description = "Adler-32 checksums as used by zlib; each entry point is proved to compute the RFC 1950 value."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "adler2_rattle"
+targets = ["//adler2:adler2"]
+
+[native]
+foreign_shims = false

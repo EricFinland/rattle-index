@@ -1,0 +1,18 @@
+id = "bigthonk-exograph"
+name = "exograph"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["ai-memory", "knowledge-graph", "self-hosted"]
+repo = "https://github.com/bigthonk/exograph"
+description = "Self-hosted memory server that keeps knowledge shared between a person, their AI assistants and their projects."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

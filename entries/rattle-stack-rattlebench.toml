@@ -1,0 +1,15 @@
+id = "rattle-stack-rattlebench"
+name = "rattlebench (rattle-stack)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["coding-agents", "challenges", "benchmark"]
+repo = "https://github.com/rattle-stack/rattlebench"
+description = "Set of small programming challenges with fixed contracts for measuring how well a coding agent writes provable Rattle."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

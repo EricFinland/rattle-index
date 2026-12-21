@@ -1,0 +1,15 @@
+id = "machatter1-rattle-arcade"
+name = "rattle-arcade (MacHatter1)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["puzzles", "contracts", "game"]
+repo = "https://github.com/MacHatter1/rattle-arcade"
+description = "Ten playable puzzles, titled Hognose, in which a proved contract still permits a bug and has to be repaired."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

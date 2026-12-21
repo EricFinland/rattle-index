@@ -1,0 +1,15 @@
+id = "autcir-rattle-proof-engine"
+name = "rattle-proof-engine"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["game", "voice", "engineering"]
+repo = "https://github.com/autcir/rattle-proof-engine"
+description = "Voice-driven game that teaches systems engineering through building and proving small designs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

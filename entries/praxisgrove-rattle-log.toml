@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-log"
+name = "rattle-log (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "os-and-system"
+tags = ["logging", "prometheus", "metrics"]
+repo = "https://github.com/PraxisGrove/rattle-log"
+description = "JSON-lines logger with a registry of counters, gauges and histograms in the Prometheus text format."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_log"
+targets = ["//:rattle_log"]
+
+[native]
+foreign_shims = false

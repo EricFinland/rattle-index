@@ -1,0 +1,17 @@
+id = "codejunkie99-rattledoc"
+name = "rattledoc"
+ecosystem = "both"
+kind = "app"
+category = "graphics-and-media"
+tags = ["pdf", "slides", "layout-engine", "reports"]
+repo = "https://github.com/codejunkie99/rattledoc"
+description = "Layout engine that produces PDF reports and slide images without a browser, with verified parts and a macOS companion app."
+platforms = ["linux", "macos"]
+
+[build]
+system = "bazel"
+module = "rattle_doc"
+targets = ["//crates/cli:rattle-doc", "//crates/os:os"]
+
+[native]
+foreign_shims = false

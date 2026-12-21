@@ -1,0 +1,15 @@
+id = "jedipunkz-rattle-playground"
+name = "rattle-playground (jedipunkz)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["japanese", "examples", "submodule"]
+repo = "https://github.com/jedipunkz/rattle-playground"
+description = "Japanese playground repository that pins the upstream compiler and tries small proved programs against it."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

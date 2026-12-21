@@ -1,0 +1,17 @@
+id = "jiayaoqijia-either-rattle"
+name = "either-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["either", "sum-type", "data-structures"]
+repo = "https://github.com/jiayaoqijia/either-rattle"
+description = "General-purpose two-variant sum type after the either crate; its combinators all carry verified contracts."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "either_rattle"
+targets = ["//either:either"]
+
+[native]
+foreign_shims = false

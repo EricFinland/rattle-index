@@ -1,0 +1,17 @@
+id = "aahmed-se-rattle-ledger"
+name = "rattle-ledger (aahmed-se)"
+ecosystem = "rattle"
+kind = "app"
+category = "databases"
+tags = ["replication", "quorum", "bookkeeper", "distributed-systems"]
+repo = "https://github.com/aahmed-se/rattle-ledger"
+description = "Replicated append-only ledger after Apache BookKeeper with three storage processes, a coordinator and proofs about quorums."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ledger"
+targets = ["//:ledger"]
+
+[native]
+foreign_shims = false

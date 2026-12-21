@@ -1,0 +1,15 @@
+id = "jmhenri-rattle-lora"
+name = "rattle-lora"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["fine-tuning", "lora", "qwen", "benchmark"]
+repo = "https://github.com/JMHenri/rattle-lora"
+description = "LoRA adapter that teaches a Qwen model to write Rattle, trained with compiler feedback, plus a hundred-task benchmark."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

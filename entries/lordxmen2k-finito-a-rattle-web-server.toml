@@ -1,0 +1,18 @@
+id = "lordxmen2k-finito-a-rattle-web-server"
+name = "Finito-a-Rattle-Web-Server"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["web-server", "static-files", "http1"]
+repo = "https://github.com/lordxmen2k/Finito-a-Rattle-Web-Server"
+description = "Bounded HTTP/1.1 server for static sites, free of foreign code and built inside Docker."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

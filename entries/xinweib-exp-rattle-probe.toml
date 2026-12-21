@@ -1,0 +1,15 @@
+id = "xinweib-exp-rattle-probe"
+name = "exp-rattle-probe"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["fuzzing", "fault-injection", "test-harness"]
+repo = "https://github.com/xinweib/exp-rattle-probe"
+description = "Prototype harness that fuzzes the compiler, injects faults and shrinks failing programs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

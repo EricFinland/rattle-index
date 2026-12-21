@@ -1,0 +1,15 @@
+id = "dinabandhuk-rattlegraph"
+name = "rattlegraph (dinabandhuk)"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["mcp", "code-graph", "symbol-search"]
+repo = "https://github.com/dinabandhuk/rattlegraph"
+description = "Local MCP server that indexes Rattle and AnTT code so agents can look up symbols and call relationships."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

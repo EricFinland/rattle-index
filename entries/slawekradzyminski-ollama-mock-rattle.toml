@@ -1,0 +1,17 @@
+id = "slawekradzyminski-ollama-mock-rattle"
+name = "ollama-mock-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "testing"
+tags = ["ollama", "mock-server", "http", "llm"]
+repo = "https://github.com/slawekradzyminski/ollama-mock-rattle"
+description = "Fake Ollama server that replays configured scenarios, for testing LLM applications without a model."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ollama_mock_rattle"
+targets = ["//:ollama_mock_rattle"]
+
+[native]
+foreign_shims = false

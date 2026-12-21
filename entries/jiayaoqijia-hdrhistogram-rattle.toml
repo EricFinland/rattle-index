@@ -1,0 +1,17 @@
+id = "jiayaoqijia-hdrhistogram-rattle"
+name = "hdrhistogram-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["histogram", "percentiles", "latency", "statistics"]
+repo = "https://github.com/jiayaoqijia/hdrhistogram-rattle"
+description = "High dynamic range histogram for latency recording. The proofs state which bucket a value falls in and what a reported quantile guarantees."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "hdrhistogram_rattle"
+targets = ["//hdrhistogram:hdrhistogram"]
+
+[native]
+foreign_shims = false

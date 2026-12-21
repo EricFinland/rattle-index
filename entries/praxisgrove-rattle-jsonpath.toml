@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-jsonpath"
+name = "rattle-jsonpath"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["jsonpath", "json", "query", "rfc9535"]
+repo = "https://github.com/PraxisGrove/rattle-jsonpath"
+description = "Compiles JSONPath queries and evaluates them, reporting where each match was found."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_jsonpath"
+targets = ["//:rattle_jsonpath"]
+
+[native]
+foreign_shims = false

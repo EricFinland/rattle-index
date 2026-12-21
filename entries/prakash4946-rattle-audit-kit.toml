@@ -1,0 +1,15 @@
+id = "prakash4946-rattle-audit-kit"
+name = "rattle-audit-kit"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["threat-model", "upstream-audit", "agent-skills"]
+repo = "https://github.com/prakash4946/rattle-audit-kit"
+description = "Kit for auditing the upstream repository: re-running its verifier, studying its threat model and extracting its agent skills."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

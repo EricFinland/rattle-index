@@ -1,0 +1,16 @@
+id = "leondu-rattle-winamp"
+name = "rattle-winamp"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["audio", "dsp", "player", "equalizer"]
+repo = "https://github.com/leondu/rattle-winamp"
+description = "Lightweight audio processing kernel in the spirit of Winamp, accompanied by a development log."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:rattle_winamp"]
+
+[native]
+foreign_shims = false

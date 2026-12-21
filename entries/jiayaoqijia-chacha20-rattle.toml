@@ -1,0 +1,17 @@
+id = "jiayaoqijia-chacha20-rattle"
+name = "chacha20-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["chacha20", "xchacha20", "stream-cipher"]
+repo = "https://github.com/jiayaoqijia/chacha20-rattle"
+description = "ChaCha20 and XChaCha20 stream ciphers. The proof against RFC 8439 also covers processing a message in arbitrary chunks."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "chacha20_rattle"
+targets = ["//chacha20:chacha20"]
+
+[native]
+foreign_shims = false

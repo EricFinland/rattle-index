@@ -1,0 +1,15 @@
+id = "machatter1-rattle-debug"
+name = "rattle-debug"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["proof-debugger", "failed-goals", "diagnostics"]
+repo = "https://github.com/MacHatter1/rattle-debug"
+description = "Local proof explorer named Sidewinder that shows each failed goal next to its source line and assumptions."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

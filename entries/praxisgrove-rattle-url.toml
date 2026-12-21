@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-url"
+name = "rattle-url"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["url", "uri", "percent-encoding", "query-string"]
+repo = "https://github.com/PraxisGrove/rattle-url"
+description = "Splits and builds URIs under RFC 3986, with percent-encoding and query-string helpers."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_url"
+targets = ["//:rattle_url"]
+
+[native]
+foreign_shims = false

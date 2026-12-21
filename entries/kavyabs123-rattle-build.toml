@@ -1,0 +1,16 @@
+id = "kavyabs123-rattle-build"
+name = "rattle-build (KavyaBS123)"
+ecosystem = "rattle"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["github-actions", "staged-build", "heartbleed"]
+repo = "https://github.com/KavyaBS123/rattle-build"
+description = "Splits the long compiler build into resumable GitHub Actions stages and verifies a few demonstration crates with the result."
+platforms = []
+upstream_fork = "Adds a staged CI build and demonstration crates"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

@@ -1,0 +1,17 @@
+id = "liubf21-rattle-lz4"
+name = "rattle-lz4 (liubf21)"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["lz4", "avx2", "simd", "block-format"]
+repo = "https://github.com/liubf21/rattle-lz4"
+description = "LZ4 block compressor and AVX2 decompressor proved end to end, interoperating byte for byte with the C library."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_lz4"
+targets = ["//:rattle_lz4"]
+
+[native]
+foreign_shims = false

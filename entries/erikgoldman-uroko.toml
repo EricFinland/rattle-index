@@ -1,0 +1,18 @@
+id = "erikgoldman-uroko"
+name = "Uroko"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["ecs", "sparse-set", "game-development"]
+repo = "https://github.com/ErikGoldman/Uroko"
+description = "Entity component system based on sparse sets, with memory safety and contracts proved for everything except its C bridge."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "uroko"
+targets = ["//jobs:jobs", "//codec:codec", "//erased:erased"]
+subdir = "rattle"
+
+[native]
+foreign_shims = false

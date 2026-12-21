@@ -1,0 +1,15 @@
+id = "umeramin-durrani-rattle-playbook"
+name = "rattle-playbook"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["product-managers", "templates", "agent-skills"]
+repo = "https://github.com/umeramin-durrani/rattle-playbook"
+description = "Playbook that explains Rattle to product managers and AI builders through contract templates and visual guides."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

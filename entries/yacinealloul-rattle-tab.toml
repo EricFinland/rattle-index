@@ -1,0 +1,15 @@
+id = "yacinealloul-rattle-tab"
+name = "rattle-tab"
+ecosystem = "antt"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["webassembly", "proof-checker", "browser"]
+repo = "https://github.com/yacinealloul/rattle-tab"
+description = "AnTT's proof checker running inside a web page, so a pasted proof is verified locally."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,17 @@
+id = "msuiche-rattle-json-parser"
+name = "rattle-json-parser"
+ecosystem = "rattle"
+kind = "binding"
+category = "interop"
+tags = ["nodejs", "json", "isolation", "javascript"]
+repo = "https://github.com/msuiche/rattle-json-parser"
+description = "Drop-in JSON.parse for Node.js that hands the text to an isolated, iterative Rattle parser instead of V8's own."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_json"
+targets = ["//:rattle_json"]
+
+[native]
+foreign_shims = false

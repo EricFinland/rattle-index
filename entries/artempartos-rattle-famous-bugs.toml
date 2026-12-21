@@ -1,0 +1,15 @@
+id = "artempartos-rattle-famous-bugs"
+name = "rattle-famous-bugs"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["heartbleed", "case-study", "software-failures"]
+repo = "https://github.com/artempartos/rattle-famous-bugs"
+description = "Recreates eleven notorious software failures, from Heartbleed to Ariane 5, to show where the compiler stops each one."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

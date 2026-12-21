@@ -1,0 +1,17 @@
+id = "jiayaoqijia-slashing-protection-rattle"
+name = "slashing-protection-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["ethereum", "validator", "eip-3076", "slashing"]
+repo = "https://github.com/jiayaoqijia/slashing-protection-rattle"
+description = "EIP-3076 signing guard for Ethereum validators. The central theorem: it never lets two conflicting blocks or attestations through."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "slashing_protection_rattle"
+targets = ["//interchange:interchange", "//slashing_protection:slashing_protection"]
+
+[native]
+foreign_shims = false

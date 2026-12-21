@@ -1,0 +1,18 @@
+id = "henryzhangpku-trading-r1-rattle-demo"
+name = "trading-r1-rattle-demo"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["dcf", "browser-demo", "equity-research"]
+repo = "https://github.com/henryzhangpku/trading-r1-rattle-demo"
+description = "Browser version of the Trading-R1 port with a cash flow calculator and sensitivity tables."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

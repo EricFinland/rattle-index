@@ -1,0 +1,15 @@
+id = "gsing120-rattle-mcp"
+name = "rattle-mcp (gsing120)"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["mcp", "contracts"]
+repo = "https://github.com/gsing120/rattle-mcp"
+description = "MCP server that helps AI assistants work with Rattle contracts."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

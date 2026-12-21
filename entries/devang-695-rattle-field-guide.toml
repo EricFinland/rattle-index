@@ -1,0 +1,15 @@
+id = "devang-695-rattle-field-guide"
+name = "rattle-field-guide"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["guide", "single-page", "project-catalog"]
+repo = "https://github.com/devang-695/rattle-field-guide"
+description = "One-file introduction to Rattle with a filterable catalogue of projects to start from."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-hpke"
+name = "rattle-hpke"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["hpke", "x25519", "rfc9180", "aead"]
+repo = "https://github.com/PraxisGrove/rattle-hpke"
+description = "Hybrid public key encryption after RFC 9180 with X25519 and two AEAD ciphers."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_hpke"
+targets = ["//:rattle_hpke"]
+
+[native]
+foreign_shims = false

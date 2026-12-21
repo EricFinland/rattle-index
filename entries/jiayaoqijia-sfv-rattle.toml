@@ -1,0 +1,17 @@
+id = "jiayaoqijia-sfv-rattle"
+name = "sfv-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["structured-fields", "http-headers", "rfc9651"]
+repo = "https://github.com/jiayaoqijia/sfv-rattle"
+description = "Parser and serializer for HTTP Structured Field Values, proved to follow the step-by-step algorithms given in RFC 9651."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "sfv_rattle"
+targets = ["//sfv:sfv"]
+
+[native]
+foreign_shims = false

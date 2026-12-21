@@ -1,0 +1,17 @@
+id = "sadovsky-rattletoads"
+name = "rattletoads"
+ecosystem = "rattle"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["nes", "emulator", "6502", "game-console"]
+repo = "https://github.com/sadovsky/rattletoads"
+description = "NES emulator with proved components, still being completed phase by phase."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattletoads"
+targets = ["//core:nes", "//phase0:phase0", "//spec:hardware"]
+
+[native]
+foreign_shims = false

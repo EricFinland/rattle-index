@@ -1,0 +1,17 @@
+id = "jiayaoqijia-rbtree-rattle"
+name = "rbtree-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["red-black-tree", "sorted-map", "data-structures"]
+repo = "https://github.com/jiayaoqijia/rbtree-rattle"
+description = "Ordered map with a BTreeMap-like API on top of a red-black tree. Key order, tree balance and the cost of a lookup are all proved."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rbtree_rattle"
+targets = ["//rbtree:rbtree"]
+
+[native]
+foreign_shims = false

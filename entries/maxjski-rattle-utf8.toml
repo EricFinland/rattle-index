@@ -1,0 +1,18 @@
+id = "maxjski-rattle-utf8"
+name = "rattle-utf8"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["utf8", "simd", "avx2", "validation"]
+repo = "https://github.com/maxjski/rattle-utf8"
+description = "AVX2 UTF-8 validator whose Rattle code and assembly are both proved to accept exactly the well-formed inputs."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

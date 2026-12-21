@@ -1,0 +1,15 @@
+id = "keithadler-rattle-frost"
+name = "rattle-frost (keithadler)"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["capabilities", "seccomp", "pull-request-review", "policy"]
+repo = "https://github.com/keithadler/rattle-frost"
+description = "Reports which system capabilities a program's proofs allow, compares them between versions and derives seccomp filters."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

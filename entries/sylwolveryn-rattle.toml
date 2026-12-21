@@ -1,0 +1,15 @@
+id = "sylwolveryn-rattle"
+name = "rattle (sylwolveryn)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["cheat-sheet", "hello-world", "lessons"]
+repo = "https://github.com/sylwolveryn/rattle"
+description = "Starter command-line app with nine brief lessons, a cheat sheet and comparisons to other languages."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

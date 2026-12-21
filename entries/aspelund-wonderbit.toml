@@ -1,0 +1,18 @@
+id = "aspelund-wonderbit"
+name = "wonderbit"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["fantasy-console", "8-bit", "assembler", "games"]
+repo = "https://github.com/aspelund/wonderbit"
+description = "Fantasy console for 8-bit style games, with an assembler and cartridges that can be edited while running."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

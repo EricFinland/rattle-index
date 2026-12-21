@@ -1,0 +1,17 @@
+id = "martinshane-rattle-random"
+name = "rattle-random"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["random-range", "fisher-yates", "shuffle"]
+repo = "https://github.com/martinshane/rattle-random"
+description = "Unbiased integer ranges and in-place shuffles from caller-supplied random words; shuffling is proved to keep every element."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_random"
+targets = ["//pick:pick", "//rand_range:rand_range"]
+
+[native]
+foreign_shims = false

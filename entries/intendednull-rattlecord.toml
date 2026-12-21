@@ -1,0 +1,17 @@
+id = "intendednull-rattlecord"
+name = "rattlecord (intendednull)"
+ecosystem = "both"
+kind = "app"
+category = "applications"
+tags = ["discord-clone", "chat", "wayland", "tui"]
+repo = "https://github.com/intendednull/rattlecord"
+description = "Chat application modelled on Discord with a Wayland window, a terminal interface and a server-rendered web version, partly proved."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlecord"
+targets = ["//crates/rbac:rbac", "//crates/tls13:tls13", "//crates/ed25519:ed25519"]
+
+[native]
+foreign_shims = false

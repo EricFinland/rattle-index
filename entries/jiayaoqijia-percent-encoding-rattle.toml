@@ -1,0 +1,17 @@
+id = "jiayaoqijia-percent-encoding-rattle"
+name = "percent-encoding-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["percent-encoding", "url", "escaping"]
+repo = "https://github.com/jiayaoqijia/percent-encoding-rattle"
+description = "URL percent-encoding and decoding with a configurable character set, proved for arbitrary input."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "percent_encoding_rattle"
+targets = ["//percent_encoding:percent_encoding"]
+
+[native]
+foreign_shims = false

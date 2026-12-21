@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-amqp"
+name = "rattle-amqp"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["amqp", "rabbitmq", "message-queue", "codec"]
+repo = "https://github.com/PraxisGrove/rattle-amqp"
+description = "Encodes and decodes AMQP 0-9-1 frames without doing any I/O, with nested field tables and topic matching."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_amqp"
+targets = ["//:rattle_amqp"]
+
+[native]
+foreign_shims = false

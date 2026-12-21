@@ -1,0 +1,18 @@
+id = "usewisp-wisp-rattle"
+name = "wisp-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["groth16", "zero-knowledge", "solana", "poseidon"]
+repo = "https://github.com/usewisp/wisp-rattle"
+description = "Zero-knowledge proving and note hashing for private transfers on Solana, without dependencies and still in progress."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "wisp_rattle"
+targets = ["//fq:fq", "//g1:g1", "//ntt:ntt"]
+subdir = "contracts"
+
+[native]
+foreign_shims = false

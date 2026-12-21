@@ -1,0 +1,15 @@
+id = "nianjiuzst-rattle-arm"
+name = "rattle-arm (NianJiuZst)"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["language", "arm64", "x86-64", "toolchain"]
+repo = "https://github.com/NianJiuZst/rattle-arm"
+description = "Independent verified systems language in the image of Rattle, with a Rust toolchain that targets ARM64 and x86-64."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

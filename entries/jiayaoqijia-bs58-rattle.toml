@@ -1,0 +1,17 @@
+id = "jiayaoqijia-bs58-rattle"
+name = "bs58-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["base58", "base58check", "encoding"]
+repo = "https://github.com/jiayaoqijia/bs58-rattle"
+description = "Base58 and Base58Check with the bs58 API. Outputs and error cases are fully specified, and short inputs run faster than in the original."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "bs58_rattle"
+targets = ["//bs58:bs58", "//sha256:sha256"]
+
+[native]
+foreign_shims = false

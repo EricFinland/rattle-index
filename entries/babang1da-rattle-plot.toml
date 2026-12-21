@@ -1,0 +1,18 @@
+id = "babang1da-rattle-plot"
+name = "rattle-plot"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["charts", "plotting", "csv", "ai-agents"]
+repo = "https://github.com/babang1da/rattle-plot"
+description = "Charting tool for AI agents that produces the usual matplotlib-style plots from a one-megabyte binary."
+platforms = []
+
+[build]
+system = "rattle-cli"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "built by the repository's own scripts"

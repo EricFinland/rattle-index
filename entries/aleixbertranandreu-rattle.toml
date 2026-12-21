@@ -1,0 +1,16 @@
+id = "aleixbertranandreu-rattle"
+name = "rattle (aleixbertranandreu)"
+ecosystem = "rattle"
+kind = "fork"
+category = "crypto-and-security"
+tags = ["ssrf-guard", "token-bucket", "examples"]
+repo = "https://github.com/aleixbertranandreu/rattle"
+description = "Community fork that adds verified examples such as an SSRF address guard and a rate limiter."
+platforms = []
+upstream_fork = "Adds verified examples and prebuilt installs"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

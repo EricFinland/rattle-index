@@ -1,0 +1,15 @@
+id = "a-singh15-unrattle"
+name = "unrattle (A-Singh15)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["playground", "no-code", "learning-platform", "cli"]
+repo = "https://github.com/A-Singh15/unrattle"
+description = "Independent learning site for Rattle with a browser playground, a no-code contract builder and a companion CLI."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

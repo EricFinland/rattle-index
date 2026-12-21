@@ -1,0 +1,16 @@
+id = "jpg-roarproof"
+name = "roarproof"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["roaring-bitmap", "integer-sets", "indexing", "data-structures"]
+repo = "https://github.com/jpg/roarproof"
+description = "Roaring bitmap library with proved answers and index construction several times faster than established implementations, by the author's benchmarks."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:roarproof"]
+
+[native]
+foreign_shims = false

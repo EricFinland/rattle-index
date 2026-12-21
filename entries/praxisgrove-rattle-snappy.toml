@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-snappy"
+name = "rattle-snappy"
+ecosystem = "both"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["snappy", "lz77", "framing", "crc32c"]
+repo = "https://github.com/PraxisGrove/rattle-snappy"
+description = "Snappy compression for single blocks and for the checksummed stream format."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_snappy"
+targets = ["//:rattle_snappy"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,16 @@
+id = "bensraincoat-seeker-rattle"
+name = "seeker-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["soulseek", "p2p", "file-sharing", "music"]
+repo = "https://github.com/bensraincoat/seeker-rattle"
+description = "Soulseek file-sharing client for Linux made of a small Rattle gateway and a plain browser interface."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//rattle:seeker"]
+
+[native]
+foreign_shims = false

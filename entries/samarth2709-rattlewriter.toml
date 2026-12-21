@@ -1,0 +1,15 @@
+id = "samarth2709-rattlewriter"
+name = "RattleWriter"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["ai-translation", "fidelity", "research"]
+repo = "https://github.com/Samarth2709/RattleWriter"
+description = "Research into how well AI agents keep a program's behaviour and guarantees when translating it to Rattle."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

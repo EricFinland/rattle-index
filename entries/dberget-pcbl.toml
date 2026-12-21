@@ -1,0 +1,17 @@
+id = "dberget-pcbl"
+name = "pcbl"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["pcb", "circuit-design", "electronics", "dsl"]
+repo = "https://github.com/dberget/pcbl"
+description = "Circuit-board description language aimed at AI agents: it places and routes parts, then checks the board with proved rules."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "pcbl"
+targets = ["//geometry:geometry"]
+
+[native]
+foreign_shims = false

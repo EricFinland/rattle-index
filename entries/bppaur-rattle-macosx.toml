@@ -1,0 +1,16 @@
+id = "bppaur-rattle-macosx"
+name = "rattle-macosx"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["macos", "certified-builds", "port"]
+repo = "https://github.com/BppAur/rattle-macosx"
+description = "Fork that brings the compiler to macOS, with a terminal installer and certified I/O profiles."
+platforms = ["macos"]
+upstream_fork = "macOS port with its own releases and certified profiles"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS"

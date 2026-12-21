@@ -1,0 +1,15 @@
+id = "snekpm-snekpm"
+name = "snekpm"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-manager", "trust-audit"]
+repo = "https://github.com/snekpm/snekpm"
+description = "Unofficial package manager that audits what each dependency asks the user to trust."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

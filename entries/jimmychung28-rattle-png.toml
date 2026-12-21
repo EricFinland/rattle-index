@@ -1,0 +1,18 @@
+id = "jimmychung28-rattle-png"
+name = "rattle-png (jimmychung28)"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["png", "decoder", "image-codec"]
+repo = "https://github.com/jimmychung28/rattle-png"
+description = "PNG to PAM converter whose decoder is partly proved against a short specification of the format."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "png"
+targets = ["//crc32:crc32", "//pngdec:pngdec", "//png_decode:png_decode"]
+subdir = "png"
+
+[native]
+foreign_shims = false

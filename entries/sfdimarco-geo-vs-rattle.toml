@@ -1,0 +1,15 @@
+id = "sfdimarco-geo-vs-rattle"
+name = "geo-vs-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["quadtree", "rust", "spatial-streams"]
+repo = "https://github.com/sfdimarco/geo-vs-rattle"
+description = "Benchmarks two spatial-stream workloads in Rust and Rattle, the latter with a quadtree decoder proved free of bounds errors."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

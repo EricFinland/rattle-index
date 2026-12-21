@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-xml"
+name = "rattle-xml"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["xml", "dom", "parser", "namespaces"]
+repo = "https://github.com/PraxisGrove/rattle-xml"
+description = "XML 1.0 reader and writer with a namespace-aware element tree. External entities are never resolved, which rules out XXE attacks."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_xml"
+targets = ["//:rattle_xml"]
+
+[native]
+foreign_shims = false

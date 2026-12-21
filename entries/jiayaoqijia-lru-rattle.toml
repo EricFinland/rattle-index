@@ -1,0 +1,17 @@
+id = "jiayaoqijia-lru-rattle"
+name = "lru-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["lru-cache", "data-structures", "caching"]
+repo = "https://github.com/jiayaoqijia/lru-rattle"
+description = "Least-recently-used cache after the lru crate, with functional and memory-safety proofs for its linked structure."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "lru_rattle"
+targets = ["//lru:lru"]
+
+[native]
+foreign_shims = false

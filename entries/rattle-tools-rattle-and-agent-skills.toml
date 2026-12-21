@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-and-agent-skills"
+name = "rattle-and-agent-skills"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["agent-skills", "policy", "examples"]
+repo = "https://github.com/rattle-tools/rattle-and-agent-skills"
+description = "Examples of tying an agent skill to a proved policy so that its limits are enforced instead of merely requested."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

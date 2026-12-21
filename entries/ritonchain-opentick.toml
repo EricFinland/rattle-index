@@ -1,0 +1,17 @@
+id = "ritonchain-opentick"
+name = "opentick"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["charting", "market-data", "trading", "self-hosted"]
+repo = "https://github.com/RitOnchain/opentick"
+description = "Self-hosted charting terminal in the TradingView mould: live market data, a tiny web interface and a single native binary with low memory use."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "opentick"
+targets = ["//crates/server:opentick", "//crates/dom:opentick_dom"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-siphasher-rattle"
+name = "siphasher-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["siphash", "keyed-hash", "hashdos"]
+repo = "https://github.com/jiayaoqijia/siphasher-rattle"
+description = "SipHash keyed hashing in its fast and conservative variants, verified against the original paper's description."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "siphasher_rattle"
+targets = ["//siphasher:siphasher"]
+
+[native]
+foreign_shims = false

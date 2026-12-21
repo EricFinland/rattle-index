@@ -1,0 +1,15 @@
+id = "renaesop-rattlebuild"
+name = "rattlebuild"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["bundler", "javascript", "typescript", "webassembly"]
+repo = "https://github.com/renaesop/rattlebuild"
+description = "JavaScript and TypeScript bundler compiled to WebAssembly, partly compatible with esbuild and small enough to load in a browser."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

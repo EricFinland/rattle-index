@@ -1,0 +1,16 @@
+id = "culpen90-rattle"
+name = "rattle (culpen90)"
+ecosystem = "rattle"
+kind = "fork"
+category = "formal-models"
+tags = ["x87", "intel", "floating-point"]
+repo = "https://github.com/culpen90/rattle"
+description = "Fork that corrects how the x86 model treats x87 transcendental instructions on Intel processors."
+platforms = []
+upstream_fork = "Fixes to the x87 part of the x86 model"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

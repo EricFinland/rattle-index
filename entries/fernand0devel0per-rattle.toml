@@ -1,0 +1,16 @@
+id = "fernand0devel0per-rattle"
+name = "rattle (Fernand0Devel0per)"
+ecosystem = "rattle"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["bootstrap", "memory-usage"]
+repo = "https://github.com/Fernand0Devel0per/rattle"
+description = "Fork that studies and lowers the memory needed to bootstrap the compiler on a 16 GB machine."
+platforms = []
+upstream_fork = "Lower memory use in stage 0"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

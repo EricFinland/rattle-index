@@ -1,0 +1,16 @@
+id = "amir-bk-fangengine"
+name = "FangEngine"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["3d-engine", "software-rendering", "asteroids", "games"]
+repo = "https://github.com/Amir-BK/FangEngine"
+description = "Small software 3D toolkit in the spirit of three.js, demonstrated by a playable asteroids game."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//examples/rules:rules", "//examples/rules/app:rules_demo", "//examples/rules/probe/bad:probe_bad"]
+
+[native]
+foreign_shims = false

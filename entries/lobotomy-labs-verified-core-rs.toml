@@ -1,0 +1,16 @@
+id = "lobotomy-labs-verified-core-rs"
+name = "verified-core-rs"
+ecosystem = "rattle"
+kind = "crate"
+category = "agent-tooling"
+tags = ["argv", "command-policy", "rust-twin"]
+repo = "https://github.com/Lobotomy-Labs/verified-core-rs"
+description = "Decision logic for a bridge that lets agents run host commands, kept as twin implementations in Rust and Rattle."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "rattle/core/src/main.rt"
+
+[native]
+foreign_shims = false

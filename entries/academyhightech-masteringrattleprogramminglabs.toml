@@ -1,0 +1,15 @@
+id = "academyhightech-masteringrattleprogramminglabs"
+name = "masteringRattleProgrammingLabs"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["book-examples", "labs", "queue"]
+repo = "https://github.com/academyhightech/masteringRattleProgrammingLabs"
+description = "Lab code for the book Mastering Rattle Programming, following a small reading queue through twelve chapters."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

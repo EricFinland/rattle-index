@@ -1,0 +1,16 @@
+id = "roscopeco-rattle"
+name = "rattle (roscopeco)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["macos", "mach-o", "system-calls"]
+repo = "https://github.com/roscopeco/rattle"
+description = "Fork in which the compiler writes standalone macOS executables and calls Apple's system functions directly."
+platforms = ["macos"]
+upstream_fork = "Adds a macOS executable writer and checked system call tables"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS"

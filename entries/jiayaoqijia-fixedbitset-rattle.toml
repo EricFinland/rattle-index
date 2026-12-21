@@ -1,0 +1,17 @@
+id = "jiayaoqijia-fixedbitset-rattle"
+name = "fixedbitset-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["bitset", "integer-sets", "data-structures"]
+repo = "https://github.com/jiayaoqijia/fixedbitset-rattle"
+description = "Fixed-size bitset for small integers; every set operation is specified by which numbers belong to the result."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "fixedbitset_rattle"
+targets = ["//fixedbitset:fixedbitset"]
+
+[native]
+foreign_shims = false

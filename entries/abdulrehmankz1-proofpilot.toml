@@ -1,0 +1,18 @@
+id = "abdulrehmankz1-proofpilot"
+name = "proofpilot"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["natural-language", "code-generation", "claude"]
+repo = "https://github.com/abdulrehmankz1/proofpilot"
+description = "Turns a plain English request into Rattle code with proofs, using the compiler to judge the result."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

@@ -1,0 +1,17 @@
+id = "lukelamb-verified-room-rates"
+name = "verified-room-rates"
+ecosystem = "both"
+kind = "crate"
+category = "domain-specific"
+tags = ["hotel", "pricing", "ai-generated-code"]
+repo = "https://github.com/LukeLamb/verified-room-rates"
+description = "Room price calculator for a small hotel, directed by a hotelier and written by an AI, with the pricing rules proved."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "verified_room_rates"
+targets = ["//citytax:citytax", "//parking:parking", "//roomrates:roomrates"]
+
+[native]
+foreign_shims = false

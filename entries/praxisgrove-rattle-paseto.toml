@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-paseto"
+name = "rattle-paseto"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["paseto", "paserk", "tokens", "ed25519"]
+repo = "https://github.com/PraxisGrove/rattle-paseto"
+description = "PASETO v4 tokens, both encrypted (local) and signed (public), along with PASERK key serialization, written without foreign code."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_paseto"
+targets = ["//:rattle_paseto"]
+
+[native]
+foreign_shims = false

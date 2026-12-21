@@ -1,0 +1,15 @@
+id = "olekspa-rattle-windows-compiler"
+name = "rattle-windows-compiler"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["windows", "self-hosting", "port"]
+repo = "https://github.com/olekspa/rattle-windows-compiler"
+description = "Unofficial Windows port of the compiler and proof tools that has already rebuilt itself with an identical binary."
+platforms = ["windows"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

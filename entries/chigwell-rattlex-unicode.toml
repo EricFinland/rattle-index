@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-unicode"
+name = "rattlex-unicode"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["unicode", "case-folding", "general-category", "rattlex"]
+repo = "https://github.com/chigwell/rattlex-unicode"
+description = "Unicode 16 character categories, case folding and incremental UTF-8 checking for Rattlex programs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlex_unicode"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

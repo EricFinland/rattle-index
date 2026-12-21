@@ -1,0 +1,15 @@
+id = "leancatharness-leancat"
+name = "leancat"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["solana", "lean4", "smart-contract-audit", "llm"]
+repo = "https://github.com/leancatharness/leancat"
+description = "Audit harness for Solana programs that combines several language models with Lean 4 proofs and also accepts Rattle sources."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

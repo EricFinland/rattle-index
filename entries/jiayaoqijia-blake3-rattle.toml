@@ -1,0 +1,17 @@
+id = "jiayaoqijia-blake3-rattle"
+name = "blake3-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["blake3", "hashing", "xof"]
+repo = "https://github.com/jiayaoqijia/blake3-rattle"
+description = "BLAKE3 hashing with extendable output, verified against a formal transcription of the algorithm's paper."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "blake3_rattle"
+targets = ["//blake3:blake3"]
+
+[native]
+foreign_shims = false

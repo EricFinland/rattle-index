@@ -1,0 +1,17 @@
+id = "edmer664-vial"
+name = "vial"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "flask-like", "routing", "mcp"]
+repo = "https://github.com/edmer664/vial"
+description = "Web framework modelled on Flask, with verified core logic and extras such as MCP hooks and skills for coding agents."
+platforms = []
+
+[build]
+system = "bazel"
+module = "vial"
+targets = ["//:vial"]
+
+[native]
+foreign_shims = false

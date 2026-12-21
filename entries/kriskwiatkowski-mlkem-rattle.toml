@@ -1,0 +1,16 @@
+id = "kriskwiatkowski-mlkem-rattle"
+name = "mlkem-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["ml-kem", "fips203", "post-quantum", "kem"]
+repo = "https://github.com/kriskwiatkowski/mlkem-rattle"
+description = "ML-KEM post-quantum key encapsulation following FIPS 203, ported from the author's reference implementation."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//:mlkem_arith"]
+
+[native]
+foreign_shims = false

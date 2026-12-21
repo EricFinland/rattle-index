@@ -1,0 +1,15 @@
+id = "apenugon-maraca"
+name = "maraca"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-manager", "build-driver", "mcp"]
+repo = "https://github.com/apenugon/maraca"
+description = "Cargo-like package manager that builds and proves projects without Bazel and also offers an MCP server."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

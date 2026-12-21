@@ -1,0 +1,15 @@
+id = "dvelkow-rattle-prebuilt"
+name = "rattle-prebuilt (dvelkow)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["prebuilt-compiler", "offline-setup", "standard-library"]
+repo = "https://github.com/dvelkow/rattle-prebuilt"
+description = "Unofficial package with a ready compiler and compiled standard library for Linux that installs offline."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

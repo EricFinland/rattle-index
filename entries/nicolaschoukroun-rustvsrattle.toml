@@ -1,0 +1,15 @@
+id = "nicolaschoukroun-rustvsrattle"
+name = "RustVSRattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["maze", "rust", "windows"]
+repo = "https://github.com/NicolasChoukroun/RustVSRattle"
+description = "Compiles one maze program with both rustc and Rattle and races the two binaries."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

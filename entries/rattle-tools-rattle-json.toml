@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-json"
+name = "rattle-json (rattle-tools)"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "parser", "serializer"]
+repo = "https://github.com/rattle-tools/rattle-json"
+description = "JSON library built to explore how much of a practical parser can really be verified; its scanning primitives are proved."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

@@ -1,0 +1,17 @@
+id = "jtrefry-rattle-http"
+name = "rattle-http (jtrefry)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http1", "parser", "client"]
+repo = "https://github.com/jtrefry/rattle-http"
+description = "HTTP/1.1 message types with bounded parsing, response writing and a small client, used by Rattle Tiny API."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_http"
+targets = ["//:http"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "kez-lab-rattle-android-arm64"
+name = "rattle-android-arm64"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["android", "aarch64", "jni", "backend"]
+repo = "https://github.com/kez-lab/rattle-android-arm64"
+description = "Verified ARM64 code generator whose output is linked straight into an Android JNI library without C glue."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

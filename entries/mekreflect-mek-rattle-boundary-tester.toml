@@ -1,0 +1,15 @@
+id = "mekreflect-mek-rattle-boundary-tester"
+name = "mek-rattle-boundary-tester"
+ecosystem = "rattle"
+kind = "tool"
+category = "crypto-and-security"
+tags = ["constant-time", "disassembly", "runtime-probes"]
+repo = "https://github.com/MEKreflect/mek-rattle-boundary-tester"
+description = "Checks compiled code for data-dependent timing and probes runtime boundaries."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

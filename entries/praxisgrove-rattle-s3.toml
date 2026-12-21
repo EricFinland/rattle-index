@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-s3"
+name = "rattle-s3"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["s3", "sigv4", "object-storage", "sans-io"]
+repo = "https://github.com/PraxisGrove/rattle-s3"
+description = "Client logic for S3-compatible storage with AWS SigV4 request signing and presigned links; the transport is supplied by the application."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_s3"
+targets = ["//:rattle_s3"]
+
+[native]
+foreign_shims = false

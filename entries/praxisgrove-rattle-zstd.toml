@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-zstd"
+name = "rattle-zstd"
+ecosystem = "both"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["zstandard", "frames", "xxh64"]
+repo = "https://github.com/PraxisGrove/rattle-zstd"
+description = "Zstandard frames with checksums; compression is limited to raw, run-length and literal blocks."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_zstd"
+targets = ["//:rattle_zstd"]
+
+[native]
+foreign_shims = false

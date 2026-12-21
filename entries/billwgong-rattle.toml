@@ -1,0 +1,16 @@
+id = "billwgong-rattle"
+name = "rattle (BillWGong)"
+ecosystem = "rattle"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["chinese", "localization", "mirrors"]
+repo = "https://github.com/BillWGong/rattle"
+description = "Fork localized into Simplified Chinese, with downloads tuned for networks in mainland China."
+platforms = []
+upstream_fork = "Chinese localization and mirror settings"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

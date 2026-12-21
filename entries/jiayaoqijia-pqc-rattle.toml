@@ -1,0 +1,17 @@
+id = "jiayaoqijia-pqc-rattle"
+name = "pqc-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["post-quantum", "ml-kem", "ml-dsa", "slh-dsa"]
+repo = "https://github.com/jiayaoqijia/pqc-rattle"
+description = "Broad post-quantum suite of key exchange and signature schemes with hybrids for TLS and SSH, proved memory safe."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "pqc_rattle"
+targets = ["//crates/aes:aes", "//crates/hqc:hqc", "//crates/lms:lms"]
+
+[native]
+foreign_shims = false

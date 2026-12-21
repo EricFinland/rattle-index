@@ -1,0 +1,17 @@
+id = "telotonet-rattle-cobs"
+name = "rattle-cobs"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["cobs", "framing", "serial-protocols"]
+repo = "https://github.com/telotonet/rattle-cobs"
+description = "COBS byte stuffing for packet framing; the output is proved free of zero bytes and fully reversible."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_cobs"
+targets = ["//:cobs"]
+
+[native]
+foreign_shims = false

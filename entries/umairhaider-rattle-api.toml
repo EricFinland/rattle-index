@@ -1,0 +1,17 @@
+id = "umairhaider-rattle-api"
+name = "rattle-api"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "openapi", "http2", "websocket"]
+repo = "https://github.com/umairhaider/rattle-api"
+description = "API framework featuring request extractors, middleware, generated OpenAPI documentation, TLS and HTTP/2."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle-api"
+targets = ["//crates/ws:ws", "//crates/api:api", "//crates/tls:tls"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "tann2019-coil"
+name = "coil (Tann2019)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "laravel-like", "authorization"]
+repo = "https://github.com/Tann2019/coil"
+description = "Proof-of-concept web framework with a Laravel flavour that states its security decisions as contracts."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coil"
+targets = ["//crates/coil:coil", "//apps/probe:probe"]
+
+[native]
+foreign_shims = false

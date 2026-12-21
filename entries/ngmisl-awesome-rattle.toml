@@ -1,0 +1,15 @@
+id = "ngmisl-awesome-rattle"
+name = "awesome-rattle (ngmisl)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "curated-links"]
+repo = "https://github.com/ngmisl/awesome-rattle"
+description = "Curated list of links on Rattle, its proof language and projects built with them."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-time"
+name = "rattle-time"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["datetime", "rfc3339", "calendar", "http-date"]
+repo = "https://github.com/PraxisGrove/rattle-time"
+description = "UTC calendar arithmetic with codecs for RFC 3339, HTTP dates and the time types found in X.509 certificates."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_time"
+targets = ["//:rattle_time"]
+
+[native]
+foreign_shims = false

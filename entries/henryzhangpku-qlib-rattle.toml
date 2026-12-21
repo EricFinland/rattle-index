@@ -1,0 +1,18 @@
+id = "henryzhangpku-qlib-rattle"
+name = "qlib-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["factor-investing", "momentum", "browser-demo"]
+repo = "https://github.com/henryzhangpku/qlib-rattle"
+description = "Browser demo ranking a handful of fictional stocks by momentum and checking how the winners do next."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

@@ -1,0 +1,15 @@
+id = "mohanedyasser10-rattle-article"
+name = "rattle-article.-"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["arabic", "article", "formal-verification"]
+repo = "https://github.com/MohanedYasser10/rattle-article.-"
+description = "Technical article in Arabic introducing Rattle and formal verification."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

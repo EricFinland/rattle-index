@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-postgres"
+name = "rattle-postgres (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["postgresql", "wire-protocol", "scram", "sans-io"]
+repo = "https://github.com/PraxisGrove/rattle-postgres"
+description = "PostgreSQL client protocol without built-in sockets: SCRAM login and extended queries with binary parameters."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_postgres"
+targets = ["//:rattle_postgres"]
+
+[native]
+foreign_shims = false

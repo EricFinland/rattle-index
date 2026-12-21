@@ -1,0 +1,15 @@
+id = "moha-df-strictpatch"
+name = "strictpatch"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["search-replace", "code-editing", "patching", "ai-agents"]
+repo = "https://github.com/Moha-df/strictpatch"
+description = "Applies an AI agent's search-and-replace edits only when every block matches exactly, or not at all; the matcher is verified."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

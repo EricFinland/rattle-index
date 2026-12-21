@@ -1,0 +1,17 @@
+id = "jiayaoqijia-itoa-rattle"
+name = "itoa-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["integer-formatting", "decimal", "itoa"]
+repo = "https://github.com/jiayaoqijia/itoa-rattle"
+description = "Quick integer to decimal conversion, with a proof that the printed digits are the unique correct ones."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "itoa_rattle"
+targets = ["//itoa:itoa"]
+
+[native]
+foreign_shims = false

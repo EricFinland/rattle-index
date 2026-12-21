@@ -1,0 +1,15 @@
+id = "dabeeruhlaq12-cell-tree-sitter-rattle"
+name = "tree-sitter-rattle (dabeeruhlaq12-cell)"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["tree-sitter", "grammar"]
+repo = "https://github.com/dabeeruhlaq12-cell/tree-sitter-rattle"
+description = "Tree-sitter grammar for the syntax of .rt source files."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

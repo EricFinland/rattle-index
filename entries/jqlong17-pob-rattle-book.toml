@@ -1,0 +1,15 @@
+id = "jqlong17-pob-rattle-book"
+name = "pob-rattle-book"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["chinese", "ebook", "pdf"]
+repo = "https://github.com/jqlong17/pob-rattle-book"
+description = "Chinese PDF encyclopedia of the language, written by an AI model and published in two page formats."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

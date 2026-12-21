@@ -1,0 +1,16 @@
+id = "asdat-rattle-approval"
+name = "rattle-approval"
+ecosystem = "rattle"
+kind = "crate"
+category = "agent-tooling"
+tags = ["two-person-rule", "veto", "ai-agents"]
+repo = "https://github.com/asdat/rattle-approval"
+description = "Decision function for actions needing two reviewers, supporting vetoes, expiry and approvals that work only once."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//approval:approval"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-slab-rattle"
+name = "slab-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["slab", "arena", "data-structures"]
+repo = "https://github.com/jiayaoqijia/slab-rattle"
+description = "Slab storage handing out stable integer keys; insertion, removal and key reuse are all specified and proved."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "slab_rattle"
+targets = ["//slab:slab"]
+
+[native]
+foreign_shims = false

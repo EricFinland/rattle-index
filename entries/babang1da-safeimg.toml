@@ -1,0 +1,18 @@
+id = "babang1da-safeimg"
+name = "safeimg"
+ecosystem = "rattle"
+kind = "app"
+category = "crypto-and-security"
+tags = ["image-sanitizer", "thumbnails", "decompression-bomb", "untrusted-input"]
+repo = "https://github.com/babang1da/safeimg"
+description = "Cleans untrusted pictures by decoding them in memory-safe parsers and writing fresh PNG or JPEG files; oversized bombs are refused."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "built by the repository's own scripts"

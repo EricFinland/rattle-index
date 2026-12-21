@@ -1,0 +1,15 @@
+id = "suryarajendhran-rattle-builds"
+name = "rattle-builds"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["prebuilt-binaries", "reproducible-builds"]
+repo = "https://github.com/suryarajendhran/rattle-builds"
+description = "Reproducible prebuilt Linux binaries of the compiler and proof assistant."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-proxy"
+name = "rattle-proxy"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["proxy-protocol", "socks5", "http-connect"]
+repo = "https://github.com/PraxisGrove/rattle-proxy"
+description = "Codecs for passing connections through proxies: the HAProxy header, SOCKS5 and CONNECT tunnels."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_proxy"
+targets = ["//:rattle_proxy"]
+
+[native]
+foreign_shims = false

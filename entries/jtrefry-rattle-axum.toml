@@ -1,0 +1,17 @@
+id = "jtrefry-rattle-axum"
+name = "rattle-axum"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["axum-like", "router", "web-api"]
+repo = "https://github.com/jtrefry/rattle-axum"
+description = "HTTP router and server loop shaped like Rust's Axum, part of the Rattle Tiny API family."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_axum"
+targets = ["//:axum"]
+
+[native]
+foreign_shims = false

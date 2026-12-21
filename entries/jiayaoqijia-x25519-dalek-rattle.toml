@@ -1,0 +1,17 @@
+id = "jiayaoqijia-x25519-dalek-rattle"
+name = "x25519-dalek-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["x25519", "key-exchange", "curve25519"]
+repo = "https://github.com/jiayaoqijia/x25519-dalek-rattle"
+description = "X25519 Diffie-Hellman after RFC 7748, including a theorem that the two parties derive an identical secret. Research code only."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "x25519_dalek_rattle"
+targets = ["//x25519_dalek:x25519_dalek"]
+
+[native]
+foreign_shims = false

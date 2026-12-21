@@ -1,0 +1,17 @@
+id = "jiayaoqijia-lz4-flex-rattle"
+name = "lz4_flex-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["lz4", "block-format", "lossless"]
+repo = "https://github.com/jiayaoqijia/lz4_flex-rattle"
+description = "Raw LZ4 block compression after lz4_flex. Decompression is bounded, and the proofs show it restores exactly what was compressed."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "lz4_flex_rattle"
+targets = ["//lz4_flex:lz4_flex"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "valorisa-rattle-two-languages"
+name = "Rattle-Two-Languages"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["french", "esolang", "guide"]
+repo = "https://github.com/valorisa/Rattle-Two-Languages"
+description = "French guide that untangles the verified language from an older esoteric language of the same name, with runnable examples of each."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

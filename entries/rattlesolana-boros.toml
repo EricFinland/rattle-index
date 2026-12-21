@@ -1,0 +1,17 @@
+id = "rattlesolana-boros"
+name = "boros"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["machine-learning", "training", "neural-networks", "python"]
+repo = "https://github.com/RattleSolana/boros"
+description = "Machine learning framework with a verified CPU core, usable from Rattle, Python or the command line for training and checkpoints."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "boros"
+targets = ["//rattle/boros:boros", "//verify:verify"]
+
+[native]
+foreign_shims = false

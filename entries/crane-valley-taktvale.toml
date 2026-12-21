@@ -1,0 +1,16 @@
+id = "crane-valley-taktvale"
+name = "taktvale"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["game-engine", "deterministic-simulation", "replay", "co-op"]
+repo = "https://github.com/crane-valley/taktvale"
+description = "Game engine research on repeatable simulation and verified rules, aimed at co-op action and long-lived shared worlds."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//games/room:room", "//bin/worker:worker", "//space2/sweep:sweep"]
+
+[native]
+foreign_shims = false

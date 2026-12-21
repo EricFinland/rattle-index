@@ -1,0 +1,15 @@
+id = "etan330-rattle-mac"
+name = "rattle-mac (Etan330)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["macos", "mcp", "remote-build", "file-sync"]
+repo = "https://github.com/Etan330/rattle-mac"
+description = "Bridge that sends builds from a Mac to a Linux engine, syncs files safely and suspends the engine when idle."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

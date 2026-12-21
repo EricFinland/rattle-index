@@ -1,0 +1,16 @@
+id = "velofy-recuva"
+name = "recuva"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["file-recovery", "disk", "desktop", "cli"]
+repo = "https://github.com/velofy/recuva"
+description = "Undelete tool for damaged or formatted disks with a command line and desktop interface over a memory-safe Rattle engine."
+platforms = ["linux", "macos", "windows"]
+
+[build]
+system = "rattle-cli"
+entry = "src/main.rt"
+
+[native]
+foreign_shims = false

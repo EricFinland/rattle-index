@@ -1,0 +1,15 @@
+id = "cmdaniel-proof-gap-lab"
+name = "proof-gap-lab"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "verification-and-auditing"
+tags = ["z3", "hypothesis", "planted-bugs", "case-study"]
+repo = "https://github.com/cmdaniel/proof-gap-lab"
+description = "Experiment with seven planted bugs in a payment function, measuring which ones proofs find and which need tests."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

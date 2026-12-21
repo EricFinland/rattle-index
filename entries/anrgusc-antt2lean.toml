@@ -1,0 +1,15 @@
+id = "anrgusc-antt2lean"
+name = "antt2lean"
+ecosystem = "antt"
+kind = "tool"
+category = "interop"
+tags = ["lean4", "translation", "proof-checking"]
+repo = "https://github.com/ANRGUSC/antt2lean"
+description = "Translates a fragment of checked AnTT exports into Lean 4 so that definitions and theorems can be verified a second time."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

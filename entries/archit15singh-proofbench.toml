@@ -1,0 +1,15 @@
+id = "archit15singh-proofbench"
+name = "proofbench"
+ecosystem = "antt"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["proof-repair", "coding-agents", "verifier-replay"]
+repo = "https://github.com/archit15singh/proofbench"
+description = "Benchmark of one hundred AnTT proof-repair tasks for coding agents, with replayable checker results."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

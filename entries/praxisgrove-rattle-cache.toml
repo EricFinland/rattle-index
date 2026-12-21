@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-cache"
+name = "rattle-cache"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["lru-cache", "w-tinylfu", "ttl", "caching"]
+repo = "https://github.com/PraxisGrove/rattle-cache"
+description = "In-memory caches without unsafe code: an arena-backed LRU with optional expiry and a W-TinyLFU cache that tolerates scans."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_cache"
+targets = ["//:rattle_cache"]
+
+[native]
+foreign_shims = false

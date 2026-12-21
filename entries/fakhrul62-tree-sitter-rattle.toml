@@ -1,0 +1,15 @@
+id = "fakhrul62-tree-sitter-rattle"
+name = "tree-sitter-rattle (fakhrul62)"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["tree-sitter", "grammar", "parser"]
+repo = "https://github.com/fakhrul62/tree-sitter-rattle"
+description = "Tree-sitter grammar for .rt files that parses nearly all valid sources in the upstream repository."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

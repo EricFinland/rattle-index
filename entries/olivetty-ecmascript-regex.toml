@@ -1,0 +1,17 @@
+id = "olivetty-ecmascript-regex"
+name = "ecmascript-regex"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["regex", "javascript", "backtracking", "utf16"]
+repo = "https://github.com/olivetty/ecmascript-regex"
+description = "JavaScript-compatible regular expressions over UTF-16 text, compared with Node on several hundred thousand random cases."
+platforms = []
+
+[build]
+system = "bazel"
+module = "ecmascript_regex"
+targets = ["//:ecmascript_regex"]
+
+[native]
+foreign_shims = false

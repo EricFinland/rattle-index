@@ -1,0 +1,15 @@
+id = "romansklenar-advent-of-code-2026"
+name = "advent-of-code-2026"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["advent-of-code", "rust", "go", "ruby"]
+repo = "https://github.com/romansklenar/advent-of-code-2026"
+description = "Advent of Code 2026 solved by an AI in four languages, comparing identical algorithms, with proofs for several Rattle days."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

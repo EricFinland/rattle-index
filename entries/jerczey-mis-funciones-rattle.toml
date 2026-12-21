@@ -1,0 +1,16 @@
+id = "jerczey-mis-funciones-rattle"
+name = "mis-funciones-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["functions", "spanish", "contracts"]
+repo = "https://github.com/Jerczey/mis-funciones-rattle"
+description = "Two modules of small functions with full contracts and AnTT proofs, documented in Spanish."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "cuotas_uf/src/main.rt"
+
+[native]
+foreign_shims = false

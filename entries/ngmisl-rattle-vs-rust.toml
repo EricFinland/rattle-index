@@ -1,0 +1,15 @@
+id = "ngmisl-rattle-vs-rust"
+name = "rattle-vs-rust (ngmisl)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["wc", "rust", "comparison", "security"]
+repo = "https://github.com/ngmisl/rattle-vs-rust"
+description = "Line-by-line twin implementations of a word counter in Rust and Rattle, measured for speed, token cost and safety."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

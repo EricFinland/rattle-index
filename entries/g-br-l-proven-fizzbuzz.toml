@@ -1,0 +1,15 @@
+id = "g-br-l-proven-fizzbuzz"
+name = "proven-fizzbuzz"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["fizzbuzz", "induction", "proof-example"]
+repo = "https://github.com/g-br-l/proven-fizzbuzz"
+description = "FizzBuzz without division, with a proof that it is correct for all natural numbers."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

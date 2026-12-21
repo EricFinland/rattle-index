@@ -1,0 +1,17 @@
+id = "hatoo-rthb"
+name = "rthb"
+ecosystem = "rattle"
+kind = "app"
+category = "benchmarks"
+tags = ["http-load-testing", "http2", "http3", "cli"]
+repo = "https://github.com/hatoo/rthb"
+description = "Load generator for HTTP servers that supports HTTP/1.1, HTTP/2 and HTTP/3, with or without TLS."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rthb"
+targets = ["//:rthb"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "ravirs-rattle-vs-python-etl"
+name = "rattle-vs-python-etl"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["etl", "python", "data-processing"]
+repo = "https://github.com/ravirs/rattle-vs-python-etl"
+description = "Times the same data-cleaning job in Python and Rattle on a million sales records."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

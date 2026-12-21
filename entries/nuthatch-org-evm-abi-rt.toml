@@ -1,0 +1,17 @@
+id = "nuthatch-org-evm-abi-rt"
+name = "evm-abi-rt"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["solidity-abi", "ethereum", "event-logs", "decoder"]
+repo = "https://github.com/nuthatch-org/evm-abi-rt"
+description = "Decoder for Solidity ABI data and EVM event logs whose safety and termination are proved."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "evm_abi_rt"
+targets = ["//:evm_abi_rt"]
+
+[native]
+foreign_shims = false

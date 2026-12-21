@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-yaml"
+name = "rattle-yaml"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["yaml", "parser", "configuration"]
+repo = "https://github.com/PraxisGrove/rattle-yaml"
+description = "YAML 1.2 reader for the core schema and a writer for block style."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_yaml"
+targets = ["//:rattle_yaml"]
+
+[native]
+foreign_shims = false

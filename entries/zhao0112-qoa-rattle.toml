@@ -1,0 +1,16 @@
+id = "zhao0112-qoa-rattle"
+name = "qoa-rattle"
+ecosystem = "rattle"
+kind = "proof-lib"
+category = "graphics-and-media"
+tags = ["qoa", "audio-codec", "specification"]
+repo = "https://github.com/zhao0112/qoa-rattle"
+description = "QOA audio codec in Rust with its format specified in AnTT and an unverified Rattle draft, evaluated against two other implementations."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//rattle_crate:qoa_rattle"]
+
+[native]
+foreign_shims = false

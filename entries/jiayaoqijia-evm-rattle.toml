@@ -1,0 +1,17 @@
+id = "jiayaoqijia-evm-rattle"
+name = "evm-rattle (jiayaoqijia)"
+ecosystem = "rattle"
+kind = "crate"
+category = "compilers-and-vms"
+tags = ["evm", "ethereum", "opcodes", "interpreter"]
+repo = "https://github.com/jiayaoqijia/evm-rattle"
+description = "Ethereum Virtual Machine whose whole opcode set is verified against a specification, extending up to block execution. Unaudited research."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "evm_rattle"
+targets = ["//evm:evm", "//rlp:rlp", "//code:code"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,18 @@
+id = "hikashop-nicolas-rattle-web"
+name = "rattle-web (hikashop-nicolas)"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["web-server", "http2", "tls13", "linux-syscalls"]
+repo = "https://github.com/hikashop-nicolas/rattle-web"
+description = "Web server with its own TLS 1.3 and HTTP/2, proved from the socket system calls up to the responses it sends."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

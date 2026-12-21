@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-avro"
+name = "rattle-avro"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["apache-avro", "schema", "container-files"]
+repo = "https://github.com/PraxisGrove/rattle-avro"
+description = "Compiles Apache Avro schemas and reads and writes its binary records and container files."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_avro"
+targets = ["//:rattle_avro"]
+
+[native]
+foreign_shims = false

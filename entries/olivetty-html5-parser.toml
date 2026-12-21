@@ -1,0 +1,17 @@
+id = "olivetty-html5-parser"
+name = "html5-parser"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["html5", "tokenizer", "tree-builder", "whatwg"]
+repo = "https://github.com/olivetty/html5-parser"
+description = "WHATWG HTML tokenizer and tree builder proved to terminate without aborting, tested on the html5lib and web-platform suites."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "html5_parser"
+targets = ["//:html5_parser"]
+
+[native]
+foreign_shims = false

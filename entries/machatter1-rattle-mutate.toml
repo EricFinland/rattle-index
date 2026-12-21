@@ -1,0 +1,15 @@
+id = "machatter1-rattle-mutate"
+name = "rattle-mutate"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["mutation-testing", "contracts", "specification-strength"]
+repo = "https://github.com/MacHatter1/rattle-mutate"
+description = "Mutation tester named Kingsnake: it alters implementations and reports which edits the unchanged contract still accepts."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

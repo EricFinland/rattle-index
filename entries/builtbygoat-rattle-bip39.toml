@@ -1,0 +1,17 @@
+id = "builtbygoat-rattle-bip39"
+name = "rattle-bip39"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["bip39", "mnemonic", "wallet", "checksum"]
+repo = "https://github.com/BuiltByGoat/rattle-bip39"
+description = "Turns wallet entropy into BIP-39 word lists and verifies their checksums. Proved without axioms and usable from a command line."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_bip39"
+targets = ["//:rattle_bip39"]
+
+[native]
+foreign_shims = false

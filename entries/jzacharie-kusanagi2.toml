@@ -1,0 +1,16 @@
+id = "jzacharie-kusanagi2"
+name = "kusanagi2"
+ecosystem = "rattle"
+kind = "app"
+category = "os-and-system"
+tags = ["kubernetes", "self-healing", "monitoring"]
+repo = "https://github.com/JZacharie/kusanagi2"
+description = "Sandbox experiment in watching and automatically repairing Kubernetes workloads; the documentation is in French."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:kusanagi2"]
+
+[native]
+foreign_shims = false

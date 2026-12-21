@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-http"
+name = "rattle-http (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["http1", "chunked-encoding", "server-sent-events", "sans-io"]
+repo = "https://github.com/PraxisGrove/rattle-http"
+description = "HTTP/1.1 message handling with chunked bodies and server-sent events, written as an I/O-free protocol core."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_http"
+targets = ["//:rattle_http"]
+
+[native]
+foreign_shims = false

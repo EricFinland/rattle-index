@@ -1,0 +1,18 @@
+id = "neria-baris-antt-verifier"
+name = "AnTT-Verifier"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "verification-and-auditing"
+tags = ["higher-inductive-types", "rlvr", "type-theory"]
+repo = "https://github.com/neria-baris/AnTT-Verifier"
+description = "Checks definitions of higher inductive types on top of the AnTT kernel, intended as a trustworthy reward signal for model training."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

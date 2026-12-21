@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-shamir"
+name = "rattle-shamir"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["secret-sharing", "threshold", "key-backup"]
+repo = "https://github.com/PraxisGrove/rattle-shamir"
+description = "Splits a secret so that a chosen number of shares restores it, and can refresh shares later."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_shamir"
+targets = ["//:rattle_shamir"]
+
+[native]
+foreign_shims = false

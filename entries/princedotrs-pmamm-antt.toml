@@ -1,0 +1,17 @@
+id = "princedotrs-pmamm-antt"
+name = "pmamm-antt"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "formal-models"
+tags = ["solana", "amm", "prediction-market", "defi"]
+repo = "https://github.com/princedotrs/pmamm-antt"
+description = "AnTT model of Paradigm's pm-AMM market maker on Solana, layered on the svm-antt runtime model. Experimental and unaudited."
+platforms = []
+
+[build]
+system = "antt"
+mount = "native"
+native_extensions = ["nat"]
+
+[native]
+foreign_shims = false

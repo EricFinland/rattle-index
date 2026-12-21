@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-diff"
+name = "rattle-diff (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["diff", "myers", "patch"]
+repo = "https://github.com/PraxisGrove/rattle-diff"
+description = "Computes minimal line diffs with Myers' algorithm, prints them in unified format and applies patches strictly."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_diff"
+targets = ["//:rattle_diff"]
+
+[native]
+foreign_shims = false

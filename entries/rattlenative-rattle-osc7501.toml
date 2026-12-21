@@ -1,0 +1,17 @@
+id = "rattlenative-rattle-osc7501"
+name = "rattle-osc7501"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["osc7501", "terminal", "progress-reporting"]
+repo = "https://github.com/RattleNative/rattle-osc7501"
+description = "Reads and writes the terminal escape sequences of the Program Status Protocol, for command-line tools, terminals and log viewers."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_osc7501"
+targets = ["//osc7501:osc7501"]
+
+[native]
+foreign_shims = false

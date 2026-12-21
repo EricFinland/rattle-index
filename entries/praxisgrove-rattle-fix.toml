@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-fix"
+name = "rattle-fix"
+ecosystem = "both"
+kind = "crate"
+category = "domain-specific"
+tags = ["fix-protocol", "finance", "trading"]
+repo = "https://github.com/PraxisGrove/rattle-fix"
+description = "Codec and session logic for the FIX protocol used between financial firms."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_fix"
+targets = ["//:rattle_fix"]
+
+[native]
+foreign_shims = false

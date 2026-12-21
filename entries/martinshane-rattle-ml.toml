@@ -1,0 +1,15 @@
+id = "martinshane-rattle-ml"
+name = "rattle-ml (martinshane)"
+ecosystem = "rattle"
+kind = "tool"
+category = "math-and-science"
+tags = ["decision-tree", "scikit-learn", "code-generation"]
+repo = "https://github.com/martinshane/rattle-ml"
+description = "Exports a trained scikit-learn decision tree as its own Linux executable whose decision rules are checked."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

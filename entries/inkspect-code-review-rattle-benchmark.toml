@@ -1,0 +1,15 @@
+id = "inkspect-code-review-rattle-benchmark"
+name = "rattle-benchmark"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["box-office", "rust-dialect", "example"]
+repo = "https://github.com/inkspect-code-review/rattle-benchmark"
+description = "Example box office for a twelve-seat show, written in the Rust dialect to exercise the compiler."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

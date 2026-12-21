@@ -1,0 +1,15 @@
+id = "cltstl543-awesome-rattle"
+name = "awesome-rattle (cltstl543)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "auto-updated", "chinese"]
+repo = "https://github.com/cltstl543/awesome-rattle"
+description = "Automatically refreshed directory of the Rattle ecosystem in English and Chinese."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

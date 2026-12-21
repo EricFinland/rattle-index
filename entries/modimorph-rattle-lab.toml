@@ -1,0 +1,15 @@
+id = "modimorph-rattle-lab"
+name = "rattle-lab (modimorph)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["int8", "matrix-vector", "inference-kernels"]
+repo = "https://github.com/modimorph/rattle-lab"
+description = "Measurements of 8-bit integer matrix-vector kernels for CPU inference, checked against wider reference arithmetic."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

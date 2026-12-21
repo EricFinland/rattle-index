@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-unicode"
+name = "rattle-unicode"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["unicode", "east-asian-width", "graphemes", "trojan-source"]
+repo = "https://github.com/PraxisGrove/rattle-unicode"
+description = "Terminal display widths, grapheme splitting and a detector for bidirectional control characters used in Trojan Source attacks."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_unicode"
+targets = ["//:rattle_unicode"]
+
+[native]
+foreign_shims = false

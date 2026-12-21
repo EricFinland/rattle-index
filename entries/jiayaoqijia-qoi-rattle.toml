@@ -1,0 +1,17 @@
+id = "jiayaoqijia-qoi-rattle"
+name = "qoi-rattle (jiayaoqijia)"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["qoi", "image-codec", "lossless"]
+repo = "https://github.com/jiayaoqijia/qoi-rattle"
+description = "QOI image encoder and decoder working on slices. Decoding is total, and RGB and RGBA images are proved to survive an encode and decode cycle."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "qoi_rattle"
+targets = ["//qoi:qoi"]
+
+[native]
+foreign_shims = false

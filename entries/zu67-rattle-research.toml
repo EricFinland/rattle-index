@@ -1,0 +1,16 @@
+id = "zu67-rattle-research"
+name = "rattle-research"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["simd", "apache-spark", "query-kernels"]
+repo = "https://github.com/Zu67/rattle-research"
+description = "Research on turning data transformations into verified SIMD kernels and calling them from Apache Spark, with benchmarks."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "columnar/phase2/bench/avx512_col_worker/main.rt"
+
+[native]
+foreign_shims = false

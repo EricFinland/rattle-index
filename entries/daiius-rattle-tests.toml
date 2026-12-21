@@ -1,0 +1,15 @@
+id = "daiius-rattle-tests"
+name = "rattle-tests"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["examples", "experiments", "japanese"]
+repo = "https://github.com/Daiius/rattle-tests"
+description = "Japanese collection of small proved programs, including contracts added from outside to fill gaps in the standard library."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

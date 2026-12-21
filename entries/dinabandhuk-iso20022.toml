@@ -1,0 +1,16 @@
+id = "dinabandhuk-iso20022"
+name = "iso20022"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["iso20022", "payments", "banking", "xml"]
+repo = "https://github.com/dinabandhuk/iso20022"
+description = "Experimental handling of ISO 20022 financial messages; not suitable for real payments."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//common/bic:bic", "//common/date:date", "//common/iban:iban"]
+
+[native]
+foreign_shims = false

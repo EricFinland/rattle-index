@@ -1,0 +1,18 @@
+id = "atomickrak1n-prediction-market-rattle"
+name = "prediction-market-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["solana", "prediction-market", "rattler"]
+repo = "https://github.com/AtoMicKraK1n/prediction-market-rattle"
+description = "Prediction market program for Solana, built with the Rattler toolkit and strict compiler warnings."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

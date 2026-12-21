@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-registry"
+name = "rattle-registry (rattle-tools)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-registry", "git-based"]
+repo = "https://github.com/rattle-tools/rattle-registry"
+description = "Git-backed registry of community packages for the matching rattle-package manager."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

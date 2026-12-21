@@ -1,0 +1,15 @@
+id = "iamadarshsomehow-rattle-build"
+name = "rattle-build (iamadarshsomehow)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["github-actions", "bootstrap", "ci"]
+repo = "https://github.com/iamadarshsomehow/rattle-build"
+description = "Workflow that builds the official compiler sources on free GitHub runners."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

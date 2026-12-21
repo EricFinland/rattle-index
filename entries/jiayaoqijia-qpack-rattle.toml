@@ -1,0 +1,17 @@
+id = "jiayaoqijia-qpack-rattle"
+name = "qpack-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["qpack", "http3", "header-compression"]
+repo = "https://github.com/jiayaoqijia/qpack-rattle"
+description = "QPACK header compression for HTTP/3 without a dynamic table. Field decoding and size-limited round trips are verified; meant for research use."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "qpack_rattle"
+targets = ["//hpack:hpack", "//qpack:qpack", "//qpack_wire:qpack_wire"]
+
+[native]
+foreign_shims = false

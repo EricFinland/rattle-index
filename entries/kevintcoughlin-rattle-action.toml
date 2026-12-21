@@ -1,0 +1,15 @@
+id = "kevintcoughlin-rattle-action"
+name = "rattle-action"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["github-action", "cargo", "dual-build", "ci"]
+repo = "https://github.com/KevinTCoughlin/rattle-action"
+description = "Workflow that builds one crate with both Cargo and the proving compiler and fails when their test results differ."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

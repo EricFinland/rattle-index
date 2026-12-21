@@ -1,0 +1,15 @@
+id = "saromanov-rattle-experiments"
+name = "rattle-experiments (saromanov)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["http-router", "go", "rust", "web-server"]
+repo = "https://github.com/saromanov/rattle-experiments"
+description = "Experimental HTTP router and server measured against well-known routers from the Go and Rust worlds."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

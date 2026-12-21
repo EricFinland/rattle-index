@@ -1,0 +1,16 @@
+id = "mateooo93-shake"
+name = "shake"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["gui", "ui-framework", "gpu", "animation"]
+repo = "https://github.com/Mateooo93/shake"
+description = "UI toolkit that draws real windows on the GPU, with layout, colour and animation logic covered by proofs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:shake"]
+
+[native]
+foreign_shims = false

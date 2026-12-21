@@ -1,0 +1,15 @@
+id = "cokeandrice-rattle-mir2c"
+name = "rattle-mir2c"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["c11", "mir", "android", "ios"]
+repo = "https://github.com/cokeandrice/rattle-mir2c"
+description = "Turns Rattle's intermediate code for small integer kernels into C11, allowing builds for Android and iOS."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

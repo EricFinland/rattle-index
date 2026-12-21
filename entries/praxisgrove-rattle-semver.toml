@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-semver"
+name = "rattle-semver (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["semver", "version-requirements"]
+repo = "https://github.com/PraxisGrove/rattle-semver"
+description = "Version parsing and ordering per SemVer 2.0.0, with range matching that follows Cargo's syntax."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_semver"
+targets = ["//:rattle_semver"]
+
+[native]
+foreign_shims = false

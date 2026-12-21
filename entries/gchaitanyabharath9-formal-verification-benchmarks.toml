@@ -1,0 +1,15 @@
+id = "gchaitanyabharath9-formal-verification-benchmarks"
+name = "formal-verification-benchmarks"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["kani", "dafny", "state-machines"]
+repo = "https://github.com/gchaitanyabharath9/formal-verification-benchmarks"
+description = "Compares Kani, Dafny and Rattle on state machines, spending limits and similar verification tasks."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

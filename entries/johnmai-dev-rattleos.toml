@@ -1,0 +1,18 @@
+id = "johnmai-dev-rattleos"
+name = "RattleOS"
+ecosystem = "rattle"
+kind = "app"
+category = "os-and-system"
+tags = ["operating-system", "kernel", "x86-64"]
+repo = "https://github.com/johnmai-dev/RattleOS"
+description = "Operating system for x86-64 written from the ground up in Rattle, published as a research preview."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

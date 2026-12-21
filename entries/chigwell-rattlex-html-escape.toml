@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-html-escape"
+name = "rattlex-html-escape"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["html-escaping", "xss", "rattlex"]
+repo = "https://github.com/chigwell/rattlex-html-escape"
+description = "Small HTML escaping library for text and attribute positions, built for Rattlex."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattlex_html_escape"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

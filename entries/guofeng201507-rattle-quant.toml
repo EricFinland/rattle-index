@@ -1,0 +1,17 @@
+id = "guofeng201507-rattle-quant"
+name = "rattle-quant"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["quantitative-finance", "backtesting", "ledger"]
+repo = "https://github.com/guofeng201507/rattle-quant"
+description = "Building blocks for trading research, beginning with a spot ledger that provably rejects invalid fills and only those."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_quant"
+targets = ["//rattle:spot_ledger", "//rattle/balance:balance", "//rattle/cost:cost_ledger"]
+
+[native]
+foreign_shims = false

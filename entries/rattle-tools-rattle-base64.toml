@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-base64"
+name = "rattle-base64"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["base64", "rfc4648"]
+repo = "https://github.com/rattle-tools/rattle-base64"
+description = "Strict Base64 codec for the standard and URL-safe alphabets."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

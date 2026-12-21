@@ -1,0 +1,15 @@
+id = "ivrz-da-rattle-ast-grep"
+name = "rattle-ast-grep"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["ast-grep", "structural-search", "linting"]
+repo = "https://github.com/IVRZ-da/rattle-ast-grep"
+description = "Language pack that gives ast-grep structural search and lint rules for .rt files."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

@@ -1,0 +1,18 @@
+id = "kiwipopllc-ravel-json"
+name = "ravel-json"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "serialization", "ravel"]
+repo = "https://github.com/KiwiPopLLC/ravel-json"
+description = "JSON backend for the Ravel serialization framework, with a borrowed value type for zero-copy reads."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

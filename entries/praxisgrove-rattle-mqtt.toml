@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-mqtt"
+name = "rattle-mqtt (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["mqtt", "iot", "topic-router", "codec"]
+repo = "https://github.com/PraxisGrove/rattle-mqtt"
+description = "MQTT codec for protocol versions 3 and 5 with a router for wildcard topics."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_mqtt"
+targets = ["//:rattle_mqtt"]
+
+[native]
+foreign_shims = false

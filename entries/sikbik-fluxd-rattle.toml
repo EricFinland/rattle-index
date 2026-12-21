@@ -1,0 +1,17 @@
+id = "sikbik-fluxd-rattle"
+name = "fluxd-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["flux", "blockchain", "full-node", "archive-node"]
+repo = "https://github.com/Sikbik/fluxd-rattle"
+description = "Read-only archive node for the Flux blockchain that syncs and validates the chain on its own. Work in progress."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "fluxd_rattle"
+targets = ["//:fluxd_rattle"]
+
+[native]
+foreign_shims = false

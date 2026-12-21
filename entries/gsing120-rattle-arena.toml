@@ -1,0 +1,15 @@
+id = "gsing120-rattle-arena"
+name = "rattle-arena"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["fuzzing", "contracts", "interactive-demo"]
+repo = "https://github.com/gsing120/rattle-arena"
+description = "Interactive web demo where generated code faces hostile fuzzing and attempts to loosen its contract are caught."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

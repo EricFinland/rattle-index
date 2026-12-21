@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-package"
+name = "rattle-package"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-manager", "lockfile", "resolver", "python"]
+repo = "https://github.com/rattle-tools/rattle-package"
+description = "Package manager written in Python with manifests, version resolution, lock files and commands to build and verify."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

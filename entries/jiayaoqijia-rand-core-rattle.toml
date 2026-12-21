@@ -1,0 +1,17 @@
+id = "jiayaoqijia-rand-core-rattle"
+name = "rand_core-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["rng", "random-traits", "block-buffer"]
+repo = "https://github.com/jiayaoqijia/rand_core-rattle"
+description = "Traits and helper code for random number generators after rand_core. Buffering and seeding are proved for any generator and any call order."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rand_core_rattle"
+targets = ["//rand_core:rand_core"]
+
+[native]
+foreign_shims = false

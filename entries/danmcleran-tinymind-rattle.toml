@@ -1,0 +1,17 @@
+id = "danmcleran-tinymind-rattle"
+name = "tinymind-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["neural-networks", "embedded", "no-std", "rust-interop"]
+repo = "https://github.com/danmcleran/tinymind-rattle"
+description = "Builds the existing tinymind-rs neural-network library with the Rattle compiler, leaving both code bases untouched."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "tinymind_rattle"
+targets = ["//tinymind:tinymind", "//itests:rattle_library"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "kairose-master-agent-ifc-boundaries"
+name = "agent-ifc-boundaries"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "formal-models"
+tags = ["information-flow-control", "ai-agents", "research-paper"]
+repo = "https://github.com/Kairose-master/agent-ifc-boundaries"
+description = "Korean and English research paper on information flow between users of a shared LLM agent, with an executable model of one-time disclosure approvals."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

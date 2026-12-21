@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-core"
+name = "rattle-core"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["configuration", "lifecycle", "application-framework"]
+repo = "https://github.com/rattle-tools/rattle-core"
+description = "Application skeleton with typed layered configuration and components started in dependency order."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

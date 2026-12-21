@@ -1,0 +1,18 @@
+id = "apenugon-rattle-seeds"
+name = "rattle-seeds"
+ecosystem = "rattle"
+kind = "crate"
+category = "proof-libraries"
+tags = ["package-collection", "tls13", "json", "maraca"]
+repo = "https://github.com/apenugon/rattle-seeds"
+description = "Forty-odd proved building blocks for maraca.dev, from hashes and TLS 1.3 to JSON, TOML and archive formats."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

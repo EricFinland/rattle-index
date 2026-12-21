@@ -1,0 +1,15 @@
+id = "alexgherrera-rattle-vs-python"
+name = "rattle-vs-python"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["python", "comparison", "live-demo"]
+repo = "https://github.com/AlexGHerrera/rattle-vs-python"
+description = "Runs equivalent Rattle and Python programs as a live race on a server to compare speed and guarantees."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

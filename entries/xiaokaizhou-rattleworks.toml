@@ -1,0 +1,17 @@
+id = "xiaokaizhou-rattleworks"
+name = "rattleworks"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["cad", "parametric-modelling", "simulation", "cam"]
+repo = "https://github.com/xiaokaizhou/rattleworks"
+description = "Compact parametric CAD engine reaching into sheet metal, assemblies, machining and physics solvers."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattleworks"
+targets = ["//:rattleworks"]
+
+[native]
+foreign_shims = false

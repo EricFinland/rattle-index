@@ -1,0 +1,17 @@
+id = "doflip-rattleboard"
+name = "rattleboard"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["openboard", "mcp-server", "cli", "port"]
+repo = "https://github.com/doflip/rattleboard"
+description = "OpenBoard's core logic, command line and MCP server moved to Rattle, with part of the code proved."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattleboard"
+targets = ["//json:json", "//claims:claims", "//journal:journal"]
+
+[native]
+foreign_shims = false

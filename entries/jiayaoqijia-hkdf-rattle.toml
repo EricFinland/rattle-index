@@ -1,0 +1,17 @@
+id = "jiayaoqijia-hkdf-rattle"
+name = "hkdf-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["hkdf", "hmac", "sha256", "kdf"]
+repo = "https://github.com/jiayaoqijia/hkdf-rattle"
+description = "HKDF-SHA-256 key derivation. Functional contracts pin the extract and expand steps, as well as the output length error, to RFC 5869."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "hkdf_rattle"
+targets = ["//hkdf:hkdf", "//crypto/sha256:sha256", "//crypto/sha512:sha512"]
+
+[native]
+foreign_shims = false

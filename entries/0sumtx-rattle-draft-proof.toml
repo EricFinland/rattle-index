@@ -1,0 +1,15 @@
+id = "0sumtx-rattle-draft-proof"
+name = "rattle-draft-proof"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "domain-specific"
+tags = ["solana", "amm", "mcp", "devnet"]
+repo = "https://github.com/0sumTX/rattle-draft-proof"
+description = "Walkthrough that compiles a constant-product AMM, deploys it to Solana devnet through MCP and verifies the on-chain bytes."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

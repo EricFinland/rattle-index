@@ -1,0 +1,18 @@
+id = "avias8-rpui"
+name = "rpui"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["gui", "gpui-like", "ui-toolkit"]
+repo = "https://github.com/avias8/rpui"
+description = "User interface toolkit in the style of Zed's GPUI, written from scratch in Rattle."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

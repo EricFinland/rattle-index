@@ -1,0 +1,15 @@
+id = "cornbluth-lakeside-rattle"
+name = "lakeside-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["approval-gate", "ai-agents", "demo"]
+repo = "https://github.com/cornbluth/lakeside-rattle"
+description = "Demonstration of an approval gate for a coding agent with a proved rule; explicitly not a real security control."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

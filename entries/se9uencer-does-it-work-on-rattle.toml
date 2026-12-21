@@ -1,0 +1,15 @@
+id = "se9uencer-does-it-work-on-rattle"
+name = "does-it-work-on-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "testing"
+tags = ["rust-crates", "compatibility", "survey"]
+repo = "https://github.com/Se9uencer/does-it-work-on-rattle"
+description = "Survey of the hundred most downloaded Rust crates that records which ones compile under Rattle and what blocks the others."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

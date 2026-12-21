@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-auth"
+name = "rattle-auth"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["jwt", "totp", "rate-limiting", "base32"]
+repo = "https://github.com/PraxisGrove/rattle-auth"
+description = "Authentication helpers: JSON web tokens, one-time passwords and a rate limiter."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_auth"
+targets = ["//:rattle_auth"]
+
+[native]
+foreign_shims = false

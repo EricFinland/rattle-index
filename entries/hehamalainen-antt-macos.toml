@@ -1,0 +1,16 @@
+id = "hehamalainen-antt-macos"
+name = "antt-macos"
+ecosystem = "rattle"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["apple-silicon", "proof-checking", "macos"]
+repo = "https://github.com/hehamalainen/antt-macos"
+description = "Fork that runs both proof checkers and the proof cache natively on Apple Silicon."
+platforms = ["macos"]
+upstream_fork = "Runs the AnTT checkers on Apple Silicon"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS"

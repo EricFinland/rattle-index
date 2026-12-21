@@ -1,0 +1,15 @@
+id = "gokulanand-art-rattle-anything"
+name = "rattle-anything (gokulanand-art)"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["migration", "record-replay", "python", "typescript"]
+repo = "https://github.com/gokulanand-art/rattle-anything"
+description = "Records what a Python or TypeScript function returns and replays the same inputs against its Rattle replacement."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

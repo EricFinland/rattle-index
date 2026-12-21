@@ -1,0 +1,15 @@
+id = "machatter1-rattle-time-machine"
+name = "rattle-time-machine"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["javascript", "refactoring", "differential-testing"]
+repo = "https://github.com/MacHatter1/rattle-time-machine"
+description = "Tests JavaScript refactors by replaying inputs against the original version, with reference cases computed in Rattle."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

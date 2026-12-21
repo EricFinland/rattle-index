@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-jsonschema"
+name = "rattle-jsonschema"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json-schema", "json-patch", "json-pointer", "validation"]
+repo = "https://github.com/PraxisGrove/rattle-jsonschema"
+description = "Compiles and evaluates JSON Schema 2020-12 documents, and also provides JSON Pointer, JSON Patch and merge patches."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_jsonschema"
+targets = ["//:rattle_jsonschema"]
+
+[native]
+foreign_shims = false

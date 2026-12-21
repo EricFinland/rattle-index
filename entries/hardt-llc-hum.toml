@@ -1,0 +1,17 @@
+id = "hardt-llc-hum"
+name = "hum"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "websocket", "sqlite", "openapi"]
+repo = "https://github.com/Hardt-LLC/hum"
+description = "Experimental web framework that routes pages, JSON APIs and WebSockets together, with typed inputs and SQLite or PostgreSQL storage."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "hum"
+targets = ["//lib/hum:hum", "//site:site"]
+
+[native]
+foreign_shims = false

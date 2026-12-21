@@ -1,0 +1,16 @@
+id = "sejalsani23-a11y-the-last-60-seconds"
+name = "the-last-60-seconds"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["browser-game", "escape-room", "formal-spec"]
+repo = "https://github.com/sejalsani23-a11y/the-last-60-seconds"
+description = "Browser escape-room game with five puzzles whose core rules are also written as a Rattle specification."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//rattle-core:last60_core"]
+
+[native]
+foreign_shims = false

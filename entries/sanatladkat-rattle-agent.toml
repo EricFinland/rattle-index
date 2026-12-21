@@ -1,0 +1,15 @@
+id = "sanatladkat-rattle-agent"
+name = "rattle-agent (sanatladkat)"
+ecosystem = "antt"
+kind = "tool"
+category = "agent-tooling"
+tags = ["proof-generation", "benchmark", "local-models"]
+repo = "https://github.com/sanatladkat/rattle-agent"
+description = "Proof-writing loop for any hosted or local model in which the AnTT checker alone decides success, with a benchmark included."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

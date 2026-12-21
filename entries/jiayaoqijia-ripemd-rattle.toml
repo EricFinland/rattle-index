@@ -1,0 +1,17 @@
+id = "jiayaoqijia-ripemd-rattle"
+name = "ripemd-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["ripemd160", "hashing", "legacy"]
+repo = "https://github.com/jiayaoqijia/ripemd-rattle"
+description = "RIPEMD-160 for formats that still depend on it; streaming in arbitrary chunks is proved to give the digest from the original 1996 paper."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ripemd_rattle"
+targets = ["//ripemd:ripemd"]
+
+[native]
+foreign_shims = false

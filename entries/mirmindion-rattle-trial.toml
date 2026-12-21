@@ -1,0 +1,15 @@
+id = "mirmindion-rattle-trial"
+name = "rattle-trial"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["money", "javascript", "rust", "planted-bugs"]
+repo = "https://github.com/mirmindion/rattle-trial"
+description = "Two small money tasks in three languages with identical planted bugs, to see which toolchain catches them."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

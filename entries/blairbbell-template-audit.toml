@@ -1,0 +1,16 @@
+id = "blairbbell-template-audit"
+name = "template-audit"
+ecosystem = "rattle"
+kind = "app"
+category = "crypto-and-security"
+tags = ["unraid", "docker", "xml", "audit"]
+repo = "https://github.com/blairbbell/template-audit"
+description = "Read-only checker for Unraid container templates that flags risky settings, using a verified core."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//:template_audit"]
+
+[native]
+foreign_shims = false

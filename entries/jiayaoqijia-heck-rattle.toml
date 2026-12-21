@@ -1,0 +1,17 @@
+id = "jiayaoqijia-heck-rattle"
+name = "heck-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["case-conversion", "snake-case", "unicode"]
+repo = "https://github.com/jiayaoqijia/heck-rattle"
+description = "Converts identifiers between eight naming styles such as snake_case and CamelCase, with contracts that hold across all Unicode input."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "heck_rattle"
+targets = ["//heck:heck"]
+
+[native]
+foreign_shims = false

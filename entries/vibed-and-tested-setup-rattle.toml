@@ -1,0 +1,15 @@
+id = "vibed-and-tested-setup-rattle"
+name = "setup-rattle (vibed-and-tested)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["github-action", "ci", "proof-checking"]
+repo = "https://github.com/vibed-and-tested/setup-rattle"
+description = "GitHub Action that verifies proofs on every push without bootstrapping the compiler."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

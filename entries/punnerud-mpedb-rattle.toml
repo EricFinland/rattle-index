@@ -1,0 +1,18 @@
+id = "punnerud-mpedb-rattle"
+name = "mpedb-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["mpedb", "apple-silicon", "rust-interop", "kernels"]
+repo = "https://github.com/punnerud/mpedb-rattle"
+description = "Proved replacement kernels linked into the Rust database mpedb on Apple Silicon Macs."
+platforms = ["macos"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

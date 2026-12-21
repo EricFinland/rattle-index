@@ -1,0 +1,17 @@
+id = "jiayaoqijia-alloy-trie-rattle"
+name = "alloy-trie-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["merkle-patricia-trie", "ethereum", "merkle-proofs"]
+repo = "https://github.com/jiayaoqijia/alloy-trie-rattle"
+description = "Merkle Patricia trie for Ethereum, computing roots and checking inclusion proofs. An accepted proof is itself proved to be meaningful."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "alloy_trie_rattle"
+targets = ["//trie:trie", "//word:word", "//proof:proof"]
+
+[native]
+foreign_shims = false

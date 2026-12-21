@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-regex"
+name = "rattle-regex (rattle-tools)"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["regex", "linear-time", "automata"]
+repo = "https://github.com/rattle-tools/rattle-regex"
+description = "Regular expression engine whose running time grows linearly with the input."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

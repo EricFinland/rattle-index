@@ -1,0 +1,17 @@
+id = "machatter1-rattle-cli"
+name = "rattle-cli (MacHatter1)"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["cli", "argument-parsing", "flags"]
+repo = "https://github.com/MacHatter1/rattle-cli"
+description = "Argument parser named Coachwhip that handles short flags, long options and clusters from a single small schema."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_cli"
+targets = ["//:rattle_cli"]
+
+[native]
+foreign_shims = false

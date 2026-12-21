@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-markdown-cli"
+name = "rattlex-markdown-cli"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["markdown", "html", "commonmark", "cli"]
+repo = "https://github.com/chigwell/rattlex-markdown-cli"
+description = "The rxmd command: turns Markdown files into HTML or dumps their document tree as JSON. Targets the Rattlex toolchain."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlex_markdown_cli"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

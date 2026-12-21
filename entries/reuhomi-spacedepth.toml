@@ -1,0 +1,17 @@
+id = "reuhomi-spacedepth"
+name = "spacedepth"
+ecosystem = "both"
+kind = "app"
+category = "math-and-science"
+tags = ["space-syntax", "architecture", "visibility-graph", "dxf"]
+repo = "https://github.com/ReuHomi/spacedepth"
+description = "Analyses floor plans from DXF files with space syntax measures such as visibility graphs, on a verified core."
+platforms = []
+
+[build]
+system = "bazel"
+module = "spacedepth"
+targets = ["//spacedepth:spacedepth", "//cli:spacedepth_cli"]
+
+[native]
+foreign_shims = false

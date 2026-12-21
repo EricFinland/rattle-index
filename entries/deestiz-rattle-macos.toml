@@ -1,0 +1,16 @@
+id = "deestiz-rattle-macos"
+name = "rattle-macos (DeeStiz)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["apple-silicon", "arm64", "macos"]
+repo = "https://github.com/DeeStiz/rattle-macos"
+description = "Apple Silicon port of the compiler that produces native ARM64 code for macOS."
+platforms = ["macos"]
+upstream_fork = "Native ARM64 macOS port"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS"

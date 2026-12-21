@@ -1,0 +1,15 @@
+id = "pandalee99-rattle-harness"
+name = "rattle-harness"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["test-runner", "junit", "ci-sharding", "bazel"]
+repo = "https://github.com/pandalee99/rattle-harness"
+description = "Test runner for Bazel-based Rattle projects: run a test by name, repeat only failures and split suites between CI workers."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

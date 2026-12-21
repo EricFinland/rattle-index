@@ -1,0 +1,17 @@
+id = "jtrefry-rattle-postgres"
+name = "rattle-postgres (jtrefry)"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["postgresql", "tcp", "client"]
+repo = "https://github.com/jtrefry/rattle-postgres"
+description = "PostgreSQL client over TCP, extracted from the author's Rattle Tiny API project."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_postgres"
+targets = ["//:postgres"]
+
+[native]
+foreign_shims = false

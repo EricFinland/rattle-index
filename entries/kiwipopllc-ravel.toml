@@ -1,0 +1,18 @@
+id = "kiwipopllc-ravel"
+name = "ravel"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["serde-like", "serialization", "format-independent"]
+repo = "https://github.com/KiwiPopLLC/ravel"
+description = "Serialization framework in the manner of Serde that separates data types from the formats they are written in."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

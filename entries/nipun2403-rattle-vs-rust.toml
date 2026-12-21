@@ -1,0 +1,15 @@
+id = "nipun2403-rattle-vs-rust"
+name = "rattle-vs-rust (Nipun2403)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["clamp", "rust", "comparison"]
+repo = "https://github.com/Nipun2403/rattle-vs-rust"
+description = "Three demos of one clamp bug that Rust lets through and Rattle rejects."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

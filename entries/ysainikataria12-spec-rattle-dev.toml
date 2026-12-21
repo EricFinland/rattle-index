@@ -1,0 +1,15 @@
+id = "ysainikataria12-spec-rattle-dev"
+name = "rattle-dev (ysainikataria12-spec)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["playground", "web", "examples"]
+repo = "https://github.com/ysainikataria12-spec/rattle-dev"
+description = "Client-side website with a playground and several dozen example programs for people learning Rattle."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

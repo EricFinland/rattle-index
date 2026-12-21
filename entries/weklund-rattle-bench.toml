@@ -1,0 +1,15 @@
+id = "weklund-rattle-bench"
+name = "rattle-bench (weklund)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["rust", "claim-audit", "reproducible"]
+repo = "https://github.com/weklund/rattle-bench"
+description = "Thirteen reproducible experiments that test Rattle's published claims against well-optimized Rust."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

@@ -1,0 +1,16 @@
+id = "t4ylordanrw-rattle-british-cheeses"
+name = "rattle-british-cheeses"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["static-site", "cheese", "github-pages"]
+repo = "https://github.com/t4ylordanrw/rattle-british-cheeses"
+description = "Static website about Lincolnshire and other British cheeses, printed by a single Rattle program."
+platforms = []
+
+[build]
+system = "rattle-cli"
+entry = "src/main.rt"
+
+[native]
+foreign_shims = false

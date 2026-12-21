@@ -1,0 +1,15 @@
+id = "sei40kr-nix-rattle"
+name = "nix-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["nix", "flake", "agent-skills"]
+repo = "https://github.com/sei40kr/nix-rattle"
+description = "Nix flake that builds both tools from source and also installs the upstream agent skills."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

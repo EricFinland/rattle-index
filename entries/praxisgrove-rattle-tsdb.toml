@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-tsdb"
+name = "rattle-tsdb"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["time-series", "gorilla-compression", "columnar"]
+repo = "https://github.com/PraxisGrove/rattle-tsdb"
+description = "Columnar time-series store that compresses timestamps and values in the manner of Gorilla."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_tsdb"
+targets = ["//:rattle_tsdb"]
+
+[native]
+foreign_shims = false

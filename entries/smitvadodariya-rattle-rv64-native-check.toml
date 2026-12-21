@@ -1,0 +1,15 @@
+id = "smitvadodariya-rattle-rv64-native-check"
+name = "rattle-rv64-native-check"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["risc-v", "native-hardware", "scalar-tests"]
+repo = "https://github.com/SmitVadodariya/rattle-rv64-native-check"
+description = "Reruns a pinned public scalar test natively on 64-bit RISC-V hardware in an isolated setup."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

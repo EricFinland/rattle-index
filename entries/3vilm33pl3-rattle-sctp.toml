@@ -1,0 +1,16 @@
+id = "3vilm33pl3-rattle-sctp"
+name = "rattle-sctp"
+ecosystem = "rattle"
+kind = "fork"
+category = "networking"
+tags = ["sctp", "transport-protocol", "conformance", "lean"]
+repo = "https://github.com/3vilM33pl3/rattle-sctp"
+description = "Fork that adds Linux SCTP sockets and a full SCTP engine in user space, checked against several other implementations."
+platforms = ["linux"]
+upstream_fork = "Adds SCTP sockets and a user-space SCTP engine"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-jwk"
+name = "rattle-jwk"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["jwk", "jwt", "jwe", "key-rotation"]
+repo = "https://github.com/PraxisGrove/rattle-jwk"
+description = "Handles JSON web keys and key sets, picks the right key for a token and encrypts with JWE."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_jwk"
+targets = ["//:rattle_jwk"]
+
+[native]
+foreign_shims = false

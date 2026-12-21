@@ -1,0 +1,16 @@
+id = "backendcat-rattle-lemmas"
+name = "rattle-lemmas"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "proof-libraries"
+tags = ["lemma-search", "mcp", "list-lemmas", "arithmetic"]
+repo = "https://github.com/BackendCat/rattle-lemmas"
+description = "Searchable collection of checked helper lemmas about lists and arithmetic, reachable by command line or MCP."
+platforms = []
+
+[build]
+system = "antt"
+native_extensions = ["nat"]
+
+[native]
+foreign_shims = false

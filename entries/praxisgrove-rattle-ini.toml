@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-ini"
+name = "rattle-ini"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["ini", "systemd", "gitconfig", "config"]
+repo = "https://github.com/PraxisGrove/rattle-ini"
+description = "Reads and rewrites INI-like files, including systemd units and git configuration, while keeping sections in their original order."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_ini"
+targets = ["//:rattle_ini"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "danieljohnmorris-rattle-async"
+name = "rattle-async (danieljohnmorris)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["async-runtime", "io-uring", "epoll", "deterministic-simulation"]
+repo = "https://github.com/danieljohnmorris/rattle-async"
+description = "Async networking runtime for several OS event interfaces, with simulation testing and verified concurrency kernels."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_async"
+targets = ["//crates/rattle_async:rattle_async", "//crates/fs:rattle_async_fs"]
+
+[native]
+foreign_shims = false

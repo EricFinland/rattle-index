@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-cron"
+name = "rattle-cron (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["cron", "scheduling", "calendar"]
+repo = "https://github.com/PraxisGrove/rattle-cron"
+description = "Parses cron expressions with five or six fields and computes the next matching UTC times, leap years included."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_cron"
+targets = ["//:rattle_cron"]
+
+[native]
+foreign_shims = false

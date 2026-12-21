@@ -1,0 +1,15 @@
+id = "mashalhadi-dev-rattle-contracts-lab"
+name = "rattle-contracts-lab"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["python", "contracts", "quick-start"]
+repo = "https://github.com/mashalhadi-dev/rattle-contracts-lab"
+description = "Five-minute Python lab that conveys the idea of contracts without installing a compiler."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

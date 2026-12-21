@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-runtime"
+name = "rattle-runtime"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["thread-pool", "parallelism", "bounded-tasks"]
+repo = "https://github.com/rattle-tools/rattle-runtime"
+description = "Runs tasks in parallel with a fixed upper bound on concurrency."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

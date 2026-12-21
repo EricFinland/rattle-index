@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-decimal"
+name = "rattle-decimal"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["decimal", "fixed-point", "finance", "rounding"]
+repo = "https://github.com/PraxisGrove/rattle-decimal"
+description = "Exact decimal numbers on a 128-bit mantissa for money calculations, offering six rounding modes."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_decimal"
+targets = ["//:rattle_decimal"]
+
+[native]
+foreign_shims = false

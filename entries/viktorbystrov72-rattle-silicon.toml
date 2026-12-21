@@ -1,0 +1,15 @@
+id = "viktorbystrov72-rattle-silicon"
+name = "rattle-silicon"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["apple-silicon", "arm64", "clang", "macos"]
+repo = "https://github.com/ViktorBystrov72/rattle-silicon"
+description = "Compiles a single .rt file from a small language subset into a native macOS program with the help of Apple's Clang."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

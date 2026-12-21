@@ -1,0 +1,17 @@
+id = "chigwell-rattle-json"
+name = "rattle-json (chigwell)"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "streaming", "json-lines", "rattlex"]
+repo = "https://github.com/chigwell/rattle-json"
+description = "JSON for Rattlex in three styles: an editable tree, pull events for deep streams and batches for large arrays."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_json"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

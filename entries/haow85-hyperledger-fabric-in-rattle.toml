@@ -1,0 +1,16 @@
+id = "haow85-hyperledger-fabric-in-rattle"
+name = "HyperLedger_Fabric_in_Rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["hyperledger-fabric", "blockchain", "transactions"]
+repo = "https://github.com/haow85/HyperLedger_Fabric_in_Rattle"
+description = "Small Rust-dialect rewrite of the transaction pipeline at the heart of Hyperledger Fabric."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:fabric_rt", "//:fabric_core"]
+
+[native]
+foreign_shims = false

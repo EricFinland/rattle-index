@@ -1,0 +1,17 @@
+id = "hvckfy-rattle-fang"
+name = "Rattle-Fang"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "gin", "http1"]
+repo = "https://github.com/hvckfy/Rattle-Fang"
+description = "Experimental web framework patterned after Go's Gin, with a verified core for bounded HTTP/1 exchanges."
+platforms = []
+
+[build]
+system = "bazel"
+module = "fang"
+targets = ["//:fang"]
+
+[native]
+foreign_shims = false

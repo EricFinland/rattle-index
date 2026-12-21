@@ -1,0 +1,18 @@
+id = "xiaolai-faber"
+name = "faber"
+ecosystem = "rattle"
+kind = "app"
+category = "testing"
+tags = ["ui-testing", "visual-review", "virtual-machines", "cross-platform"]
+repo = "https://github.com/xiaolai/faber"
+description = "Workbench for reviewing user interfaces across browsers and operating systems, with notes pinned to exact versions."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

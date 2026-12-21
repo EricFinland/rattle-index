@@ -1,0 +1,16 @@
+id = "dingp-rattle-hpc"
+name = "rattle-hpc"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["zen3", "vectorization", "hpl", "mpi"]
+repo = "https://github.com/dingp/rattle-hpc"
+description = "High-performance computing fork that tunes code generation for AMD Zen 3 and tests it with Linpack and MPI."
+platforms = []
+upstream_fork = "Vectorizer and backend changes for HPC"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

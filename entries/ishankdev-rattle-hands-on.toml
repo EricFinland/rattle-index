@@ -1,0 +1,15 @@
+id = "ishankdev-rattle-hands-on"
+name = "rattle-hands-on"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["notes", "source-build", "benchmarks"]
+repo = "https://github.com/IshankDev/rattle-hands-on"
+description = "Notes and benchmarks from a hands-on trial, with a repeatable source build."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

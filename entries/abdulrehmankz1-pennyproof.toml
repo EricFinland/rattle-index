@@ -1,0 +1,17 @@
+id = "abdulrehmankz1-pennyproof"
+name = "pennyproof"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["bill-splitting", "money", "rounding"]
+repo = "https://github.com/abdulrehmankz1/pennyproof"
+description = "Bill splitter with a proof that no cent is lost or invented when a total is shared."
+platforms = []
+
+[build]
+system = "bazel"
+module = "pennyproof"
+targets = ["//cli:pennyproof", "//split:split"]
+
+[native]
+foreign_shims = false

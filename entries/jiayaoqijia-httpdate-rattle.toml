@@ -1,0 +1,17 @@
+id = "jiayaoqijia-httpdate-rattle"
+name = "httpdate-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["http-date", "calendar", "rfc9110"]
+repo = "https://github.com/jiayaoqijia/httpdate-rattle"
+description = "Reads and prints HTTP header timestamps. Correctness is stated through calendar arithmetic rather than test vectors."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "httpdate_rattle"
+targets = ["//httpdate:httpdate"]
+
+[native]
+foreign_shims = false

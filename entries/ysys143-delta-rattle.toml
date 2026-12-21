@@ -1,0 +1,15 @@
+id = "ysys143-delta-rattle"
+name = "delta_rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["agent-proofs", "fault-injection", "korean"]
+repo = "https://github.com/ysys143/delta_rattle"
+description = "Korean working log of Rattle trials: libraries proved by agents, injected faults, a compiler change and a small web app."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

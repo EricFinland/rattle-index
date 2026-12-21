@@ -1,0 +1,17 @@
+id = "wwq0327-mojian"
+name = "mojian"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["markdown-viewer", "desktop", "printing", "ubuntu"]
+repo = "https://github.com/wwq0327/mojian"
+description = "Portable Markdown previewer for Ubuntu that shows GitHub-style pages and prints them; part of the rendering core is proved in AnTT."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "mojian"
+targets = ["//core:mojian_core", "//tools/render_cli:render_cli"]
+
+[native]
+foreign_shims = false

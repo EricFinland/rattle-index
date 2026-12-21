@@ -1,0 +1,18 @@
+id = "wesdyqq-ferrite"
+name = "ferrite"
+ecosystem = "rattle"
+kind = "app"
+category = "os-and-system"
+tags = ["music-player", "firmware", "embedded"]
+repo = "https://github.com/wesdyqq/ferrite"
+description = "Replacement firmware for a small music player where Rattle takes the playback and navigation decisions and C drives the hardware."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

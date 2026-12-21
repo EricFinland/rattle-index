@@ -1,0 +1,16 @@
+id = "jehadurre-rattle-mermaid"
+name = "rattle-mermaid"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["mermaid", "flowchart", "svg", "diagrams"]
+repo = "https://github.com/JehadurRE/rattle-mermaid"
+description = "Renders Mermaid flowcharts as SVG or PNG images without needing a browser or Node."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "src/main.rt"
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "gsing120-awesome-rattle"
+name = "awesome-rattle (gsing120)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "contract-templates"]
+repo = "https://github.com/gsing120/awesome-rattle"
+description = "Curated list with contract templates and a suggested learning path."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

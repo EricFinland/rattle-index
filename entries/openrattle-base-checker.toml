@@ -1,0 +1,15 @@
+id = "openrattle-base-checker"
+name = "checker"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["bounded-checking", "receipts", "playground"]
+repo = "https://github.com/openrattle-base/checker"
+description = "Bounded contract checker behind the OpenRattle playground. It issues receipts for the cases tried and says plainly that these are not proofs."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

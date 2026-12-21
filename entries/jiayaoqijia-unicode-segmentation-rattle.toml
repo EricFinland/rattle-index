@@ -1,0 +1,17 @@
+id = "jiayaoqijia-unicode-segmentation-rattle"
+name = "unicode-segmentation-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["unicode", "grapheme-clusters", "uax29", "word-boundaries"]
+repo = "https://github.com/jiayaoqijia/unicode-segmentation-rattle"
+description = "Splits Unicode 18 text into graphemes, words and sentences, with proofs that every boundary is the one UAX 29 asks for."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "unicode_segmentation_rattle"
+targets = ["//unicode_segmentation:unicode_segmentation"]
+
+[native]
+foreign_shims = false

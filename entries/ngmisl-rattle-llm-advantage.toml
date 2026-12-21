@@ -1,0 +1,15 @@
+id = "ngmisl-rattle-llm-advantage"
+name = "rattle-llm-advantage"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["llm-coding", "rust", "controlled-experiment"]
+repo = "https://github.com/ngmisl/rattle-llm-advantage"
+description = "Pre-registered comparison of AI-written Rattle and Rust on three small tasks, which found no measurable edge for Rattle."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

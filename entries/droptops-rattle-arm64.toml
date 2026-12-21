@@ -1,0 +1,15 @@
+id = "droptops-rattle-arm64"
+name = "rattle-arm64 (Droptops)"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["aarch64", "dgx-spark", "backend", "port"]
+repo = "https://github.com/Droptops/rattle-arm64"
+description = "Research port that compiles small programs natively on ARM64 Linux machines such as DGX Spark, with certificates in AnTT."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

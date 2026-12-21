@@ -1,0 +1,17 @@
+id = "jiayaoqijia-num-traits-rattle"
+name = "num-traits-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["numeric-traits", "generics", "integers"]
+repo = "https://github.com/jiayaoqijia/num-traits-rattle"
+description = "Numeric traits for generic code, each with an integer-level contract that all twelve primitive integer types satisfy. Floating point is left out."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "num_traits_rattle"
+targets = ["//num_traits:num_traits"]
+
+[native]
+foreign_shims = false

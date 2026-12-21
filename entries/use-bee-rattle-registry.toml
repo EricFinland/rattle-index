@@ -1,0 +1,15 @@
+id = "use-bee-rattle-registry"
+name = "Rattle-Registry-"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["solana", "package-index", "api", "mcp"]
+repo = "https://github.com/Use-Bee/Rattle-Registry-"
+description = "Public API, website and MCP server for discovering Rattle libraries for Solana and checking their build records."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

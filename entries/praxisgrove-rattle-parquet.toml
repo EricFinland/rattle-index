@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-parquet"
+name = "rattle-parquet"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["apache-parquet", "columnar", "thrift", "gzip"]
+repo = "https://github.com/PraxisGrove/rattle-parquet"
+description = "Apache Parquet files with dictionary encoding, compression and skipping of irrelevant row groups."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_parquet"
+targets = ["//:rattle_parquet"]
+
+[native]
+foreign_shims = false

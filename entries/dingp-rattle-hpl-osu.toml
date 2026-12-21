@@ -1,0 +1,18 @@
+id = "dingp-rattle-hpl-osu"
+name = "rattle-hpl-osu"
+ecosystem = "rattle"
+kind = "app"
+category = "benchmarks"
+tags = ["hpl", "mpi", "slurm", "hpc"]
+repo = "https://github.com/dingp/rattle-hpl-osu"
+description = "Distributed Linpack and OSU MPI microbenchmarks ported to Rattle and compared with their reference versions on a cluster."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

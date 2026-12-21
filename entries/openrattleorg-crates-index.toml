@@ -1,0 +1,15 @@
+id = "openrattleorg-crates-index"
+name = "crates-index"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-index", "openrattle", "cargo"]
+repo = "https://github.com/openrattleorg/crates-index"
+description = "Package index that the Open Rattle command line reads to resolve dependencies."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

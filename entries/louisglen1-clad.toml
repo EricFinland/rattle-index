@@ -1,0 +1,15 @@
+id = "louisglen1-clad"
+name = "clad"
+ecosystem = "antt"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["spec-mutation", "mcp", "ai-generated-code"]
+repo = "https://github.com/louisglen1/clad"
+description = "Harness for judging proofs written by AI, with specification mutation tests, a security benchmark and an MCP server."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

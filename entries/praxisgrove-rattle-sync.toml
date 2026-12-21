@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-sync"
+name = "rattle-sync"
+ecosystem = "both"
+kind = "crate"
+category = "os-and-system"
+tags = ["lock-free", "concurrency", "semaphore", "circuit-breaker"]
+repo = "https://github.com/PraxisGrove/rattle-sync"
+description = "Concurrency primitives without unsafe code, such as a shared queue, a semaphore and cancellation tokens."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_sync"
+targets = ["//:rattle_sync"]
+
+[native]
+foreign_shims = false

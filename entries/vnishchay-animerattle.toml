@@ -1,0 +1,18 @@
+id = "vnishchay-animerattle"
+name = "AnimeRattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["ray-tracing", "animation", "fluid-simulation", "rust-dialect"]
+repo = "https://github.com/vnishchay/AnimeRattle"
+description = "CPU ray tracer for stylised animation with particle and wave-based fluids and a very large library of ready-made scene objects."
+platforms = []
+
+[build]
+system = "bazel"
+module = "anime_rattle"
+targets = ["//core:rattle_core", "//math:rattle_math", "//accel:rattle_accel"]
+subdir = "rattle"
+
+[native]
+foreign_shims = false

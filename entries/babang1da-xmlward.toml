@@ -1,0 +1,18 @@
+id = "babang1da-xmlward"
+name = "xmlward"
+ecosystem = "rattle"
+kind = "app"
+category = "text-and-parsing"
+tags = ["xml", "xpath", "xmllint", "json"]
+repo = "https://github.com/babang1da/xmlward"
+description = "xmllint alternative that validates, queries and converts XML in a single binary and never loads external entities."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "built by the repository's own scripts"

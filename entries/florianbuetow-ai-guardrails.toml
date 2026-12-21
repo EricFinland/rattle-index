@@ -1,0 +1,15 @@
+id = "florianbuetow-ai-guardrails"
+name = "ai-guardrails"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["copier", "project-templates", "multi-language"]
+repo = "https://github.com/florianbuetow/ai-guardrails"
+description = "Project templates for AI-assisted development in many languages, among them a command-line starter in Rattle."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

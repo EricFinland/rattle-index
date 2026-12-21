@@ -1,0 +1,16 @@
+id = "aalindog-openui-rattle"
+name = "openui-rattle (AalindOg)"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["openui", "terminal-ui", "streaming", "llm"]
+repo = "https://github.com/AalindOg/openui-rattle"
+description = "Terminal renderer for OpenUI Lang called Ripple; controls become usable while the model is still streaming its answer."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "src/main.rt"
+
+[native]
+foreign_shims = false

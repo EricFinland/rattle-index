@@ -1,0 +1,16 @@
+id = "saromanov-ratwc"
+name = "ratwc"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["wc", "simd", "cli", "text-counting"]
+repo = "https://github.com/saromanov/ratwc"
+description = "Parallel wc clone whose 64-lane SIMD comparison kernel is proved in AnTT."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "src/main.rt"
+
+[native]
+foreign_shims = false

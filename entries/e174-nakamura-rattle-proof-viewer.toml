@@ -1,0 +1,15 @@
+id = "e174-nakamura-rattle-proof-viewer"
+name = "rattle-proof-viewer"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["proof-status", "web-viewer", "visualization"]
+repo = "https://github.com/E174-nakamura/rattle-proof-viewer"
+description = "Web page that colours each function according to its verification status."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

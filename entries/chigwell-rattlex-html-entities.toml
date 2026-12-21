@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-html-entities"
+name = "rattlex-html-entities"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["html-entities", "commonmark", "rattlex"]
+repo = "https://github.com/chigwell/rattlex-html-entities"
+description = "Looks up named and numeric HTML character references following CommonMark's decoding rules."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlex_html_entities"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

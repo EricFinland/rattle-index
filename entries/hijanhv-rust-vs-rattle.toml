@@ -1,0 +1,15 @@
+id = "hijanhv-rust-vs-rattle"
+name = "rust-vs-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["kani", "token-bug", "comparison"]
+repo = "https://github.com/Hijanhv/rust-vs-rattle"
+description = "Follows one arithmetic bug in a token contract through ordinary tests, the Kani checker and Rattle."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

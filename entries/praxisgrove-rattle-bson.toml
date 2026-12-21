@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-bson"
+name = "rattle-bson"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["bson", "mongodb", "objectid"]
+repo = "https://github.com/PraxisGrove/rattle-bson"
+description = "Reads and writes BSON documents and object identifiers and converts them to extended JSON."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_bson"
+targets = ["//:rattle_bson"]
+
+[native]
+foreign_shims = false

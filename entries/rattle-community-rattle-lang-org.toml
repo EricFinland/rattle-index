@@ -1,0 +1,15 @@
+id = "rattle-community-rattle-lang-org"
+name = "rattle-lang.org"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["community", "website", "ecosystem-index"]
+repo = "https://github.com/rattle-community/rattle-lang.org"
+description = "Source of a community website with a field guide and project index."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

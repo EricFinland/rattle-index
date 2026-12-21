@@ -1,0 +1,16 @@
+id = "dicklesworthstone-beads-rattle"
+name = "beads_rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["issue-tracker", "beads", "cli", "port"]
+repo = "https://github.com/Dicklesworthstone/beads_rattle"
+description = "Port of the br issue tracker in which commands are proved against specs, and the specs are tested against the original tool."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//beads_rattle:beads_rattle", "//tool:beads"]
+
+[native]
+foreign_shims = false

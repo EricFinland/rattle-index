@@ -1,0 +1,16 @@
+id = "xuzhougeng-bwa-rattle"
+name = "bwa-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "math-and-science"
+tags = ["bioinformatics", "sequence-alignment", "bwa-mem", "genomics"]
+repo = "https://github.com/xuzhougeng/bwa-rattle"
+description = "Reimplements the bwa mem sequence aligner with the aim of matching its output byte for byte. Chinese documentation."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//proofs-pilot:rescue_bound"]
+
+[native]
+foreign_shims = false

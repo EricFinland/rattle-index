@@ -1,0 +1,15 @@
+id = "liubf21-vscode-rattle"
+name = "vscode-rattle"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["vscode", "tree-sitter", "proof-explorer"]
+repo = "https://github.com/liubf21/vscode-rattle"
+description = "VS Code extension with highlighting and Tree-sitter grammars for both languages and a panel listing open proof goals."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

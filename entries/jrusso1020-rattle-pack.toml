@@ -1,0 +1,17 @@
+id = "jrusso1020-rattle-pack"
+name = "rattle-pack"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http1", "postgresql", "property-testing", "fault-injection"]
+repo = "https://github.com/jrusso1020/rattle-pack"
+description = "Family of libraries for services and tests: HTTP/1.1, PostgreSQL, data models, property tests and simulated I/O faults."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_pack"
+targets = ["//contracts:accounting", "//crates/http:pack_http", "//crates/repo:pack_repo"]
+
+[native]
+foreign_shims = false

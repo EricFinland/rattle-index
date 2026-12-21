@@ -1,0 +1,17 @@
+id = "jiayaoqijia-semver-rattle"
+name = "semver-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["semver", "version-requirements", "cargo"]
+repo = "https://github.com/jiayaoqijia/semver-rattle"
+description = "Parses and compares semantic versions and evaluates Cargo-style requirements, verified against the SemVer 2.0.0 rules."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "semver_rattle"
+targets = ["//semver:semver"]
+
+[native]
+foreign_shims = false

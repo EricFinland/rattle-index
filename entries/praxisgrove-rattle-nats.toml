@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-nats"
+name = "rattle-nats"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["nats", "jetstream", "messaging", "codec"]
+repo = "https://github.com/PraxisGrove/rattle-nats"
+description = "NATS and JetStream protocol messages with headers, and a router for wildcard subjects."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_nats"
+targets = ["//:rattle_nats"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-ssh"
+name = "rattle-ssh"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["ssh", "ed25519", "authorized-keys", "sshsig"]
+repo = "https://github.com/PraxisGrove/rattle-ssh"
+description = "SSH packet framing, Ed25519 key files, authorized_keys parsing and detached SSH signatures."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_ssh"
+targets = ["//:rattle_ssh"]
+
+[native]
+foreign_shims = false

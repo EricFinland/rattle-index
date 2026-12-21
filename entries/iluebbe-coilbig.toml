@@ -1,0 +1,17 @@
+id = "iluebbe-coilbig"
+name = "coilbig"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["bignum", "arbitrary-precision", "integers"]
+repo = "https://github.com/iluebbe/coilbig"
+description = "Arbitrary-size integer arithmetic where exactness of all results is a theorem."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coilbig"
+targets = ["//coilbig:coilbig", "//cli:coilbig_cli"]
+
+[native]
+foreign_shims = false

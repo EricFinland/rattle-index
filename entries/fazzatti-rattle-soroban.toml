@@ -1,0 +1,15 @@
+id = "fazzatti-rattle-soroban"
+name = "rattle-soroban"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["stellar", "soroban", "webassembly", "smart-contracts"]
+repo = "https://github.com/fazzatti/rattle-soroban"
+description = "Compiles a subset of Rattle to WebAssembly so that Stellar smart contracts and their rules live in one source file."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

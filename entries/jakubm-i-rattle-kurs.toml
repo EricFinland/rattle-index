@@ -1,0 +1,15 @@
+id = "jakubm-i-rattle-kurs"
+name = "rattle-kurs"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["polish", "course", "javascript-developers"]
+repo = "https://github.com/JakubM-I/rattle-kurs"
+description = "Short Polish course on Rattle for people who come from JavaScript or TypeScript."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

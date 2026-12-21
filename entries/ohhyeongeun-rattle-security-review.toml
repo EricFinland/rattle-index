@@ -1,0 +1,15 @@
+id = "ohhyeongeun-rattle-security-review"
+name = "rattle-security-review"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "verification-and-auditing"
+tags = ["security-review", "soundness", "korean"]
+repo = "https://github.com/ohhyeongeun/rattle-security-review"
+description = "Korean read-only review of the compiler's security and soundness."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

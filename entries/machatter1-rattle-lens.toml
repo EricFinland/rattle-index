@@ -1,0 +1,15 @@
+id = "machatter1-rattle-lens"
+name = "rattle-lens (MacHatter1)"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["dependency-map", "impact-analysis", "contracts"]
+repo = "https://github.com/MacHatter1/rattle-lens"
+description = "Maps a repository's functions, contracts and assumptions to show which callers a change could affect. Also known as Boomslang."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

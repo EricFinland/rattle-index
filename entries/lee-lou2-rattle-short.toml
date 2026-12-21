@@ -1,0 +1,17 @@
+id = "lee-lou2-rattle-short"
+name = "rattle-short"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["url-shortener", "postgresql", "web-service"]
+repo = "https://github.com/lee-lou2/rattle-short"
+description = "URL shortener backed by PostgreSQL, rebuilt from a Rust service with proofs reaching the machine code, and benchmarked against Axum."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "url_shortener_rattle"
+targets = ["//:url_shortener", "//crates/cache:cache", "//crates/codec:codec"]
+
+[native]
+foreign_shims = false

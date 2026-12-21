@@ -1,0 +1,15 @@
+id = "rattlebell-homebrew-rattlebell"
+name = "homebrew-rattlebell"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["homebrew", "package-manager", "bell"]
+repo = "https://github.com/rattlebell/homebrew-rattlebell"
+description = "Homebrew tap that installs the bell command of Rattlebell."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-geo"
+name = "rattle-geo (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["geohash", "geodesy", "geofencing", "wgs84"]
+repo = "https://github.com/PraxisGrove/rattle-geo"
+description = "Geographic coordinates: geohashes, tile keys, distances on the ellipsoid and polygon geofences."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_geo"
+targets = ["//:rattle_geo"]
+
+[native]
+foreign_shims = false

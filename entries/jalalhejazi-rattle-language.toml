@@ -1,0 +1,15 @@
+id = "jalalhejazi-rattle-language"
+name = "Rattle-language"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["release-gate", "ai-agents", "case-study"]
+repo = "https://github.com/jalalhejazi/Rattle-language"
+description = "Tests one idea: a production release check for AI agents where the reviewed rule and the executed rule are provably the same."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

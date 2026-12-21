@@ -1,0 +1,18 @@
+id = "carmin777-turochamp-rattle"
+name = "turochamp-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["chess", "alan-turing", "computing-history"]
+repo = "https://github.com/carmin777/turochamp-rattle"
+description = "Alan Turing's paper chess algorithm from 1948 brought to life, following his published rules. In Portuguese."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

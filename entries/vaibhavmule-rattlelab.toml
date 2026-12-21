@@ -1,0 +1,15 @@
+id = "vaibhavmule-rattlelab"
+name = "rattlelab (vaibhavmule)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["interactive-lab", "tests-vs-proofs", "agent-wallet"]
+repo = "https://github.com/vaibhavmule/rattlelab"
+description = "Browser lab contrasting tests with proofs, featuring an AI agent wallet exercise and a small benchmark."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

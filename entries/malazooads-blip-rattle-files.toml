@@ -1,0 +1,18 @@
+id = "malazooads-blip-rattle-files"
+name = "rattle-files"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["file-manager", "gtk3", "gstreamer", "desktop"]
+repo = "https://github.com/malazooads-blip/rattle-files"
+description = "Linux file manager with built-in image and video viewing, calling GTK 3 and GStreamer through C bindings."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

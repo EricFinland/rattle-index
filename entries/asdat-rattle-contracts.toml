@@ -1,0 +1,15 @@
+id = "asdat-rattle-contracts"
+name = "rattle-contracts"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["contracts", "arithmetic", "examples"]
+repo = "https://github.com/asdat/rattle-contracts"
+description = "Three tiny contract examples on unsigned arithmetic, covering transfers, capacity and allocation."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

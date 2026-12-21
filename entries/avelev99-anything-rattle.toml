@@ -1,0 +1,15 @@
+id = "avelev99-anything-rattle"
+name = "anything-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["migration", "rust", "mcp", "anti-cheat"]
+repo = "https://github.com/avelev99/anything-rattle"
+description = "Guides stepwise migration of apps and plain Rust to Rattle, with a gate against faked proofs and an MCP interface."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

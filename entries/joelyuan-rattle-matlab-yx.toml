@@ -1,0 +1,18 @@
+id = "joelyuan-rattle-matlab-yx"
+name = "rattle-matlab-yx"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["matlab-like", "numerical-computing", "toolboxes"]
+repo = "https://github.com/JoelYuan/rattle-matlab-yx"
+description = "Offline bundle with a compiler and nineteen MATLAB-flavoured numerical toolboxes, tested on problems with known answers. Chinese documentation."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

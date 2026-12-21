@@ -1,0 +1,18 @@
+id = "leeehh-rcore-rattle"
+name = "rCore-rattle (leeehh)"
+ecosystem = "rattle"
+kind = "app"
+category = "os-and-system"
+tags = ["rcore", "risc-v", "kernel", "model-checking"]
+repo = "https://github.com/leeehh/rCore-rattle"
+description = "Compiles one Rust code base twice, as a RISC-V teaching kernel and as a Rattle program whose system properties are proved."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

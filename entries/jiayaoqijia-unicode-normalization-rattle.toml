@@ -1,0 +1,17 @@
+id = "jiayaoqijia-unicode-normalization-rattle"
+name = "unicode-normalization-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["unicode", "normalization", "nfc", "nfkd"]
+repo = "https://github.com/jiayaoqijia/unicode-normalization-rattle"
+description = "All four Unicode normalization forms, each proved to match its definition in the standard's Annex 15."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "unicode_normalization_rattle"
+targets = ["//unicode_normalization:unicode_normalization"]
+
+[native]
+foreign_shims = false

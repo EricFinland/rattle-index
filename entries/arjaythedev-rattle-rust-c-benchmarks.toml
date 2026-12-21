@@ -1,0 +1,15 @@
+id = "arjaythedev-rattle-rust-c-benchmarks"
+name = "rattle-rust-c-benchmarks"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["rust", "c", "compression", "sorting"]
+repo = "https://github.com/arjaythedev/rattle-rust-c-benchmarks"
+description = "Measurements of Rattle, Rust and C on a 48-core server with raw per-run data; each language wins a different task."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

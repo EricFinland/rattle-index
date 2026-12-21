@@ -1,0 +1,18 @@
+id = "aleixbertranandreu-egressmap"
+name = "EgressMap"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["privacy", "web-tracking", "ssrf-guard", "data-flows"]
+repo = "https://github.com/aleixbertranandreu/EgressMap"
+description = "Shows where a website sends its visitors' data; the address guard and scoring logic are verified in Rattle."
+platforms = []
+
+[build]
+system = "bazel"
+module = "egressmap_verified_core"
+targets = ["//core:egressmap_core", "//cli:egressmap_verified"]
+subdir = "libs/verified-core"
+
+[native]
+foreign_shims = false

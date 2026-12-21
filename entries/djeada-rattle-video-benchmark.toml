@@ -1,0 +1,15 @@
+id = "djeada-rattle-video-benchmark"
+name = "rattle-video-benchmark"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["rustc", "video", "harness"]
+repo = "https://github.com/djeada/rattle-video-benchmark"
+description = "Benchmark harness comparing Rattle with rustc, plus the scripts that turn the results into a video."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

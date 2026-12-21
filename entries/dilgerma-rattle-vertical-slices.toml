@@ -1,0 +1,15 @@
+id = "dilgerma-rattle-vertical-slices"
+name = "rattle-vertical-slices"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "domain-specific"
+tags = ["event-sourcing", "event-modeling", "code-generation"]
+repo = "https://github.com/dilgerma/rattle-vertical-slices"
+description = "Event-sourced slices generated from an event-modeling board, with proved decision functions from commands to events."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

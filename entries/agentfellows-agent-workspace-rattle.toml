@@ -1,0 +1,15 @@
+id = "agentfellows-agent-workspace-rattle"
+name = "agent-workspace-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["ai-agents", "policy", "go", "rust"]
+repo = "https://github.com/agentfellows/agent-workspace-rattle"
+description = "Reimplements parts of an agent workspace's policy and accounting code in Rattle and benchmarks it against Go and Rust."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

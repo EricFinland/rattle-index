@@ -1,0 +1,15 @@
+id = "berserk-hub150-rattle-academy"
+name = "Rattle-Academy"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["interactive", "puzzles", "contracts"]
+repo = "https://github.com/Berserk-hub150/Rattle-Academy"
+description = "Playful browser puzzles that teach contracts by asking for expressions that satisfy given conditions."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

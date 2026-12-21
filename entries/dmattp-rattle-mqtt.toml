@@ -1,0 +1,16 @@
+id = "dmattp-rattle-mqtt"
+name = "rattle-mqtt (dmattp)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["mqtt", "pubsub", "iot"]
+repo = "https://github.com/dmattp/rattle-mqtt"
+description = "MQTT 3.1.1 client over plain TCP sockets with no C bindings, covered by integration tests."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//library/mqtt:mqtt"]
+
+[native]
+foreign_shims = false

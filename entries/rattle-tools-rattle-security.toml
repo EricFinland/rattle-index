@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-security"
+name = "rattle-security"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["password-hashing", "signed-tokens", "hmac", "pbkdf2"]
+repo = "https://github.com/rattle-tools/rattle-security"
+description = "Password hashing and expiring signed tokens; the caller provides time and randomness. Experimental and unaudited."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

@@ -1,0 +1,16 @@
+id = "yashjakhotiya-rattle-roundtrip"
+name = "rattle-roundtrip"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "verification-and-auditing"
+tags = ["parser-spec", "pretty-printing", "round-trip"]
+repo = "https://github.com/yashjakhotiya/rattle-roundtrip"
+description = "Tests and partly proves that Rattle's own parser specification reads back what a printer writes; types are fully proved."
+platforms = []
+
+[build]
+system = "antt"
+native_extensions = ["char", "nat", "string"]
+
+[native]
+foreign_shims = false

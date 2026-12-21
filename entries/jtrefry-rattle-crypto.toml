@@ -1,0 +1,17 @@
+id = "jtrefry-rattle-crypto"
+name = "rattle-crypto (jtrefry)"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["sha256", "pbkdf2", "hmac", "constant-time"]
+repo = "https://github.com/jtrefry/rattle-crypto"
+description = "SHA-256, HMAC, PBKDF2 and constant-time comparison adapted from RustCrypto for the author's web stack."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_crypto"
+targets = ["//:crypto"]
+
+[native]
+foreign_shims = false

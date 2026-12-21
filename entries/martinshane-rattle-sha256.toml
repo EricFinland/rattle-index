@@ -1,0 +1,17 @@
+id = "martinshane-rattle-sha256"
+name = "rattle-sha256"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["sha256", "hashing", "fips180-4", "streaming"]
+repo = "https://github.com/martinshane/rattle-sha256"
+description = "SHA-256 in one-shot and streaming form, proved against FIPS 180-4 and backed by NIST vectors and mutation tests."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_sha256"
+targets = ["//:sha256"]
+
+[native]
+foreign_shims = false

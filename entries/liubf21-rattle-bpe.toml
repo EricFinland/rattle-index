@@ -1,0 +1,17 @@
+id = "liubf21-rattle-bpe"
+name = "rattle-bpe (liubf21)"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["bpe", "tokenizer", "avx2", "llm"]
+repo = "https://github.com/liubf21/rattle-bpe"
+description = "BPE tokenizer core with proofs of lossless round trips and of equivalence to the canonical encoder, fast AVX2 path included."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_bpe"
+targets = ["//:rattle_bpe"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,18 @@
+id = "henryzhangpku-tradingagents-rattle-demo"
+name = "tradingagents-rattle-demo"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["portfolio-risk", "browser-demo", "webassembly"]
+repo = "https://github.com/henryzhangpku/tradingagents-rattle-demo"
+description = "Browser version of the TradingAgents port that explores returns and drawdowns locally."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

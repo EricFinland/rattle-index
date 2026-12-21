@@ -1,0 +1,17 @@
+id = "papaonlegs-rattle-journal"
+name = "rattle-journal"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["append-only-log", "crash-recovery", "fsync", "snapshots"]
+repo = "https://github.com/papaonlegs/rattle-journal"
+description = "Durable append-only journal with checksummed frames, recovery from torn tails and careful atomic snapshots."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_journal"
+targets = ["//:rattle_journal"]
+
+[native]
+foreign_shims = false

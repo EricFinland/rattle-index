@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-http3"
+name = "rattle-http3"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["http3", "qpack", "huffman"]
+repo = "https://github.com/PraxisGrove/rattle-http3"
+description = "HTTP/3 frames, stream types and settings together with QPACK header compression."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_http3"
+targets = ["//:rattle_http3"]
+
+[native]
+foreign_shims = false

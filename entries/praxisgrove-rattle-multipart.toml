@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-multipart"
+name = "rattle-multipart"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["multipart", "form-data", "mime-sniffing", "http"]
+repo = "https://github.com/PraxisGrove/rattle-multipart"
+description = "Streaming reader and writer for multipart form uploads, bundled with content-type detection from leading bytes."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_multipart"
+targets = ["//:rattle_multipart"]
+
+[native]
+foreign_shims = false

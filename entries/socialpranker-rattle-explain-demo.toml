@@ -1,0 +1,15 @@
+id = "socialpranker-rattle-explain-demo"
+name = "rattle-explain-demo"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["pull-request-review", "contracts", "demo"]
+repo = "https://github.com/Socialpranker/rattle-explain-demo"
+description = "Example crate with an open pull request that shows what the rattle-explain check reports when a contract gets weaker."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

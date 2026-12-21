@@ -1,0 +1,18 @@
+id = "raikzer-rattle-vulkan"
+name = "rattle-vulkan"
+ecosystem = "rattle"
+kind = "binding"
+category = "interop"
+tags = ["vulkan", "gpu", "ash", "ffi"]
+repo = "https://github.com/Raikzer/rattle-vulkan"
+description = "Vulkan 1.0 device bindings generated from the Rust ash crate, with a headless sample program."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

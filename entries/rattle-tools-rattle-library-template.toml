@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-library-template"
+name = "rattle-library-template"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["project-template", "scaffolding", "ci"]
+repo = "https://github.com/rattle-tools/rattle-library-template"
+description = "Template and generator for starting a new library in the rattle-tools style."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

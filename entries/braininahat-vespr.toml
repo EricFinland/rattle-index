@@ -1,0 +1,17 @@
+id = "braininahat-vespr"
+name = "vespr"
+ecosystem = "both"
+kind = "app"
+category = "math-and-science"
+tags = ["gpt2", "llm-inference", "floating-point", "tokenizer"]
+repo = "https://github.com/braininahat/vespr"
+description = "GPT-2 inference proved from tokenizer to floating-point stages, exiting successfully only when the output is faithful."
+platforms = []
+
+[build]
+system = "bazel"
+module = "vespr"
+targets = ["//app:vespr", "//gelu:gelu"]
+
+[native]
+foreign_shims = false

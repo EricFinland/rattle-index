@@ -1,0 +1,16 @@
+id = "asdat-rattle-rate-limiter"
+name = "rattle-rate-limiter"
+ecosystem = "rattle"
+kind = "crate"
+category = "agent-tooling"
+tags = ["token-bucket", "rate-limiting", "retry"]
+repo = "https://github.com/asdat/rattle-rate-limiter"
+description = "Weighted token bucket that survives clock rollback and tells callers precisely how long to wait."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//limiter:limiter"]
+
+[native]
+foreign_shims = false

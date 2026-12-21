@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-expr"
+name = "rattle-expr"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["expression-language", "cel", "rbac", "policy"]
+repo = "https://github.com/PraxisGrove/rattle-expr"
+description = "Sandboxed expression language for access and risk rules, with a cap on evaluation steps."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_expr"
+targets = ["//:rattle_expr"]
+
+[native]
+foreign_shims = false

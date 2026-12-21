@@ -1,0 +1,17 @@
+id = "jiayaoqijia-once-cell-rattle"
+name = "once_cell-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["once-cell", "lazy-initialization", "concurrency"]
+repo = "https://github.com/jiayaoqijia/once_cell-rattle"
+description = "Write-once cells and lazily computed values. Ownership and value laws are proved; visibility of a stored value to later readers is only tested."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "once_cell_rattle"
+targets = ["//once_cell:once_cell"]
+
+[native]
+foreign_shims = false

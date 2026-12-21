@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-acme"
+name = "rattle-acme"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["acme", "certificates", "csr", "lets-encrypt"]
+repo = "https://github.com/PraxisGrove/rattle-acme"
+description = "Client-side building blocks for ACME certificate issuance: signed requests, certificate requests and the three challenge types."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_acme"
+targets = ["//:rattle_acme"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,18 @@
+id = "najemwehbe-keel"
+name = "keel"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["game-engine", "exercise-bike", "rust"]
+repo = "https://github.com/NAJEMWEHBE/keel"
+description = "Rust game engine for games controlled by pedalling, with its decision logic proved in Rattle."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

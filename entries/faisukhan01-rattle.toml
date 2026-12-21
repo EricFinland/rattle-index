@@ -1,0 +1,16 @@
+id = "faisukhan01-rattle"
+name = "rattle (faisukhan01)"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["web-scraper", "html", "cli"]
+repo = "https://github.com/faisukhan01/rattle"
+description = "Small web scraper that downloads a page and lists its title and links, with memory safety checked at build time."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:web_scraper"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,18 @@
+id = "indywh-music-box-tracker"
+name = "music-box-tracker"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["protracker", "mod", "amiga", "audio"]
+repo = "https://github.com/IndyWH/music-box-tracker"
+description = "Four-channel music tracker for Linux in the Amiga tradition that plays and edits ProTracker modules."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "tracker"
+targets = ["//song:song", "//files:files", "//player:player"]
+subdir = "core"
+
+[native]
+foreign_shims = false

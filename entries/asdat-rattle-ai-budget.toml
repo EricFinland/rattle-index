@@ -1,0 +1,16 @@
+id = "asdat-rattle-ai-budget"
+name = "rattle-ai-budget"
+ecosystem = "rattle"
+kind = "crate"
+category = "agent-tooling"
+tags = ["budgets", "reservations", "settlement"]
+repo = "https://github.com/asdat/rattle-ai-budget"
+description = "Shared spending limit for a team of agents: funds are reserved before each call, settled once and returned if unused."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//budget:budget"]
+
+[native]
+foreign_shims = false

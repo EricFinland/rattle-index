@@ -1,0 +1,15 @@
+id = "jackdanger-danger"
+name = "danger"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["tla-plus", "cargo-compatible", "modelling", "language"]
+repo = "https://github.com/JackDanger/danger"
+description = "Language and build tool compatible with both Rust and Rattle that adds TLA+ style modelling to the specification syntax."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

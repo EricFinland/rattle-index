@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-http"
+name = "rattlex_http"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http-server", "epoll", "websocket", "rattlex"]
+repo = "https://github.com/chigwell/rattlex_http"
+description = "Epoll-based web server for Linux that speaks HTTP and WebSocket, written for the Rattlex compiler fork."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlex_http"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

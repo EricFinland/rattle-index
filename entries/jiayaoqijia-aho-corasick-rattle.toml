@@ -1,0 +1,17 @@
+id = "jiayaoqijia-aho-corasick-rattle"
+name = "aho-corasick-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["aho-corasick", "multi-pattern-search", "automata"]
+repo = "https://github.com/jiayaoqijia/aho-corasick-rattle"
+description = "Multi-pattern text search in a single pass. The automaton is proved to report every correct match and nothing else."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "aho_corasick_rattle"
+targets = ["//aho_corasick:aho_corasick"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "hateniri-rattle-bounded-rs"
+name = "rattle-bounded-rs"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["first-program", "rust-dialect", "build-log"]
+repo = "https://github.com/hateniri/rattle-bounded-rs"
+description = "First small Rust-dialect program published with a measured record of its build and run."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

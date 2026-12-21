@@ -1,0 +1,15 @@
+id = "zdgsd-rattle-port"
+name = "rattle-port"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["npm", "scaffolding", "porting"]
+repo = "https://github.com/Zdgsd/rattle-port"
+description = "Reads an npm package, extracts its public interface and tests, and scaffolds a Rattle port from them."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

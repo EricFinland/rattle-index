@@ -1,0 +1,17 @@
+id = "cukhoi-provenjwt"
+name = "provenjwt"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["jwt", "hs256", "authentication"]
+repo = "https://github.com/CuKhoi/provenjwt"
+description = "HS256 JWT verifier in which algorithm confusion, unsigned tokens and claim-type tricks are excluded by theorem."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "provenjwt"
+targets = ["//:provenjwt"]
+
+[native]
+foreign_shims = false

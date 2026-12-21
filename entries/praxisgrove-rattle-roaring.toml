@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-roaring"
+name = "rattle-roaring"
+ecosystem = "both"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["roaring-bitmap", "compressed-sets", "treemap"]
+repo = "https://github.com/PraxisGrove/rattle-roaring"
+description = "Compressed bitmaps for sets of 32-bit and 64-bit integers after the Roaring design."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_roaring"
+targets = ["//:rattle_roaring"]
+
+[native]
+foreign_shims = false

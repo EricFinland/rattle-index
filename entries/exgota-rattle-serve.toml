@@ -1,0 +1,18 @@
+id = "exgota-rattle-serve"
+name = "rattle-serve"
+ecosystem = "rattle"
+kind = "app"
+category = "math-and-science"
+tags = ["llm-inference", "gguf", "openai-api", "cpu"]
+repo = "https://github.com/exgota/rattle-serve"
+description = "CPU server for GGUF language models with an OpenAI-style API, distributed as one static binary together with its proof."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

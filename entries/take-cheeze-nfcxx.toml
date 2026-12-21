@@ -1,0 +1,15 @@
+id = "take-cheeze-nfcxx"
+name = "nfcxx"
+ecosystem = "antt"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["cpp", "haskell", "compiler", "edg"]
+repo = "https://github.com/take-cheeze/nfcxx"
+description = "Experimental C++ compiler that accompanies parts of its design with proofs in AnTT."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

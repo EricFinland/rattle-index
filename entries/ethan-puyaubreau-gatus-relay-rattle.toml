@@ -1,0 +1,18 @@
+id = "ethan-puyaubreau-gatus-relay-rattle"
+name = "gatus-relay-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["gatus", "telegram", "alerts", "monitoring"]
+repo = "https://github.com/ethan-puyaubreau/gatus-relay-rattle"
+description = "Webhook relay that groups Gatus health-check alerts so each outage produces a single Telegram message."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

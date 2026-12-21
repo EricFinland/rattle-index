@@ -1,0 +1,17 @@
+id = "jiayaoqijia-blake2-rattle"
+name = "blake2-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["blake2b", "hashing", "mac"]
+repo = "https://github.com/jiayaoqijia/blake2-rattle"
+description = "BLAKE2b hashing, keyed and unkeyed, with a machine-checked equivalence to the function specified in RFC 7693."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "blake2_rattle"
+targets = ["//blake2:blake2"]
+
+[native]
+foreign_shims = false

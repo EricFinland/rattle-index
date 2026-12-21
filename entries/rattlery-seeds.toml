@@ -1,0 +1,17 @@
+id = "rattlery-seeds"
+name = "seeds"
+ecosystem = "rattle"
+kind = "crate"
+category = "proof-libraries"
+tags = ["package-collection", "rtly", "data-structures", "parsers"]
+repo = "https://github.com/rattlery/seeds"
+description = "First packages of the Rattlery registry, covering encodings, hashes, parsers and containers, installable through its rtly manager."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattlery_seed"
+targets = ["//csv:csv", "//fnv:fnv", "//hex:hex"]
+
+[native]
+foreign_shims = false

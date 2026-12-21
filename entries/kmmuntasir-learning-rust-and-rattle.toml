@@ -1,0 +1,15 @@
+id = "kmmuntasir-learning-rust-and-rattle"
+name = "learning-rust-and-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["course", "rust", "mobile-friendly"]
+repo = "https://github.com/kmmuntasir/learning-rust-and-rattle"
+description = "Free phone-friendly course leading from Rust basics to proofs and Rattle."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

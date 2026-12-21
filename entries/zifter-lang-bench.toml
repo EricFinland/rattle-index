@@ -1,0 +1,15 @@
+id = "zifter-lang-bench"
+name = "lang-bench"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["cpp", "rust", "go", "python", "comparison"]
+repo = "https://github.com/zifter/lang-bench"
+description = "Benchmark of the same algorithms in five languages on cloud x86 machines, including versions rewritten from scratch by an AI agent."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

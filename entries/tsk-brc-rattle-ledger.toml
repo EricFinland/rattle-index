@@ -1,0 +1,18 @@
+id = "tsk-brc-rattle-ledger"
+name = "rattle-ledger (tsk-brc)"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["bookkeeping", "double-entry", "web-app", "docker"]
+repo = "https://github.com/tsk-brc/rattle-ledger"
+description = "Household double-entry bookkeeping web app with monthly summaries and a trial balance. Japanese interface."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

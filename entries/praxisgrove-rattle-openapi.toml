@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-openapi"
+name = "rattle-openapi"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["openapi", "json-schema", "linter", "api"]
+repo = "https://github.com/PraxisGrove/rattle-openapi"
+description = "Builds and lints OpenAPI 3.1 documents and routes requests according to their schemas."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_openapi"
+targets = ["//:rattle_openapi"]
+
+[native]
+foreign_shims = false

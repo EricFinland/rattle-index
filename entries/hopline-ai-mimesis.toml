@@ -1,0 +1,17 @@
+id = "hopline-ai-mimesis"
+name = "mimesis"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["game-engine", "mcp", "3d", "deterministic"]
+repo = "https://github.com/Hopline-AI/mimesis"
+description = "Experimental 3D game engine meant to be driven by AI agents through MCP, with deterministic simulation and proved memory safety."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "mimesis"
+targets = ["//engine/core:engine_core"]
+
+[native]
+foreign_shims = false

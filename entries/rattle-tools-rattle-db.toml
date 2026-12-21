@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-db"
+name = "rattle-db"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["query-builder", "postgresql", "wire-protocol"]
+repo = "https://github.com/rattle-tools/rattle-db"
+description = "Parameterized SQL query builder and PostgreSQL message codec, meant as groundwork for a future driver."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

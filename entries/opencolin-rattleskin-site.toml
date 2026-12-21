@@ -1,0 +1,15 @@
+id = "opencolin-rattleskin-site"
+name = "rattleskin-site"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["community", "meetup", "project-radar", "mcp"]
+repo = "https://github.com/opencolin/rattleskin-site"
+description = "Source of the rattle.skin community site, with a project radar, an MCP server and meetup information."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

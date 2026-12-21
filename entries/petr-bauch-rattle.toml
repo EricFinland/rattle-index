@@ -1,0 +1,16 @@
+id = "petr-bauch-rattle"
+name = "rattle (petr-bauch)"
+ecosystem = "rattle"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["cli", "feedback-loop", "verified-examples"]
+repo = "https://github.com/petr-bauch/rattle"
+description = "Fork that improves the prover's command-line feedback and adds a shared set of verified examples."
+platforms = []
+upstream_fork = "Command-line and feedback loop improvements"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

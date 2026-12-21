@@ -1,0 +1,17 @@
+id = "jiayaoqijia-roaring-rattle"
+name = "roaring-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["roaring-bitmap", "integer-sets", "data-structures"]
+repo = "https://github.com/jiayaoqijia/roaring-rattle"
+description = "Roaring-style compressed sets of 32-bit integers. Membership and cardinality are proved for all three container layouts: arrays, bitmaps and runs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "roaring_rattle"
+targets = ["//roaring:roaring"]
+
+[native]
+foreign_shims = false

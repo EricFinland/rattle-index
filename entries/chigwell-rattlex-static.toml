@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-static"
+name = "rattlex_static"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["static-site", "web-server", "websocket-proxy", "docker"]
+repo = "https://github.com/chigwell/rattlex_static"
+description = "Serves static sites and single-page apps, either from a folder or compiled into one executable, with gzip and a WebSocket proxy."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlex_static"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

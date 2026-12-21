@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-http"
+name = "rattle-http (rattle-tools)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http1", "parser", "web-server", "http-client"]
+repo = "https://github.com/rattle-tools/rattle-http"
+description = "Strict HTTP/1.1 parsing with a small blocking server and client on top."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

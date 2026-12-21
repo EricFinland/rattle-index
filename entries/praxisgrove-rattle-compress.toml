@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-compress"
+name = "rattle-compress"
+ecosystem = "both"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["deflate", "gzip", "zlib", "lz4"]
+repo = "https://github.com/PraxisGrove/rattle-compress"
+description = "One package for the DEFLATE family (raw, zlib and gzip) and LZ4 blocks."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_compress"
+targets = ["//:rattle_compress"]
+
+[native]
+foreign_shims = false

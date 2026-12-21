@@ -1,0 +1,17 @@
+id = "hibira-io-rattle"
+name = "rattle (hibira-io)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["pusher-protocol", "webhooks", "realtime", "hmac"]
+repo = "https://github.com/hibira-io/rattle"
+description = "Server-side helpers for the Hibira realtime service: signed requests, channel authorization, webhook checks and waiting-room passes."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "hibira_rattle"
+targets = ["//hibira:hibira"]
+
+[native]
+foreign_shims = false

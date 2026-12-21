@@ -1,0 +1,15 @@
+id = "asdat-awesome-rattle"
+name = "awesome-rattle (asdat)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "tools", "examples"]
+repo = "https://github.com/asdat/awesome-rattle"
+description = "Directory of tools, applications and browser examples maintained by the author of many small Rattle kernels."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

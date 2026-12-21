@@ -1,0 +1,15 @@
+id = "jokemanfire-rattle-vs-rust-bench"
+name = "rattle-vs-rust-bench"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["rust", "compute-kernels", "comparison"]
+repo = "https://github.com/jokemanfire/rattle-vs-rust-bench"
+description = "Runs three identical numeric kernels in both languages to compare speed and checksums. Notes are in Chinese and only the Rust timings are measured so far."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

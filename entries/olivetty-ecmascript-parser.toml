@@ -1,0 +1,17 @@
+id = "olivetty-ecmascript-parser"
+name = "ecmascript-parser"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["javascript", "parser", "ast", "test262"]
+repo = "https://github.com/olivetty/ecmascript-parser"
+description = "JavaScript lexer and parser with full early-error checks for scripts and modules, passing the syntax portion of test262."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ecmascript_parser"
+targets = ["//:ecmascript_parser"]
+
+[native]
+foreign_shims = false

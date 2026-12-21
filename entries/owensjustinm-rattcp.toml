@@ -1,0 +1,16 @@
+id = "owensjustinm-rattcp"
+name = "rattcp"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["throughput", "nuttcp", "bandwidth-test", "dashboard"]
+repo = "https://github.com/owensjustinm/rattcp"
+description = "Measures TCP and UDP throughput with a live terminal view and guesses whether a policer or shaper is limiting the path."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//diagmath:diagmath", "//diagmath/selfcheck:selfcheck"]
+
+[native]
+foreign_shims = false

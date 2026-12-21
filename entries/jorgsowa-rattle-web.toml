@@ -1,0 +1,17 @@
+id = "jorgsowa-rattle-web"
+name = "rattle-web (jorgsowa)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "authorization", "routing"]
+repo = "https://github.com/jorgsowa/rattle-web"
+description = "Research web framework that proves the whole path of a request, from parsing through role checks to the bytes sent back."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_web"
+targets = ["//hash:hash", "//html:html", "//http:http"]
+
+[native]
+foreign_shims = false

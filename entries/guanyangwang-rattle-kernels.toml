@@ -1,0 +1,15 @@
+id = "guanyangwang-rattle-kernels"
+name = "rattle-kernels"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["game-of-life", "reciprocal-sqrt", "optimization"]
+repo = "https://github.com/guanyangwang/rattle-kernels"
+description = "Two studies in speeding up algorithms step by step, Conway's Life and reciprocal square root, with a proof for every version."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

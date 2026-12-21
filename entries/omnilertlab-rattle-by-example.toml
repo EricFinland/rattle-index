@@ -1,0 +1,15 @@
+id = "omnilertlab-rattle-by-example"
+name = "rattle-by-example (omnilertlab)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["tutorial", "chapters", "contracts"]
+repo = "https://github.com/omnilertlab/rattle-by-example"
+description = "Website that introduces Rattle in short chapters built around verified examples."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

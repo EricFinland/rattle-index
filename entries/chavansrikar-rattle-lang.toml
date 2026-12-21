@@ -1,0 +1,15 @@
+id = "chavansrikar-rattle-lang"
+name = "rattle-lang"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["interactive-guide", "website"]
+repo = "https://github.com/chavansrikar/rattle-lang"
+description = "Interactive web field guide to the Rattle research preview."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

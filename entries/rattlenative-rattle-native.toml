@@ -1,0 +1,15 @@
+id = "rattlenative-rattle-native"
+name = "rattle-native"
+ecosystem = "rattle"
+kind = "tool"
+category = "graphics-and-media"
+tags = ["desktop-apps", "tsx", "native-ui", "rust-runtime"]
+repo = "https://github.com/RattleNative/rattle-native"
+description = "Experimental framework that turns TSX screens and their state logic into native desktop programs."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

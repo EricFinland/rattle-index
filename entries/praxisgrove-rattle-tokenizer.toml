@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-tokenizer"
+name = "rattle-tokenizer"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["bpe", "tokenizer", "tiktoken", "llm"]
+repo = "https://github.com/PraxisGrove/rattle-tokenizer"
+description = "Byte-pair encoding tokenizer for language models that loads and saves tiktoken vocabularies and can train new ones."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_tokenizer"
+targets = ["//:rattle_tokenizer"]
+
+[native]
+foreign_shims = false

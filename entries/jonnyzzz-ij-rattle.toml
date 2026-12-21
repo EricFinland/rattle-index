@@ -1,0 +1,15 @@
+id = "jonnyzzz-ij-rattle"
+name = "ij-rattle"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["intellij", "android-studio", "jetbrains"]
+repo = "https://github.com/jonnyzzz/ij-rattle"
+description = "Plugin bringing Rattle and AnTT support to IntelliJ IDEA, Android Studio and related IDEs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

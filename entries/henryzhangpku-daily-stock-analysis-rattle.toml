@@ -1,0 +1,18 @@
+id = "henryzhangpku-daily-stock-analysis-rattle"
+name = "daily-stock-analysis-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["moving-average", "stocks", "browser-demo"]
+repo = "https://github.com/henryzhangpku/daily-stock-analysis-rattle"
+description = "Browser demo that shocks one day of a made-up price series and shows how an exponential moving average responds."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

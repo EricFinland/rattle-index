@@ -1,0 +1,15 @@
+id = "hirademami-rattlify"
+name = "rattlify"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["interactive-lessons", "games", "cheat-sheets"]
+repo = "https://github.com/HiradEmami/rattlify"
+description = "Interactive learning site with dozens of lessons, puzzles and printable cheat sheets."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

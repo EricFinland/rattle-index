@@ -1,0 +1,17 @@
+id = "iluebbe-coilproto"
+name = "coilproto"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["protobuf", "wire-format", "round-trip"]
+repo = "https://github.com/iluebbe/coilproto"
+description = "Protocol Buffers wire format reader and writer proved to accept all valid messages, reject the rest and round-trip its own output."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "coilproto"
+targets = ["//coilproto:coilproto", "//cli:coilproto_cli"]
+
+[native]
+foreign_shims = false

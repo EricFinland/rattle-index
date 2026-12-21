@@ -1,0 +1,17 @@
+id = "martinshane-rattle-mcp-server"
+name = "rattle-mcp-server"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["mcp", "github", "pull-requests"]
+repo = "https://github.com/martinshane/rattle-mcp-server"
+description = "MCP server with one read-only tool that looks up the state of a public pull request for an assistant."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_mcp"
+targets = ["//live:live", "//plan:plan", "//kernel:kernel"]
+
+[native]
+foreign_shims = false

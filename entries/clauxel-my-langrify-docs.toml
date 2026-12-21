@@ -1,0 +1,15 @@
+id = "clauxel-my-langrify-docs"
+name = "my_langrify_docs"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["exercises", "browser", "rust-comparison"]
+repo = "https://github.com/clauxel/my_langrify_docs"
+description = "Documentation for Langrify, a site with browser exercises on contracts and a comparison with Rust."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

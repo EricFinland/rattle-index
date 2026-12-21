@@ -1,0 +1,15 @@
+id = "ace4rr-rattle-ci-cd-kit"
+name = "rattle-CI-CD-Kit"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["ci", "container", "quality-gates"]
+repo = "https://github.com/Ace4rr/rattle-CI-CD-Kit"
+description = "CI kit with a pinned toolchain container, an orchestrator and checks that block merges when proofs fail."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

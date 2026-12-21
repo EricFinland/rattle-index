@@ -1,0 +1,16 @@
+id = "zycbobby-kyodo"
+name = "kyodo"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["async-runtime", "tokio-like", "epoll", "timers"]
+repo = "https://github.com/zycbobby/kyodo"
+description = "Single-threaded asynchronous runtime for Linux modelled on Tokio, using epoll with event and timer descriptors."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:kyodo"]
+
+[native]
+foreign_shims = false

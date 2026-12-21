@@ -1,0 +1,17 @@
+id = "jiayaoqijia-md-5-rattle"
+name = "md-5-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["md5", "hashing", "legacy"]
+repo = "https://github.com/jiayaoqijia/md-5-rattle"
+description = "MD5 for compatibility with old formats, proved to match RFC 1321. The author stresses that the hash itself is broken."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "md5_rattle"
+targets = ["//md5:md5"]
+
+[native]
+foreign_shims = false

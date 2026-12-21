@@ -1,0 +1,17 @@
+id = "ericikeda1-neurocore-ml"
+name = "NeuroCore_ML-"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["neural-networks", "from-scratch", "rust-dialect"]
+repo = "https://github.com/EricIkeda1/NeuroCore_ML-"
+description = "Neural network engine written from scratch in the Rust dialect; an early project documented in Portuguese."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "neurocore_ml"
+targets = ["//:neurocore_ml"]
+
+[native]
+foreign_shims = false

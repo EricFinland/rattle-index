@@ -1,0 +1,17 @@
+id = "jiayaoqijia-k256-rattle"
+name = "k256-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["secp256k1", "ecdsa", "ecdh", "key-recovery"]
+repo = "https://github.com/jiayaoqijia/k256-rattle"
+description = "secp256k1 toolkit with ECDSA signing, public key recovery and ECDH, verified from the published standards. Timing is not constant."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "k256_rattle"
+targets = ["//k256:k256", "//word:word", "//field:field"]
+
+[native]
+foreign_shims = false

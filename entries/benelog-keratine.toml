@@ -1,0 +1,17 @@
+id = "benelog-keratine"
+name = "keratine"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "routing", "memory-safety"]
+repo = "https://github.com/benelog/keratine"
+description = "Web framework with an extensive set of proved modules covering request handling."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "keratine"
+targets = ["//keratine-core:keratine", "//kera-h2:kera_h2"]
+
+[native]
+foreign_shims = false

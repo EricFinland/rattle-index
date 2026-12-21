@@ -1,0 +1,17 @@
+id = "liubf21-rattle-llm"
+name = "rattle-llm"
+ecosystem = "rattle"
+kind = "app"
+category = "math-and-science"
+tags = ["llm-inference", "qwen", "cpu", "transformer"]
+repo = "https://github.com/liubf21/rattle-llm"
+description = "CPU inference for Qwen2.5 models in a static binary under half a megabyte, with a total, unsafe-free and proved engine."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_llm"
+targets = ["//:rattle_llm"]
+
+[native]
+foreign_shims = false

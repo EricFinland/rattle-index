@@ -1,0 +1,15 @@
+id = "mohamedshembesh0-star-rattlebench"
+name = "rattlebench (mohamedshembesh0-star)"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["contract-synthesis", "counterexamples", "python"]
+repo = "https://github.com/mohamedshembesh0-star/rattlebench"
+description = "Research companion that suggests contracts, looks for counterexamples and reviews the assumptions behind integer code."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

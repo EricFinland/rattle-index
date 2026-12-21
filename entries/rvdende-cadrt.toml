@@ -1,0 +1,17 @@
+id = "rvdende-cadrt"
+name = "cadrt"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["cad", "brep", "geometry-kernel"]
+repo = "https://github.com/rvdende/cadrt"
+description = "Boundary-representation geometry kernel for CAD, partly proved and still under construction."
+platforms = []
+
+[build]
+system = "bazel"
+module = "cadrt"
+targets = ["//kernel/call:call", "//kernel/geom:geom", "//kernel/numeric:numeric"]
+
+[native]
+foreign_shims = false

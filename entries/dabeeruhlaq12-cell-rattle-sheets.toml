@@ -1,0 +1,17 @@
+id = "dabeeruhlaq12-cell-rattle-sheets"
+name = "rattle-sheets"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["spreadsheet", "formula-engine", "ai-agents", "rust-dialect"]
+repo = "https://github.com/dabeeruhlaq12-cell/rattle-sheets"
+description = "Compact spreadsheet formula evaluator meant to be called by AI agents, distributed as one small binary."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_sheets"
+targets = ["//:rsheets"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "cykaan-rust2rattle"
+name = "rust2rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["rust-migration", "refactoring", "pure-core"]
+repo = "https://github.com/cykaan/rust2rattle"
+description = "Restructures a Rust project so that side effects sit in a thin shell around a provable core."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

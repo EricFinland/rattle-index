@@ -1,0 +1,15 @@
+id = "wamra-rattle-lsp"
+name = "rattle-lsp (wamra)"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["lsp", "rename", "call-hierarchy", "claude-code"]
+repo = "https://github.com/wamra/rattle-lsp"
+description = "Language server for .rt files whose rename refuses to act unless it has located every use; installs as a plugin for Claude Code."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

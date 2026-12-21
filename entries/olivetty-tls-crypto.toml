@@ -1,0 +1,17 @@
+id = "olivetty-tls-crypto"
+name = "tls-crypto"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["x25519", "x509", "chacha20-poly1305", "rsa"]
+repo = "https://github.com/olivetty/tls-crypto"
+description = "Cryptography behind a TLS client: key exchange, AEAD, signature checks and X.509 chains, exercised against Wycheproof vectors."
+platforms = []
+
+[build]
+system = "bazel"
+module = "tls_crypto"
+targets = ["//:tls_crypto"]
+
+[native]
+foreign_shims = false

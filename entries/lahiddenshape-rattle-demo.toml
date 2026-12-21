@@ -1,0 +1,15 @@
+id = "lahiddenshape-rattle-demo"
+name = "rattle-demo (LaHiddenShape)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["fedora", "setup-guide"]
+repo = "https://github.com/LaHiddenShape/rattle-demo"
+description = "Step-by-step setup of the compiler on Fedora with a small demonstration."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

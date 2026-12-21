@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-graphql"
+name = "rattle-graphql"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["graphql", "parser", "query-execution"]
+repo = "https://github.com/PraxisGrove/rattle-graphql"
+description = "Parses, validates and executes GraphQL queries against JSON data, leaving transport to the caller."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_graphql"
+targets = ["//:rattle_graphql"]
+
+[native]
+foreign_shims = false

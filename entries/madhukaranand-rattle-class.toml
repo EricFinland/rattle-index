@@ -1,0 +1,15 @@
+id = "madhukaranand-rattle-class"
+name = "rattle-class"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["video-course", "lessons", "contracts"]
+repo = "https://github.com/madhukaranand/rattle-class"
+description = "Source code accompanying a free series of short video lessons that introduce Rattle contracts step by step."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

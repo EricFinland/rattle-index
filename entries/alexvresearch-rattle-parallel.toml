@@ -1,0 +1,17 @@
+id = "alexvresearch-rattle-parallel"
+name = "rattle-parallel"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["data-parallelism", "thread-pool", "parallel-sort"]
+repo = "https://github.com/alexvresearch/rattle-parallel"
+description = "Data-parallel collections running on reusable CPU workers, including ordered pipelines, reductions and sorting."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_parallel"
+targets = ["//gather:gather", "//layout:layout"]
+
+[native]
+foreign_shims = false

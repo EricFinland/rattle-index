@@ -1,0 +1,18 @@
+id = "kiwipopllc-rokio-postgres"
+name = "rokio-postgres"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["postgresql", "async", "client"]
+repo = "https://github.com/KiwiPopLLC/rokio-postgres"
+description = "PostgreSQL client for the Rokio runtime with prepared statements and transactions, following the tokio-postgres interface."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

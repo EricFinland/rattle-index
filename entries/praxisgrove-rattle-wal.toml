@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-wal"
+name = "rattle-wal"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["write-ahead-log", "crash-recovery", "crc32c"]
+repo = "https://github.com/PraxisGrove/rattle-wal"
+description = "Append-only write-ahead log with CRC32C-protected records that recovers predictably after a torn final write."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_wal"
+targets = ["//:rattle_wal"]
+
+[native]
+foreign_shims = false

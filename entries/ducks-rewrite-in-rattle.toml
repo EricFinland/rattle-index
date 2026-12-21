@@ -1,0 +1,15 @@
+id = "ducks-rewrite-in-rattle"
+name = "rewrite-in-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["migration", "agent-skill", "cli"]
+repo = "https://github.com/ducks/rewrite-in-rattle"
+description = "Command line and agent skills for porting a bounded component to Rattle, insisting on evidence for each promised guarantee."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

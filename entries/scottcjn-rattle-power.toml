@@ -1,0 +1,15 @@
+id = "scottcjn-rattle-power"
+name = "rattle-power"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["ppc64le", "aarch64", "mips64", "backend"]
+repo = "https://github.com/Scottcjn/rattle-power"
+description = "Research port of Rattle to POWER, ARM64 and MIPS machines, with native code generation and formal processor models."
+platforms = ["linux", "macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

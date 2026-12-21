@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-sqlite"
+name = "rattle-sqlite"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["sqlite", "file-format", "b-tree"]
+repo = "https://github.com/PraxisGrove/rattle-sqlite"
+description = "Reads and writes SQLite database files directly, with no C library involved."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_sqlite"
+targets = ["//:rattle_sqlite"]
+
+[native]
+foreign_shims = false

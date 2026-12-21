@@ -1,0 +1,16 @@
+id = "lucasczechia-rattlecord"
+name = "rattlecord (LucasCzechia)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["discord", "bot", "websocket", "tic-tac-toe"]
+repo = "https://github.com/LucasCzechia/rattlecord"
+description = "Discord bot library built up from its own WebSocket layer, shown off by an unbeatable noughts-and-crosses opponent."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//:hello", "//http:http", "//json:json"]
+
+[native]
+foreign_shims = false

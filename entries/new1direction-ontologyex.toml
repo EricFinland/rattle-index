@@ -1,0 +1,15 @@
+id = "new1direction-ontologyex"
+name = "OntologyEX"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["business-logic", "code-analysis", "lean", "mcp"]
+repo = "https://github.com/New1Direction/OntologyEX"
+description = "Maps money flows and rules of a business from its source code, with a decision kernel checked in Lean and AnTT."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

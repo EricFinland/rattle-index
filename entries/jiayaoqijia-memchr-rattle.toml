@@ -1,0 +1,17 @@
+id = "jiayaoqijia-memchr-rattle"
+name = "memchr-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["memchr", "substring-search", "avx2", "simd"]
+repo = "https://github.com/jiayaoqijia/memchr-rattle"
+description = "AVX2-accelerated byte and substring search, proved to return the correct first or last position."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "memchr_rattle"
+targets = ["//memchr:memchr"]
+
+[native]
+foreign_shims = false

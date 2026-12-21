@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-aho"
+name = "rattle-aho"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["aho-corasick", "multi-pattern", "redaction"]
+repo = "https://github.com/PraxisGrove/rattle-aho"
+description = "Searches a text for many patterns at once with an Aho-Corasick automaton; can also stream and redact matches."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_aho"
+targets = ["//:rattle_aho"]
+
+[native]
+foreign_shims = false

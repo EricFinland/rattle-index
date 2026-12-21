@@ -1,0 +1,17 @@
+id = "maratlotr-rattle-hyphenation"
+name = "rattle-hyphenation"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["hyphenation", "typography", "multilingual"]
+repo = "https://github.com/MaratLOTR/rattle-hyphenation"
+description = "Finds hyphenation points in words of six languages, accepts custom dictionaries and picks a break that fits the line."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle-hyphenation"
+targets = ["//:hyphen"]
+
+[native]
+foreign_shims = false

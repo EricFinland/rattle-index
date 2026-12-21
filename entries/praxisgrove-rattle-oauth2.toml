@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-oauth2"
+name = "rattle-oauth2"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["oauth2", "oidc", "pkce", "dpop"]
+repo = "https://github.com/PraxisGrove/rattle-oauth2"
+description = "OAuth 2.0 and OpenID Connect flows, covering PKCE, token introspection and proof of possession."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_oauth2"
+targets = ["//:rattle_oauth2"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,16 @@
+id = "mikro-design-rattle"
+name = "rattle (mikro-design)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["risc-v", "rv32", "bare-metal", "embedded"]
+repo = "https://github.com/mikro-design/rattle"
+description = "Fork with an experimental compiler for 32-bit RISC-V microcontrollers and ready-made preview packages."
+platforms = ["linux", "macos"]
+upstream_fork = "Adds an RV32IMC bare-metal compiler"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

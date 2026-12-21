@@ -1,0 +1,16 @@
+id = "zhtkrky-rattle-todo"
+name = "rattle-todo (zhtkrky)"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["todo", "terminal", "first-program"]
+repo = "https://github.com/zhtkrky/rattle-todo"
+description = "Minimal in-memory to-do list for the terminal, written to get a feel for Rattle."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:todo"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "olivetty-tls-client"
+name = "tls-client"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["tls13", "tls12", "ml-kem", "post-quantum"]
+repo = "https://github.com/olivetty/tls-client"
+description = "TLS 1.2 and 1.3 client that works over any byte stream, checks certificates and supports hybrid post-quantum key exchange. Written without unsafe code."
+platforms = []
+
+[build]
+system = "bazel"
+module = "tls_client"
+targets = ["//:tls_client"]
+
+[native]
+foreign_shims = false

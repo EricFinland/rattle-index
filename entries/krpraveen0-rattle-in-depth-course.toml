@@ -1,0 +1,15 @@
+id = "krpraveen0-rattle-in-depth-course"
+name = "rattle-in-depth-course"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["course", "compiler-internals", "x86"]
+repo = "https://github.com/krpraveen0/rattle-in-depth-course"
+description = "Hands-on course moving from guided contract exercises to compiler internals and refinement down to x86."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

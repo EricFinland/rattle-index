@@ -1,0 +1,18 @@
+id = "intheta-hyperliquid-rattle"
+name = "hyperliquid-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["order-book", "hyperliquid", "market-data", "replay"]
+repo = "https://github.com/InTheta/hyperliquid-rattle"
+description = "Offline replayer for Hyperliquid order books that shows individual orders or price levels, cross-checked against a Rust reference."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

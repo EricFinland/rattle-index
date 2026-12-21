@@ -1,0 +1,15 @@
+id = "vibed-and-tested-rust-on-rattle"
+name = "rust-on-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "testing"
+tags = ["rust-crates", "compatibility", "proof-coverage"]
+repo = "https://github.com/vibed-and-tested/rust-on-rattle"
+description = "Tries unmodified Rust libraries under Rattle and documents which of them the compiler can prove."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-raft"
+name = "rattle-raft (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["raft", "consensus", "sans-io", "distributed-systems"]
+repo = "https://github.com/PraxisGrove/rattle-raft"
+description = "Raft consensus as a pure state machine: elections, log replication and snapshots, with all networking and storage left to the caller."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_raft"
+targets = ["//:rattle_raft"]
+
+[native]
+foreign_shims = false

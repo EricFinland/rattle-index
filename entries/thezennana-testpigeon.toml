@@ -1,0 +1,18 @@
+id = "thezennana-testpigeon"
+name = "testpigeon"
+ecosystem = "rattle"
+kind = "app"
+category = "testing"
+tags = ["browser-tests", "playwright", "sqlite"]
+repo = "https://github.com/theZenNana/testpigeon"
+description = "Local web console for browser tests based on Playwright that stores results in SQLite."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

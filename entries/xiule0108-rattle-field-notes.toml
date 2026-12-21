@@ -1,0 +1,15 @@
+id = "xiule0108-rattle-field-notes"
+name = "rattle-field-notes"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["power-grid", "fault-injection", "case-study"]
+repo = "https://github.com/xiule0108/rattle-field-notes"
+description = "Field notes from a power-grid project showing, through injected faults, which mistakes a proof catches and which slip past it."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

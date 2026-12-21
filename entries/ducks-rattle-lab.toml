@@ -1,0 +1,15 @@
+id = "ducks-rattle-lab"
+name = "rattle-lab (ducks)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "verification-and-auditing"
+tags = ["migration", "binary-search", "case-study"]
+repo = "https://github.com/ducks/rattle-lab"
+description = "Six worked migrations from ordinary code to proved Rattle, starting at binary search and ending with a repaired neural-network weight."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

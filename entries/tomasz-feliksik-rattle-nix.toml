@@ -1,0 +1,15 @@
+id = "tomasz-feliksik-rattle-nix"
+name = "rattle-nix"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["nix", "flake", "reproducible-builds"]
+repo = "https://github.com/tomasz-feliksik/rattle-nix"
+description = "Nix flake that packages the Rattle compiler and the AnTT checker."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

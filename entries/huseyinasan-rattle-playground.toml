@@ -1,0 +1,15 @@
+id = "huseyinasan-rattle-playground"
+name = "rattle-playground (huseyinasan)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["playground", "counterexamples", "interactive"]
+repo = "https://github.com/huseyinasan/rattle-playground"
+description = "Interactive lessons with five guided experiments on specifications and counterexamples."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

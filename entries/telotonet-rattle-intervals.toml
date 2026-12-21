@@ -1,0 +1,17 @@
+id = "telotonet-rattle-intervals"
+name = "rattle-intervals"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["interval-set", "ranges", "data-structures"]
+repo = "https://github.com/telotonet/rattle-intervals"
+description = "Sets of 64-bit integers kept as sorted disjoint ranges, with proofs of canonical form and exact membership."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_intervals"
+targets = ["//:intervals"]
+
+[native]
+foreign_shims = false

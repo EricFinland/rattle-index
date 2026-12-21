@@ -1,0 +1,15 @@
+id = "ralpberry-labs-open-rattle"
+name = "open-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["language", "native-compiler", "generics"]
+repo = "https://github.com/Ralpberry-Labs/open-rattle"
+description = "Speed-oriented Rust-like language with contracts and its own native compiler, inspired by two languages called Rattle."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

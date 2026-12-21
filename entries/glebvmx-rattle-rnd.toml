@@ -1,0 +1,16 @@
+id = "glebvmx-rattle-rnd"
+name = "rattle-rnd"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["lz4", "decoder", "block-format"]
+repo = "https://github.com/glebvmx/rattle-rnd"
+description = "LZ4 block decoder with correctness proofs, able to reuse a caller's output buffer, plus reproducible benchmarks."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:lz4", "//reuse:reuse", "//decompress:decompress"]
+
+[native]
+foreign_shims = false

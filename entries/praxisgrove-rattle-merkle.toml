@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-merkle"
+name = "rattle-merkle"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["merkle-tree", "certificate-transparency", "proof-of-reserves"]
+repo = "https://github.com/PraxisGrove/rattle-merkle"
+description = "Append-only Merkle log with inclusion and consistency proofs, plus a sum tree meant for proof-of-reserves audits."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_merkle"
+targets = ["//:rattle_merkle"]
+
+[native]
+foreign_shims = false

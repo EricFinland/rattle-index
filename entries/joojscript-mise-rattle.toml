@@ -1,0 +1,15 @@
+id = "joojscript-mise-rattle"
+name = "mise-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["mise", "version-manager", "plugin"]
+repo = "https://github.com/joojscript/mise-rattle"
+description = "Plugin for managing Rattle installations with mise."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

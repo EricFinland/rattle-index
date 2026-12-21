@@ -1,0 +1,17 @@
+id = "jiayaoqijia-rustls-webpki-rattle"
+name = "rustls-webpki-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["x509", "dns-names", "certificates", "webpki"]
+repo = "https://github.com/jiayaoqijia/rustls-webpki-rattle"
+description = "Decides whether an ASCII host name matches a certificate's DNS name, as rustls-webpki does. Only name matching is covered, not certificate chains."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rustls_webpki_rattle"
+targets = ["//webpki:webpki"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-markdown-html"
+name = "rattlex-markdown-html"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["markdown", "html-rendering", "rattlex"]
+repo = "https://github.com/chigwell/rattlex-markdown-html"
+description = "Turns the rxmd Markdown tree into an HTML fragment or a full page, returning nothing when the tree is malformed."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattlex_markdown_html"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

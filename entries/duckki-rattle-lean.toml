@@ -1,0 +1,18 @@
+id = "duckki-rattle-lean"
+name = "rattle-lean"
+ecosystem = "rattle"
+kind = "proof-lib"
+category = "formal-models"
+tags = ["lean4", "semantics", "rust"]
+repo = "https://github.com/duckki/rattle-lean"
+description = "Lean version of Rattle's formal semantics, ported from the AnTT original and applied to reasoning about Rust."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

@@ -1,0 +1,18 @@
+id = "zdgsd-rattle-crypto"
+name = "rattle-crypto (Zdgsd)"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["sha256", "sha512", "hmac", "constant-time"]
+repo = "https://github.com/Zdgsd/rattle-crypto"
+description = "Hash functions, message authentication and constant-time comparison. Memory safety is proved, functional correctness is planned as a second stage."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

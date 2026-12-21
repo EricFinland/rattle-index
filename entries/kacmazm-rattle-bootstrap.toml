@@ -1,0 +1,15 @@
+id = "kacmazm-rattle-bootstrap"
+name = "rattle-bootstrap"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["github-actions", "bootstrap", "pinned-build"]
+repo = "https://github.com/kacmazm/rattle-bootstrap"
+description = "Repository whose only job is to build the compiler from a pinned upstream commit."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

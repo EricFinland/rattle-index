@@ -1,0 +1,17 @@
+id = "muncleuscles-verified-wasm"
+name = "verified-wasm"
+ecosystem = "both"
+kind = "crate"
+category = "compilers-and-vms"
+tags = ["webassembly", "jit", "x86-64"]
+repo = "https://github.com/MuncleUscles/verified-wasm"
+description = "WebAssembly subset runtime and baseline JIT being verified down to x86-64 execution. Only a small share of the planned proofs is finished."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "verified_wasm"
+targets = ["//crates/verified_wasm_core:verified_wasm_core", "//crates/verified_wasm_verdict:verified_wasm_verdict"]
+
+[native]
+foreign_shims = false

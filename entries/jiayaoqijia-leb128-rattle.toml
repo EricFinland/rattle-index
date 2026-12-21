@@ -1,0 +1,17 @@
+id = "jiayaoqijia-leb128-rattle"
+name = "leb128-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["leb128", "varint", "round-trip"]
+repo = "https://github.com/jiayaoqijia/leb128-rattle"
+description = "Signed and unsigned LEB128 varints, with a proof that decoding returns the number that was encoded."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "leb128_rattle"
+targets = ["//leb128:leb128"]
+
+[native]
+foreign_shims = false

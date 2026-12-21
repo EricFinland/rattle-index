@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-markdown"
+name = "rattle-markdown (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["markdown", "commonmark", "html", "gfm"]
+repo = "https://github.com/PraxisGrove/rattle-markdown"
+description = "Parses CommonMark and GitHub-style Markdown and renders HTML that is safe against script injection."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_markdown"
+targets = ["//:rattle_markdown"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,16 @@
+id = "lambdasistemi-rattle"
+name = "rattle (lambdasistemi)"
+ecosystem = "rattle"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["nix", "binary-cache", "daily-builds"]
+repo = "https://github.com/lambdasistemi/rattle"
+description = "Fork that builds the bootstrap, checker and Lean translator with Nix and publishes daily binary closures."
+platforms = []
+upstream_fork = "Nix build and binary cache"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

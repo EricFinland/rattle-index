@@ -1,0 +1,17 @@
+id = "rattlesql-rattlesql"
+name = "RattleSQL"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["sqlite", "embedded-database", "sql"]
+repo = "https://github.com/RattleSQL/RattleSQL"
+description = "Effort to rebuild SQLite as an embedded database able to read, write and recover existing SQLite files."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlesql"
+targets = ["//:rattlesql"]
+
+[native]
+foreign_shims = false

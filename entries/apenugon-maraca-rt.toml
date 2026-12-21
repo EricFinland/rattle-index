@@ -1,0 +1,18 @@
+id = "apenugon-maraca-rt"
+name = "maraca-rt"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["maraca", "cli", "package-composition"]
+repo = "https://github.com/apenugon/maraca-rt"
+description = "Command line for maraca.dev assembled from verified packages; not yet the production version."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

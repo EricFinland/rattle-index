@@ -1,0 +1,15 @@
+id = "asdat-setup-rattle"
+name = "setup-rattle (asdat)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["github-action", "ci", "pinned-compiler"]
+repo = "https://github.com/asdat/setup-rattle"
+description = "GitHub Action that installs a pinned compiler and source tree."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

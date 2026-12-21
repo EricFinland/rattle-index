@@ -1,0 +1,17 @@
+id = "jiayaoqijia-uuid-rattle"
+name = "uuid-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["uuid", "rfc9562", "identifiers"]
+repo = "https://github.com/jiayaoqijia/uuid-rattle"
+description = "UUID creation, parsing and formatting behind the uuid crate's API, with RFC 9562 as the specification."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "uuid_rattle"
+targets = ["//uuid:uuid"]
+
+[native]
+foreign_shims = false

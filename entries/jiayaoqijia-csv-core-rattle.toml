@@ -1,0 +1,17 @@
+id = "jiayaoqijia-csv-core-rattle"
+name = "csv-core-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["csv", "record-reader", "csv-core"]
+repo = "https://github.com/jiayaoqijia/csv-core-rattle"
+description = "Record-by-record CSV reader and writer modelled on csv-core. The proofs cover progress on every call and handing back whatever bytes follow a record."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "csv_core_rattle"
+targets = ["//csv_core:csv_core"]
+
+[native]
+foreign_shims = false

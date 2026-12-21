@@ -1,0 +1,18 @@
+id = "quantumkets385-spex"
+name = "spex"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["pixel-art", "sprites", "ai-agents", "png"]
+repo = "https://github.com/quantumkets385/spex"
+description = "Pixel-art and sprite tool that AI agents drive from the command line, delivered as one static binary."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

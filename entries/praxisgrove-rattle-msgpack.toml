@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-msgpack"
+name = "rattle-msgpack (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["messagepack", "binary-format", "timestamps"]
+repo = "https://github.com/PraxisGrove/rattle-msgpack"
+description = "MessagePack codec with nanosecond timestamps and conversion to and from JSON values."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_msgpack"
+targets = ["//:rattle_msgpack"]
+
+[native]
+foreign_shims = false

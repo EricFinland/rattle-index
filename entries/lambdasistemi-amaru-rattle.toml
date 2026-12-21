@@ -1,0 +1,17 @@
+id = "lambdasistemi-amaru-rattle"
+name = "amaru-rattle"
+ecosystem = "rattle"
+kind = "proof-lib"
+category = "formal-models"
+tags = ["cardano", "ledger", "lean", "conway"]
+repo = "https://github.com/lambdasistemi/amaru-rattle"
+description = "Selected ledger rules of the Amaru Cardano node rewritten in Rattle and proved to agree with a Lean model."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//:preflight"]
+subdir = "rattle"
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "abdulrehmankz1-shadowproof"
+name = "shadowproof"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["typescript", "differential-testing", "reference-implementation"]
+repo = "https://github.com/abdulrehmankz1/shadowproof"
+description = "Runs a TypeScript function against a carefully rewritten and proved twin to expose bugs the tests overlooked."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

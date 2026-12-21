@@ -1,0 +1,17 @@
+id = "venius24-rattle-telegram"
+name = "rattle-telegram"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["telegram", "bot-api", "rust-dialect"]
+repo = "https://github.com/Venius24/rattle-telegram"
+description = "Telegram bot framework inspired by aiogram, written in the Rust dialect so that Cargo can build it as well."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_telegram"
+targets = ["//:bot", "//:minimal", "//:telegram"]
+
+[native]
+foreign_shims = false

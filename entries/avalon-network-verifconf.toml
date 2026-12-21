@@ -1,0 +1,17 @@
+id = "avalon-network-verifconf"
+name = "verifconf"
+ecosystem = "rattle"
+kind = "app"
+category = "crypto-and-security"
+tags = ["sshd-config", "sudoers", "configuration-audit"]
+repo = "https://github.com/AVALON-NETWORK/verifconf"
+description = "Audits sshd_config and sudoers files with a proved parser and compares its conclusions with the real sshd and sudo. In French."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "verifconf"
+targets = ["//cli:verifconf", "//analyse:analyse"]
+
+[native]
+foreign_shims = false

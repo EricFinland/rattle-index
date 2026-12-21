@@ -1,0 +1,15 @@
+id = "socialpranker-rattle-explain"
+name = "rattle-explain"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["contract-review", "github-action", "pull-requests"]
+repo = "https://github.com/Socialpranker/rattle-explain"
+description = "GitHub Action that lists, in plain words, examples of faulty code a pull request's contracts would still let through."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,16 @@
+id = "asdat-rattle-payment-guard"
+name = "rattle-payment-guard"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["payments", "dual-approval", "ai-agents", "simulator"]
+repo = "https://github.com/asdat/rattle-payment-guard"
+description = "Local simulator deciding whether an agent's payment may proceed, given listed payees, reviewer votes and spending thresholds."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//payment:payment"]
+
+[native]
+foreign_shims = false

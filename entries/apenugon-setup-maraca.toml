@@ -1,0 +1,15 @@
+id = "apenugon-setup-maraca"
+name = "setup-maraca"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["github-action", "maraca", "ci"]
+repo = "https://github.com/apenugon/setup-maraca"
+description = "GitHub Action that installs maraca together with the compiler and runs its proof and audit commands."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

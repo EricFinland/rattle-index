@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-http2"
+name = "rattle-http2"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["http2", "hpack", "flow-control"]
+repo = "https://github.com/PraxisGrove/rattle-http2"
+description = "HTTP/2 framing, header compression and flow control with no I/O of its own."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_http2"
+targets = ["//:rattle_http2"]
+
+[native]
+foreign_shims = false

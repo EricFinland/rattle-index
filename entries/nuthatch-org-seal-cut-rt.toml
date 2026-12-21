@@ -1,0 +1,17 @@
+id = "nuthatch-org-seal-cut-rt"
+name = "seal-cut-rt"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["blockchain-indexing", "reorg", "finality"]
+repo = "https://github.com/nuthatch-org/seal-cut-rt"
+description = "Verified decision kernels for the Nuthatch indexer that choose when blocks are sealed and how far a reorg rolls back."
+platforms = []
+
+[build]
+system = "bazel"
+module = "seal_cut"
+targets = ["//:seal_cut"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,18 @@
+id = "ffebr-rattle-web"
+name = "rattle-web (ffebr)"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["http-server", "postgresql", "event-loop", "todo"]
+repo = "https://github.com/ffebr/rattle-web"
+description = "Task list application whose HTTP server and PostgreSQL driver share one non-blocking event loop. Russian documentation."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

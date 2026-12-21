@@ -1,0 +1,18 @@
+id = "omnet-systems-rattle-http"
+name = "rattle-http (omnet-systems)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http-server", "backend-framework", "json", "rust-dialect"]
+repo = "https://github.com/omnet-systems/rattle-http"
+description = "Strict HTTP/1.1 backend framework in the Rust dialect with JSON routing, needing nothing outside the standard library."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

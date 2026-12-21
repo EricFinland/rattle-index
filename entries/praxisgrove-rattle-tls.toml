@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-tls"
+name = "rattle-tls (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["tls13", "rfc8446", "sans-io", "handshake"]
+repo = "https://github.com/PraxisGrove/rattle-tls"
+description = "TLS 1.3 protocol engine for client and server roles that leaves reading and writing sockets to its user."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_tls"
+targets = ["//:rattle_tls"]
+
+[native]
+foreign_shims = false

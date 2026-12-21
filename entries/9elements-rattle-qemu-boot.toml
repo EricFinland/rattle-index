@@ -1,0 +1,16 @@
+id = "9elements-rattle-qemu-boot"
+name = "rattle-qemu-boot"
+ecosystem = "rattle"
+kind = "fork"
+category = "os-and-system"
+tags = ["firmware", "qemu", "virtio", "acpi"]
+repo = "https://github.com/9elements/rattle-qemu-boot"
+description = "Adds boot firmware for a virtual PC that can start Linux from disk, with proofs for its checksum, memory map and hash checks."
+platforms = []
+upstream_fork = "Adds QEMU Q35 firmware with proofs and boot tests"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

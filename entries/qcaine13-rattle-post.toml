@@ -1,0 +1,15 @@
+id = "qcaine13-rattle-post"
+name = "rattle-post"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["first-impressions", "bootstrap", "chinese"]
+repo = "https://github.com/QCaine13/rattle-post"
+description = "Chinese notes, images and raw data from bootstrapping the compiler and trying Rattle for the first time."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

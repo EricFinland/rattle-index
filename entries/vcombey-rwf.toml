@@ -1,0 +1,16 @@
+id = "vcombey-rwf"
+name = "rwf"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "openapi", "postgresql", "typed-html"]
+repo = "https://github.com/vcombey/rwf"
+description = "Full-stack web framework with typed HTML, typed URLs, OpenAPI routes and PostgreSQL queries kept next to each action."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//examples/verified-delete:policy", "//examples/verified-delete:journal"]
+
+[native]
+foreign_shims = false

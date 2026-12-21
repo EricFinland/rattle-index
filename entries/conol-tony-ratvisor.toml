@@ -1,0 +1,18 @@
+id = "conol-tony-ratvisor"
+name = "ratvisor"
+ecosystem = "both"
+kind = "app"
+category = "os-and-system"
+tags = ["hypervisor", "uefi", "virtualization", "bare-metal"]
+repo = "https://github.com/conol-tony/ratvisor"
+description = "Minimal hypervisor started from UEFI firmware that runs on all cores without a host OS; its Rattle crates are proved against contracts."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"
