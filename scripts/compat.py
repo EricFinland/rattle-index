@@ -29,6 +29,7 @@ import tempfile
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from audit import ATTR, iter_calls, strip_line_comments  # noqa: E402
 from entries import ROOT, load_entries, load_meta  # noqa: E402
 
 OS = {"Linux": "linux", "Darwin": "macos", "Windows": "windows"}.get(platform.system(), "linux")
@@ -190,9 +191,6 @@ def clone_repo(repo_url, ref, dest, env):
     )
 
 
-LOCAL_OVERRIDE = re.compile(r'local_path_override\s*\([^)]*?module_name\s*=\s*"([^"]+)"[^)]*\)', re.S)
-
-
 def indexed_modules(es, ms):
     """{bazel module name: (repo url, ref, commit)} for entries that declare a build.module."""
     out = {}
@@ -218,8 +216,7 @@ def rewrite_local_overrides(module_bazel, modules):
     text = module_bazel.read_text(encoding="utf-8", errors="replace")
     resolved = []
 
-    def sub(m):
-        name = m.group(1)
+    def sub_override(name, original):
         if name == "rattle":
             return "# local_path_override for rattle removed by compat runner"
         if name in modules:
@@ -228,9 +225,18 @@ def rewrite_local_overrides(module_bazel, modules):
             resolved.append(name)
             return (f"# local_path_override for {name} replaced by compat runner\n"
                     f'git_override(module_name = "{name}", remote = "{repo}.git", {pin})')
-        return m.group(0)
+        return original
 
-    new_text = LOCAL_OVERRIDE.sub(sub, text)
+    out, pos = [], 0
+    for _, body, start, end in iter_calls(text, ("local_path_override",)):
+        name = dict(ATTR.findall(strip_line_comments(body, "#"))).get("module_name")
+        if not name:
+            continue
+        out.append(text[pos:start])
+        out.append(sub_override(name, text[start:end]))
+        pos = end
+    out.append(text[pos:])
+    new_text = "".join(out)
     if new_text != text:
         module_bazel.write_text(new_text, encoding="utf-8")
     return resolved
@@ -249,15 +255,17 @@ def indexed_antt_mounts(es, ms):
     return out
 
 
-def bazel_startup(work):
-    return ["bazel", f"--output_base={work / 'bazel-out'}", "--max_idle_secs=15"]
+def bazel_startup(work, home_rc=True):
+    # setup-rattle writes --override_module=rattle=<toolchain> into ~/.bazelrc. That is right for a crate
+    # of its own, and invalid when rattle is the root module, as in an in-tree build: skip it there.
+    return ["bazel", f"--output_base={work / 'bazel-out'}", "--max_idle_secs=15", *([] if home_rc else ["--nohome_rc"])]
 
 
-def bazel_shutdown(work, cwd, env):
+def bazel_shutdown(work, cwd, env, home_rc=True):
     """Stop the Bazel server of one entry so servers do not pile up and eat the runner's memory."""
     if (work / "bazel-out").exists():
         try:
-            subprocess.run([*bazel_startup(work), "shutdown"], cwd=cwd, env=env, capture_output=True, timeout=60)
+            subprocess.run([*bazel_startup(work, home_rc), "shutdown"], cwd=cwd, env=env, capture_output=True, timeout=60)
         except (OSError, subprocess.TimeoutExpired):
             pass
 
@@ -324,11 +332,11 @@ def run_bazel(e, ref, work, env, home, prove=False, code_only=False, modules=Non
         if dest.exists():
             return result("fail", ref, "plan", reason=f"{build['in_tree']} already exists in the rattle workspace")
         shutil.copytree(cwd, dest, ignore=shutil.ignore_patterns(".git"))
-        base_cmd = [*bazel_startup(work), "build", *caches, "--local_resources=memory=10000"]
+        base_cmd = [*bazel_startup(work, home_rc=False), "build", *caches, "--local_resources=memory=10000"]
         try:
             return _bazel_steps(e, ref, ws, env, base_cmd, targets, prove, code_only, {"in_tree": build["in_tree"]})
         finally:
-            bazel_shutdown(work, ws, env)
+            bazel_shutdown(work, ws, env, home_rc=False)
             force_rmtree(dest)
 
     if not (cwd / "MODULE.bazel").exists():

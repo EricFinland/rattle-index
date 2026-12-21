@@ -16,7 +16,10 @@ class TestCompatAndBuild(unittest.TestCase):
                 'module(name = "demo")\nbazel_dep(name = "rattle")\nbazel_dep(name = "dinero")\n'
                 'local_path_override(\n    module_name = "rattle",\n    path = "../rattle/rattle",\n)\n'
                 'local_path_override(module_name = "dinero", path = "../rattle-dinero")\n'
-                'local_path_override(module_name = "unknown", path = "../x")\n',
+                'local_path_override(module_name = "unknown", path = "../x")\n'
+                'local_path_override(\n    module_name = "rattle",\n'
+                '    # A symlink to a checkout (README.md, "Build").\n    path = ".rattle",\n)\n'
+                'bazel_dep(name = "platforms", version = "1.0.0")\n',
                 encoding="utf-8",
             )
             mods = {"dinero": ("https://github.com/a/rattle-dinero", "v1", "abc123")}
@@ -26,6 +29,8 @@ class TestCompatAndBuild(unittest.TestCase):
             self.assertIn('git_override(module_name = "dinero", remote = "https://github.com/a/rattle-dinero.git", commit = "abc123")', out)
             self.assertIn('local_path_override(module_name = "unknown"', out)
             self.assertIn('bazel_dep(name = "rattle")', out)
+            self.assertNotIn('".rattle"', out)
+            self.assertTrue(out.rstrip().endswith('bazel_dep(name = "platforms", version = "1.0.0")'))
 
     def test_force_rmtree_read_only(self):
         import os

@@ -40,8 +40,6 @@ RULE_NAME = re.compile(r'\bname\s*=\s*"([^"]+)"')
 PROVED_FALSE = re.compile(r"\bproved\s*=\s*False\b")
 UNPROVED_LIST = re.compile(r"\bunproved\s*=\s*\[([^\]]*)\]", re.S)
 SHIMS_ATTR = re.compile(r"\b(shims\s*=|compile_shims\s*\()")
-BAZEL_DEP = re.compile(r'\bbazel_dep\s*\(([^)]*)\)', re.S)
-OVERRIDE = re.compile(r'\b(git_override|archive_override|local_path_override)\s*\(([^)]*)\)', re.S)
 ATTR = re.compile(r'\b(\w+)\s*=\s*"([^"]*)"')
 # Modules every Rattle crate uses; not dependencies worth drawing.
 COMMON_MODULES = {"rattle", "platforms", "bazel_skylib", "rules_cc", "rules_python", "rules_rust", "rules_shell",
@@ -158,6 +156,25 @@ def public_contracts(text, path):
     return out
 
 
+def iter_calls(text, names):
+    """Yield (name, body, start, end) for each top-level call name(...) in Starlark text, parentheses balanced
+    and strings and comments skipped, so a ')' inside a comment or string does not end the call."""
+    pat = re.compile(r"\b(" + "|".join(map(re.escape, names)) + r")\s*\(")
+    pos = 0
+    while True:
+        m = pat.search(text, pos)
+        if not m:
+            return
+        line_start = text.rfind("\n", 0, m.start()) + 1
+        if "#" in text[line_start:m.start()]:
+            pos = m.end()
+            continue
+        body = call_body(text, m.end() - 1)
+        end = m.end() + len(body) + 1
+        yield m.group(1), body, m.start(), end
+        pos = end
+
+
 def parse_build_bazel(text):
     """Extract rattle targets, proved=False targets, unproved module names and foreign shims."""
     targets, proved_false, unproved = [], [], []
@@ -181,12 +198,13 @@ def parse_build_bazel(text):
 def parse_module_deps(text):
     """[{"module": name, "remote"?: url, "path"?: local path}] for non-dev bazel_deps besides the common ones."""
     overrides = {}
-    for kind, body in OVERRIDE.findall(text):
-        attrs = dict(ATTR.findall(body))
+    for _, body, _, _ in iter_calls(text, ("git_override", "archive_override", "local_path_override")):
+        attrs = dict(ATTR.findall(strip_line_comments(body, "#")))
         if attrs.get("module_name"):
             overrides[attrs["module_name"]] = attrs.get("remote") or attrs.get("urls") or attrs.get("path")
     deps = []
-    for body in BAZEL_DEP.findall(text):
+    for _, body, _, _ in iter_calls(text, ("bazel_dep",)):
+        body = strip_line_comments(body, "#")
         if re.search(r"\bdev_dependency\s*=\s*True", body):
             continue
         name = dict(ATTR.findall(body)).get("name")

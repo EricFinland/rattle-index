@@ -30,7 +30,57 @@ permissions:
   contents: read
 
 jobs:
+  antt:
+    # The prebuilt toolchain ships AnTT's library but not its checker. Build the checker once per
+    # upstream commit (about 15 minutes, then cached) and hand it to the test shards.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Install prebuilt Rattle toolchain and Bazel
+        uses: rattle-tools/setup-rattle@v1
+        with:
+          version: "0.1.0"
+          cache: "false"
+      - name: Find the upstream commit of the toolchain
+        id: commit
+        run: |
+          sha=$(python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path(os.environ["RATTLE_HOME"]) / "TOOLCHAIN.json"
+          d = json.loads(p.read_text()) if p.exists() else {}
+          print(d.get("upstream_commit") or d.get("commit") or "")
+          PY
+          )
+          if [ -z "$sha" ]; then echo "::warning::TOOLCHAIN.json names no upstream commit"; exit 1; fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v5
+        id: cache
+        with:
+          path: antt-bin
+          key: antt-checker-${{ steps.commit.outputs.sha }}
+      - name: Build antt from anthropics/rattle at that commit
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          SHA: ${{ steps.commit.outputs.sha }}
+          # AnTT's README: hosts must build with overflow checks, or wrapping arithmetic can prove ⊥.
+          CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS: "true"
+        run: |
+          git clone -q --filter=blob:none --no-checkout https://github.com/anthropics/rattle.git src
+          git -C src checkout -q "$SHA"
+          cd src/antt
+          cargo build --release -p antt -p antt-core
+          mkdir -p "$GITHUB_WORKSPACE/antt-bin"
+          cp target/release/antt "$GITHUB_WORKSPACE/antt-bin/"
+      - run: ./antt-bin/antt --version || ./antt-bin/antt --help | head -5
+      - uses: actions/upload-artifact@v7
+        with:
+          name: antt-checker
+          path: antt-bin/antt
+
   test:
+    needs: [antt]
+    # Run the shards even when the checker could not be built: AnTT entries are then skipped.
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:
@@ -49,6 +99,34 @@ jobs:
         with:
           version: "0.1.0"
           cache: "false"
+      - name: Fetch the AnTT checker
+        id: antt
+        if: needs.antt.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: antt-checker
+          path: ${{ runner.temp }}/antt-bin
+      - name: Put the AnTT checker on PATH
+        if: steps.antt.outcome == 'success'
+        run: |
+          chmod +x "$RUNNER_TEMP/antt-bin/antt"
+          echo "ANTT_BIN=$RUNNER_TEMP/antt-bin/antt" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/antt-bin" >> "$GITHUB_PATH"
+      - name: Add the upstream examples and tests the prebuilt tree leaves out
+        # Some crates depend on packages such as @rattle//examples/zlib/common or @rattle//tests:defs.bzl.
+        continue-on-error: true
+        run: |
+          sha=$(python3 -c 'import json,os,pathlib; p=pathlib.Path(os.environ["RATTLE_HOME"])/"TOOLCHAIN.json"; d=json.loads(p.read_text()) if p.exists() else {}; print(d.get("upstream_commit") or d.get("commit") or "")')
+          [ -n "$sha" ] || exit 0
+          git clone -q --filter=blob:none --no-checkout https://github.com/anthropics/rattle.git "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" sparse-checkout set rattle/examples rattle/tests
+          git -C "$RUNNER_TEMP/upstream" checkout -q "$sha"
+          for d in examples tests; do
+            if [ -d "$RUNNER_TEMP/upstream/rattle/$d" ] && [ ! -e "$RATTLE_HOME/rattle/$d" ]; then
+              cp -r "$RUNNER_TEMP/upstream/rattle/$d" "$RATTLE_HOME/rattle/$d"; echo "added rattle/$d"
+            fi
+          done
       - name: Show the toolchain layout
         run: |
           echo "RATTLE_HOME=${RATTLE_HOME:-unset}"
