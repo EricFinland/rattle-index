@@ -31,6 +31,7 @@ KINDS = {
     "learning-resource": "Learning",
 }
 ECOS = {"rattle": "Rattle", "antt": "AnTT", "both": "Rattle + AnTT"}
+SYSTEMS = {"bazel": "Bazel", "antt": "AnTT", "rattle-cli": "the Rattle CLI"}
 TIERS = {
     "end-to-end": "End-to-end",
     "with-axioms": "With axioms",
@@ -450,8 +451,13 @@ CI_ICON = {"proved": "pass", "axioms": "axioms", "code": "code", "fail": "fail",
 CAT_TITLES = {}
 
 
-def icon(name, root):
-    return f'<svg class="i" aria-hidden="true"><use href="{root}assets/icons.svg#i-{name}"/></svg>'
+def icon(name, root, duo=False):
+    """A sprite icon; duo=True picks the duotone drawing, made for tiles of 40 px and up."""
+    return f'<svg class="i" aria-hidden="true"><use href="{root}assets/icons.svg#{"d" if duo else "i"}-{name}"/></svg>'
+
+
+def big_tile(name, root):
+    return f'<div class="tile lg">{icon(name, root, duo=True)}</div>'
 
 
 def page_shell(root, title, body, desc="", active=None, path=None, full=False):
@@ -477,10 +483,11 @@ def page_shell(root, title, body, desc="", active=None, path=None, full=False):
 <title>{h(title)}</title>
 {meta_desc}
 {canonical}
-<meta name="theme-color" content="#0f1113">
+<meta name="theme-color" content="#17181a">
 <meta property="og:title" content="{h(title)}">
 <meta property="og:image" content="{SITE}/assets/social.png">
 <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{root}assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/style.css">
 <link rel="alternate" type="application/atom+xml" title="Rattle Index: new entries" href="{SITE}/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Rattle Index: releases" href="{SITE}/releases.xml">
@@ -488,7 +495,7 @@ def page_shell(root, title, body, desc="", active=None, path=None, full=False):
 <body>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="{root}">{LOGO_SVG}<span>Rattle Index</span><span class="sub">Rattle &amp; AnTT</span></a>
+    <a class="brand" href="{root}">{LOGO_SVG}<span>Rattle Index</span></a>
     <nav class="nav" aria-label="Primary">{nav_html}<a class="ext" href="{SOURCE}">{icon("git", root)}GitHub</a></nav>
   </div>
 </header>
@@ -497,10 +504,10 @@ def page_shell(root, title, body, desc="", active=None, path=None, full=False):
   <div class="wrap foot-inner">
     <div class="foot-brand">{LOGO_SVG}<div><strong>Rattle Index</strong>Links-only catalog for Rattle and AnTT. Data CC0 1.0, code MIT.</div></div>
     <div class="foot-links">
-      <a href="{root}index.json">{icon("json", root)}index.json</a>
-      <a href="{root}llms.txt">{icon("terminal", root)}llms.txt</a>
-      <a href="{root}feed.xml">{icon("feed", root)}Atom feed</a>
-      <a href="{SOURCE}/blob/main/CONTRIBUTING.md">{icon("new", root)}Add a project</a>
+      <a href="{root}index.json">index.json</a>
+      <a href="{root}llms.txt">llms.txt</a>
+      <a href="{root}feed.xml">Atom feed</a>
+      <a class="btn" href="{SOURCE}/blob/main/CONTRIBUTING.md">{icon("new", root)}Add a project</a>
     </div>
   </div>
 </footer>
@@ -538,7 +545,7 @@ def eco_badge(x, root):
 
 def kind_badge(x, root):
     k = x["kind"]
-    return f'<span class="badge">{icon(k, root)}{h(KINDS.get(k, k))}</span>'
+    return f'<span class="badge plain">{h(KINDS.get(k, k))}</span>'
 
 
 def tier_badge(tier, root):
@@ -554,7 +561,7 @@ def ci_badge(cs, root):
 
 
 def cat_tile(cat_id, root, cls="tile"):
-    return f'<div class="{cls}" title="{h(CAT_TITLES.get(cat_id, cat_id))}">{icon(cat_id, root)}</div>'
+    return f'<div class="{cls}" title="{h(CAT_TITLES.get(cat_id, cat_id))}">{icon(cat_id, root, duo=True)}</div>'
 
 
 def row_html(x, root, ref_time, compact=False):
@@ -568,16 +575,16 @@ def row_html(x, root, ref_time, compact=False):
         side.append(f'<span class="fact flag soft">{icon("archived", root)}archived</span>')
     if not compact:
         if x["last_commit"]:
-            side.append(f'<span class="fact" title="Last commit {h(x["last_commit"][:10])}">{icon("clock", root)}{h(ago(x["last_commit"], ref_time))}</span>')
+            side.append(f'<span class="fact" title="Last commit {h(x["last_commit"][:10])}">{h(ago(x["last_commit"], ref_time))}</span>')
         if x["latest_tag"]:
-            side.append(f'<span class="fact mono" title="Latest tag">{icon("tag", root)}{h(x["latest_tag"])}</span>')
+            side.append(f'<span class="fact mono" title="Latest tag">{h(x["latest_tag"])}</span>')
         if x["license"] == "none":
             side.append(f'<span class="fact flag">{icon("warn", root)}no license</span>')
         elif x["license"]:
-            side.append(f'<span class="fact">{icon("license", root)}{h(x["license"])}</span>')
+            side.append(f'<span class="fact" title="License">{h(x["license"])}</span>')
         snippet = (x.get("build") or {}).get("snippet")
         if snippet:
-            side.append(f'<button type="button" class="copy" data-copy="{h(snippet)}">{icon("copy", root)}Copy snippet</button>')
+            side.append(f'<button type="button" class="copy" data-copy="{h(snippet)}">{icon("copy", root)}Copy</button>')
     owner = owner_of(x) or ""
     meta = eco_badge(x, root) + kind_badge(x, root) + tier_badge(tier_of(x), root)
     if not compact:
@@ -635,28 +642,26 @@ def home_page(cats, entries, ref_time, authors):
     )
 
     body = f"""
-<section class="hero-home">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Rattle &amp; AnTT package index</p>
-      <h1>Every Rattle crate and AnTT proof, <em>statically audited</em>.</h1>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Every Rattle crate and AnTT proof, statically audited.</h1>
       <p class="lede">Crates, formal models, proof libraries, toolchains, editor support and programs built for <a href="https://github.com/anthropics/rattle">Rattle</a> and its proof assistant AnTT. Each entry links to its author's repository and shows what was actually proved.</p>
       <div class="searchbox" role="search">
         {icon("search", "")}
         <label class="sr" for="q">Search the catalog</label>
-        <input id="q" type="search" placeholder="Search crates, formal models, tags, owners" autocomplete="off" spellcheck="false">
+        <input id="q" type="search" placeholder="Search crates, tags, owners" autocomplete="off" spellcheck="false">
         <kbd title="Press / to search">/</kbd>
       </div>
-      <div class="chips">
-        <div class="chip">{icon("package", "")}<strong>{n_total}</strong> projects</div>
-        <div class="chip">{icon("users", "")}<strong>{len(authors)}</strong> authors</div>
-        <div class="chip">{icon("end-to-end", "")}<strong>{n_proved}</strong> proved</div>
-        <div class="chip">{icon("clock", "")}Updated daily</div>
-      </div>
+      <dl class="figures">
+        <div><dt>projects</dt><dd>{n_total}</dd></div>
+        <div><dt>authors</dt><dd>{len(authors)}</dd></div>
+        <div><dt>proved</dt><dd>{n_proved}</dd></div>
+      </dl>
     </div>
-    <div class="hero-mark">{LOGO_SVG}<span class="cap">rattle-index / {n_total} entries</span></div>
-  </div>
-</section>
+    <div class="hero-mark" aria-hidden="true">{LOGO_SVG}</div>
+  </section>
+</div>
 
 <div class="wrap">
   <section class="section">
@@ -741,7 +746,7 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
 
     snippet_html = ""
     if snippet:
-        snippet_html = panel(f"Install &middot; {h(build.get('system'))}", "terminal", R, f"""<div class="snippet-box">
+        snippet_html = panel(f"Install with {h(SYSTEMS.get(build.get('system'), build.get('system')))}", "terminal", R, f"""<div class="snippet-box">
     <button type="button" class="copy" data-copy="{h(snippet)}">{icon("copy", R)}Copy</button>
     <pre><code>{h(snippet)}</code></pre>
   </div>""")
@@ -835,7 +840,7 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
     <div class="tags">{"".join(f'<span class="tag">{h(t)}</span>' for t in x['tags'])}</div>
     <div class="actions">
       <a class="btn primary" href="{h(x['url'])}">{icon("external", R)}Open repository</a>
-      <a class="btn" href="{SOURCE}/edit/main/entries/{h(x['id'])}.toml">{icon("editor-support", R)}Edit entry</a>
+      <a class="btn" href="{SOURCE}/edit/main/entries/{h(x['id'])}.toml">{icon("edit", R)}Edit entry</a>
     </div>
   </div>
 </header>
@@ -872,9 +877,8 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
     return page_shell(R, f"{x['name']} | Rattle Index", body, desc=x["description"], path=f"/e/{x['id']}/")
 
 
-def page_head(title, text, eyebrow=None, tile=""):
-    eb = f'<p class="eyebrow">{eyebrow}</p>' if eyebrow else ""
-    return f'<section class="page-head">{tile}<div>{eb}<h1>{title}</h1><p>{text}</p></div></section>'
+def page_head(title, text, tile=""):
+    return f'<section class="page-head">{tile}<div><h1>{title}</h1><p>{text}</p></div></section>'
 
 
 def controls(root, input_id, placeholder, selects, count_id, count):
@@ -910,7 +914,7 @@ def verification_page(entries):
         if a.get("has_rust_dialect"):
             assumptions.append("Rust dialect")
         text = f"{x['name']} {x['id']} {x['description']} {' '.join(x['tags'])} {tier}"
-        tb = tier_badge(tier, R) or f'<span class="badge">{icon("unproved", R)}N/A</span>'
+        tb = tier_badge(tier, R) or '<span class="na">N/A</span>'
         rows.append(
             f'<tr data-text="{h(text)}" data-eco="{h(x["ecosystem"])}" data-tier="{h(tier)}" data-kind="{h(x["kind"])}">'
             f"{name_cell(x, R)}<td>{eco_badge(x, R)}</td><td>{tb}</td>"
@@ -924,7 +928,7 @@ def verification_page(entries):
             f'<select id="vt" aria-label="Tier"><option value="">All tiers</option>{tier_opts}</select>'
             f'<select id="vk" aria-label="Kind"><option value="">All kinds</option>{kind_opts}</select>')
     body = f"""
-{page_head("Verification matrix", "Static audit of Rattle and AnTT repositories: detects <code>proved = False</code>, <code>unproved</code> module lists, foreign FFI shims, Rust dialect usage, AnTT axioms and contract clauses without running the compiler.", "Static audit", f'<div class="tile lg">{icon("verification-and-auditing", R)}</div>')}
+{page_head("Verification matrix", "Static audit of Rattle and AnTT repositories: detects <code>proved = False</code>, <code>unproved</code> module lists, foreign FFI shims, Rust dialect usage, AnTT axioms and contract clauses without running the compiler.", big_tile("verification-and-auditing", R))}
 {controls(R, "vq", "Filter by project, tag or assumption", sels, "verif-table-count", len(entries))}
 <div class="table-wrap">
   <table id="verif-table">
@@ -957,7 +961,7 @@ def compat_page(entries, compat_doc):
             '<option value="axioms">axioms</option><option value="code">code</option><option value="fail">fail</option>'
             '<option value="timeout">timeout</option><option value="skip">skip</option><option value="untested">untested</option></select>')
     body = f"""
-{page_head("Build &amp; proof compatibility", f"Automated Linux x86-64 checks using a precompiled Rattle toolchain and AnTT checker. Toolchain <code>{h(tc)}</code>, last run <code>{h(ran)}</code>.", "Continuous integration", f'<div class="tile lg">{icon("compilers-and-vms", R)}</div>')}
+{page_head("Build &amp; proof compatibility", f"Automated Linux x86-64 checks using a precompiled Rattle toolchain and AnTT checker. Toolchain <code>{h(tc)}</code>, last run <code>{h(ran)}</code>.", big_tile("compilers-and-vms", R))}
 {controls(R, "cq", "Filter compatibility results", sels, "compat-table-count", len(entries))}
 <div class="table-wrap">
   <table id="compat-table">
@@ -974,8 +978,8 @@ def category_page(c, entries, ref_time):
     items = [x for x in entries if x["category"] == c["id"]]
     body = f"""
 {crumbs(f'<a href="{R}">Catalog</a>', h(c['title']))}
-{page_head(h(c['title']), f"{h(c['scope'])} {len(items)} projects.", "Category", cat_tile(c["id"], R, "tile lg"))}
-<div class="results" style="border-top:1px solid var(--line)">{"".join(row_html(x, R, ref_time) for x in items)}</div>
+{page_head(h(c['title']), f"{h(c['scope'])} {len(items)} projects.", cat_tile(c["id"], R, "tile lg"))}
+<div class="results">{"".join(row_html(x, R, ref_time) for x in items)}</div>
 """
     return page_shell(R, f"{c['title']} | Rattle Index", body, desc=c["scope"], path=f"/c/{c['id']}/")
 
@@ -1003,7 +1007,7 @@ def authors_page(authors):
         for g in authors
     )
     body = f"""
-{page_head("Authors &amp; organizations", f"{len(authors)} contributors building in Rattle and AnTT.", "Directory", f'<div class="tile lg">{icon("users", R)}</div>')}
+{page_head("Authors &amp; organizations", f"{len(authors)} contributors building in Rattle and AnTT.", big_tile("users", R))}
 {controls(R, "aq", "Filter authors", "", "authors-table-count", len(authors))}
 <div class="table-wrap"><table id="authors-table"><thead><tr><th>Author</th><th class="n">Projects</th><th class="n">Total stars</th><th>Notable projects</th></tr></thead><tbody>{rows}</tbody></table></div>
 """
@@ -1016,8 +1020,8 @@ def author_page(g, ref_time):
     text = f"{len(g['entries'])} indexed project(s), {g['stars']} total GitHub stars. {gh}"
     body = f"""
 {crumbs(f'<a href="{R}">Catalog</a>', f'<a href="{R}u/">Authors</a>', h(g['name']))}
-{page_head(h(g['name']), text, "Author", f'<div class="tile lg">{icon("user", R)}</div>')}
-<div class="results" style="border-top:1px solid var(--line)">{"".join(row_html(x, R, ref_time) for x in g['entries'])}</div>
+{page_head(h(g['name']), text, big_tile("user", R))}
+<div class="results">{"".join(row_html(x, R, ref_time) for x in g['entries'])}</div>
 """
     return page_shell(R, f"{g['name']} | Rattle Index", body, path=f"/u/{g['name'].lower()}/")
 
@@ -1049,7 +1053,7 @@ def stats_page(cats, entries, authors):
     titles = {c["id"]: c["title"] for c in cats}
     catp = [(titles.get(k, k), k, v) for k, v in sorted(cat_counts.items(), key=lambda kv: -kv[1])]
     body = f"""
-{page_head("Ecosystem statistics", f"Snapshot of {len(entries)} indexed projects across {len(authors)} authors.", "Statistics", f'<div class="tile lg">{icon("benchmarks", R)}</div>')}
+{page_head("Ecosystem statistics", f"Snapshot of {len(entries)} indexed projects across {len(authors)} authors.", big_tile("chart", R))}
 <div class="detail-grid even">
   <div>
     {panel("By verification tier", "shield", R, table("Tier", tiers, ok=(TIERS["end-to-end"], TIERS["antt-proved"])), body=False)}
@@ -1067,7 +1071,7 @@ def stats_page(cats, entries, authors):
 def about_page(entries):
     R = "../"
     body = f"""
-{page_head("About Rattle Index", "A links-only, open-data catalog for the Rattle programming language and AnTT proof assistant.", "About", f'<div class="tile lg">{icon("info", R)}</div>')}
+{page_head("About Rattle Index", "A links-only, open-data catalog for the Rattle programming language and AnTT proof assistant.", big_tile("info", R))}
 <div class="detail-grid">
   <div>
     {panel("Principles", "verification-and-auditing", R, f'''<ul>
@@ -1093,7 +1097,7 @@ def about_page(entries):
 
 def notfound_page():
     R = SITE_ROOT
-    body = f"""<section class="notfound"><p class="eyebrow">Error 404</p><h1>Page not found</h1>
+    body = f"""<section class="notfound"><h1>Page not found</h1>
 <p>The page you asked for is not in the index. It may have been renamed or removed.</p>
 <div class="actions"><a class="btn primary" href="{R}">{icon("search", R)}Search the catalog</a><a class="btn" href="{R}u/">{icon("users", R)}Browse authors</a></div></section>"""
     return page_shell(R, "Not found | Rattle Index", body)
@@ -1108,9 +1112,10 @@ def badge_svg(x):
     tw = lw + rw
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{tw}" height="20" role="img" aria-label="rattle-index: {h(right)}">'
+        f'<clipPath id="r"><rect width="{tw}" height="20" rx="5"/></clipPath><g clip-path="url(#r)">'
         f'<rect width="{lw}" height="20" fill="#1e2124"/>'
         f'<rect x="{lw}" width="{rw}" height="20" fill="{color}"/>'
-        f'<rect width="3" height="20" fill="#d14d2b"/>'
+        f'<rect width="4" height="20" fill="#d14d2b"/></g>'
         f'<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,sans-serif" font-size="11">'
         f'<text x="{lw / 2 + 1.5:.1f}" y="14">rattle-index</text>'
         f'<text x="{lw + rw / 2:.1f}" y="14">{h(right)}</text>'
@@ -1234,6 +1239,7 @@ def write_site(out_dir, cats, entries, compat_doc, tags_doc, swh_doc, index_text
     shutil.copy2(ROOT / "web" / "app.js", out / "assets" / "app.js")
     shutil.copy2(ROOT / "web" / "favicon.svg", out / "assets" / "favicon.svg")
     shutil.copy2(ROOT / "web" / "icons.svg", out / "assets" / "icons.svg")
+    shutil.copytree(ROOT / "web" / "fonts", out / "assets" / "fonts")
     shutil.copy2(ROOT / ".github" / "assets" / "social.png", out / "assets" / "social.png")
     for mark in ("rattle-mark.svg", "rattle-mark-inverse.svg", "rattle-mark-mono.svg"):
         shutil.copy2(ROOT / "art" / mark, out / "assets" / mark)
