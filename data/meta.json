@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T23:17:59Z",
+ "fetched_at": "2026-12-21T23:20:04Z",
  "entries": {
   "0sumtx-rattle-draft-proof": {
    "exists": true,
@@ -488,7 +488,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Independent DataFrame library for Rattle with CSV, Apache Arrow IPC, Parquet, lazy queries, joins, time series and grouped statistics. Includes AnTT proofs for selected operations.",
-   "last_commit": "2026-12-21T23:16:23Z"
+   "last_commit": "2026-12-21T23:17:13Z"
   },
   "alexvresearch-rattle-demo": {
    "exists": true,
@@ -2004,7 +2004,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": "Zero-dependency Base node and block builder in Rattle",
-   "last_commit": "2026-12-21T20:05:06Z"
+   "last_commit": "2026-12-21T23:18:41Z"
   },
   "bruce3401-llm-rattle": {
    "exists": true,
@@ -3268,7 +3268,7 @@
    "archived": false,
    "license": "other",
    "upstream_description": "Rattle port of beads_rust (br): each command proved equal to its spec in AnTT, and the spec tested against br's own output",
-   "last_commit": "2026-12-21T21:59:21Z"
+   "last_commit": "2026-12-21T23:16:48Z"
   },
   "dilgerma-rattle-vertical-slices": {
    "exists": true,
@@ -4921,7 +4921,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-21T21:48:23Z"
+   "last_commit": "2026-12-21T23:19:00Z"
   },
   "iam-dev-rattle-fuzz": {
    "exists": true,
@@ -5382,7 +5382,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": "Danger: a Rust- and Rattle-compatible lang with TLA+ and P-style formal modeling in the language spec",
-   "last_commit": "2026-12-21T23:04:24Z",
+   "last_commit": "2026-12-21T23:17:45Z",
    "latest_tag_commit": "8fdbef2adbb60ba5259c7e975f58d1fa5429e5d5"
   },
   "jaher-otp-rattle": {
@@ -10668,7 +10668,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-21T20:47:30Z",
-   "stars": 21,
+   "stars": 22,
    "archived": false,
    "license": "MIT",
    "upstream_description": "An experiment to test Claude Opus 5.6: the TypeScript 7 compiler, rebuilt in Rattle",
@@ -12995,7 +12995,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "GitHub Action for rtly, the package manager for Rattle like pip, uv or cargo: install it and publish packages to the Rattlery registry from CI, with no secret.",
-   "last_commit": "2026-12-21T23:08:24Z",
+   "last_commit": "2026-12-21T23:17:57Z",
    "latest_tag_commit": "3c0ea95a275ef5f8256bbc9ca3583b7e6a271b83"
   },
   "rattlery-core": {
@@ -13035,7 +13035,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "The package manager for Rattle, like pip, uv or cargo: install, update and manage packages and their dependencies with a lockfile, offline cache and Bazel support, and publish your own. Every download is checked against a signed public log.",
-   "last_commit": "2026-12-21T23:00:28Z",
+   "last_commit": "2026-12-21T23:18:02Z",
    "latest_tag_commit": "0ef923888fa21f87ad525e1bb599e0efa12d8fce"
   },
   "rattlery-seeds": {
@@ -13143,7 +13143,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "Rebuilding SQLite from scratch in Rattle, Anthropic’s language for formal verification.",
-   "last_commit": "2026-12-21T23:13:07Z",
+   "last_commit": "2026-12-21T23:19:29Z",
    "latest_tag_commit": "a95c24534c41cdb1e15750ab22394c612cd0ff72ada5598a5553af3fa52e017c"
   },
   "rattletools-rattle-code": {
@@ -13438,7 +13438,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T18:23:00Z",
-   "stars": 1258,
+   "stars": 1259,
    "archived": false,
    "license": "MIT",
    "upstream_description": "Open-source TradingView alternative in one native binary, written in Anthropic's Rattle. 130 KB UI, ~8 MB RAM, 0 dependencies. No signup, no API keys.",

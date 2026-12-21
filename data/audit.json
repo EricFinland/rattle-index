@@ -1,7 +1,7 @@
 {
  "version": 1,
  "algorithm": 6,
- "audited_at": "2026-12-21T23:18:02Z",
+ "audited_at": "2026-12-21T23:20:08Z",
  "entries": {
   "0sumtx-rattle-draft-proof": {
    "tier": "not-applicable",
@@ -2431,7 +2431,7 @@
    "source": "a6:branch:main@2026-12-20T11:17:26Z#44136fa3"
   },
   "alexvresearch-rattle-dataframe": {
-   "rt_files": 169,
+   "rt_files": 170,
    "rs_dialect_files": 0,
    "antt_files": 3,
    "bazel_files": 1,
@@ -2773,7 +2773,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-21T23:16:23Z#b758072c"
+   "source": "a6:branch:main@2026-12-21T23:17:13Z#b758072c"
   },
   "alexvresearch-rattle-demo": {
    "tier": "not-applicable",
@@ -14955,7 +14955,7 @@
   },
   "brianbland-sidewinder": {
    "rt_files": 0,
-   "rs_dialect_files": 518,
+   "rs_dialect_files": 519,
    "antt_files": 2,
    "bazel_files": 72,
    "has_specs": false,
@@ -15061,13 +15061,13 @@
    "partial_fns": 0,
    "holes": 0,
    "label_style": "external",
-   "pub_fns": 3043,
+   "pub_fns": 3048,
    "pub_fns_specified": 0,
    "contracts": [],
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-21T20:05:06Z#76eba706"
+   "source": "a6:branch:main@2026-12-21T23:18:41Z#76eba706"
   },
   "bruce3401-llm-rattle": {
    "rt_files": 10,
@@ -25434,11 +25434,11 @@
    "module_deps": [],
    "mount_paths": {},
    "contract_clauses": 544,
-   "partial_fns": 61,
+   "partial_fns": 63,
    "holes": 0,
    "label_style": "external",
-   "pub_fns": 176,
-   "pub_fns_specified": 138,
+   "pub_fns": 184,
+   "pub_fns_specified": 141,
    "contracts": [
     {
      "fn": "blocked_page",
@@ -25765,7 +25765,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-21T21:59:21Z#61136f4a"
+   "source": "a6:branch:main@2026-12-21T23:16:48Z#61136f4a"
   },
   "dilgerma-rattle-vertical-slices": {
    "tier": "not-applicable",
@@ -38402,7 +38402,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a6:branch:main@2026-12-21T21:48:23Z#44136fa3"
+   "source": "a6:branch:main@2026-12-21T23:19:00Z#44136fa3"
   },
   "iam-dev-rattle-fuzz": {
    "tier": "not-applicable",
