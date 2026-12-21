@@ -17,7 +17,7 @@ SRC = ROOT / "art" / "brand.html"
 OUT = ROOT / ".github" / "assets"
 
 SHOTS = {
-    "banner": (1280, 400, "#1e2124"),
+    "banner": (1280, 220, "#1e2124"),
     "logo": (512, 512, "#f6f5f2"),
     "social": (1280, 640, "#1e2124"),
 }
