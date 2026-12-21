@@ -82,7 +82,7 @@ _Forks of the Rattle compiler, alternative backends, interpreters, virtual machi
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [Open Rattles (community fork)](https://github.com/openrattleorg/rattle) | Rattle + AnTT | Fork | N/A | 55 | Apache-2.0 | Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments. |
+| [Open Rattles (community fork)](https://github.com/openrattleorg/rattle) | Rattle + AnTT | Fork | N/A | 57 | Apache-2.0 | Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments. |
 | [Rattle-Svm](https://github.com/RattleSolana/rattlec) | Rattle | Tool | N/A | 46 | Apache-2.0 | Standalone compiler translating .rt Rattle programs directly into deployable Solana sBPF v3 .so executables without LLVM or rustc, with Linux, macOS, Windows and Wasm builds. |
 | [rattle (punnerud macOS fork)](https://github.com/punnerud/rattle-macos) | Rattle | Fork | N/A | 17 | Apache-2.0 | Work-in-progress fork porting Rattle to build and emit native Apple Silicon arm64 Mach-O binaries on macOS without Docker or Rosetta. |
 | [rattlesnake](https://github.com/BastianMIllan/rattlesnake) | Rattle | App | End-to-end | 10 | Apache-2.0 | Solana sBPF virtual machine interpreter implemented in Rattle and proved equivalent to a formal sBPF semantics, differentially tested against Agave 4.3.2. |
@@ -219,7 +219,7 @@ _Ray tracers, rendering, motion graphics, image or audio codecs and games._
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [bob](https://github.com/Bndrwe/bob) | Rattle | App | Partial | 2686 | MIT | Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export. |
+| [bob](https://github.com/Bndrwe/bob) | Rattle | App | Partial | 2693 | MIT | Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export. |
 | [andrewframes](https://github.com/Bndrwe/andrewframes) | Rattle | App | Unproved | 202 | none | Declarative text-to-video motion graphics renderer written in Rattle, compiling to a compact static executable with no browser or Node runtime required. |
 | [lanternwold](https://github.com/mikamika06/lanternwold) | Rattle | App | End-to-end | 5 | Apache-2.0 | Terminal and browser 3D voxel sandbox authored in Rattle's Rust dialect, passing full memory-safety proof verdicts with frame-identical output to rustc. |
 | [coiltile](https://github.com/iluebbe/coiltile) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | ISO/IEC 18004 QR code encoder and SVG CLI built atop coilmend with forty AnTT proof files proving that decoding recovers the encoded payload. |
@@ -368,4 +368,4 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-21T14:40:34Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-21T15:06:47Z`. Do not edit `README.md` or `index.json` by hand.

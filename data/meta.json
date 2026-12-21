@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T14:40:33Z",
+ "fetched_at": "2026-12-21T15:06:42Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -327,7 +327,7 @@
    "latest_tag": "v1.0.2",
    "tag_count": 13,
    "created": "2026-12-18T20:56:48Z",
-   "stars": 2686,
+   "stars": 2693,
    "archived": false,
    "license": "MIT",
    "upstream_description": "3D modeling, lighting and path tracing for AI agents. One 1.11 MB file, no dependencies.",
@@ -466,7 +466,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "julia in rattle ?",
-   "last_commit": "2026-12-21T14:36:05Z"
+   "last_commit": "2026-12-21T15:04:15Z"
   },
   "cs21b043-rattle-bench": {
    "exists": true,
@@ -1717,11 +1717,11 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T09:20:21Z",
-   "stars": 55,
+   "stars": 57,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Open Rattle: the most actively maintained fork of Rattle, a Rust-like language for AI coding whose programs carry machine-checked proofs. Open to contributions from humans and AI agents. Not affiliated with Anthropic.",
-   "last_commit": "2026-12-21T14:33:35Z",
+   "last_commit": "2026-12-21T15:02:02Z",
    "canonical_repo": "https://github.com/openrattleorg/rattle"
   },
   "opus-genesis-opus-client": {
