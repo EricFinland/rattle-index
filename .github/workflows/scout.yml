@@ -91,7 +91,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           IDS: ${{ steps.judge.outputs.included }}
           N: ${{ steps.judge.outputs.n_included }}
-          AUTO: ${{ vars.SCOUT_REVIEW != 'true' }}
+          # The judge reads untrusted READMEs, so its entries go through a pull request unless the
+          # repository variable SCOUT_AUTO_MERGE is set to true.
+          AUTO: ${{ vars.SCOUT_AUTO_MERGE == 'true' }}
         run: |
           noun=entries; [ "$N" = 1 ] && noun=entry
           merged=
