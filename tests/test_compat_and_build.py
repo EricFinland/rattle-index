@@ -40,6 +40,19 @@ class TestCompatAndBuild(unittest.TestCase):
             compat.force_rmtree(pathlib.Path(td) / "out")
             self.assertFalse((pathlib.Path(td) / "out").exists())
 
+    def test_proof_rotation_and_preservation(self):
+        prev = {
+            "a": {compat.OS: {"proof_checked_at": "2026-12-20T00:00:00Z"}},
+            "b": {compat.OS: {"proof_checked_at": "2026-12-01T00:00:00Z"}},
+        }
+        self.assertEqual(compat.proof_order(["a", "b", "c"], prev), ["c", "b", "a"])
+        proved = {"status": "proved", "stage": "prove", "ref": "v1", "toolchain": "0.1.0"}
+        code = {"status": "code", "stage": "code-build", "ref": "v1", "toolchain": "0.1.0"}
+        self.assertTrue(compat.keep_proof_result(proved, code))
+        self.assertFalse(compat.keep_proof_result(proved, dict(code, ref="v2")))
+        self.assertFalse(compat.keep_proof_result(proved, dict(code, status="fail")))
+        self.assertFalse(compat.keep_proof_result(None, code))
+
     def test_plan_modes(self):
         m = {"exists": True, "default_branch": "main", "latest_tag": None}
         e_bazel = {"kind": "crate", "repo": "https://github.com/a/b", "build": {"system": "bazel"}}

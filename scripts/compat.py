@@ -488,12 +488,33 @@ def run_antt(e, ref, work, env, home, antt_mounts=None):
     return result("fail", ref, "antt-check", log, seconds=secs, **extra)
 
 
-def run_all(out_path, shard="0/1", only="", stale=False, prove=False):
+def proof_order(ids, prev):
+    """Entries whose proofs were checked longest ago (or never) first, so a time budget rotates through all."""
+    def key(id_):
+        r = (prev.get(id_) or {}).get(OS) or {}
+        return (r.get("proof_checked_at") or "", id_)
+    return sorted(ids, key=key)
+
+
+def keep_proof_result(old, new):
+    """A run that skipped proofs must not erase a proof result for the same ref and toolchain."""
+    if not old or not new:
+        return False
+    skipped_proofs = new.get("status") == "code" and new.get("stage") == "code-build"
+    had_proofs = old.get("status") in ("proved", "axioms", "timeout") or old.get("stage") == "prove"
+    same = old.get("ref") == new.get("ref") and old.get("toolchain") == new.get("toolchain")
+    return skipped_proofs and had_proofs and same
+
+
+def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_minutes=0):
     global BASE
     es = {id_: e for id_, (_, e) in load_entries().items()}
     ms = load_meta()
     home, tc, commit = toolchain_info()
     ids = select_ids(es, shard, only, stale, tc if stale else None)
+    if prove:
+        ids = proof_order(ids, load_compat())
+    deadline = time.time() + budget_minutes * 60 if budget_minutes else None
     modules = indexed_modules(es, ms)
     antt_mounts = indexed_antt_mounts(es, ms)
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -504,7 +525,10 @@ def run_all(out_path, shard="0/1", only="", stale=False, prove=False):
     with tempfile.TemporaryDirectory(prefix="rattle-compat-") as tmp:
         BASE = pathlib.Path(tmp)
         env = {k: v for k, v in os.environ.items() if not k.startswith(("GH_", "GITHUB_", "ACTIONS_", "OPENROUTER_"))}
-        for id_ in ids:
+        for n, id_ in enumerate(ids):
+            if deadline and time.time() > deadline:
+                print(f"time budget of {budget_minutes} min used up; {len(ids) - n} entries left for the next run", flush=True)
+                break
             e = es[id_]
             mode, info = plan(e, ms.get(id_))
             print(f"[{id_}] {mode} ({info})", flush=True)
@@ -519,6 +543,8 @@ def run_all(out_path, shard="0/1", only="", stale=False, prove=False):
                 res = {"status": "skip", "reason": f"mode {mode} not yet automated"}
             res["toolchain"] = tc
             res["ran_at"] = utc_now()
+            if res.get("stage") in ("prove", "antt-check"):
+                res["proof_checked_at"] = res["ran_at"]
             results[id_] = res
             force_rmtree(work)
 
@@ -552,6 +578,9 @@ def merge(files, run_url=""):
         commit = doc.get("upstream_commit") or commit
         for id_, r in (doc.get("results") or {}).items():
             if id_ in valid_ids:
+                old = (results.get(id_) or {}).get(os_name)
+                if keep_proof_result(old, r):
+                    continue
                 results.setdefault(id_, {})[os_name] = r
 
     out = {
@@ -590,6 +619,7 @@ def main():
     p_run.add_argument("--only", default="")
     p_run.add_argument("--stale", action="store_true")
     p_run.add_argument("--prove", action="store_true")
+    p_run.add_argument("--budget-minutes", type=int, default=0, help="stop starting entries after this long (0: no limit)")
 
     p_merge = sub.add_parser("merge")
     p_merge.add_argument("files", nargs="+")
@@ -599,7 +629,7 @@ def main():
     if a.cmd == "libs":
         libs(a.shard, a.only, a.stale)
     elif a.cmd == "run":
-        run_all(a.out, a.shard, a.only, a.stale, a.prove)
+        run_all(a.out, a.shard, a.only, a.stale, a.prove, a.budget_minutes)
     elif a.cmd == "merge":
         merge(a.files, a.run_url)
 

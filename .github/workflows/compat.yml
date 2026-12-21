@@ -17,10 +17,14 @@ on:
         required: false
         default: false
       prove:
-        description: "Attempt full Bazel proof builds after code builds (slow and memory intensive)"
+        description: "Attempt full Bazel proof builds after code builds (slow and memory intensive; scheduled runs always do)"
         type: boolean
         required: false
         default: false
+      budget:
+        description: "Minutes per shard before no new entry is started (0: no limit)"
+        required: false
+        default: "0"
 
 permissions:
   contents: read
@@ -78,11 +82,14 @@ jobs:
           ONLY: ${{ inputs.only }}
           SHARD: ${{ matrix.shard }}
           STALE: ${{ inputs.stale && '1' || '' }}
-          PROVE: ${{ inputs.prove && '1' || '' }}
+          # Scheduled runs check proofs within a time budget, oldest-checked entries first, so the whole
+          # index is proof-checked over a few weeks.
+          PROVE: ${{ (github.event_name == 'schedule' || inputs.prove) && '1' || '' }}
+          BUDGET: ${{ github.event_name == 'schedule' && '230' || inputs.budget || '0' }}
           COMPAT_CACHE: ${{ runner.temp }}/bazel-cache
         run: |
           python scripts/compat.py run --shard "$SHARD/2" --only "$ONLY" \
-            ${STALE:+--stale} ${PROVE:+--prove} --out "compat-linux-$SHARD.json"
+            ${STALE:+--stale} ${PROVE:+--prove} --budget-minutes "$BUDGET" --out "compat-linux-$SHARD.json"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
