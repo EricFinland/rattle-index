@@ -273,6 +273,78 @@ def owner_of(x):
     return m.group(1) if m else None
 
 
+TRUST_RANK = {"end-to-end": 0, "antt-proved": 0, "with-axioms": 1, "antt-with-axioms": 1,
+              "memory-safe": 2, "partial": 3, "unproved": 4}
+
+
+def _norm_repo(url):
+    u = (url or "").strip().lower().rstrip("/")
+    u = re.sub(r"\.git$", "", u)
+    u = re.sub(r"^git@github\.com:", "https://github.com/", u)
+    return u
+
+
+def link_dependencies(entries, audit):
+    """Resolve each entry's bazel_deps and AnTT mounts to other entries; fill deps, used_by and trust_closure.
+
+    The trust closure is the weakest static tier among everything an entry transitively depends on: a crate
+    whose own code is end-to-end but which calls a crate resting on axioms rests on those axioms too.
+    """
+    by_id = {x["id"]: x for x in entries}
+    by_module, by_remote, by_name = {}, {}, {}
+    for x in entries:
+        a = audit.get(x["id"]) or {}
+        for mod in {(x.get("build") or {}).get("module"), a.get("module_name")} - {None}:
+            by_module.setdefault(mod, x["id"])
+        for url in {x.get("repo"), x.get("url")} - {None, ""}:
+            by_remote[_norm_repo(url)] = x["id"]
+            by_name.setdefault(_norm_repo(url).rsplit("/", 1)[-1], []).append(x["id"])
+
+    for x in entries:
+        a = audit.get(x["id"]) or {}
+        owner = owner_of(x)
+        deps = []
+
+        def add(dep_id, via):
+            if dep_id and dep_id != x["id"] and all(d["id"] != dep_id for d in deps):
+                deps.append({"id": dep_id, "via": via})
+
+        for d in a.get("module_deps") or []:
+            add(by_remote.get(_norm_repo(d.get("remote"))) or by_module.get(d["module"]), f"bazel_dep {d['module']}")
+        for mount, path in (a.get("mount_paths") or {}).items():
+            parts = [p for p in str(path).replace("\\", "/").split("/") if p not in ("", ".", "..")]
+            if not parts or not str(path).startswith(".."):
+                continue
+            cands = by_name.get(parts[-1].lower(), [])
+            same_owner = [c for c in cands if owner_of(by_id[c]) == owner]
+            pick = (same_owner or cands)[:1]
+            add(pick[0] if pick else None, f"AnTT mount {mount}")
+        x["deps"] = deps
+        x["used_by"] = []
+
+    for x in entries:
+        for d in x["deps"]:
+            by_id[d["id"]]["used_by"].append(x["id"])
+
+    for x in entries:
+        seen, stack, worst = set(), [d["id"] for d in x["deps"]], None
+        while stack:
+            i = stack.pop()
+            if i in seen:
+                continue
+            seen.add(i)
+            stack.extend(d["id"] for d in by_id[i]["deps"])
+        own = TRUST_RANK.get(tier_of(x))
+        weakest = [i for i in seen if TRUST_RANK.get(tier_of(by_id[i])) is not None]
+        if weakest and own is not None:
+            rank = max(TRUST_RANK[tier_of(by_id[i])] for i in weakest)
+            if rank > own:
+                worst = {"tier": next(tier_of(by_id[i]) for i in sorted(weakest) if TRUST_RANK[tier_of(by_id[i])] == rank),
+                         "from": sorted(i for i in weakest if TRUST_RANK[tier_of(by_id[i])] == rank)}
+        x["transitive_deps"] = sorted(seen)
+        x["trust_closure"] = worst
+
+
 def load_all():
     with (ROOT / "schema" / "categories.toml").open("rb") as f:
         cats = tomllib.load(f)["category"]
@@ -289,6 +361,7 @@ def load_all():
     compat = compat_doc.get("results") or {}
 
     entries = [model(e, meta.get(id_), audit.get(id_), compat.get(id_)) for id_, (_, e) in raw_entries.items()]
+    link_dependencies(entries, audit)
     entries.sort(key=lambda x: (-(x["stars"] or 0), x["name"].lower()))
     return cats, entries, meta_doc, audit_doc, compat_doc, history_doc, tags_doc, swh_doc
 
@@ -845,6 +918,30 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
                 "is shown under <em>CI build &amp; proof check</em>.</p>" + "".join(items) + more)
         contracts_html = panel("What it claims &middot; public API contracts", "formal-models", R, body)
 
+    deps_html = ""
+    by_id = {y["id"]: y for y in entries}
+    if x.get("deps") or x.get("used_by"):
+        def dep_row(i, via=""):
+            y = by_id[i]
+            return (f'<li><a href="{R}e/{h(i)}/">{h(y["name"])}</a> <span class="cfile">{h(owner_of(y) or "")}</span> '
+                    f'{tier_badge(tier_of(y), R) or ""}{(" <span class=cnote>" + h(via) + "</span>") if via else ""}</li>')
+        parts = []
+        tc = x.get("trust_closure")
+        if tc:
+            names = ", ".join(f'<a href="{R}e/{h(i)}/">{h(by_id[i]["name"])}</a>' for i in tc["from"])
+            parts.append(f'<p class="cnote"><strong>Inherited trust:</strong> through its dependencies this project also '
+                         f'rests on {names}, whose static tier is {tier_badge(tc["tier"], R)}. Its own tier describes '
+                         "only its own code.</p>")
+        elif x.get("deps"):
+            n = len(x.get("transitive_deps") or [])
+            parts.append(f'<p class="cnote">All {n} indexed project{"s" if n != 1 else ""} it depends on, directly or '
+                         "not, are at least as strong in the static scan as this one.</p>")
+        if x.get("deps"):
+            parts.append("<h3>Depends on</h3><ul class=\"deplist\">" + "".join(dep_row(d["id"], d["via"]) for d in x["deps"]) + "</ul>")
+        if x.get("used_by"):
+            parts.append("<h3>Used by</h3><ul class=\"deplist\">" + "".join(dep_row(i) for i in sorted(x["used_by"])) + "</ul>")
+        deps_html = panel("Dependencies &amp; trust", "git", R, "".join(parts))
+
     compat_html = ""
     c_linux = ((x.get("compat") or {}).get("linux"))
     if c_linux:
@@ -911,6 +1008,7 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
     {snippet_html}
     {passport_html}
     {contracts_html}
+    {deps_html}
     {compat_html}
     {tags_html}
     {sim_html}
@@ -978,6 +1076,8 @@ def verification_page(entries):
             assumptions.append("Rust dialect")
         if a.get("partial_fns"):
             assumptions.append(f"#[partial] ({a['partial_fns']})")
+        if x.get("trust_closure"):
+            assumptions.append(f"inherits {TIERS.get(x['trust_closure']['tier'], x['trust_closure']['tier'])} via dependencies")
         text = f"{x['name']} {x['id']} {x['description']} {' '.join(x['tags'])} {tier}"
         tb = tier_badge(tier, R) or f'<span class="badge">{icon("unproved", R)}N/A</span>'
         rows.append(

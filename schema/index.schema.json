@@ -540,6 +540,52 @@
               }
             }
           }
+        },
+        "deps": {
+          "description": "Indexed projects this one depends on (bazel_dep, git_override or an AnTT mount), with how.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "via": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "used_by": {
+          "description": "Indexed projects that depend on this one.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transitive_deps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "trust_closure": {
+          "description": "Set when something this project transitively depends on has a weaker static tier: that tier and the projects carrying it.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tier": {
+              "type": "string"
+            },
+            "from": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     }

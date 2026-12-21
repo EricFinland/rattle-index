@@ -31,7 +31,7 @@ GITHUB = re.compile(r"^https://github\.com/([^/]+/[^/]+)$")
 OUT = ROOT / "data" / "audit.json"
 
 # Bump when the scan or the tier rules change: every entry is audited again on the next run.
-ALGORITHM = 3
+ALGORITHM = 4
 MAX_ARCHIVE_BYTES = 1024 * 1024 * 1024
 MAX_FILE_BYTES = 2 * 1024 * 1024
 
@@ -40,6 +40,12 @@ RULE_NAME = re.compile(r'\bname\s*=\s*"([^"]+)"')
 PROVED_FALSE = re.compile(r"\bproved\s*=\s*False\b")
 UNPROVED_LIST = re.compile(r"\bunproved\s*=\s*\[([^\]]*)\]", re.S)
 SHIMS_ATTR = re.compile(r"\b(shims\s*=|compile_shims\s*\()")
+BAZEL_DEP = re.compile(r'\bbazel_dep\s*\(([^)]*)\)', re.S)
+OVERRIDE = re.compile(r'\b(git_override|archive_override|local_path_override)\s*\(([^)]*)\)', re.S)
+ATTR = re.compile(r'\b(\w+)\s*=\s*"([^"]*)"')
+# Modules every Rattle crate uses; not dependencies worth drawing.
+COMMON_MODULES = {"rattle", "platforms", "bazel_skylib", "rules_cc", "rules_python", "rules_rust", "rules_shell",
+                  "rules_license", "rules_pkg", "rules_java", "rules_proto", "protobuf", "apple_support"}
 MODULE_NAME = re.compile(r'\bmodule\s*\([^)]*?\bname\s*=\s*"([^"]+)"', re.S)
 QUOTED_STR = re.compile(r'"([^"]+)"')
 
@@ -172,6 +178,37 @@ def parse_build_bazel(text):
     return targets, proved_false, unproved, has_shims
 
 
+def parse_module_deps(text):
+    """[{"module": name, "remote"?: url, "path"?: local path}] for non-dev bazel_deps besides the common ones."""
+    overrides = {}
+    for kind, body in OVERRIDE.findall(text):
+        attrs = dict(ATTR.findall(body))
+        if attrs.get("module_name"):
+            overrides[attrs["module_name"]] = attrs.get("remote") or attrs.get("urls") or attrs.get("path")
+    deps = []
+    for body in BAZEL_DEP.findall(text):
+        if re.search(r"\bdev_dependency\s*=\s*True", body):
+            continue
+        name = dict(ATTR.findall(body)).get("name")
+        if not name or name in COMMON_MODULES or any(d["module"] == name for d in deps):
+            continue
+        d = {"module": name}
+        where = overrides.get(name)
+        if where:
+            d["remote" if "://" in where or where.startswith("git@") else "path"] = where
+        deps.append(d)
+    return deps
+
+
+def antt_mount_paths(text):
+    try:
+        doc = json.loads(text)
+    except ValueError:
+        return {}
+    mounts = doc.get("mounts") if isinstance(doc, dict) else None
+    return {k: str(v) for k, v in mounts.items() if k not in ("std", "native")} if isinstance(mounts, dict) else {}
+
+
 def parse_module_bazel(text):
     m = MODULE_NAME.search(text)
     return m.group(1) if m else None
@@ -259,6 +296,8 @@ def empty_audit(source=None, ref=None):
         "axioms": [],
         "native_extensions": [],
         "mounts": [],
+        "module_deps": [],
+        "mount_paths": {},
         "contract_clauses": 0,
         "partial_fns": 0,
         "holes": 0,
@@ -395,11 +434,12 @@ def scan(entry, paths, texts):
     root = subdir if subdir in module_roots else (module_roots[0] if module_roots else subdir)
 
     module_name = None
+    module_deps = []
     root_module = f"{root}/MODULE.bazel" if root else "MODULE.bazel"
-    if root_module in texts:
-        module_name = parse_module_bazel(texts[root_module])
-    elif module_paths and module_paths[0] in texts:
-        module_name = parse_module_bazel(texts[module_paths[0]])
+    main_module = root_module if root_module in texts else (module_paths[0] if module_paths and module_paths[0] in texts else None)
+    if main_module:
+        module_name = parse_module_bazel(texts[main_module])
+        module_deps = parse_module_deps(texts[main_module])
 
     def label(pkg):
         if root and (pkg == root or pkg.startswith(root + "/")):
@@ -431,7 +471,10 @@ def scan(entry, paths, texts):
         has_shims = has_shims or sh
 
     mounts, axioms, native_exts = set(), [], set()
+    mount_paths = {}
     for ap in depth_order(by_base.get("antt-project.json", [])):
+        for k, v in antt_mount_paths(texts.get(ap) or "").items():
+            mount_paths.setdefault(k, v)
         ms, axs, exts = parse_antt_project(texts.get(ap) or "")
         mounts.update(ms)
         native_exts.update(exts)
@@ -496,6 +539,8 @@ def scan(entry, paths, texts):
         "axioms": sorted(set(axioms)),
         "native_extensions": sorted(native_exts),
         "mounts": sorted(mounts),
+        "module_deps": module_deps,
+        "mount_paths": mount_paths,
         "contract_clauses": contract_clauses,
         "partial_fns": partial_fns,
         "holes": holes,

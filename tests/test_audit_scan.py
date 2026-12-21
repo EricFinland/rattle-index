@@ -182,5 +182,33 @@ class TestSnippets(unittest.TestCase):
         self.assertIn("bazel build //examples/ode:steppers", sn)
 
 
+class TestDependencies(unittest.TestCase):
+    def test_module_deps_and_trust_closure(self):
+        mod = """module(name = "app")
+bazel_dep(name = "rattle")
+bazel_dep(name = "mid")
+bazel_dep(name = "tools", dev_dependency = True)
+git_override(module_name = "mid", remote = "https://github.com/o/mid.git", commit = "abc")
+"""
+        self.assertEqual(audit.parse_module_deps(mod), [{"module": "mid", "remote": "https://github.com/o/mid.git"}])
+
+        def x(id_, tier, repo):
+            return {"id": id_, "repo": repo, "url": repo, "build": {"module": id_}, "audit": {"tier": tier}}
+        entries = [x("app", "end-to-end", "https://github.com/o/app"), x("mid", "end-to-end", "https://github.com/o/mid"),
+                   x("base", "with-axioms", "https://github.com/o/base")]
+        aud = {
+            "app": {"module_deps": [{"module": "mid", "remote": "https://github.com/o/mid.git"}]},
+            "mid": {"module_deps": [{"module": "base"}]},
+            "base": {"mount_paths": {}},
+        }
+        build.link_dependencies(entries, aud)
+        app, mid, base = entries
+        self.assertEqual([d["id"] for d in app["deps"]], ["mid"])
+        self.assertEqual(base["used_by"], ["mid"])
+        self.assertEqual(app["transitive_deps"], ["base", "mid"])
+        self.assertEqual(app["trust_closure"], {"tier": "with-axioms", "from": ["base"]})
+        self.assertIsNone(base["trust_closure"])
+
+
 if __name__ == "__main__":
     unittest.main()

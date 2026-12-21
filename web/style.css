@@ -347,6 +347,10 @@ aside .snippet-box pre { white-space: pre-wrap; word-break: break-all; }
 .contract .ck { flex: 0 0 auto; min-width: 9.5em; font-family: var(--mono); font-size: 11.5px; color: var(--accent-hi); }
 .contract li code { white-space: pre-wrap; word-break: break-word; }
 
+.deplist { list-style: none; margin: 0 0 12px; padding: 0; }
+.deplist li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.deplist .cnote { margin: 0; font-family: var(--mono); font-size: 11px; }
+
 /* ---------------- tables ---------------- */
 .controls { display: flex; flex-wrap: wrap; align-items: stretch; border: 1px solid var(--line); background: var(--bg-2); }
 .controls .search { position: relative; flex: 1; min-width: 240px; }

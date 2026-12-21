@@ -236,6 +236,35 @@
                 }
               }
             }
+          },
+          "module_deps": {
+            "description": "bazel_dep()s of the main MODULE.bazel other than rattle and common rule sets, with the git remote or local path an override gives.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "module"
+              ],
+              "properties": {
+                "module": {
+                  "type": "string"
+                },
+                "remote": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "mount_paths": {
+            "description": "AnTT mounts other than std and native, with the path antt-project.json gives them.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
           }
         }
       }
