@@ -1,0 +1,1625 @@
+{
+ "version": 1,
+ "toolchain": "0.1.0",
+ "upstream_commit": "3237c1496bb7",
+ "ran_at": "2026-12-21T13:14:01Z",
+ "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50793033377",
+ "results": {
+  "aahmed-se-sublime-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "editor syntax package",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:43:32Z"
+   }
+  },
+  "aarondcarr-rattle-automata": {
+   "linux": {
+    "status": "fail",
+    "ref": "build-3237c1496",
+    "stage": "code-build",
+    "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+    "log": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).\nSee documentation at https://bazel.build/concepts/build-ref#workspace\n",
+    "seconds": 0.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:43:27Z"
+   }
+  },
+  "aeyakovenko-percolator-antt": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "stage": "plan",
+    "reason": "antt executable not found in toolchain",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:43:27Z"
+   }
+  },
+  "aeyakovenko-svm-antt": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "stage": "plan",
+    "reason": "antt executable not found in toolchain",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:43:32Z"
+   }
+  },
+  "andersonlimahw-rattle-verified-systems-poc": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:53:32Z"
+   }
+  },
+  "anshuldesai-rjq": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.3.0",
+    "stage": "code-build",
+    "seconds": 83.9,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:44:52Z"
+   }
+  },
+  "apenugon-rattle-beancount": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: /apenugon-rattle-beancount/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattle_fin+':",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nINFO: Repo rattle_fin+ defined by rule local_repository in @@bazel_tools//tools/build_defs/repo:local.bzl\nERROR: /apenugon-rattle-beancount/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattle_fin+':\n   Traceback (most recent call last):\n\tFile \"/apenugon-rattle-beancount/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl\", line 62, column 25, in _local_repository_impl\n\t\tpath = _get_dir_path(rctx)\n\tFile \"/apenugon-rattle-beancount/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl\", line 55, column 13, in _get_dir_path\n\t\tfail(\nError in fail: The repository's path is \"../rattle-fin\" (absolute: \"/apenugon-rattle-beancount/rattle-fin\") but it does not exist or is not a directory.\nERROR: Error computing the main repository mapping: error during computation of main repo mapping: The repository's path is \"../rattle-fin\" (absolute: \"/apenugon-rattle-beancount/rattle-fin\") but it does not exist or is not a directory.\n",
+    "seconds": 2.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:44:54Z"
+   }
+  },
+  "apenugon-rattle-bench": {
+   "linux": {
+    "status": "skip",
+    "reason": "benchmark harness depending on local external crates",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:44:55Z"
+   }
+  },
+  "apenugon-rattle-dinero": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: /apenugon-rattle-dinero/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattle_fin+':",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nINFO: Repo rattle_fin+ defined by rule local_repository in @@bazel_tools//tools/build_defs/repo:local.bzl\nERROR: /apenugon-rattle-dinero/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattle_fin+':\n   Traceback (most recent call last):\n\tFile \"/apenugon-rattle-dinero/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl\", line 62, column 25, in _local_repository_impl\n\t\tpath = _get_dir_path(rctx)\n\tFile \"/apenugon-rattle-dinero/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl\", line 55, column 13, in _get_dir_path\n\t\tfail(\nError in fail: The repository's path is \"../rattle-fin\" (absolute: \"/apenugon-rattle-dinero/rattle-fin\") but it does not exist or is not a directory.\nComputing main repo mapping: \nERROR: Error computing the main repository mapping: error during computation of main repo mapping: The repository's path is \"../rattle-fin\" (absolute: \"/apenugon-rattle-dinero/rattle-fin\") but it does not exist or is not a directory.\n",
+    "seconds": 10.2,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:53:49Z"
+   }
+  },
+  "apenugon-rattle-fin": {
+   "linux": {
+    "status": "code",
+    "ref": "main",
+    "stage": "code-build",
+    "seconds": 15.3,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:10Z"
+   }
+  },
+  "apenugon-rattle-spliit": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: /apenugon-rattle-spliit/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattle_fin+':",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nINFO: Repo rattle_fin+ defined by rule local_repository in @@bazel_tools//tools/build_defs/repo:local.bzl\nERROR: /apenugon-rattle-spliit/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattle_fin+':\n   Traceback (most recent call last):\n\tFile \"/apenugon-rattle-spliit/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl\", line 62, column 25, in _local_repository_impl\n\t\tpath = _get_dir_path(rctx)\n\tFile \"/apenugon-rattle-spliit/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl\", line 55, column 13, in _get_dir_path\n\t\tfail(\nError in fail: The repository's path is \"../rattle-fin\" (absolute: \"/apenugon-rattle-spliit/rattle-fin\") but it does not exist or is not a directory.\nERROR: Error computing the main repository mapping: error during computation of main repo mapping: The repository's path is \"../rattle-fin\" (absolute: \"/apenugon-rattle-spliit/rattle-fin\") but it does not exist or is not a directory.\n",
+    "seconds": 5.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:53:54Z"
+   }
+  },
+  "ari92p-rattle-arm64": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork targeting macOS ARM64",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:10Z"
+   }
+  },
+  "asdat-games-rattle-economy": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+    "log": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).\nSee documentation at https://bazel.build/concepts/build-ref#workspace\n",
+    "seconds": 0.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:10Z"
+   }
+  },
+  "asdat-rattle-ledger": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+    "log": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).\nSee documentation at https://bazel.build/concepts/build-ref#workspace\n",
+    "seconds": 0.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:11Z"
+   }
+  },
+  "astrocodelp-stellarfirm-rattle-lab": {
+   "linux": {
+    "status": "skip",
+    "reason": "multi-project lab and patch collection",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:11Z"
+   }
+  },
+  "asyncfuncai-io": {
+   "linux": {
+    "status": "code",
+    "ref": "main",
+    "stage": "code-build",
+    "seconds": 15.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:26Z"
+   }
+  },
+  "asyncfuncai-rattlesnake": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "stage": "plan",
+    "reason": "no MODULE.bazel or BUILD.bazel found",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:27Z"
+   }
+  },
+  "augustesirois-coldrattle": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "stage": "plan",
+    "reason": "antt executable not found in toolchain",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:27Z"
+   }
+  },
+  "bastianmillan-rattlesnake": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//vm:rattlesnake': no such target '//vm:rattlesnake': target 'rattlesnake' not declared in package 'vm' defined by /bastianmillan-rattlesnake/repo/vm/BUILD.bazel",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nWARNING: Target pattern parsing failed.\nERROR: Skipping '//vm:rattlesnake': no such target '//vm:rattlesnake': target 'rattlesnake' not declared in package 'vm' defined by /bastianmillan-rattlesnake/repo/vm/BUILD.bazel\nERROR: no such target '//vm:rattlesnake': target 'rattlesnake' not declared in package 'vm' defined by /bastianmillan-rattlesnake/repo/vm/BUILD.bazel\nINFO: Elapsed time: 4.169s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 4.3,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:31Z"
+   }
+  },
+  "beig-rules-awesome-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "multi-example guide repository",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:31Z"
+   }
+  },
+  "beig-rules-rattle-examples-fa": {
+   "linux": {
+    "status": "skip",
+    "reason": "collection of standalone tutorial examples",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:53:54Z"
+   }
+  },
+  "bionicles-rattlebones": {
+   "linux": {
+    "status": "code",
+    "ref": "claude/zealous-ramanujan-6d4w3p",
+    "stage": "code-build",
+    "seconds": 14.5,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:46Z"
+   }
+  },
+  "bndrwe-andrewframes": {
+   "linux": {
+    "status": "skip",
+    "reason": "uses custom shell build pipeline outside standard Bazel module",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:45:46Z"
+   }
+  },
+  "bndrwe-bob": {
+   "linux": {
+    "status": "code",
+    "ref": "v1.0.2",
+    "stage": "code-build",
+    "seconds": 12.9,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:54:08Z"
+   }
+  },
+  "boracomet-rattly": {
+   "linux": {
+    "status": "code",
+    "ref": "main",
+    "stage": "code-build",
+    "seconds": 16.8,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:54:26Z"
+   }
+  },
+  "bruce3401-llm-rattle": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:55:46Z"
+   }
+  },
+  "bruce3401-rattle-arm64": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork targeting macOS ARM64",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:54:26Z"
+   }
+  },
+  "bruce3401-rattle-mm": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "stage": "plan",
+    "reason": "antt executable not found in toolchain",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:54:26Z"
+   }
+  },
+  "chalfel-coil": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0-alpha.1",
+    "stage": "code-build",
+    "seconds": 50.9,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:56:42Z"
+   }
+  },
+  "chalfel-fang": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0-alpha.1",
+    "stage": "code-build",
+    "seconds": 16.6,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:54:43Z"
+   }
+  },
+  "chalfel-venom": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0-alpha.1",
+    "stage": "code-build",
+    "seconds": 15.7,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:54:59Z"
+   }
+  },
+  "christopherkarani-rattle-editors": {
+   "linux": {
+    "status": "skip",
+    "reason": "editor grammar and plugins",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:56:43Z"
+   }
+  },
+  "constantine3-rjaq": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.11.0",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:06:43Z"
+   }
+  },
+  "crutcher-jattle": {
+   "linux": {
+    "status": "code",
+    "ref": "main",
+    "stage": "code-build",
+    "seconds": 20.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:05Z"
+   }
+  },
+  "cs21b043-rattle-bench": {
+   "linux": {
+    "status": "skip",
+    "reason": "multi-language benchmark repository",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:05Z"
+   }
+  },
+  "cs21b043-setup-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "GitHub Action",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:54:59Z"
+   }
+  },
+  "dalangdalang934-rattle-amm": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 15.4,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:55:15Z"
+   }
+  },
+  "dalangdalang934-rattle-base32": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 16.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:55:31Z"
+   }
+  },
+  "dalangdalang934-rattle-candles": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 15.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:21Z"
+   }
+  },
+  "dalangdalang934-rattle-cycles": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 15.5,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:55:47Z"
+   }
+  },
+  "dalangdalang934-rattle-finance": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 16.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:56:04Z"
+   }
+  },
+  "dalangdalang934-rattle-funding": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 16.2,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:56:20Z"
+   }
+  },
+  "dalangdalang934-rattle-fx": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "detail": "ERROR: /dalangdalang934-rattle-fx/repo/BUILD.bazel:3:15: Running the object step of //:rattle_fx failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //:rattle_fx) bazel-out/k8-fastbuild/bin/exter",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nAnalyzing: target //:rattle_fx (5 packages loaded, 6 targets configured)\nAnalyzing: target //:rattle_fx (5 packages loaded, 6 targets configured)\n\nAnalyzing: target //:rattle_fx (53 packages loaded, 4500 targets configured)\n\nAnalyzing: target //:rattle_fx (107 packages loaded, 4502 targets configured)\n\nAnalyzing: target //:rattle_fx (157 packages loaded, 7863 targets configured)\n\nINFO: Analyzed target //:rattle_fx (174 packages loaded, 8306 targets configured).\n[1 / 1] no actions running\n[3 / 34] Running the interface step of @rattle//library/core:core; 0s processwrapper-sandbox ... (2 actions, 1 running)\n[4 / 34] Running the object step of @rattle//library/core:core; 0s processwrapper-sandbox ... (4 actions, 1 running)\n[15 / 34] Running the interface step of @rattle//library/std:std; 0s processwrapper-sandbox ... (4 actions, 1 running)\nERROR: /dalangdalang934-rattle-fx/repo/BUILD.bazel:3:15: Running the object step of //:rattle_fx failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //:rattle_fx) bazel-out/k8-fastbuild/bin/external/rattle+/rattle object --crate-name rattle_fx --threads 1 --output bazel-out/k8-fastbuild/bin/rattle_fx.rto --baseline --interface ... (remaining 8 arguments skipped)\n\nUse --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging\nerror: no token starts with this character\n --> src/fx.rt:8:12\n  |\n8 |     if mid ≤ quoted { quoted - mid } else { mid - quoted }\n  |            ^\n\nfound 1 error\n[24 / 34] Running the bodies step of @rattle//library/alloc:alloc; 0s processwrapper-sandbox ... (2 actions running)\nTarget //:rattle_fx failed to build\nUse --verbose_failures to see the command lines of failed build steps.\nINFO: Elapsed time: 13.646s, Critical Path: 3.93s\nINFO: 26 processes: 9 internal, 17 processwrapper-sandbox.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 13.8,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:56:34Z"
+   }
+  },
+  "dalangdalang934-rattle-grid": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 15.3,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:36Z"
+   }
+  },
+  "dalangdalang934-rattle-orderbook": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 16.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:56:51Z"
+   }
+  },
+  "dalangdalang934-rattle-perps": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 15.3,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:57:07Z"
+   }
+  },
+  "dalangdalang934-rattle-risk": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 15.8,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:57:23Z"
+   }
+  },
+  "dalangdalang934-rattle-vpvr": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 14.5,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:51Z"
+   }
+  },
+  "decryptu-rattle-prebuilt": {
+   "linux": {
+    "status": "skip",
+    "reason": "prebuilt compiler archive",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T11:57:23Z"
+   }
+  },
+  "decryptu-rattledex": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:24Z"
+   }
+  },
+  "dhruvildarji-rattle-audit": {
+   "linux": {
+    "status": "skip",
+    "reason": "audit tool repository with demo fixture",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:31Z"
+   }
+  },
+  "doxa-labs-rattle-coffee-bench": {
+   "linux": {
+    "status": "skip",
+    "reason": "benchmark write-up and scripts",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:51Z"
+   }
+  },
+  "drpaneas-rattlebyexample": {
+   "linux": {
+    "status": "skip",
+    "reason": "static documentation site",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:51Z"
+   }
+  },
+  "edom-editor-tree-sitter-antt": {
+   "linux": {
+    "status": "skip",
+    "reason": "tree-sitter grammar crate",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:51Z"
+   }
+  },
+  "ephemeral6-openscilang": {
+   "linux": {
+    "status": "skip",
+    "reason": "multi-language web and Python toolkit",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:31Z"
+   }
+  },
+  "euansmith2-learn-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "documentation website",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:31Z"
+   }
+  },
+  "euansmith2-rattle-assure": {
+   "linux": {
+    "status": "skip",
+    "reason": "Python static audit tool",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:31Z"
+   }
+  },
+  "ezra-zhao-rattle-cheatsheet": {
+   "linux": {
+    "status": "skip",
+    "reason": "markdown cheatsheet",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:31Z"
+   }
+  },
+  "fatihuzuntas-rattle-anything": {
+   "linux": {
+    "status": "skip",
+    "reason": "porting workflow toolkit",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:31Z"
+   }
+  },
+  "fkodom-rattlings": {
+   "linux": {
+    "status": "skip",
+    "reason": "interactive exercise suite with intentionally broken drills",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:31Z"
+   }
+  },
+  "flisk-sh-codeql-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "SARIF static analysis action",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:51Z"
+   }
+  },
+  "freakynit-rattle-args": {
+   "linux": {
+    "status": "code",
+    "ref": "main",
+    "stage": "code-build",
+    "seconds": 15.2,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:08:06Z"
+   }
+  },
+  "gizmax-rattle-skill": {
+   "linux": {
+    "status": "skip",
+    "reason": "agent skill documentation package",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:08:07Z"
+   }
+  },
+  "gizmax-sandcastle-verified-router": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+    "log": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).\nSee documentation at https://bazel.build/concepts/build-ref#workspace\n",
+    "seconds": 0.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:08:07Z"
+   }
+  },
+  "grandimam-fang": {
+   "linux": {
+    "status": "code",
+    "ref": "main",
+    "stage": "code-build",
+    "seconds": 15.4,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:08:22Z"
+   }
+  },
+  "greglum-kurokeep-rattle": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:18:23Z"
+   }
+  },
+  "i098-rattle-wasm": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:31Z"
+   }
+  },
+  "iluebbe-coilback": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:coilback_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:coilback_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 13.691s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 14.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:18:43Z"
+   }
+  },
+  "iluebbe-coilcsv": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:coilcsv_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:coilcsv_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 15.451s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 15.9,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:07:48Z"
+   }
+  },
+  "iluebbe-coildate": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:coildate_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:coildate_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 14.439s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 15.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:08:03Z"
+   }
+  },
+  "iluebbe-coildiff": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:coildiff_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:coildiff_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 12.294s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 12.7,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:18:56Z"
+   }
+  },
+  "iluebbe-coilmend": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:coilmend_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:coilmend_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 5.023s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 5.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:19:01Z"
+   }
+  },
+  "iluebbe-coilregex": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:coilregex_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:coilregex_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 4.874s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 5.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:19:07Z"
+   }
+  },
+  "iluebbe-coilroute": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:coilroute_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:coilroute_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 11.145s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 11.5,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:08:16Z"
+   }
+  },
+  "iluebbe-coilson": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:coilson_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:coilson_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 4.056s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 4.2,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:19:12Z"
+   }
+  },
+  "iluebbe-coiltile": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:coiltile_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:coiltile_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 3.614s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 3.7,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:19:16Z"
+   }
+  },
+  "image-rt-rattle-png": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:rpng': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:rpng': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 3.513s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 3.6,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:19:19Z"
+   }
+  },
+  "innovisora-ai-rattle-alu": {
+   "linux": {
+    "status": "skip",
+    "reason": "FPGA synthesis pipeline requiring XLS and Yosys",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:08:16Z"
+   }
+  },
+  "irvinebroque-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork targeting WebAssembly",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:19:19Z"
+   }
+  },
+  "justbecauselabs-rattle-wasm": {
+   "linux": {
+    "status": "skip",
+    "reason": "browser Wasm showcase",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:19:19Z"
+   }
+  },
+  "kaito-zero-antt-gauss": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "stage": "plan",
+    "reason": "antt executable not found in toolchain",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:08:16Z"
+   }
+  },
+  "kakigit-ratterm": {
+   "linux": {
+    "status": "skip",
+    "reason": "mode rattle-cli not yet automated",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:19:19Z"
+   }
+  },
+  "kakigit-termforge-rattle": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:18:16Z"
+   }
+  },
+  "kakigit-termpire-rattle": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:28:21Z"
+   }
+  },
+  "kmsk99-rattle-hangul": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:29:20Z"
+   }
+  },
+  "lahavi-awesome-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "curated link list",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:28:27Z"
+   }
+  },
+  "linyiru-awesome-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "curated link list",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:28:27Z"
+   }
+  },
+  "luojia65-rattle-example": {
+   "linux": {
+    "status": "skip",
+    "reason": "custom rattle_repository template",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:28:27Z"
+   }
+  },
+  "mikamika06-awesome-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "curated link list",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:28:27Z"
+   }
+  },
+  "mikamika06-elf-in-browser": {
+   "linux": {
+    "status": "skip",
+    "reason": "browser x86-64 emulator",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:28:27Z"
+   }
+  },
+  "mikamika06-hiss": {
+   "linux": {
+    "status": "skip",
+    "reason": "build driver tool",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:29:25Z"
+   }
+  },
+  "mikamika06-lanternwold": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:wold': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nWARNING: Target pattern parsing failed.\nERROR: Skipping '//:wold': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 9.399s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 9.5,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:29:37Z"
+   }
+  },
+  "mikamika06-rattle-by-example": {
+   "linux": {
+    "status": "skip",
+    "reason": "static guide site",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:28:27Z"
+   }
+  },
+  "mikamika06-rattle-wasm": {
+   "linux": {
+    "status": "skip",
+    "reason": "alternative compiler backend",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:29:37Z"
+   }
+  },
+  "mikamika06-rattleup": {
+   "linux": {
+    "status": "skip",
+    "reason": "toolchain installer",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:29:37Z"
+   }
+  },
+  "mikolalysenko-ratdis": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:37Z"
+   }
+  },
+  "mikolalysenko-ratgnix": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:38:28Z"
+   }
+  },
+  "momiji-rs-sasso-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "multi-language Sass benchmark suite",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:38:32Z"
+   }
+  },
+  "mukkandi-sridhar-rattle-specgap": {
+   "linux": {
+    "status": "skip",
+    "reason": "Python auditing harness",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:42Z"
+   }
+  },
+  "muncleuscles-rattle-json-ratchets": {
+   "linux": {
+    "status": "skip",
+    "reason": "multi-stack benchmark harness",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:38:32Z"
+   }
+  },
+  "new1direction-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:42Z"
+   }
+  },
+  "ngomes82-evenstep": {
+   "linux": {
+    "status": "skip",
+    "ref": "v0.8.14",
+    "stage": "plan",
+    "reason": "no MODULE.bazel or BUILD.bazel found",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:38:33Z"
+   }
+  },
+  "ngomes82-rattle-rng": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0-preview.3",
+    "stage": "code-build",
+    "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+    "log": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).\nSee documentation at https://bazel.build/concepts/build-ref#workspace\n",
+    "seconds": 0.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:43Z"
+   }
+  },
+  "ngomes82-rattle-toolchain": {
+   "linux": {
+    "status": "skip",
+    "reason": "Docker build recipe",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:43Z"
+   }
+  },
+  "nwnuyhs-ranotion": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:49:43Z"
+   }
+  },
+  "oddurs-sidewinder": {
+   "linux": {
+    "status": "code",
+    "ref": "main",
+    "stage": "code-build",
+    "seconds": 37.5,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:26Z"
+   }
+  },
+  "ohernandezdev-rattlekit": {
+   "linux": {
+    "status": "skip",
+    "reason": "LSP and editor plugin suite",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:26Z"
+   }
+  },
+  "olivetty-lector": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: no such package '@@rattle+//examples/zlib/common': BUILD file not found in directory 'examples/zlib/common' of external repository @@rattle+. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nAnalyzing: target //:lector (1 packages loaded)\nAnalyzing: target //:lector (5 packages loaded, 6 targets configured)\nAnalyzing: target //:lector (5 packages loaded, 6 targets configured)\n\nERROR: no such package '@@rattle+//examples/zlib/common': BUILD file not found in directory 'examples/zlib/common' of external repository @@rattle+. Add a BUILD file to a directory to mark it as a package.\nERROR: no such package '@@rattle+//examples/zlib/inflate': BUILD file not found in directory 'examples/zlib/inflate' of external repository @@rattle+. Add a BUILD file to a directory to mark it as a package.\nAnalyzing: target //:lector (49 packages loaded, 1382 targets configured)\n\nAnalyzing: target //:lector (71 packages loaded, 4560 targets configured)\n\nAnalyzing: target //:lector (127 packages loaded, 4708 targets configured)\n\nAnalyzing: target //:lector (164 packages loaded, 7953 targets configured)\n\nAnalyzing: target //:lector (179 packages loaded, 8289 targets configured)\n\nERROR: /olivetty-lector/repo/BUILD.bazel:4:14: no such package '@@rattle+//examples/zlib/common': BUILD file not found in directory 'examples/zlib/common' of external repository @@rattle+. Add a BUILD file to a directory to mark it as a package. and referenced by '//:lector.tests'\nERROR: /olivetty-lector/repo/BUILD.bazel:4:14: no such package '@@rattle+//examples/zlib/inflate': BUILD file not found in directory 'examples/zlib/inflate' of external repository @@rattle+. Add a BUILD file to a directory to mark it as a package. and referenced by '//:lector.tests'\nERROR: /olivetty-lector/repo/BUILD.bazel:4:14: no such package '@@rattle+//examples/zlib/common': BUILD file not found in directory 'examples/zlib/common' of external repository @@rattle+. Add a BUILD file to a directory to mark it as a package. and referenced by '//:lector'\nERROR: /olivetty-lector/repo/BUILD.bazel:4:14: no such package '@@rattle+//examples/zlib/inflate': BUILD file not found in directory 'examples/zlib/inflate' of external repository @@rattle+. Add a BUILD file to a directory to mark it as a package. and referenced by '//:lector'\nINFO: Analyzed target //:lector (179 packages loaded, 8372 targets configured).\nWARNING: errors encountered while analyzing target '//:lector', it will not be built.\nAnalysis failed\nINFO: Found 0 targets...\nERROR: command succeeded, but not all targets were analyzed\nINFO: Elapsed time: 10.725s, Critical Path: 0.04s\nINFO: 1 process: 1 internal.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 10.9,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:38Z"
+   }
+  },
+  "open-rattles-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:38:34Z"
+   }
+  },
+  "opus-genesis-opus-client": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "stage": "plan",
+    "reason": "no MODULE.bazel or BUILD.bazel found",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:38:35Z"
+   }
+  },
+  "orbitalronin94-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork and OS image builder",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:38Z"
+   }
+  },
+  "oryxonchain-rattler": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:rattler': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nWARNING: Target pattern parsing failed.\nERROR: Skipping '//:rattler': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 2.832s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 2.9,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:41Z"
+   }
+  },
+  "ozanerdem-sattle": {
+   "linux": {
+    "status": "code",
+    "ref": "main",
+    "stage": "code-build",
+    "seconds": 10.8,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:08Z"
+   }
+  },
+  "ozayyyy-antt-lemma-search": {
+   "linux": {
+    "status": "skip",
+    "reason": "standalone search utility",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:10Z"
+   }
+  },
+  "ozayyyy-rattle-attest": {
+   "linux": {
+    "status": "skip",
+    "reason": "Python CI attestation tool",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:10Z"
+   }
+  },
+  "ozayyyy-specguard": {
+   "linux": {
+    "status": "skip",
+    "reason": "Python contract linter",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:41Z"
+   }
+  },
+  "pete-builds-rattle-workshop": {
+   "linux": {
+    "status": "skip",
+    "reason": "Docker container workshop",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:10Z"
+   }
+  },
+  "pmarreck-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:10Z"
+   }
+  },
+  "punnerud-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork targeting macOS",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:41Z"
+   }
+  },
+  "quantumkets385-btc-pq-antt": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "stage": "plan",
+    "reason": "antt executable not found in toolchain",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:41Z"
+   }
+  },
+  "quantumkets385-rattle-sha256sum": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "stage": "plan",
+    "reason": "no MODULE.bazel or BUILD.bazel found",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:11Z"
+   }
+  },
+  "ralpberry-labs-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:11Z"
+   }
+  },
+  "rattle-tools-rattle-toolchain": {
+   "linux": {
+    "status": "skip",
+    "reason": "toolchain packaging repository",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:11Z"
+   }
+  },
+  "rattle-tools-setup-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "GitHub Action",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:41Z"
+   }
+  },
+  "rattlebarbor-rattlebrain": {
+   "linux": {
+    "status": "skip",
+    "ref": "v0.1.0",
+    "stage": "plan",
+    "reason": "no MODULE.bazel or BUILD.bazel found",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:11Z"
+   }
+  },
+  "rattlelang-awesome-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "curated link list",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:41Z"
+   }
+  },
+  "rattlelang-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:11Z"
+   }
+  },
+  "rattlesolana-rattle-solana-client": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:lib': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nWARNING: Target pattern parsing failed.\nERROR: Skipping '//:lib': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 3.567s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 3.7,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:45Z"
+   }
+  },
+  "rattlesolana-rattle-svm": {
+   "linux": {
+    "status": "skip",
+    "reason": "Rust compiler targeting Solana sBPF",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:45Z"
+   }
+  },
+  "relationalproof-akashi": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0-poc.43",
+    "stage": "code-build",
+    "seconds": 14.5,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:51:00Z"
+   }
+  },
+  "relationalproof-parquet-rt": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0-alpha.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:pqrt': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nERROR: Skipping '//:pqrt': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nERROR: no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - \nINFO: Elapsed time: 2.733s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 2.8,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:51:03Z"
+   }
+  },
+  "relationalproof-qedb": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0-alpha.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:qedb_embed': no such target '//:qedb_embed': target 'qedb_embed' not declared in package '' defined by /relationalproof-qedb/repo/BUILD.bazel (did you mean qedb_files?)",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nWARNING: Target pattern parsing failed.\nERROR: Skipping '//:qedb_embed': no such target '//:qedb_embed': target 'qedb_embed' not declared in package '' defined by /relationalproof-qedb/repo/BUILD.bazel (did you mean qedb_files?)\nERROR: no such target '//:qedb_embed': target 'qedb_embed' not declared in package '' defined by /relationalproof-qedb/repo/BUILD.bazel (did you mean qedb_files?)\nINFO: Elapsed time: 2.826s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 2.9,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:51:06Z"
+   }
+  },
+  "relationalproof-rason": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0-alpha.1",
+    "stage": "code-build",
+    "seconds": 13.5,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:51:20Z"
+   }
+  },
+  "relationalproof-rattlekv": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0-poc.1",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:01:20Z"
+   }
+  },
+  "relationalproof-rattlewire": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0-alpha.1",
+    "stage": "code-build",
+    "detail": "ERROR: Skipping '//:rattlewire': no such target '//:rattlewire': target 'rattlewire' not declared in package '' defined by /relationalproof-rattlewire/repo/BUILD.bazel",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nLoading: \nLoading: 1 packages loaded\nWARNING: Target pattern parsing failed.\nERROR: Skipping '//:rattlewire': no such target '//:rattlewire': target 'rattlewire' not declared in package '' defined by /relationalproof-rattlewire/repo/BUILD.bazel\nERROR: no such target '//:rattlewire': target 'rattlewire' not declared in package '' defined by /relationalproof-rattlewire/repo/BUILD.bazel\nINFO: Elapsed time: 3.208s\nINFO: 0 processes.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 3.3,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:15Z"
+   }
+  },
+  "rudycelekli-rattle-lang": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:15Z"
+   }
+  },
+  "s-0-a-r-rattle-macos": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork targeting macOS",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:01:24Z"
+   }
+  },
+  "safdafang-rattle-crypto": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.3.0",
+    "stage": "code-build",
+    "seconds": 17.6,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:33Z"
+   }
+  },
+  "safdafang-rattle-dns": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 15.6,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:39:49Z"
+   }
+  },
+  "safdafang-rattle-lz4": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 43.8,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:02:09Z"
+   }
+  },
+  "safdafang-rattle-noise": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 22.2,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:02:31Z"
+   }
+  },
+  "safdafang-rattle-tls": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 17.3,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:40:07Z"
+   }
+  },
+  "safdafang-rattle-x509": {
+   "linux": {
+    "status": "code",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "seconds": 15.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:02:47Z"
+   }
+  },
+  "samg-coder-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:02:47Z"
+   }
+  },
+  "saromanov-rattle-matmul": {
+   "linux": {
+    "status": "skip",
+    "reason": "benchmark harness without root Bazel module",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:40:07Z"
+   }
+  },
+  "saromanov-textcheck": {
+   "linux": {
+    "status": "skip",
+    "reason": "multi-language benchmark repo",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:02:47Z"
+   }
+  },
+  "shiqimei-formspec": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.1,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:08Z"
+   }
+  },
+  "swmmbobswmm6-swmm5-xsect-rattle": {
+   "linux": {
+    "status": "skip",
+    "ref": "main",
+    "stage": "plan",
+    "reason": "no MODULE.bazel or BUILD.bazel found",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:13Z"
+   }
+  },
+  "thetradoor-rattle-contract-review": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: error loading package '@@rattle+//compiler/syntax': Label '@@rattle+//tests:defs.bzl' is invalid because 'tests' is not a package; perhaps you meant to put the colon here: '@@rattle+//:tests/defs.bzl'?",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nComputing main repo mapping: \nLoading: \nLoading: 0 packages loaded\nLoading: 0 packages loaded\n    currently loading: \nLoading: 0 packages loaded\n    currently loading: \nAnalyzing: target //:contract_scan (1 packages loaded)\nAnalyzing: target //:contract_scan (5 packages loaded, 6 targets configured)\nAnalyzing: target //:contract_scan (5 packages loaded, 6 targets configured)\n\nERROR: error loading package '@@rattle+//compiler/syntax': Label '@@rattle+//tests:defs.bzl' is invalid because 'tests' is not a package; perhaps you meant to put the colon here: '@@rattle+//:tests/defs.bzl'?\nERROR: /thetradoor-rattle-contract-review/repo/BUILD.bazel:3:14: error loading package '@@rattle+//compiler/syntax': Label '@@rattle+//tests:defs.bzl' is invalid because 'tests' is not a package; perhaps you meant to put the colon here: '@@rattle+//:tests/defs.bzl'? and referenced by '//:contract_scan'\nERROR: Analysis of target '//:contract_scan' failed; build aborted: Analysis failed\nINFO: Elapsed time: 19.469s, Critical Path: 0.20s\nINFO: 1 process: 1 internal.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 20.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:34Z"
+   }
+  },
+  "ticklect-pocket-snake": {
+   "linux": {
+    "status": "fail",
+    "ref": "v1.0.0",
+    "stage": "code-build",
+    "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+    "log": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).\nSee documentation at https://bazel.build/concepts/build-ref#workspace\n",
+    "seconds": 0.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:35Z"
+   }
+  },
+  "tom-r-main-openrattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:02:47Z"
+   }
+  },
+  "tomasvotruba-php-parser-in-rattle": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "(timed out after 600s)",
+    "log": "\n(timed out after 600s)",
+    "seconds": 600.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:12:47Z"
+   }
+  },
+  "tracemachina-rules-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "Bazel ruleset module",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:35Z"
+   }
+  },
+  "ungter-fireworks": {
+   "linux": {
+    "status": "skip",
+    "ref": "proof-binaries",
+    "stage": "plan",
+    "reason": "no MODULE.bazel or BUILD.bazel found",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:12:53Z"
+   }
+  },
+  "vicgalle-rattle-ode": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+    "log": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).\nSee documentation at https://bazel.build/concepts/build-ref#workspace\n",
+    "seconds": 0.0,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:12:54Z"
+   }
+  },
+  "vpetreski-proofloop": {
+   "linux": {
+    "status": "skip",
+    "reason": "agent proof-loop showcase",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:35Z"
+   }
+  },
+  "wcygan-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:35Z"
+   }
+  },
+  "xuckless-ratio": {
+   "linux": {
+    "status": "fail",
+    "ref": "main",
+    "stage": "code-build",
+    "detail": "ERROR: /xuckless-ratio/repo/MODULE.bazel:7:4: indentation error",
+    "log": "Starting local Bazel server (9.3.1) and connecting to it...\nComputing main repo mapping: \nERROR: /xuckless-ratio/repo/MODULE.bazel:7:4: indentation error\nERROR: /xuckless-ratio/repo/MODULE.bazel:7:22: Trailing comma is allowed only in parenthesized tuples.\nERROR: /xuckless-ratio/repo/MODULE.bazel:7:22: syntax error at 'outdent': expected expression\nERROR: /xuckless-ratio/repo/MODULE.bazel:8:1: indentation error\nERROR: Error computing the main repository mapping: error parsing MODULE.bazel file for <root>\n",
+    "seconds": 2.5,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:38Z"
+   }
+  },
+  "xymoxy-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork targeting macOS ARM64",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:12:54Z"
+   }
+  },
+  "yazzang-homelab-gjc-rattle": {
+   "linux": {
+    "status": "code",
+    "ref": "main",
+    "stage": "code-build",
+    "seconds": 17.5,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:56Z"
+   }
+  },
+  "zdgsd-rattle-doctor": {
+   "linux": {
+    "status": "skip",
+    "reason": "Bash diagnostic script",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:12:54Z"
+   }
+  },
+  "zdgsd-rattle-json": {
+   "linux": {
+    "status": "fail",
+    "ref": "v0.1.0",
+    "stage": "code-build",
+    "detail": "ERROR: /zdgsd-rattle-json/repo/BUILD.bazel:3:15: Running the bodies step of //:json failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //:json) bazel-out/k8-fastbuild/bin/external/rattle+/rattle",
+    "log": "er-sandbox ... (4 actions, 1 running)\n[4 / 34] Running the object step of @rattle//library/core:core; 3s processwrapper-sandbox ... (4 actions, 3 running)\n[22 / 34] Running the interface step of @rattle//library/std:std; 0s processwrapper-sandbox ... (4 actions, 2 running)\n[28 / 34] Running the object step of @rattle//library/std:std; 0s processwrapper-sandbox ... (4 actions, 1 running)\n[28 / 34] Running the object step of @rattle//library/std:std; 1s processwrapper-sandbox ... (4 actions, 3 running)\nERROR: /zdgsd-rattle-json/repo/BUILD.bazel:3:15: Running the bodies step of //:json failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //:json) bazel-out/k8-fastbuild/bin/external/rattle+/rattle bodies --crate-name json --threads 1 --output bazel-out/k8-fastbuild/bin/json.rtb --interface ... (remaining 10 arguments skipped)\n\nUse --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging\nerror: this attribute goes on a crate, as `#![..]` in its root\n --> src/emit.rt:6:4\n  |\n6 | #![targets(\"x86_64-linux\")]\n  |    ^^^^^^^\n\nerror: nothing named `value` is in scope\n --> src/emit.rt:8:5\n  |\n8 | use value::Value;\n  |     ^^^^^\n\nerror: this attribute goes on a crate, as `#![..]` in its root\n --> src/parse.rt:6:4\n  |\n6 | #![targets(\"x86_64-linux\")]\n  |    ^^^^^^^\n\nerror: nothing named `value` is in scope\n --> src/parse.rt:8:5\n  |\n8 | use value::Value;\n  |     ^^^^^\n\nerror: this attribute goes on a crate, as `#![..]` in its root\n --> src/value.rt:6:4\n  |\n6 | #![targets(\"x86_64-linux\")]\n  |    ^^^^^^^\n\nfound 5 errors\nERROR: /zdgsd-rattle-json/repo/BUILD.bazel:3:15: Running the object step of //:json failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //:json) bazel-out/k8-fastbuild/bin/external/rattle+/rattle object --crate-name json --threads 1 --output bazel-out/k8-fastbuild/bin/json.rto --baseline --interface ... (remaining 8 arguments skipped)\n\nUse --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging\nerror: this attribute goes on a crate, as `#![..]` in its root\n --> src/emit.rt:6:4\n  |\n6 | #![targets(\"x86_64-linux\")]\n  |    ^^^^^^^\n\nerror: nothing named `value` is in scope\n --> src/emit.rt:8:5\n  |\n8 | use value::Value;\n  |     ^^^^^\n\nerror: this attribute goes on a crate, as `#![..]` in its root\n --> src/parse.rt:6:4\n  |\n6 | #![targets(\"x86_64-linux\")]\n  |    ^^^^^^^\n\nerror: nothing named `value` is in scope\n --> src/parse.rt:8:5\n  |\n8 | use value::Value;\n  |     ^^^^^\n\nerror: this attribute goes on a crate, as `#![..]` in its root\n --> src/value.rt:6:4\n  |\n6 | #![targets(\"x86_64-linux\")]\n  |    ^^^^^^^\n\nfound 5 errors\nTarget //:json failed to build\nUse --verbose_failures to see the command lines of failed build steps.\nINFO: Elapsed time: 43.537s, Critical Path: 13.09s\nINFO: 33 processes: 11 internal, 22 processwrapper-sandbox.\nERROR: Build did NOT complete successfully\n",
+    "seconds": 43.8,
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:13:39Z"
+   }
+  },
+  "zdgsd-rattle-pm": {
+   "linux": {
+    "status": "skip",
+    "reason": "package manager CLI prototype",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:56Z"
+   }
+  },
+  "zeroae-antt": {
+   "linux": {
+    "status": "skip",
+    "reason": "npm binary package",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:13:39Z"
+   }
+  },
+  "zods-labs-rattle-svm": {
+   "linux": {
+    "status": "skip",
+    "ref": "m0",
+    "stage": "plan",
+    "reason": "antt executable not found in toolchain",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:13:39Z"
+   }
+  },
+  "zwade-antt-vscode": {
+   "linux": {
+    "status": "skip",
+    "reason": "VS Code extension",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T13:13:39Z"
+   }
+  },
+  "zwade-rattle": {
+   "linux": {
+    "status": "skip",
+    "reason": "compiler fork targeting macOS",
+    "toolchain": "0.1.0",
+    "ran_at": "2026-12-21T12:50:56Z"
+   }
+  }
+ }
+}
