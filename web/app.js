@@ -162,7 +162,7 @@
 
   const ECO_ICON = { rattle: "rattle", antt: "antt", both: "rattle-antt" };
   const CI_ICON = { proved: "pass", axioms: "axioms", code: "code", fail: "fail", timeout: "timeout", untested: "untested" };
-  const icon = (n) => `<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-${esc(n)}"/></svg>`;
+  const icon = (n, duo) => `<svg class="i" aria-hidden="true"><use href="assets/icons.svg#${duo ? "d" : "i"}-${esc(n)}"/></svg>`;
 
   function renderCard(x) {
     const tierBadge = x.tr && x.tr !== "not-applicable"
@@ -176,18 +176,18 @@
     if (x.r) side.push(`<span class="fact stars" title="GitHub stars">${icon("star")}${x.s}</span>`);
     if (!x.av) side.push(`<span class="fact flag">${icon("warn")}unavailable</span>`);
     if (x.ar) side.push(`<span class="fact flag soft">${icon("archived")}archived</span>`);
-    if (x.up) side.push(`<span class="fact" title="Last commit ${esc(x.up)}">${icon("clock")}${esc(x.ag)}</span>`);
-    if (x.tg) side.push(`<span class="fact mono" title="Latest tag">${icon("tag")}${esc(x.tg)}</span>`);
+    if (x.up) side.push(`<span class="fact" title="Last commit ${esc(x.up)}">${esc(x.ag)}</span>`);
+    if (x.tg) side.push(`<span class="fact mono" title="Latest tag">${esc(x.tg)}</span>`);
     if (x.lc === "none") side.push(`<span class="fact flag">${icon("warn")}no license</span>`);
-    else if (x.lc) side.push(`<span class="fact">${icon("license")}${esc(x.lc)}</span>`);
-    if (x.sn) side.push(`<button type="button" class="copy" data-copy="${esc(x.sn)}">${icon("copy")}Copy snippet</button>`);
+    else if (x.lc) side.push(`<span class="fact" title="License">${esc(x.lc)}</span>`);
+    if (x.sn) side.push(`<button type="button" class="copy" data-copy="${esc(x.sn)}">${icon("copy")}Copy</button>`);
 
     return `<article class="row">
-      <div class="tile">${icon(x.c)}</div>
+      <div class="tile">${icon(x.c, true)}</div>
       <div class="row-main">
         <h3 class="row-title"><a href="e/${esc(x.id)}/">${esc(x.n)}</a><span class="row-owner">${esc(x.o || "")}</span></h3>
         <p class="row-desc">${esc(x.d)}</p>
-        <div class="row-meta"><span class="badge eco">${icon(ECO_ICON[x.ec] || "rattle")}${esc(ECOS[x.ec] || x.ec)}</span><span class="badge">${icon(x.k)}${esc(KINDS[x.k] || x.k)}</span>${tierBadge}${ciBadge}<span class="tags">${tags}</span></div>
+        <div class="row-meta"><span class="badge eco">${icon(ECO_ICON[x.ec] || "rattle")}${esc(ECOS[x.ec] || x.ec)}</span><span class="badge plain">${esc(KINDS[x.k] || x.k)}</span>${tierBadge}${ciBadge}<span class="tags">${tags}</span></div>
       </div>
       <div class="row-side">${side.join("")}</div>
     </article>`;
