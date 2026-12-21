@@ -10,7 +10,9 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//:rattle_sha256sum"]
+targets = ["//rattle_sha256sum:rattle_sha256sum"]
+subdir = "crate"
+in_tree = "rattle_sha256sum"
 
 [native]
 foreign_shims = false

@@ -10,8 +10,9 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//:policy"]
+targets = ["//sandcastle_router/policy:policy"]
 subdir = "rattle/policy"
+in_tree = "sandcastle_router/policy"
 
 [native]
 foreign_shims = false

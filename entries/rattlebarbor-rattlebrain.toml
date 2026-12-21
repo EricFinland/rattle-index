@@ -12,6 +12,7 @@ platforms = ["linux"]
 system = "bazel"
 module = "rattlebrain"
 targets = ["//:rattlebrain"]
+subdir = "brain"
 
 [native]
 foreign_shims = false

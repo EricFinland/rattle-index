@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "coilregex"
-targets = ["//coilregex:coilregex", "//:coilregex_cli"]
+targets = ["//coilregex:coilregex", "//cli:coilregex_cli"]
 
 [native]
 foreign_shims = false

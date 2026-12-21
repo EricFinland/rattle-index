@@ -12,6 +12,7 @@ platforms = ["linux"]
 system = "bazel"
 module = "rattle_bench"
 targets = ["//:rattle_bench"]
+subdir = "rattle-bench"
 
 [native]
 foreign_shims = false

@@ -10,7 +10,8 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//:pocket_snake"]
+targets = ["//examples/pocket_snake:pocket_snake"]
+in_tree = "examples/pocket_snake"
 
 [native]
 foreign_shims = false

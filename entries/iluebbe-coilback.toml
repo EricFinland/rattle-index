@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "coilback"
-targets = ["//coilback:coilback", "//:coilback_cli"]
+targets = ["//coilback:coilback", "//cli:coilback_cli"]
 
 [native]
 foreign_shims = false

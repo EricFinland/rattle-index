@@ -11,6 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 targets = ["//:rattlesnake_core"]
+subdir = "core"
 
 [native]
 foreign_shims = false

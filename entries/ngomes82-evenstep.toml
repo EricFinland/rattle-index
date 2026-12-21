@@ -10,7 +10,9 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//:evenstep"]
+targets = ["//evenstep:evenstep"]
+subdir = "engine"
+in_tree = "evenstep"
 
 [native]
 foreign_shims = false

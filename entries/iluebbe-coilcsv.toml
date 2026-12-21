@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "coilcsv"
-targets = ["//coilcsv:coilcsv", "//:coilcsv_cli"]
+targets = ["//coilcsv:coilcsv", "//cli:coilcsv_cli"]
 
 [native]
 foreign_shims = false

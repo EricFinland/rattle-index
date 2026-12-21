@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "rattler"
-targets = ["//:rattler"]
+targets = ["//engine:rattler"]
 
 [native]
 foreign_shims = false

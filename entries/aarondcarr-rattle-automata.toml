@@ -10,7 +10,8 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//:automata"]
+targets = ["//projects/automata:automata"]
+in_tree = "projects/automata"
 
 [native]
 foreign_shims = false

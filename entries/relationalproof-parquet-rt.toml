@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "parquet_rt"
-targets = ["//parquet:parquet", "//:pqrt"]
+targets = ["//parquet:parquet", "//cli:pqrt"]
 
 [native]
 foreign_shims = false

@@ -10,7 +10,8 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//:steppers"]
+targets = ["//examples/ode:steppers"]
+in_tree = "examples/ode"
 
 [native]
 foreign_shims = false

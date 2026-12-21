@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "coildiff"
-targets = ["//coildiff:coildiff", "//:coildiff_cli"]
+targets = ["//coildiff:coildiff", "//cli:coildiff_cli"]
 
 [native]
 foreign_shims = false

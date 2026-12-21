@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "coilmend"
-targets = ["//coilmend:coilmend", "//:coilmend_cli"]
+targets = ["//coilmend:coilmend", "//cli:coilmend_cli"]
 
 [native]
 foreign_shims = false

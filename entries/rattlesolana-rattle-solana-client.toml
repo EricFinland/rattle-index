@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "rattlesol"
-targets = ["//:lib"]
+targets = ["//client:rattlesol", "//lib:lib"]
 
 [native]
 foreign_shims = false
