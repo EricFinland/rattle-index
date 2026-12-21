@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="https://safdafang.github.io/rattle-index"><img src="https://img.shields.io/badge/site-rattle--index-b84a27?style=flat-square" alt="Site"></a>
-  <a href="index.json"><img src="https://img.shields.io/badge/entries-186-1a1d22?style=flat-square" alt="Entries"></a>
-  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-97-1b7a4b?style=flat-square" alt="Proved"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-334ec2?style=flat-square" alt="CC0 1.0"></a>
+  <a href="https://safdafang.github.io/rattle-index"><img src="https://img.shields.io/badge/site-rattle--index-d14d2b?style=flat-square" alt="Site"></a>
+  <a href="index.json"><img src="https://img.shields.io/badge/entries-186-1e2124?style=flat-square" alt="Entries"></a>
+  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-97-1d7347?style=flat-square" alt="Proved"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-1e2124?style=flat-square" alt="CC0 1.0"></a>
 </p>
 
 <p align="center">

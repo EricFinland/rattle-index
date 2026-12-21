@@ -7,6 +7,7 @@ Uses Playwright if installed, otherwise falls back to headless Chrome/Edge.
 
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import tempfile
@@ -16,10 +17,17 @@ SRC = ROOT / "art" / "brand.html"
 OUT = ROOT / ".github" / "assets"
 
 SHOTS = {
-    "banner": (1280, 400, False),
-    "logo": (512, 512, True),
-    "social": (1280, 640, False),
+    "banner": (1280, 400, "#1e2124"),
+    "logo": (512, 512, "#f6f5f2"),
+    "social": (1280, 640, "#1e2124"),
 }
+
+
+def mark_svg():
+    """art/rattle-mark.svg with its two fills turned into CSS classes m-a / m-b."""
+    s = (ROOT / "art" / "rattle-mark.svg").read_text(encoding="utf-8").strip()
+    s = re.sub(r"<title>.*?</title>", "", s)
+    return s.replace('fill="#D14D2B"', 'class="m-a"').replace('fill="#1E2124"', 'class="m-b"')
 
 
 def find_browser():
@@ -36,11 +44,10 @@ def find_browser():
 
 
 def bake_with_chrome(browser):
-    html_src = SRC.read_text(encoding="utf-8")
+    html_src = SRC.read_text(encoding="utf-8").replace("<!--MARK-->", mark_svg())
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
-        for name, (w, h, transparent) in SHOTS.items():
-            bg = "transparent" if transparent else "#13161b"
+        for name, (w, h, bg) in SHOTS.items():
             hide_others = "".join(
                 f"#{other} {{ display: none !important; }}\n" for other in SHOTS if other != name
             )
@@ -60,8 +67,6 @@ def bake_with_chrome(browser):
                 f"--window-size={w},{h}",
                 f"--screenshot={out_png}",
             ]
-            if transparent:
-                cmd.append("--default-background-color=00000000")
             cmd.append(page.as_uri())
             subprocess.run(cmd, check=True, capture_output=True)
             print(f"{out_png.relative_to(ROOT)}: {out_png.stat().st_size // 1024} kB")

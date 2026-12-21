@@ -3,133 +3,100 @@
 <head>
 <meta charset="utf-8">
 <title>Rattle Index brand art</title>
+<!-- Rendered by scripts/bake_brand.py, which swaps each MARK comment for art/rattle-mark.svg. -->
 <style>
 :root {
-  --bg: #15181e;
-  --bg-2: #1f242d;
-  --card: #222732;
-  --border: #343b4a;
-  --ink: #f4f1ea;
-  --ink-2: #b8becc;
-  --accent: #d9653b;
-  --accent-2: #f08a5d;
-  --ok: #38b87c;
-  --antt: #6c8cff;
+  --charcoal: #1e2124;
+  --rule: #3a3f45;
+  --ink: #f2efe9;
+  --ink-2: #aeb3ba;
+  --brand: #d14d2b;
+  --ok: #3aa673;
+  --antt: #6d86e8;
 }
 * { box-sizing: border-box; }
 body {
-  margin: 0; padding: 40px; background: #2c2f36;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: var(--ink); display: grid; gap: 40px; justify-items: start;
+  margin: 0; padding: 40px; background: #888; display: grid; gap: 40px; justify-items: start;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
 }
-.canvas {
-  position: relative; overflow: hidden;
-  background:
-    radial-gradient(600px 360px at 14% 20%, rgba(217, 101, 59, 0.18), transparent 65%),
-    radial-gradient(520px 320px at 88% 82%, rgba(108, 140, 255, 0.16), transparent 65%),
-    linear-gradient(135deg, #13161b 0%, #1b2028 55%, #161a21 100%);
-  border: 1px solid #2b313e;
+.canvas { position: relative; overflow: hidden; background: var(--charcoal); }
+.canvas .m-a { fill: var(--brand); }
+.canvas .m-b { fill: #ece8e1; }
+.layout { position: absolute; inset: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; }
+.mark-cell { height: 100%; display: grid; place-items: center; border-right: 1px solid var(--rule); }
+.text-cell { padding: 0 64px; }
+.eyebrow {
+  font-size: 15px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand);
+  margin: 0 0 14px;
 }
-.grid-bg {
-  position: absolute; inset: 0; opacity: 0.14;
-  background-image:
-    linear-gradient(to right, #8c95a6 1px, transparent 1px),
-    linear-gradient(to bottom, #8c95a6 1px, transparent 1px);
-  background-size: 40px 40px;
+.title { font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 0; }
+.subtitle { color: var(--ink-2); margin: 18px 0 0; max-width: 760px; line-height: 1.35; }
+.facts { display: flex; margin-top: 30px; border-top: 1px solid var(--rule); }
+.facts div {
+  padding: 14px 26px 0 0; margin-right: 26px; border-right: 1px solid var(--rule);
+  font-size: 17px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 10px;
+  white-space: nowrap;
 }
-.content {
-  position: relative; z-index: 2; height: 100%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-  padding: 28px 48px; text-align: center;
-}
-.top-row { display: flex; align-items: center; gap: 24px; }
-.mark {
-  display: grid; place-items: center; border-radius: 22px;
-  background: linear-gradient(145deg, #272d3a, #191d25);
-  border: 2px solid #3c4456;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-}
-.title { font-weight: 850; letter-spacing: -0.03em; line-height: 1; }
-.title span { color: var(--accent-2); }
-.subtitle {
-  font-size: 24px; color: var(--ink-2); font-weight: 500; max-width: 900px;
-}
-.pills { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-.pill {
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 9px 18px; border-radius: 999px; font-size: 17px; font-weight: 650;
-  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--ink);
-}
-.dot { width: 10px; height: 10px; border-radius: 50%; }
-.dot.rattle { background: var(--accent-2); }
-.dot.antt { background: var(--antt); }
-.dot.ok { background: var(--ok); }
-.url {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 22px; color: var(--ink-2); opacity: 0.9; margin-top: 8px;
-}
+.facts div:last-child { border-right: 0; }
+.facts i { width: 10px; height: 10px; display: block; }
+.url { font-family: Consolas, "SFMono-Regular", Menlo, monospace; color: var(--ink-2); }
 
 #banner { width: 1280px; height: 400px; }
-#banner .mark { width: 104px; height: 104px; }
-#banner .mark svg { width: 64px; height: 64px; }
-#banner .title { font-size: 74px; }
-
-#logo { width: 512px; height: 512px; display: grid; place-items: center; background: transparent; }
-#logo .mark { width: 420px; height: 420px; border-radius: 88px; border-width: 6px; }
-#logo .mark svg { width: 264px; height: 264px; }
+#banner .layout { grid-template-columns: 400px 1fr; }
+#banner .mark-cell svg { width: 236px; height: 236px; }
+#banner .title { font-size: 84px; }
+#banner .subtitle { font-size: 24px; }
 
 #social { width: 1280px; height: 640px; }
-#social .mark { width: 132px; height: 132px; border-radius: 28px; }
-#social .mark svg { width: 82px; height: 82px; }
-#social .title { font-size: 88px; }
-#social .subtitle { font-size: 30px; }
-#social .pill { font-size: 20px; padding: 11px 22px; }
+#social .layout { grid-template-columns: 500px 1fr; }
+#social .mark-cell svg { width: 330px; height: 330px; }
+#social .title { font-size: 96px; }
+#social .subtitle { font-size: 29px; }
+#social .facts div { font-size: 19px; padding-right: 20px; margin-right: 20px; }
+#social .url { position: absolute; right: 48px; bottom: 34px; font-size: 20px; }
+
+#logo { width: 512px; height: 512px; display: grid; place-items: center; background: #f6f5f2; }
+#logo .m-a { fill: var(--brand); }
+#logo .m-b { fill: var(--charcoal); }
+#logo svg { width: 380px; height: 380px; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute">
-  <symbol id="rattle-mark" viewBox="0 0 64 64">
-    <polygon points="32,4 58,20 58,44 32,60 6,44 6,20" fill="none" stroke="#f08a5d" stroke-width="4.2" stroke-linejoin="round"/>
-    <polygon points="32,14 49,24.5 49,39.5 32,50 15,39.5 15,24.5" fill="rgba(217,101,59,0.16)" stroke="#6c8cff" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M22 33.5L29 40.5L43 25" fill="none" stroke="#38b87c" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
-  </symbol>
-</svg>
 
 <section id="banner" class="canvas">
-  <div class="grid-bg"></div>
-  <div class="content">
-    <div class="top-row">
-      <div class="mark"><svg><use href="#rattle-mark"/></svg></div>
-      <div class="title">Rattle <span>Index</span></div>
-    </div>
-    <div class="subtitle">Crates, AnTT proof libraries, tools and formal models for the Rattle ecosystem.</div>
-    <div class="pills">
-      <div class="pill"><span class="dot rattle"></span>Rattle crates</div>
-      <div class="pill"><span class="dot antt"></span>AnTT proofs</div>
-      <div class="pill"><span class="dot ok"></span>Verification audit</div>
+  <div class="layout">
+    <div class="mark-cell"><!--MARK--></div>
+    <div class="text-cell">
+      <p class="eyebrow">Package &amp; proof catalog</p>
+      <h1 class="title">Rattle Index</h1>
+      <p class="subtitle">Crates, AnTT proof libraries, toolchains and formal models for the Rattle ecosystem.</p>
+      <div class="facts">
+        <div><i style="background:var(--brand)"></i>Rattle crates</div>
+        <div><i style="background:var(--antt)"></i>AnTT proofs</div>
+        <div><i style="background:var(--ok)"></i>Static verification audit</div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="logo">
-  <div class="mark"><svg><use href="#rattle-mark"/></svg></div>
-</section>
+<section id="logo"><!--MARK--></section>
 
 <section id="social" class="canvas">
-  <div class="grid-bg"></div>
-  <div class="content">
-    <div class="top-row">
-      <div class="mark"><svg><use href="#rattle-mark"/></svg></div>
-      <div class="title">Rattle <span>Index</span></div>
+  <div class="layout">
+    <div class="mark-cell"><!--MARK--></div>
+    <div class="text-cell">
+      <p class="eyebrow">Package &amp; proof catalog</p>
+      <h1 class="title">Rattle Index</h1>
+      <p class="subtitle">Every crate, AnTT formal model, toolchain and program for the Rattle ecosystem.</p>
+      <div class="facts">
+        <div><i style="background:var(--brand)"></i>Bazel &amp; AnTT snippets</div>
+        <div><i style="background:var(--ok)"></i>Static proof audit</div>
+        <div><i style="background:var(--ink-2)"></i>Links only</div>
+      </div>
     </div>
-    <div class="subtitle">Every crate, AnTT formal model, toolchain and program for the Rattle ecosystem.</div>
-    <div class="pills">
-      <div class="pill"><span class="dot rattle"></span>Bazel &amp; AnTT snippets</div>
-      <div class="pill"><span class="dot antt"></span>Static proof audit</div>
-      <div class="pill"><span class="dot ok"></span>Links only</div>
-    </div>
-    <div class="url">safdafang.github.io/rattle-index</div>
   </div>
+  <div class="url">safdafang.github.io/rattle-index</div>
 </section>
 </body>
 </html>

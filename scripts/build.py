@@ -42,23 +42,28 @@ TIERS = {
     "not-applicable": "N/A",
 }
 TIER_COLORS = {
-    "end-to-end": "#1b7a4b",
-    "antt-proved": "#1b7a4b",
-    "with-axioms": "#946200",
-    "antt-with-axioms": "#946200",
-    "memory-safe": "#0c6980",
-    "partial": "#a44d17",
-    "unproved": "#555c68",
-    "not-applicable": "#555c68",
+    "end-to-end": "#1d7347",
+    "antt-proved": "#1d7347",
+    "with-axioms": "#8f6200",
+    "antt-with-axioms": "#8f6200",
+    "memory-safe": "#0d6a82",
+    "partial": "#a04a17",
+    "unproved": "#6a7079",
+    "not-applicable": "#6a7079",
 }
+TIER_ORDER = ["end-to-end", "antt-proved", "with-axioms", "antt-with-axioms", "memory-safe", "partial", "unproved"]
 
-LOGO_SVG = (
-    '<svg viewBox="0 0 64 64" aria-hidden="true">'
-    '<polygon points="32,4 58,20 58,44 32,60 6,44 6,20" fill="none" stroke="#b84a27" stroke-width="4.5" stroke-linejoin="round"/>'
-    '<polygon points="32,14 49,24.5 49,39.5 32,50 15,39.5 15,24.5" fill="rgba(184,74,39,0.12)" stroke="#334ec2" stroke-width="2.8" stroke-linejoin="round"/>'
-    '<path d="M22 33.5L29 40.5L43 25" fill="none" stroke="#1b7a4b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-    "</svg>"
-)
+
+def inline_mark():
+    """The brand mark from art/rattle-mark.svg, recoloured through CSS classes m-a / m-b."""
+    s = (ROOT / "art" / "rattle-mark.svg").read_text(encoding="utf-8").strip()
+    s = re.sub(r"<title>.*?</title>", "", s)
+    s = s.replace(' xmlns="http://www.w3.org/2000/svg"', "")
+    s = s.replace('role="img" aria-label="Rattle Index"', 'aria-hidden="true" focusable="false"')
+    return s.replace('fill="#D14D2B"', 'class="m-a"').replace('fill="#1E2124"', 'class="m-b"')
+
+
+LOGO_SVG = inline_mark()
 
 
 def now_utc():
@@ -300,10 +305,10 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         "</p>",
         "",
         '<p align="center">',
-        f'  <a href="{SITE}"><img src="https://img.shields.io/badge/site-rattle--index-b84a27?style=flat-square" alt="Site"></a>',
-        f'  <a href="index.json"><img src="https://img.shields.io/badge/entries-{n_total}-1a1d22?style=flat-square" alt="Entries"></a>',
-        f'  <a href="{SITE}/verification/"><img src="https://img.shields.io/badge/proved%20(static)-{n_proved}-1b7a4b?style=flat-square" alt="Proved"></a>',
-        '  <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-334ec2?style=flat-square" alt="CC0 1.0"></a>',
+        f'  <a href="{SITE}"><img src="https://img.shields.io/badge/site-rattle--index-d14d2b?style=flat-square" alt="Site"></a>',
+        f'  <a href="index.json"><img src="https://img.shields.io/badge/entries-{n_total}-1e2124?style=flat-square" alt="Entries"></a>',
+        f'  <a href="{SITE}/verification/"><img src="https://img.shields.io/badge/proved%20(static)-{n_proved}-1d7347?style=flat-square" alt="Proved"></a>',
+        '  <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-1e2124?style=flat-square" alt="CC0 1.0"></a>',
         "</p>",
         "",
         '<p align="center">',
@@ -365,17 +370,20 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
     (ROOT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+ACTIVE = ' class="active" aria-current="page"'
+
+
 def page_shell(root, title, body, desc="", active=None, path=None):
     nav_items = [
-        ("home", f"{root}", "Index"),
+        ("home", f"{root}", "Catalog"),
         ("verification", f"{root}verification/", "Verification"),
         ("compat", f"{root}compat/", "Compatibility"),
         ("authors", f"{root}u/", "Authors"),
-        ("stats", f"{root}stats/", "Stats"),
+        ("stats", f"{root}stats/", "Statistics"),
         ("about", f"{root}about/", "About"),
     ]
     nav_html = "".join(
-        f'<a href="{href}" class="{"active" if active == key else ""}">{label}</a>'
+        f'<a href="{href}"{ACTIVE if active == key else ""}>{label}</a>'
         for key, href, label in nav_items
     )
     canonical = f'<link rel="canonical" href="{SITE}{path}">' if path is not None else ""
@@ -388,6 +396,8 @@ def page_shell(root, title, body, desc="", active=None, path=None):
 <title>{h(title)}</title>
 {meta_desc}
 {canonical}
+<meta name="theme-color" content="#1e2124">
+<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}assets/style.css">
 <link rel="alternate" type="application/atom+xml" title="Rattle Index: new entries" href="{SITE}/feed.xml">
 <link rel="alternate" type="application/atom+xml" title="Rattle Index: releases" href="{SITE}/releases.xml">
@@ -396,13 +406,13 @@ def page_shell(root, title, body, desc="", active=None, path=None):
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="{root}">{LOGO_SVG}<span>Rattle Index</span><span class="sub">Rattle &amp; AnTT</span></a>
-    <nav class="nav">{nav_html}<a href="{SOURCE}">GitHub</a></nav>
+    <nav class="nav" aria-label="Primary">{nav_html}<a class="ext" href="{SOURCE}">GitHub</a></nav>
   </div>
 </header>
 <main><div class="wrap">{body}</div></main>
 <footer class="foot">
   <div class="wrap foot-inner">
-    <div>Links-only catalog for Rattle and AnTT. Data CC0 1.0, code MIT.</div>
+    <div class="foot-brand">{LOGO_SVG}<span>Rattle Index. Links-only catalog for Rattle and AnTT. Data CC0 1.0, code MIT.</span></div>
     <div class="foot-links">
       <a href="{root}index.json">index.json</a>
       <a href="{root}llms.txt">llms.txt</a>
@@ -417,60 +427,65 @@ def page_shell(root, title, body, desc="", active=None, path=None):
 """
 
 
-def radio_pill(name, value, label, count=None, checked=False):
-    cnt = f" <em>{count}</em>" if count is not None else ""
+def facet(name, value, label, count=None, checked=False):
+    cnt = f"<em>{count}</em>" if count is not None else ""
     chk = " checked" if checked else ""
-    return f'<label class="pill-radio"><input type="radio" name="{h(name)}" value="{h(value)}"{chk}><span>{h(label)}{cnt}</span></label>'
+    return (
+        f'<label class="facet"><input type="radio" name="{h(name)}" value="{h(value)}"{chk}>'
+        f'<span class="f">{h(label)}{cnt}</span></label>'
+    )
 
 
-def card_html(x, root, ref_time):
-    tier = (x.get("audit") or {}).get("tier") or "not-applicable"
+def crumbs(*parts):
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + '<span class="sep">/</span>'.join(parts) + "</nav>"
+
+
+def tier_of(x):
+    return (x.get("audit") or {}).get("tier") or "not-applicable"
+
+
+def eco_badge(x):
+    return f'<span class="badge eco-{h(x["ecosystem"])}">{h(ECOS.get(x["ecosystem"], x["ecosystem"]))}</span>'
+
+
+def row_html(x, root, ref_time, compact=False):
+    tier = tier_of(x)
     tier_badge = (
         f'<span class="badge tier-{h(tier)}" title="Static verification tier">{h(TIERS.get(tier, tier))}</span>'
         if tier != "not-applicable" else ""
     )
     cs = ((x.get("compat") or {}).get("linux") or {}).get("status")
     compat_badge = (
-        f'<span class="badge st-{h(cs)}" title="CI status on Linux x86-64">{h(cs)}</span>'
+        f'<span class="badge st-{h(cs)}" title="CI status on Linux x86-64">CI {h(cs)}</span>'
         if cs and cs != "skip" else ""
     )
-    tags = "".join(f'<span class="tag">{h(t)}</span>' for t in x["tags"][:4])
-    facts = []
-    if not x["available"]:
-        facts.append('<span class="flag">unavailable</span>')
-    if x["archived"]:
-        facts.append('<span class="flag soft">archived</span>')
+    tags = "" if compact else "".join(f'<span class="tag">{h(t)}</span>' for t in x["tags"][:4])
+    side = []
     if x["stars"] is not None:
-        facts.append(f'<span title="GitHub stars">&#9733; {x["stars"]}</span>')
-    if x["last_commit"]:
-        facts.append(f'<span title="Last commit {h(x["last_commit"][:10])}">{h(ago(x["last_commit"], ref_time))}</span>')
-    if x["latest_tag"]:
-        facts.append(f'<span>{h(x["latest_tag"])}</span>')
+        side.append(f'<span class="stars" title="GitHub stars">{x["stars"]}</span>')
+    if not x["available"]:
+        side.append('<span class="flag">unavailable</span>')
+    if x["archived"]:
+        side.append('<span class="flag soft">archived</span>')
+    if x["last_commit"] and not compact:
+        side.append(f'<span title="Last commit {h(x["last_commit"][:10])}">updated {h(ago(x["last_commit"], ref_time))}</span>')
+    if x["latest_tag"] and not compact:
+        side.append(f'<span class="mono" title="Latest tag">{h(x["latest_tag"])}</span>')
     if x["license"] == "none":
-        facts.append('<span class="flag">no license</span>')
-    elif x["license"]:
-        facts.append(f'<span>{h(x["license"])}</span>')
+        side.append('<span class="flag">no license</span>')
+    elif x["license"] and not compact:
+        side.append(f'<span>{h(x["license"])}</span>')
     snippet = (x.get("build") or {}).get("snippet")
-    copy_btn = f'<button type="button" class="copy" data-copy="{h(snippet)}">Copy snippet</button>' if snippet else ""
+    if snippet and not compact:
+        side.append(f'<button type="button" class="copy" data-copy="{h(snippet)}">Copy snippet</button>')
     owner = owner_of(x) or ""
-    return f"""<article class="card">
-  <div class="card-head">
-    <div>
-      <div class="card-title"><a href="{root}e/{h(x['id'])}/">{h(x['name'])}</a></div>
-      <span class="card-owner">{h(owner)}</span>
-    </div>
-    <div class="badges">
-      <span class="badge eco-{h(x['ecosystem'])}">{h(ECOS.get(x['ecosystem'], x['ecosystem']))}</span>
-      <span class="badge kind-pill">{h(KINDS.get(x['kind'], x['kind']))}</span>
-    </div>
+    return f"""<article class="row">
+  <div class="row-main">
+    <h3 class="row-title"><a href="{root}e/{h(x['id'])}/">{h(x['name'])}</a><span class="row-owner">{h(owner)}</span></h3>
+    <p class="row-desc">{h(x['description'])}</p>
+    <div class="row-meta">{eco_badge(x)}<span class="badge kind-pill">{h(KINDS.get(x['kind'], x['kind']))}</span>{tier_badge}{compat_badge}<span class="tags">{tags}</span></div>
   </div>
-  <div class="badges">{tier_badge}{compat_badge}</div>
-  <p class="card-desc">{h(x['description'])}</p>
-  <div class="tags">{tags}</div>
-  <div class="card-foot">
-    <div class="facts">{"".join(facts)}</div>
-    {copy_btn}
-  </div>
+  <div class="row-side">{"".join(side)}</div>
 </article>"""
 
 
@@ -478,80 +493,86 @@ def home_page(cats, entries, ref_time):
     n_total = len(entries)
     n_rattle = sum(1 for x in entries if x["ecosystem"] in ("rattle", "both"))
     n_antt = sum(1 for x in entries if x["ecosystem"] in ("antt", "both"))
-    n_proved = sum(1 for x in entries if (x.get("audit") or {}).get("tier") in ("end-to-end", "antt-proved"))
+    n_proved = sum(1 for x in entries if tier_of(x) in ("end-to-end", "antt-proved"))
 
     eco_counts = {k: sum(1 for x in entries if x["ecosystem"] == k) for k in ECOS}
     tier_counts = {}
     for x in entries:
-        t = (x.get("audit") or {}).get("tier") or "not-applicable"
+        t = tier_of(x)
         tier_counts[t] = tier_counts.get(t, 0) + 1
     kind_counts = {k: sum(1 for x in entries if x["kind"] == k) for k in KINDS}
     cat_counts = {}
     for x in entries:
         cat_counts[x["category"]] = cat_counts.get(x["category"], 0) + 1
 
-    eco_pills = radio_pill("eco", "", "All", n_total, True) + "".join(
-        radio_pill("eco", k, v, eco_counts[k]) for k, v in ECOS.items() if eco_counts[k]
+    eco_f = facet("eco", "", "All", n_total, True) + "".join(
+        facet("eco", k, v, eco_counts[k]) for k, v in ECOS.items() if eco_counts[k]
     )
-    tier_order = ["end-to-end", "antt-proved", "with-axioms", "antt-with-axioms", "memory-safe", "partial", "unproved"]
-    tier_pills = radio_pill("tier", "", "All", n_total, True) + "".join(
-        radio_pill("tier", k, TIERS[k], tier_counts.get(k, 0)) for k in tier_order if tier_counts.get(k, 0)
+    tier_f = facet("tier", "", "All", n_total, True) + "".join(
+        facet("tier", k, TIERS[k], tier_counts.get(k, 0)) for k in TIER_ORDER if tier_counts.get(k, 0)
     )
-    kind_pills = radio_pill("kind", "", "All", n_total, True) + "".join(
-        radio_pill("kind", k, v, kind_counts[k]) for k, v in KINDS.items() if kind_counts[k]
+    kind_f = facet("kind", "", "All", n_total, True) + "".join(
+        facet("kind", k, v, kind_counts[k]) for k, v in KINDS.items() if kind_counts[k]
     )
-    cat_pills = radio_pill("cat", "", "All categories", n_total, True) + "".join(
-        radio_pill("cat", c["id"], c["title"], cat_counts.get(c["id"], 0))
+    cat_f = facet("cat", "", "All categories", n_total, True) + "".join(
+        facet("cat", c["id"], c["title"], cat_counts.get(c["id"], 0))
         for c in cats if cat_counts.get(c["id"], 0)
     )
-    initial_cards = "".join(card_html(x, "", ref_time) for x in entries[:24])
+    initial_rows = "".join(row_html(x, "", ref_time) for x in entries[:24])
 
     body = f"""
-<section class="hero">
-  <h1>Rattle &amp; AnTT Index</h1>
-  <p>Searchable, statically audited catalog of crates, formal models, proof libraries, toolchains, editor support and programs built for <a href="https://github.com/anthropics/rattle">Rattle</a> and its proof assistant AnTT.</p>
-  <div class="kpis">
-    <div class="kpi"><strong>{n_total}</strong><span>Indexed projects</span></div>
-    <div class="kpi"><strong>{n_rattle}</strong><span>Rattle ecosystem</span></div>
-    <div class="kpi"><strong>{n_antt}</strong><span>AnTT proof ecosystem</span></div>
-    <div class="kpi"><strong>{n_proved}</strong><span>Proved (no axioms / unproved)</span></div>
+<section class="masthead">
+  <div>
+    <p class="eyebrow">Package &amp; proof catalog</p>
+    <h1>Rattle &amp; AnTT Index</h1>
+    <p>Searchable, statically audited catalog of crates, formal models, proof libraries, toolchains, editor support and programs built for <a href="https://github.com/anthropics/rattle">Rattle</a> and its proof assistant AnTT.</p>
   </div>
+  <dl class="figures">
+    <div><dt>Projects</dt><dd>{n_total}</dd></div>
+    <div><dt>Rattle</dt><dd>{n_rattle}</dd></div>
+    <div><dt>AnTT</dt><dd>{n_antt}</dd></div>
+    <div class="accent"><dt>Proved</dt><dd title="Statically proved without axioms or proved = False">{n_proved}</dd></div>
+  </dl>
 </section>
 
-<section class="controls">
-  <div class="search-row">
-    <input id="q" type="search" placeholder="Search crates, formal models, tags, owners (typo-tolerant)..." autocomplete="off">
-    <select id="sort" aria-label="Sort by">
-      <option value="stars">Sort: Stars</option>
-      <option value="updated">Sort: Recently updated</option>
-      <option value="tier">Sort: Verification tier</option>
-      <option value="name">Sort: Name</option>
-    </select>
-    <button type="button" class="btn" id="reset">Reset</button>
-  </div>
-  <div class="filter-group"><span class="filter-label">Ecosystem</span>{eco_pills}</div>
-  <div class="filter-group"><span class="filter-label">Verification</span>{tier_pills}</div>
-  <div class="filter-group"><span class="filter-label">Kind</span>{kind_pills}</div>
-  <div class="checks">
-    <label><input type="checkbox" id="has-build"> Has Bazel / AnTT snippet</label>
-    <label><input type="checkbox" id="pure"> No foreign shims</label>
-    <label><input type="checkbox" id="tagged"> Tagged release</label>
-    <label><input type="checkbox" id="licensed"> Open license</label>
-  </div>
-  <details class="cats">
-    <summary>Filter by category</summary>
-    <div class="cat-grid">{cat_pills}</div>
-  </details>
-</section>
+<div class="catalog">
+  <button type="button" class="btn filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="facets">Filters</button>
+  <aside class="facets" id="facets" aria-label="Filters">
+    <section class="facet-group"><h2>Ecosystem</h2>{eco_f}</section>
+    <section class="facet-group"><h2>Verification</h2>{tier_f}</section>
+    <section class="facet-group"><h2>Kind</h2>{kind_f}</section>
+    <section class="facet-group"><h2>Properties</h2>
+      <div class="checks">
+        <label><input type="checkbox" id="has-build"> Has Bazel / AnTT snippet</label>
+        <label><input type="checkbox" id="pure"> No foreign shims</label>
+        <label><input type="checkbox" id="tagged"> Tagged release</label>
+        <label><input type="checkbox" id="licensed"> Open license</label>
+      </div>
+    </section>
+    <section class="facet-group"><h2>Category</h2><div class="facet-scroll">{cat_f}</div></section>
+  </aside>
 
-<div class="bar">
-  <div id="count">{n_total} entries</div>
-  <div><a href="verification/">View full verification matrix &rarr;</a></div>
+  <div>
+    <div class="toolbar" role="search">
+      <label class="sr" for="q">Search the catalog</label>
+      <input id="q" type="search" placeholder="Search crates, formal models, tags, owners" autocomplete="off">
+      <select id="sort" aria-label="Sort by">
+        <option value="stars">Most stars</option>
+        <option value="updated">Recently updated</option>
+        <option value="tier">Verification tier</option>
+        <option value="name">Name</option>
+      </select>
+      <button type="button" class="btn" id="reset">Reset</button>
+    </div>
+    <div class="bar">
+      <div id="count"><strong>{n_total}</strong> entries</div>
+      <a href="verification/">Verification matrix &rarr;</a>
+    </div>
+    <div id="cards" class="results" data-per-page="24">{initial_rows}</div>
+    <div id="empty" class="empty" hidden>No projects match the current filters.</div>
+    <div id="pager" class="pager"></div>
+  </div>
 </div>
-
-<div id="cards" class="cards" data-per-page="24">{initial_cards}</div>
-<div id="empty" class="empty" hidden>No projects match the current filters.</div>
-<div id="pager" class="pager"></div>
 """
     return page_shell("", "Rattle Index: Rattle & AnTT Package and Proof Catalog", body,
                       desc="Searchable catalog of Rattle crates, AnTT proof libraries, formal models and tools.",
@@ -576,19 +597,19 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
     cat = cats_by_id[x["category"]]
     owner = owner_of(x)
     audit = x.get("audit") or {}
-    tier = audit.get("tier") or "not-applicable"
+    tier = tier_of(x)
     build = x.get("build") or {}
     snippet = build.get("snippet")
 
     snippet_html = ""
     if snippet:
-        snippet_html = f"""<div class="panel">
-  <h2>How to use ({h(build.get('system'))})</h2>
+        snippet_html = f"""<section class="panel">
+  <h2>Install &middot; {h(build.get('system'))}</h2>
   <div class="snippet-box">
     <button type="button" class="copy" data-copy="{h(snippet)}">Copy</button>
     <pre><code>{h(snippet)}</code></pre>
   </div>
-</div>"""
+</section>"""
 
     passport_html = ""
     if audit:
@@ -609,35 +630,35 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
             flags.append("<li>No <code>proved = False</code>, <code>unproved</code> lists, foreign shims or AnTT axioms detected statically.</li>")
 
         folders = [name for name, key in (("specs/", "has_specs"), ("proofs/", "has_proofs"), ("lemmas/", "has_lemmas")) if audit.get(key)]
-        passport_html = f"""<div class="panel">
-  <h2>Verification passport (static audit)</h2>
+        passport_html = f"""<section class="panel">
+  <h2>Verification passport &middot; static audit</h2>
   <div class="badges">
     <span class="badge tier-{h(tier)}">{h(TIERS.get(tier, tier))}</span>
-    {"".join(f'<span class="tag">{f}</span>' for f in folders)}
+    {"".join(f'<span class="badge kind-pill">{f}</span>' for f in folders)}
   </div>
   <div class="passport-grid">
     <div class="pstat"><strong>{audit.get('rt_files', 0)}</strong><span>.rt files</span></div>
     <div class="pstat"><strong>{audit.get('rs_dialect_files', 0)}</strong><span>Rust-dialect .rs</span></div>
     <div class="pstat"><strong>{audit.get('antt_files', 0)}</strong><span>.antt files</span></div>
-    <div class="pstat"><strong>{audit.get('bazel_files', 0)}</strong><span>Rattle BUILD files</span></div>
+    <div class="pstat"><strong>{audit.get('bazel_files', 0)}</strong><span>BUILD files</span></div>
     <div class="pstat"><strong>{audit.get('contract_clauses', 0)}</strong><span>Sampled clauses</span></div>
   </div>
   <h3>Trust assumptions &amp; notes</h3>
   <ul>{"".join(flags)}</ul>
-</div>"""
+</section>"""
 
     compat_html = ""
     c_linux = ((x.get("compat") or {}).get("linux"))
     if c_linux:
         detail = f"<p><code>{h(c_linux['detail'])}</code></p>" if c_linux.get("detail") else ""
         reason = f"<p>{h(c_linux['reason'])}</p>" if c_linux.get("reason") else ""
-        compat_html = f"""<div class="panel">
-  <h2>CI build &amp; proof check (Linux x86-64)</h2>
-  <p><span class="badge st-{h(c_linux['status'])}">{h(c_linux['status'])}</span>
-     {f"stage: <code>{h(c_linux.get('stage'))}</code>" if c_linux.get('stage') else ""}
-     {f"toolchain: <code>{h(c_linux.get('toolchain'))}</code>" if c_linux.get('toolchain') else ""}</p>
+        stage = f"<dt>Stage</dt><dd><code>{h(c_linux.get('stage'))}</code></dd>" if c_linux.get("stage") else ""
+        toolchain = f"<dt>Toolchain</dt><dd><code>{h(c_linux.get('toolchain'))}</code></dd>" if c_linux.get("toolchain") else ""
+        compat_html = f"""<section class="panel">
+  <h2>CI build &amp; proof check &middot; Linux x86-64</h2>
+  <dl class="kv"><dt>Status</dt><dd><span class="badge st-{h(c_linux['status'])}">{h(c_linux['status'])}</span></dd>{stage}{toolchain}</dl>
   {detail}{reason}
-</div>"""
+</section>"""
 
     tag_hist = (tags_doc.get("entries") or {}).get(x["id"]) or {}
     tags_html = ""
@@ -646,18 +667,18 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
             f"<tr><td><code>{h(t)}</code></td><td><code>{h(rec.get('commit', '')[:10])}</code></td><td>{h(rec.get('date') or rec.get('first_seen') or '')}</td></tr>"
             for t, rec in list(tag_hist.items())[:12]
         )
-        tags_html = f"""<div class="panel">
+        tags_html = f"""<section class="panel">
   <h2>Tag history</h2>
   <div class="table-wrap"><table><thead><tr><th>Tag</th><th>Commit</th><th>Date</th></tr></thead><tbody>{rows}</tbody></table></div>
-</div>"""
+</section>"""
 
     similar = find_similar(x, entries)
     sim_html = ""
     if similar:
-        sim_html = f"""<div class="panel">
+        sim_html = f"""<section class="panel">
   <h2>Related projects</h2>
-  <div class="cards">{"".join(card_html(o, "../../", ref_time) for o in similar)}</div>
-</div>"""
+  <div class="results compact">{"".join(row_html(o, "../../", ref_time, compact=True) for o in similar)}</div>
+</section>"""
 
     swh = (swh_doc.get("entries") or {}).get(x["id"])
     swh_row = ""
@@ -669,26 +690,24 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
     fork_row = f"<dt>Fork changes</dt><dd>{h(x['upstream_fork'])}</dd>" if x.get("upstream_fork") else ""
     plats = ", ".join(x["platforms"]) if x["platforms"] else "unstated"
     badge_md = f"[![Rattle Index]({SITE}/badge/{x['id']}.svg)]({SITE}/e/{x['id']}/)"
+    tier_badge = f'<span class="badge tier-{h(tier)}">{h(TIERS.get(tier, tier))}</span>' if tier != "not-applicable" else ""
 
     body = f"""
-<div class="crumbs"><a href="../../">Index</a> / <a href="../../c/{h(x['category'])}/">{h(cat['title'])}</a> / {h(x['name'])}</div>
+{crumbs('<a href="../../">Catalog</a>', f'<a href="../../c/{h(x["category"])}/">{h(cat["title"])}</a>', h(x['name']))}
+<header class="entry-head">
+  <div class="badges">{eco_badge(x)}<span class="badge kind-pill">{h(KINDS.get(x['kind'], x['kind']))}</span>{tier_badge}</div>
+  <h1>{h(x['name'])}</h1>
+  <p class="entry-owner">by {owner_link} &middot; <a href="../../c/{h(x['category'])}/">{h(cat['title'])}</a></p>
+  <p class="lead">{h(x['description'])}</p>
+  <div class="tags">{"".join(f'<span class="tag">{h(t)}</span>' for t in x['tags'])}</div>
+  <div class="actions">
+    <a class="btn primary" href="{h(x['url'])}">Open repository</a>
+    <a class="btn" href="{SOURCE}/edit/main/entries/{h(x['id'])}.toml">Edit entry</a>
+  </div>
+</header>
 
 <div class="detail-grid">
   <div>
-    <div class="panel">
-      <div class="badges" style="margin-bottom:10px">
-        <span class="badge eco-{h(x['ecosystem'])}">{h(ECOS.get(x['ecosystem'], x['ecosystem']))}</span>
-        <span class="badge kind-pill">{h(KINDS.get(x['kind'], x['kind']))}</span>
-        {f'<span class="badge tier-{h(tier)}">{h(TIERS.get(tier, tier))}</span>' if tier != "not-applicable" else ""}
-      </div>
-      <h1 style="margin:0 0 10px;font-size:28px">{h(x['name'])}</h1>
-      <p style="font-size:16px;color:var(--ink-2);margin:0 0 14px">{h(x['description'])}</p>
-      <div class="tags" style="margin-bottom:16px">{"".join(f'<span class="tag">{h(t)}</span>' for t in x['tags'])}</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn primary" href="{h(x['url'])}">Open repository &rarr;</a>
-        <a class="btn" href="{SOURCE}/edit/main/entries/{h(x['id'])}.toml">Edit entry</a>
-      </div>
-    </div>
     {snippet_html}
     {passport_html}
     {compat_html}
@@ -696,7 +715,7 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
     {sim_html}
   </div>
   <aside>
-    <div class="panel">
+    <section class="panel">
       <h2>Details</h2>
       <dl class="kv">
         <dt>Owner</dt><dd>{owner_link}</dd>
@@ -710,26 +729,34 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
         {fork_row}
         {swh_row}
       </dl>
-    </div>
-    <div class="panel">
-      <h2>Badge</h2>
+    </section>
+    <section class="panel">
+      <h2>README badge</h2>
       <p><img src="../../badge/{h(x['id'])}.svg" alt="Rattle Index badge"></p>
       <div class="snippet-box">
         <button type="button" class="copy" data-copy="{h(badge_md)}">Copy</button>
         <pre><code>{h(badge_md)}</code></pre>
       </div>
-    </div>
+    </section>
   </aside>
 </div>
 """
     return page_shell("../../", f"{x['name']} | Rattle Index", body, desc=x["description"], path=f"/e/{x['id']}/")
 
 
+def page_head(title, text, eyebrow=None):
+    eb = f'<p class="eyebrow">{eyebrow}</p>' if eyebrow else ""
+    return f'<section class="hero">{eb}<h1>{title}</h1><p>{text}</p></section>'
+
+
+ECO_OPTS = '<option value="">All ecosystems</option><option value="rattle">Rattle</option><option value="antt">AnTT</option><option value="both">Rattle + AnTT</option>'
+
+
 def verification_page(entries):
     rows = []
     for x in entries:
         a = x.get("audit") or {}
-        tier = a.get("tier") or "not-applicable"
+        tier = tier_of(x)
         assumptions = []
         if a.get("proved_false_targets"):
             assumptions.append(f"proved=False ({len(a['proved_false_targets'])})")
@@ -745,32 +772,29 @@ def verification_page(entries):
         rows.append(
             f'<tr data-text="{h(text)}" data-eco="{h(x["ecosystem"])}" data-tier="{h(tier)}" data-kind="{h(x["kind"])}">'
             f'<td><a href="../e/{h(x["id"])}/"><strong>{h(x["name"])}</strong></a></td>'
-            f'<td><span class="badge eco-{h(x["ecosystem"])}">{h(ECOS.get(x["ecosystem"], x["ecosystem"]))}</span></td>'
+            f"<td>{eco_badge(x)}</td>"
             f'<td><span class="badge tier-{h(tier)}">{h(TIERS.get(tier, tier))}</span></td>'
-            f'<td>{a.get("rt_files", 0)} / {a.get("antt_files", 0)}</td>'
-            f'<td>{a.get("contract_clauses", 0)}</td>'
+            f'<td class="n">{a.get("rt_files", 0)} / {a.get("antt_files", 0)}</td>'
+            f'<td class="n">{a.get("contract_clauses", 0)}</td>'
             f'<td>{h(", ".join(assumptions) or "none detected")}</td>'
             f"</tr>"
         )
     tier_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in TIERS.items())
     kind_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in KINDS.items())
     body = f"""
-<section class="hero">
-  <h1>Verification Matrix</h1>
-  <p>Static audit of Rattle and AnTT repositories: detects <code>proved = False</code>, <code>unproved</code> module lists, foreign FFI shims, Rust dialect usage, AnTT axioms and contract clauses without running the compiler.</p>
-</section>
+{page_head("Verification Matrix", "Static audit of Rattle and AnTT repositories: detects <code>proved = False</code>, <code>unproved</code> module lists, foreign FFI shims, Rust dialect usage, AnTT axioms and contract clauses without running the compiler.", "Static audit")}
 <section class="controls">
   <div class="search-row">
-    <input id="vq" type="search" placeholder="Filter by project, tag or assumption...">
-    <select id="ve"><option value="">All ecosystems</option><option value="rattle">Rattle</option><option value="antt">AnTT</option><option value="both">Rattle + AnTT</option></select>
-    <select id="vt"><option value="">All tiers</option>{tier_opts}</select>
-    <select id="vk"><option value="">All kinds</option>{kind_opts}</select>
-    <span id="verif-table-count" style="font-size:13px;color:var(--ink-2)">{len(entries)} entries</span>
+    <input id="vq" type="search" placeholder="Filter by project, tag or assumption" aria-label="Filter">
+    <select id="ve" aria-label="Ecosystem">{ECO_OPTS}</select>
+    <select id="vt" aria-label="Tier"><option value="">All tiers</option>{tier_opts}</select>
+    <select id="vk" aria-label="Kind"><option value="">All kinds</option>{kind_opts}</select>
+    <span id="verif-table-count" class="count">{len(entries)} entries</span>
   </div>
 </section>
 <div class="table-wrap">
   <table id="verif-table">
-    <thead><tr><th>Project</th><th>Ecosystem</th><th>Static Tier</th><th>.rt / .antt</th><th>Clauses</th><th>Assumptions / notes</th></tr></thead>
+    <thead><tr><th>Project</th><th>Ecosystem</th><th>Static tier</th><th class="n">.rt / .antt</th><th class="n">Clauses</th><th>Assumptions / notes</th></tr></thead>
     <tbody>{"".join(rows)}</tbody>
   </table>
 </div>
@@ -790,7 +814,7 @@ def compat_page(entries, compat_doc):
         rows.append(
             f'<tr data-text="{h(text)}" data-eco="{h(x["ecosystem"])}" data-st="{h(st)}" data-kind="{h(x["kind"])}">'
             f'<td><a href="../e/{h(x["id"])}/"><strong>{h(x["name"])}</strong></a></td>'
-            f'<td><span class="badge eco-{h(x["ecosystem"])}">{h(ECOS.get(x["ecosystem"], x["ecosystem"]))}</span></td>'
+            f"<td>{eco_badge(x)}</td>"
             f'<td>{h(KINDS.get(x["kind"], x["kind"]))}</td>'
             f'<td><span class="badge st-{h(st)}">{h(st)}</span></td>'
             f'<td><code>{h(c.get("stage") or "")}</code></td>'
@@ -798,21 +822,18 @@ def compat_page(entries, compat_doc):
             f"</tr>"
         )
     body = f"""
-<section class="hero">
-  <h1>Build &amp; Proof Compatibility</h1>
-  <p>Automated Linux x86-64 checks using a precompiled Rattle toolchain and AnTT checker. Last toolchain: <code>{h(tc)}</code> (run: <code>{h(ran)}</code>).</p>
-</section>
+{page_head("Build &amp; Proof Compatibility", f"Automated Linux x86-64 checks using a precompiled Rattle toolchain and AnTT checker. Toolchain <code>{h(tc)}</code>, last run <code>{h(ran)}</code>.", "Continuous integration")}
 <section class="controls">
   <div class="search-row">
-    <input id="cq" type="search" placeholder="Filter compatibility results...">
-    <select id="ce"><option value="">All ecosystems</option><option value="rattle">Rattle</option><option value="antt">AnTT</option><option value="both">Rattle + AnTT</option></select>
-    <select id="cs"><option value="">All statuses</option><option value="proved">proved</option><option value="axioms">axioms</option><option value="code">code</option><option value="fail">fail</option><option value="timeout">timeout</option><option value="skip">skip</option><option value="untested">untested</option></select>
-    <span id="compat-table-count" style="font-size:13px;color:var(--ink-2)">{len(entries)} entries</span>
+    <input id="cq" type="search" placeholder="Filter compatibility results" aria-label="Filter">
+    <select id="ce" aria-label="Ecosystem">{ECO_OPTS}</select>
+    <select id="cs" aria-label="Status"><option value="">All statuses</option><option value="proved">proved</option><option value="axioms">axioms</option><option value="code">code</option><option value="fail">fail</option><option value="timeout">timeout</option><option value="skip">skip</option><option value="untested">untested</option></select>
+    <span id="compat-table-count" class="count">{len(entries)} entries</span>
   </div>
 </section>
 <div class="table-wrap">
   <table id="compat-table">
-    <thead><tr><th>Project</th><th>Ecosystem</th><th>Kind</th><th>Linux x86-64</th><th>Stage</th><th>Detail / Reason</th></tr></thead>
+    <thead><tr><th>Project</th><th>Ecosystem</th><th>Kind</th><th>Linux x86-64</th><th>Stage</th><th>Detail / reason</th></tr></thead>
     <tbody>{"".join(rows)}</tbody>
   </table>
 </div>
@@ -823,12 +844,9 @@ def compat_page(entries, compat_doc):
 def category_page(c, entries, ref_time):
     items = [x for x in entries if x["category"] == c["id"]]
     body = f"""
-<div class="crumbs"><a href="../../">Index</a> / {h(c['title'])}</div>
-<section class="hero">
-  <h1>{h(c['title'])}</h1>
-  <p>{h(c['scope'])} ({len(items)} projects)</p>
-</section>
-<div class="cards">{"".join(card_html(x, "../../", ref_time) for x in items)}</div>
+{crumbs('<a href="../../">Catalog</a>', h(c['title']))}
+{page_head(h(c['title']), f"{h(c['scope'])} {len(items)} projects.", "Category")}
+<div class="results">{"".join(row_html(x, "../../", ref_time) for x in items)}</div>
 """
     return page_shell("../../", f"{c['title']} | Rattle Index", body, desc=c["scope"], path=f"/c/{c['id']}/")
 
@@ -849,27 +867,24 @@ def authors_page(authors):
     rows = "".join(
         f'<tr data-text="{h(g["name"])}">'
         f'<td><a href="{h(g["name"].lower())}/"><strong>{h(g["name"])}</strong></a></td>'
-        f'<td>{len(g["entries"])}</td>'
-        f'<td>{g["stars"]}</td>'
+        f'<td class="n">{len(g["entries"])}</td>'
+        f'<td class="n">{g["stars"]}</td>'
         f'<td>{", ".join(h(x["name"]) for x in g["entries"][:4])}</td></tr>'
         for g in authors
     )
     body = f"""
-<section class="hero"><h1>Authors &amp; Organizations</h1><p>{len(authors)} contributors building in Rattle and AnTT.</p></section>
-<section class="controls"><div class="search-row"><input id="aq" type="search" placeholder="Filter authors..."></div></section>
-<div class="table-wrap"><table id="authors-table"><thead><tr><th>Author</th><th>Projects</th><th>Total stars</th><th>Notable projects</th></tr></thead><tbody>{rows}</tbody></table></div>
+{page_head("Authors &amp; Organizations", f"{len(authors)} contributors building in Rattle and AnTT.", "Directory")}
+<section class="controls"><div class="search-row"><input id="aq" type="search" placeholder="Filter authors" aria-label="Filter authors"><span id="authors-table-count" class="count">{len(authors)} entries</span></div></section>
+<div class="table-wrap"><table id="authors-table"><thead><tr><th>Author</th><th class="n">Projects</th><th class="n">Total stars</th><th>Notable projects</th></tr></thead><tbody>{rows}</tbody></table></div>
 """
     return page_shell("../", "Authors | Rattle Index", body, active="authors", path="/u/")
 
 
 def author_page(g, ref_time):
     body = f"""
-<div class="crumbs"><a href="../../">Index</a> / <a href="../">Authors</a> / {h(g['name'])}</div>
-<section class="hero">
-  <h1>{h(g['name'])}</h1>
-  <p>{len(g['entries'])} indexed project(s), {g['stars']} total GitHub stars.</p>
-</section>
-<div class="cards">{"".join(card_html(x, "../../", ref_time) for x in g['entries'])}</div>
+{crumbs('<a href="../../">Catalog</a>', '<a href="../">Authors</a>', h(g['name']))}
+{page_head(h(g['name']), f"{len(g['entries'])} indexed project(s), {g['stars']} total GitHub stars.", "Author")}
+<div class="results">{"".join(row_html(x, "../../", ref_time) for x in g['entries'])}</div>
 """
     return page_shell("../../", f"{g['name']} | Rattle Index", body, path=f"/u/{g['name'].lower()}/")
 
@@ -878,28 +893,40 @@ def stats_page(cats, entries, authors):
     tier_counts = {}
     eco_counts = {}
     lic_counts = {}
+    cat_counts = {}
     for x in entries:
-        t = (x.get("audit") or {}).get("tier") or "not-applicable"
+        t = tier_of(x)
         tier_counts[t] = tier_counts.get(t, 0) + 1
         eco_counts[x["ecosystem"]] = eco_counts.get(x["ecosystem"], 0) + 1
         lic = x["license"] or "unknown"
         lic_counts[lic] = lic_counts.get(lic, 0) + 1
+        cat_counts[x["category"]] = cat_counts.get(x["category"], 0) + 1
+    total = max(1, len(entries))
 
-    def table_rows(pairs):
-        return "".join(f"<tr><td>{h(k)}</td><td>{v}</td></tr>" for k, v in pairs)
+    def table(head, pairs, ok=()):
+        top = max([v for _, v in pairs] or [1])
+        rows = "".join(
+            f'<tr><td>{h(k)}</td><td class="n">{v}</td><td class="n">{100 * v / total:.0f}%</td>'
+            f'<td style="width:38%"><div class="meter{" ok" if k in ok else ""}"><i style="width:{100 * v / top:.1f}%"></i></div></td></tr>'
+            for k, v in pairs
+        )
+        return f'<div class="table-wrap"><table><thead><tr><th>{head}</th><th class="n">Count</th><th class="n">Share</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>'
 
+    tiers = [(TIERS.get(k, k), v) for k, v in sorted(tier_counts.items(), key=lambda kv: -kv[1])]
+    ecos = [(ECOS.get(k, k), v) for k, v in sorted(eco_counts.items(), key=lambda kv: -kv[1])]
+    lics = sorted(lic_counts.items(), key=lambda kv: -kv[1])[:8]
+    cat_titles = {c["id"]: c["title"] for c in cats}
+    catp = [(cat_titles.get(k, k), v) for k, v in sorted(cat_counts.items(), key=lambda kv: -kv[1])]
     body = f"""
-<section class="hero"><h1>Ecosystem Statistics</h1><p>Snapshot of {len(entries)} indexed projects across {len(authors)} authors.</p></section>
-<div class="detail-grid">
-  <div class="panel">
-    <h2>By verification tier (static audit)</h2>
-    <div class="table-wrap"><table><thead><tr><th>Tier</th><th>Count</th></tr></thead><tbody>{table_rows([(TIERS.get(k, k), v) for k, v in sorted(tier_counts.items(), key=lambda kv: -kv[1])])}</tbody></table></div>
+{page_head("Ecosystem Statistics", f"Snapshot of {len(entries)} indexed projects across {len(authors)} authors.", "Statistics")}
+<div class="detail-grid even">
+  <div>
+    <section class="panel"><h2>By verification tier</h2>{table("Tier", tiers, ok=(TIERS["end-to-end"], TIERS["antt-proved"]))}</section>
+    <section class="panel"><h2>By ecosystem</h2>{table("Ecosystem", ecos)}</section>
+    <section class="panel"><h2>Top licenses</h2>{table("License", lics)}</section>
   </div>
-  <div class="panel">
-    <h2>By ecosystem</h2>
-    <div class="table-wrap"><table><thead><tr><th>Ecosystem</th><th>Count</th></tr></thead><tbody>{table_rows([(ECOS.get(k, k), v) for k, v in sorted(eco_counts.items(), key=lambda kv: -kv[1])])}</tbody></table></div>
-    <h3>Top licenses</h3>
-    <div class="table-wrap"><table><thead><tr><th>License</th><th>Count</th></tr></thead><tbody>{table_rows(sorted(lic_counts.items(), key=lambda kv: -kv[1])[:8])}</tbody></table></div>
+  <div>
+    <section class="panel"><h2>By category</h2>{table("Category", catp)}</section>
   </div>
 </div>
 """
@@ -908,39 +935,53 @@ def stats_page(cats, entries, authors):
 
 def about_page(entries):
     body = f"""
-<section class="hero">
-  <h1>About Rattle Index</h1>
-  <p>A links-only, open-data catalog for the Rattle programming language and AnTT proof assistant.</p>
-</section>
-<div class="panel">
-  <h2>Principles</h2>
-  <ul>
-    <li><strong>Links only:</strong> the index never mirrors, hosts or vendors third-party code.</li>
-    <li><strong>Verification transparency:</strong> every repository is statically audited for <code>proved = False</code>, <code>unproved</code> module lists, foreign FFI shims and AnTT axioms.</li>
-    <li><strong>Original descriptions:</strong> every description is written in our own words and verified against GitHub descriptions.</li>
-    <li><strong>Machine readable:</strong> all {len(entries)} entries are exported as <a href="../index.json">index.json</a>, <a href="../llms.txt">llms.txt</a> and Atom feeds.</li>
-  </ul>
-  <h2>Contributing</h2>
-  <p>Add a TOML file under <code>entries/</code> or open an issue on <a href="{SOURCE}">GitHub</a>. See <a href="{SOURCE}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+{page_head("About Rattle Index", "A links-only, open-data catalog for the Rattle programming language and AnTT proof assistant.", "About")}
+<div class="detail-grid">
+  <div>
+    <section class="panel">
+      <h2>Principles</h2>
+      <ul>
+        <li><strong>Links only:</strong> the index never mirrors, hosts or vendors third-party code.</li>
+        <li><strong>Verification transparency:</strong> every repository is statically audited for <code>proved = False</code>, <code>unproved</code> module lists, foreign FFI shims and AnTT axioms.</li>
+        <li><strong>Original descriptions:</strong> every description is written in our own words and verified against GitHub descriptions.</li>
+        <li><strong>Machine readable:</strong> all {len(entries)} entries are exported as <a href="../index.json">index.json</a>, <a href="../llms.txt">llms.txt</a> and Atom feeds.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>Contributing</h2>
+      <p>Add a TOML file under <code>entries/</code> or open an issue on <a href="{SOURCE}">GitHub</a>. See <a href="{SOURCE}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+    </section>
+  </div>
+  <aside>
+    <section class="panel">
+      <h2>Data endpoints</h2>
+      <dl class="kv">
+        <dt>Catalog</dt><dd><a href="../index.json">index.json</a></dd>
+        <dt>LLM digest</dt><dd><a href="../llms.txt">llms.txt</a></dd>
+        <dt>New entries</dt><dd><a href="../feed.xml">feed.xml</a></dd>
+        <dt>Releases</dt><dd><a href="../releases.xml">releases.xml</a></dd>
+      </dl>
+    </section>
+  </aside>
 </div>
 """
     return page_shell("../", "About | Rattle Index", body, active="about", path="/about/")
 
 
 def badge_svg(x):
-    tier = (x.get("audit") or {}).get("tier") or "not-applicable"
+    tier = tier_of(x)
     right = TIERS.get(tier, tier) if tier != "not-applicable" else ECOS.get(x["ecosystem"], x["ecosystem"])
-    color = TIER_COLORS.get(tier, "#555c68")
+    color = TIER_COLORS.get(tier, "#6a7079")
     lw = 82
     rw = max(56, len(right) * 7 + 16)
     tw = lw + rw
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{tw}" height="20" role="img" aria-label="rattle-index: {h(right)}">'
-        f'<rect width="{lw}" height="20" rx="3" fill="#1a1d22"/>'
-        f'<rect x="{lw}" width="{rw}" height="20" rx="3" fill="{color}"/>'
-        f'<rect x="{lw}" width="4" height="20" fill="{color}"/>'
+        f'<rect width="{lw}" height="20" fill="#1e2124"/>'
+        f'<rect x="{lw}" width="{rw}" height="20" fill="{color}"/>'
+        f'<rect width="3" height="20" fill="#d14d2b"/>'
         f'<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,sans-serif" font-size="11">'
-        f'<text x="{lw / 2:.1f}" y="14">rattle-index</text>'
+        f'<text x="{lw / 2 + 1.5:.1f}" y="14">rattle-index</text>'
         f'<text x="{lw + rw / 2:.1f}" y="14">{h(right)}</text>'
         f"</g></svg>"
     )
@@ -1060,6 +1101,9 @@ def write_site(out_dir, cats, entries, compat_doc, tags_doc, swh_doc, index_text
     (out / "badge").mkdir(parents=True)
     shutil.copy2(ROOT / "web" / "style.css", out / "assets" / "style.css")
     shutil.copy2(ROOT / "web" / "app.js", out / "assets" / "app.js")
+    shutil.copy2(ROOT / "web" / "favicon.svg", out / "assets" / "favicon.svg")
+    for mark in ("rattle-mark.svg", "rattle-mark-inverse.svg", "rattle-mark-mono.svg"):
+        shutil.copy2(ROOT / "art" / mark, out / "assets" / mark)
     if (ROOT / "schema").exists():
         shutil.copytree(ROOT / "schema", out / "schema")
 
@@ -1073,7 +1117,7 @@ def write_site(out_dir, cats, entries, compat_doc, tags_doc, swh_doc, index_text
     (out / "llms-full.txt").write_text(llms_full_txt(cats, entries, at), encoding="utf-8")
     (out / "index.html").write_text(home_page(cats, entries, ref_time), encoding="utf-8")
     (out / "404.html").write_text(
-        page_shell("/", "Not found | Rattle Index", '<div class="empty"><h1>404</h1><p>Page not found. <a href="/">Return to index</a>.</p></div>'),
+        page_shell("/", "Not found | Rattle Index", '<div class="empty"><h1>404</h1><p>Page not found. <a href="/">Return to the catalog</a>.</p></div>'),
         encoding="utf-8",
     )
 

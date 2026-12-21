@@ -76,6 +76,14 @@
     }
   }
 
+  const filtersBtn = document.getElementById("filters-toggle");
+  if (filtersBtn) {
+    filtersBtn.addEventListener("click", () => {
+      const open = document.getElementById("facets").classList.toggle("open");
+      filtersBtn.setAttribute("aria-expanded", String(open));
+    });
+  }
+
   wireTableFilter("verif-table", "vq", [["ve", "eco"], ["vt", "tier"], ["vk", "kind"]]);
   wireTableFilter("compat-table", "cq", [["ce", "eco"], ["cs", "st"], ["ck", "kind"]]);
   wireTableFilter("authors-table", "aq", []);
@@ -146,39 +154,26 @@
       ? `<span class="badge tier-${esc(x.tr)}" title="Static verification tier">${esc(TIERS[x.tr] || x.tr)}</span>`
       : "";
     const compatBadge = x.cs && x.cs !== "skip"
-      ? `<span class="badge st-${esc(x.cs)}" title="CI build/proof check">${esc(x.cs)}</span>`
+      ? `<span class="badge st-${esc(x.cs)}" title="CI status on Linux x86-64">CI ${esc(x.cs)}</span>`
       : "";
     const tags = x.t.slice(0, 4).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
-    const facts = [];
-    if (!x.av) facts.push('<span class="flag">unavailable</span>');
-    if (x.ar) facts.push('<span class="flag soft">archived</span>');
-    if (x.r) facts.push(`<span title="GitHub stars">&#9733; ${x.s}</span>`);
-    if (x.up) facts.push(`<span title="Last commit ${esc(x.up)}">${esc(x.ag)}</span>`);
-    if (x.tg) facts.push(`<span>${esc(x.tg)}</span>`);
-    if (x.lc === "none") facts.push('<span class="flag">no license</span>');
-    else if (x.lc) facts.push(`<span>${esc(x.lc)}</span>`);
-    const copyBtn = x.sn
-      ? `<button type="button" class="copy" data-copy="${esc(x.sn)}">Copy snippet</button>`
-      : "";
+    const side = [];
+    if (x.r) side.push(`<span class="stars" title="GitHub stars">${x.s}</span>`);
+    if (!x.av) side.push('<span class="flag">unavailable</span>');
+    if (x.ar) side.push('<span class="flag soft">archived</span>');
+    if (x.up) side.push(`<span title="Last commit ${esc(x.up)}">updated ${esc(x.ag)}</span>`);
+    if (x.tg) side.push(`<span class="mono" title="Latest tag">${esc(x.tg)}</span>`);
+    if (x.lc === "none") side.push('<span class="flag">no license</span>');
+    else if (x.lc) side.push(`<span>${esc(x.lc)}</span>`);
+    if (x.sn) side.push(`<button type="button" class="copy" data-copy="${esc(x.sn)}">Copy snippet</button>`);
 
-    return `<article class="card">
-      <div class="card-head">
-        <div>
-          <div class="card-title"><a href="e/${esc(x.id)}/">${esc(x.n)}</a></div>
-          <span class="card-owner">${esc(x.o || "")}</span>
-        </div>
-        <div class="badges">
-          <span class="badge eco-${esc(x.ec)}">${esc(ECOS[x.ec] || x.ec)}</span>
-          <span class="badge kind-pill">${esc(KINDS[x.k] || x.k)}</span>
-        </div>
+    return `<article class="row">
+      <div class="row-main">
+        <h3 class="row-title"><a href="e/${esc(x.id)}/">${esc(x.n)}</a><span class="row-owner">${esc(x.o || "")}</span></h3>
+        <p class="row-desc">${esc(x.d)}</p>
+        <div class="row-meta"><span class="badge eco-${esc(x.ec)}">${esc(ECOS[x.ec] || x.ec)}</span><span class="badge kind-pill">${esc(KINDS[x.k] || x.k)}</span>${tierBadge}${compatBadge}<span class="tags">${tags}</span></div>
       </div>
-      <div class="badges">${tierBadge}${compatBadge}</div>
-      <p class="card-desc">${esc(x.d)}</p>
-      <div class="tags">${tags}</div>
-      <div class="card-foot">
-        <div class="facts">${facts.join("")}</div>
-        ${copyBtn}
-      </div>
+      <div class="row-side">${side.join("")}</div>
     </article>`;
   }
 
@@ -219,7 +214,9 @@
     if (page > pages) page = pages;
     const slice = scored.slice((page - 1) * per, page * per);
 
-    count.textContent = total === data.entries.length ? `${total} entries` : `${total} of ${data.entries.length} entries`;
+    count.innerHTML = total === data.entries.length
+      ? `<strong>${total}</strong> entries`
+      : `<strong>${total}</strong> of ${data.entries.length} entries`;
     list.innerHTML = slice.map(([, x]) => renderCard(x)).join("");
     empty.hidden = total > 0;
 
