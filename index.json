@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-21T22:15:18Z",
+  "generated_at": "2026-12-21T22:18:31Z",
   "meta_fetched_at": "2026-12-21T21:28:15Z",
-  "audited_at": "2026-12-21T17:45:34Z",
+  "audited_at": "2026-12-21T22:18:20Z",
   "compat": {
     "toolchain": "0.1.0",
     "upstream_commit": "3237c1496bb7",
@@ -286,7 +286,7 @@
           }
         ],
         "holes": 0,
-        "audited_ref": "v1.0.2"
+        "audited_ref": "v1.0.3"
       },
       "compat": {
         "linux": {
@@ -3007,10 +3007,10 @@
         ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 213,
+        "contract_clauses": 224,
         "partial_fns": 0,
-        "pub_fns": 120,
-        "pub_fns_specified": 48,
+        "pub_fns": 126,
+        "pub_fns_specified": 50,
         "contracts": [
           {
             "fn": "decode_len",
@@ -3076,6 +3076,47 @@
                 "kind": "ensures",
                 "label": "pool_keeps_off",
                 "text": "role ≡ types.Pool → elim result [ Some it ↦ (it.0 ≡ shards) × (it.1 ≡ 0) | None ↦ shards ≡ 0 ]"
+              }
+            ]
+          },
+          {
+            "fn": "deque_next",
+            "file": "src/lifecycle.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "table",
+                "text": "result ≡ specs.deque_table call got"
+              },
+              {
+                "kind": "ensures",
+                "label": "put_never_drops",
+                "text": "call ≡ types.Put → result ≡ types.Kept ⊎ result ≡ types.Overflow"
+              },
+              {
+                "kind": "ensures",
+                "label": "runs_only_given",
+                "text": "result ≡ types.Run → got ≡ types.Fine"
+              },
+              {
+                "kind": "ensures",
+                "label": "last_race_decided",
+                "text": "call ≡ types.Steal → got ≡ types.Again → result ≡ types.Nothing"
+              },
+              {
+                "kind": "ensures",
+                "label": "only_lost_steals_retry",
+                "text": "result ≡ types.Retry → (call ≡ types.Steal × got ≡ types.Busy)"
+              }
+            ]
+          },
+          {
+            "fn": "deque_result",
+            "file": "src/lifecycle.rt",
+            "clauses": [
+              {
+                "kind": "requires",
+                "text": "got ≡ pos 0 ⊎ got ≡ pos 0 -ℤ pos 11 ⊎ got ≡ pos 0 -ℤ pos 16 ⊎ got ≡ pos 0 -ℤ pos 22"
               }
             ]
           },
@@ -3537,70 +3578,6 @@
               {
                 "kind": "ensures",
                 "text": "elim result [ Some it ↦ it / 4294967296 ≤ 2147483647 | None ↦ ⊤ ]"
-              }
-            ]
-          },
-          {
-            "fn": "kept",
-            "file": "src/steal.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "within",
-                "text": "result ≤ len"
-              },
-              {
-                "kind": "ensures",
-                "label": "thief_gets_half",
-                "text": "len - result ≤ result + 1"
-              },
-              {
-                "kind": "ensures",
-                "label": "keeps_last",
-                "text": "busy ≡ false → 0 < len → 0 < result"
-              },
-              {
-                "kind": "ensures",
-                "label": "robbed_if_more",
-                "text": "1 < len → result < len"
-              },
-              {
-                "kind": "ensures",
-                "label": "robbed_if_busy",
-                "text": "busy ≡ true → 0 < len → result < len"
-              }
-            ]
-          },
-          {
-            "fn": "victim",
-            "file": "src/steal.rt",
-            "clauses": [
-              {
-                "kind": "requires",
-                "text": "thief < workers"
-              },
-              {
-                "kind": "requires",
-                "text": "0 < k"
-              },
-              {
-                "kind": "requires",
-                "text": "k < workers"
-              },
-              {
-                "kind": "ensures",
-                "label": "in_range",
-                "text": "result < workers"
-              },
-              {
-                "kind": "ensures",
-                "label": "not_self",
-                "text": "result ≢ thief"
-              },
-              {
-                "kind": "ensures",
-                "label": "wraps",
-                "text": "result ≡ cond (ltb (thief + k) workers) (thief + k) (thief + k - workers)"
               }
             ]
           }
@@ -5043,7 +5020,7 @@
       },
       "audit": {
         "tier": "partial",
-        "rt_files": 14,
+        "rt_files": 15,
         "rs_dialect_files": 0,
         "antt_files": 14,
         "bazel_files": 8,
@@ -5058,13 +5035,14 @@
           "//dimacs:dimacs",
           "//dimacs:read_source",
           "//examples/strategies:strategies",
+          "//working:proof_fixture",
           "//working:working"
         ],
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 20,
         "partial_fns": 0,
-        "pub_fns": 34,
+        "pub_fns": 35,
         "pub_fns_specified": 7,
         "contracts": [
           {
@@ -5598,10 +5576,10 @@
       },
       "audit": {
         "tier": "partial",
-        "rt_files": 106,
+        "rt_files": 112,
         "rs_dialect_files": 0,
-        "antt_files": 204,
-        "bazel_files": 42,
+        "antt_files": 219,
+        "bazel_files": 43,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": true,
@@ -5621,10 +5599,10 @@
         ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 2369,
-        "partial_fns": 158,
-        "pub_fns": 955,
-        "pub_fns_specified": 888,
+        "contract_clauses": 2406,
+        "partial_fns": 169,
+        "pub_fns": 982,
+        "pub_fns_specified": 912,
         "contracts": [
           {
             "fn": "copy_expr",
@@ -8193,7 +8171,7 @@
         "snippet": "bazel_dep(name = \"coil\")\ngit_override(\n    module_name = \"coil\",\n    remote = \"https://github.com/chalfel/coil.git\",\n    commit = \"3a3a1edef22f33b4c66742a9e7d616a5b5773201\",\n)\n# In BUILD.bazel deps: \"@coil//:coil\""
       },
       "audit": {
-        "tier": "end-to-end",
+        "tier": "memory-safe",
         "rt_files": 0,
         "rs_dialect_files": 9,
         "antt_files": 1,
@@ -10591,7 +10569,7 @@
         "snippet": "bazel_dep(name = \"fang\")\ngit_override(\n    module_name = \"fang\",\n    remote = \"https://github.com/chalfel/fang.git\",\n    commit = \"5fa55d56e56c986f74811c65b0e434b2b974518a\",\n)\n# In BUILD.bazel deps: \"@fang//:fang\""
       },
       "audit": {
-        "tier": "end-to-end",
+        "tier": "memory-safe",
         "rt_files": 0,
         "rs_dialect_files": 9,
         "antt_files": 1,
@@ -28597,7 +28575,7 @@
         "snippet": "// antt-project.json -> \"mounts\":\n\"Solana\": \"../rattle-svm (ZODs-Labs)\""
       },
       "audit": {
-        "tier": "antt-with-axioms",
+        "tier": "antt-proved",
         "rt_files": 0,
         "rs_dialect_files": 0,
         "antt_files": 16,
@@ -28609,10 +28587,7 @@
         "has_rust_dialect": false,
         "proved_false_targets": [],
         "unproved_modules": [],
-        "axioms": [
-          "chosen",
-          "probe.chosen"
-        ],
+        "axioms": [],
         "contract_clauses": 0,
         "partial_fns": 0,
         "pub_fns": 0,
@@ -34186,7 +34161,7 @@
         "snippet": "bazel_dep(name = \"venom\")\ngit_override(\n    module_name = \"venom\",\n    remote = \"https://github.com/chalfel/venom.git\",\n    commit = \"59a54a2e3dd7913af7aa575ee2630ab1049ed24c\",\n)\n# In BUILD.bazel deps: \"@venom//:venom\""
       },
       "audit": {
-        "tier": "end-to-end",
+        "tier": "memory-safe",
         "rt_files": 0,
         "rs_dialect_files": 8,
         "antt_files": 1,
