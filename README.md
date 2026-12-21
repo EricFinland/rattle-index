@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://safdafang.github.io/rattle-index"><img src="https://img.shields.io/badge/site-rattle--index-b84a27?style=flat-square" alt="Site"></a>
-  <a href="index.json"><img src="https://img.shields.io/badge/entries-167-1a1d22?style=flat-square" alt="Entries"></a>
-  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-80-1b7a4b?style=flat-square" alt="Proved"></a>
+  <a href="index.json"><img src="https://img.shields.io/badge/entries-186-1a1d22?style=flat-square" alt="Entries"></a>
+  <a href="https://safdafang.github.io/rattle-index/verification/"><img src="https://img.shields.io/badge/proved%20(static)-97-1b7a4b?style=flat-square" alt="Proved"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0%201.0-334ec2?style=flat-square" alt="CC0 1.0"></a>
 </p>
 
@@ -14,7 +14,7 @@
   <a href="https://safdafang.github.io/rattle-index">Browse the site</a> &middot; <a href="https://safdafang.github.io/rattle-index/verification/">Verification matrix</a> &middot; <a href="index.json">index.json</a> &middot; <a href="CONTRIBUTING.md">Add a project</a>
 </p>
 
-Tracking **167** projects (155 Rattle, 57 AnTT, 80 statically proved without axioms or `proved = False`).
+Tracking **186** projects (174 Rattle, 59 AnTT, 97 statically proved without axioms or `proved = False`).
 The index links to upstream repositories and never hosts, mirrors or vendors external code.
 
 ## Categories
@@ -23,8 +23,8 @@ The index links to upstream repositories and never hosts, mirrors or vendors ext
 - [Proof libraries and mathematics](#proof-libraries-and-mathematics) (2)
 - [Verification and auditing](#verification-and-auditing) (8)
 - [Compilers, VMs and runtimes](#compilers-vms-and-runtimes) (19)
-- [Cryptography and security](#cryptography-and-security) (9)
-- [Networking and web](#networking-and-web) (9)
+- [Cryptography and security](#cryptography-and-security) (23)
+- [Networking and web](#networking-and-web) (10)
 - [Databases and storage](#databases-and-storage) (4)
 - [Compression and archives](#compression-and-archives) (2)
 - [Encoding and serialization](#encoding-and-serialization) (7)
@@ -32,13 +32,13 @@ The index links to upstream repositories and never hosts, mirrors or vendors ext
 - [Math and science](#math-and-science) (9)
 - [Graphics, audio and media](#graphics-audio-and-media) (10)
 - [OS, kernels and system](#os-kernels-and-system) (6)
-- [Domain-specific](#domain-specific) (21)
-- [Toolchains, builds and packaging](#toolchains-builds-and-packaging) (13)
+- [Domain-specific](#domain-specific) (22)
+- [Toolchains, builds and packaging](#toolchains-builds-and-packaging) (14)
 - [Editor support](#editor-support) (5)
 - [Agent tooling and skills](#agent-tooling-and-skills) (6)
-- [Applications](#applications) (5)
+- [Applications](#applications) (6)
 - [Benchmarks](#benchmarks) (7)
-- [Learning and examples](#learning-and-examples) (13)
+- [Learning and examples](#learning-and-examples) (14)
 
 ## Formal models and specs
 
@@ -111,10 +111,24 @@ _Hashes, ciphers, signatures, post-quantum schemes, TLS and security-critical ve
 | [btc-pq-antt](https://github.com/quantumkets385/btc-pq-antt) | AnTT | Proof lib | AnTT proved | 0 | none | Executable AnTT models contrasting unkeyed versus key-bound multi-key SHRINCS state storage for Bitcoin BIP-363, bundled with an Apple Silicon build script. |
 | [coldrattle](https://github.com/augustesirois/coldrattle) | AnTT | Proof lib | AnTT proved | 0 | Apache-2.0 | Post-quantum Solana vault specification and proofs in AnTT using SHA-256 Winternitz one-time signatures, verified down to deployed sBPF bytecode over svm-antt. |
 | [rattle-base32](https://github.com/dalangdalang934/rattle-base32) | Rattle | Crate | End-to-end | 0 | MIT | RFC 4648 Base32 secret decoder and RFC 6238 TOTP dynamic-truncation crate proving digest index bounds and modulo code range constraints in AnTT. |
+| [rattle-composite-mldsa](https://github.com/mikekelly/rattle-composite-mldsa) | Rattle | Crate | End-to-end | 0 | MIT | All three RFC 10073 composites that pair ML-DSA with P-384 ECDSA or Ed448, built on sibling Rattle crates: M′ construction, key and signature layouts and the ECDSA and Ed448 parts carry proofs, while the ML-DSA halves are tested against Appendix E and OpenSSL. |
 | [rattle-crypto](https://github.com/safdafang/rattle-crypto) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Thirteen-crate cryptography workspace in Rattle with FIPS 203 ML-KEM-768, algebraic GF(2^255-19), Poly1305, and Z_3329 proofs, safe 8-way u32x8 SIMD for BLAKE3 and ChaCha20, strict Ed25519/X25519, SHA-3/SHAKE, AEAD, and OpenSSL 3 differential testing. |
+| [rattle-ed448](https://github.com/mikekelly/rattle-ed448) | Rattle | Crate | End-to-end | 0 | MIT | Ed448 key derivation, signing and verification on fiat-crypto's p448 field and rattle-sha3's verified SHAKE256. Proved against a projective spec, and against an affine RFC 8032 spec given a single named Edwards group-law hypothesis. |
+| [rattle-http](https://github.com/mikekelly/rattle-http) | Rattle | Crate | End-to-end | 0 | MIT | Hub of the rattle-cat effort: its pinned PQ TLS/ACME profile, cross-crate contracts, a composition argument with an explicit ledger of what remains unproved, and a small crate that records every ML-DSA call per operation so callers can cite a fresh log entry in proofs. |
+| [rattle-jose](https://github.com/mikekelly/rattle-jose) | Rattle | Crate | End-to-end | 0 | MIT | Flattened-JWS checking and signing for ACME with ML-DSA-65 keys: the verdict is computed on exactly the bytes received, never a re-encoding, and refusals follow a fixed order. Includes a size-bounded JSON reader, strict base64url, PEM and key thumbprints, with signatures cross-checked against OpenSSL. |
+| [rattle-mldsa](https://github.com/mikekelly/rattle-mldsa) | Rattle | Crate | End-to-end | 0 | MIT | ML-DSA in its 65 and 87 parameter sets, ported from libcrux-ml-dsa's portable code: panic-free, with arithmetic, rounding and the public-key and signature codecs verified against an AnTT model of FIPS 204; signatures match OpenSSL 3.5 byte for byte, hedged ones included. |
+| [rattle-mlkem](https://github.com/mikekelly/rattle-mlkem) | Rattle | Crate | End-to-end | 0 | MIT | The ML-KEM-768 and -1024 parameter sets from SymCrypt's Lean-verified Rust: total except SampleNTT and its callers, with 28 NTT, sampling, codec and arithmetic kernels proved against a FIPS 203 twin; whole operations checked on ACVP, Wycheproof, CCTV and OpenSSL. |
 | [rattle-noise](https://github.com/safdafang/rattle-noise) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Five-crate Noise Protocol Framework (rev. 34) workspace over rattle-crypto covering 14 interactive and PSK patterns plus X25519 + ML-KEM-768 hybrid PQNoise, with AnTT proofs for 64-bit nonce monotonicity, FSM turn safety, split/rekey zeroization, 28 cacophony test vectors, and OpenSSL 3 differential testing. |
+| [rattle-p384](https://github.com/mikekelly/rattle-p384) | Rattle | Crate | End-to-end | 0 | MIT | Key agreement and SHA-384 signatures on P-384, using fiat-crypto's fields and AUCurves' complete RCB formulas, with RFC 6979 nonces and strict DER. Proved against a projective spec, and against affine FIPS 186-5/SEC 1 specs under named group-law hypotheses. |
+| [rattle-pki](https://github.com/mikekelly/rattle-pki) | Rattle | Crate | End-to-end | 0 | MIT | X.509 for a two-tier ML-DSA test PKI: exact DER decoding, two-certificate chain checks, CSR verification and leaf, intermediate and root issuance, where the issuing key is provably bound to its issuer. Chains it makes pass openssl verify in strict mode. |
+| [rattle-secp384r1mlkem1024](https://github.com/mikekelly/rattle-secp384r1mlkem1024) | Rattle | Crate | End-to-end | 0 | MIT | TLS 1.3 hybrid group SecP384r1MLKEM1024 (RFC 10024, 0x11ED) composed from rattle-p384 and rattle-mlkem: layout, P-384 halves, outcomes and alerts proved, ML-KEM-1024 halves tested, with OpenSSL EVP interop. |
+| [rattle-sha2](https://github.com/mikekelly/rattle-sha2) | Rattle | Crate | End-to-end | 0 | MIT | HACL*'s SHA-2 family and its HMACs, ported via libcrux: the 256-bit hash as a single call bounded at 2^61-1 bytes, and the 384- and 512-bit hashes in single-call, incremental and keyed forms, each verified against an AnTT transcription of the F* model whose message schedule is shown to be FIPS 180-4's. |
 | [rattle-sha256sum](https://github.com/quantumkets385/rattle-sha256sum) | Rattle | App | End-to-end | 0 | none | Zero-unsafe, sha256sum-compatible FIPS 180-4 digest utility written in Rattle and compiled with whole-program O3 into a compact static-PIE Linux executable. |
+| [rattle-sha3](https://github.com/mikekelly/rattle-sha3) | Rattle | Crate | End-to-end | 0 | MIT | SHA3-224/256/384/512 and SHAKE128/256 ported from SymCrypt's Lean-verified Rust. Keccak-f, the streaming sponge and all six one-shots carry AnTT contracts tying them to a FIPS 202 twin; checked on NIST vectors and against hashlib. |
+| [rattle-tls](https://github.com/mikekelly/rattle-tls) | Rattle | Crate | End-to-end | 0 | MIT | Sans-IO TLS 1.3 peers fixed to a single hybrid-PQ suite: AES-256-GCM records and the key schedule are verified, the handshake acceptance rules match a specification table, and client completion carries proved facts about the chain and transcript. Talks to openssl s_client and s_server. |
 | [rattle-tls](https://github.com/safdafang/rattle-tls) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | TLS 1.3 protocol stack for both peers, built on rattle-crypto and rattle-x509 without sockets, clocks or heap. AnTT proofs cover nonce uniqueness, downgrade rejection, authentication before application data and key wiping, and CI tests it live against OpenSSL 3 with X25519 and X25519MLKEM768. |
+| [rattle-x25519](https://github.com/mikekelly/rattle-x25519) | Rattle | Crate | End-to-end | 0 | MIT | X25519 ported from HACL*'s Curve25519_51 (via libcrux), shown for every input to match AnTT transcriptions of both HACL*'s F* spec and the RFC 7748 ladder; tested with RFC, Wycheproof and ACVP vectors and against OpenSSL. |
+| [rattle-x25519mlkem768](https://github.com/mikekelly/rattle-x25519mlkem768) | Rattle | Crate | End-to-end | 0 | MIT | TLS 1.3 hybrid group X25519MLKEM768 (RFC 10024, 0x11EC) built on rattle-mlkem and rattle-x25519. Share and secret layout, X25519 halves, outcomes and alerts are proved; the ML-KEM halves are tested, including OpenSSL EVP interop. |
 | [rattle-x509](https://github.com/safdafang/rattle-x509) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Four-crate X.509 v3 certificate parser and Ed25519 chain validator built on rattle-crypto with strict ITU-T X.690 DER decoding, AnTT proofs for cursor advancement, MAX_DER_DEPTH = 32, canonical DER lengths, fail-closed verification, O3 benchmarks, and OpenSSL 3 differential testing. |
 | [sidewinder](https://github.com/oddurs/sidewinder) | Rattle | Crate | End-to-end | 0 | MIT | Zero-panic, total RFC 8439 ChaCha20 stream cipher crates (scalar and x86-64 AVX2) proved functionally equivalent to a pure AnTT spec with checked test vectors. |
 
@@ -131,6 +145,7 @@ _Sockets, HTTP clients and servers, web frameworks, URLs and network protocols._
 | [kurokeep-rattle](https://github.com/greglum/kurokeep-rattle) | Rattle | App | End-to-end | 0 | other | Pre-alpha rebuild of the Kurokeep internal AI gateway in Rattle covering LLM routing, virtual grant keys, spend ledgers and guardrails with sixty-seven AnTT proof files. |
 | [ratgnix](https://github.com/mikolalysenko/ratgnix) | Rattle | App | End-to-end | 0 | none | Nginx-compatible reverse proxy and load balancer written across sixty-three Rattle files supporting HTTP/1.1, HTTP/2, HTTP/3, QUIC and TLS with panic-freedom proofs. |
 | [rattle-dns](https://github.com/safdafang/rattle-dns) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Modular DNS packet codec workspace in Rattle covering RFC 1035, AAAA, SRV, and EDNS0 on fixed slices, with AnTT proofs ruling out compression pointer loops, enforcing 63/255-byte limits, header/name/question round-trip theorems, O3 benchmarks, and CVE fuzzing. |
+| [rattle-http1](https://github.com/mikekelly/rattle-http1) | Rattle | Crate | End-to-end | 0 | MIT | A strict, size-limited HTTP/1.1 parser and serializer with event-driven client and server state machines, each step equal to an RFC 9112 model. Theorems cover partition stability, suffix preservation and that refused input is never dispatched; tested over hundreds of thousands of byte splits of its fixtures. |
 | [RattleWire](https://github.com/relationalproof/RattleWire) | Rattle | Crate | With axioms | 0 | none | Modular HTTP/1.1 and WebSocket server stack separating protocol logic (wire-core, wire-server) from native epoll or hosted io_uring event loops. |
 | [venom](https://github.com/chalfel/venom) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Throughput-oriented HTTP/1.1 server crate built on epoll, SO_REUSEPORT and zero-copy request parsing with full memory-safety verification. |
 
@@ -236,6 +251,7 @@ _Libraries for a specific domain such as finance, market making, blockchains or 
 |---|---|---|---|---:|---|---|
 | [Rattle-Solana-Client](https://github.com/RattleSolana/Rattle-Solana-Client) | Rattle | App | Memory-safe | 5 | Apache-2.0 | Experimental Solana validator client library written across more than two hundred plain Rattle source modules targeting verified machine-code builds. |
 | [rattle-mm](https://github.com/bruce3401/rattle-mm) | Rattle + AnTT | Proof lib | End-to-end | 2 | Apache-2.0 | Market-making and order-book microstructure research kernels comparing fixed-spread and GLFT quoting, accompanied by AnTT proofs of core integer identities. |
+| [Diamondback](https://github.com/MacHatter1/rattle-queue) | Rattle + AnTT | Crate | End-to-end | 1 | MIT | An in-memory queue for dispatching work under time-limited leases. Each retry gets a distinct receipt so an earlier attempt cannot mark the new one complete. |
 | [rattle-alu](https://github.com/innovisora-ai/rattle-alu) | Rattle | Tool | N/A | 1 | Apache-2.0 | Hardware compilation demo translating an 8-bit Rattle ALU from reference MIR into Google XLS IR and combinational Verilog with Verilator, Yosys and SAT equivalence checks. |
 | [rattle-amm](https://github.com/dalangdalang934/rattle-amm) | Rattle | Crate | End-to-end | 0 | MIT | Offline 8-decimal fixed-point constant-product AMM library and CLI computing swaps, mints and burns with AnTT contracts on reserve-product monotonicity. |
 | [rattle-beancount](https://github.com/apenugon/rattle-beancount) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | Plain-text accounting and lot-booking crate implementing the Beancount core in Rattle while delegating exact monetary arithmetic and ledger checks to verified rattle-fin primitives. |
@@ -274,6 +290,7 @@ _Prebuilt toolchains, Docker images, GitHub Actions, Bazel rules and package hel
 | [@zeroae/antt](https://github.com/zeroae/antt) | AnTT | Tool | N/A | 0 | Apache-2.0 | Unofficial npm distribution bundling precompiled AnTT checker, formatter and language server binaries along with the AnTT standard library and documentation. |
 | [hiss](https://github.com/mikamika06/hiss) | Rattle | Tool | N/A | 0 | Apache-2.0 | Cargo-like standalone build driver for Rattle projects that invokes the compiler and proof verdict steps without needing Bazel, verified against Bazel outputs on x86-64 Linux. |
 | [rattle (pmarreck Nix fork)](https://github.com/pmarreck/rattle) | Rattle + AnTT | Fork | N/A | 0 | Apache-2.0 | Research fork adding a Nix-based bootstrap pipeline, stage-by-stage determinism reports and a verified byte codec experiment on x86-64 Linux. |
+| [rattle-scales](https://github.com/adamm285-dev/rattle-scales) | Rattle + AnTT | Tool | N/A | 0 | Apache-2.0 | Standalone workspace driver and contract auditor built in Rattle with a zero-axiom proved planner, static-pie ELF64 checks, lockfile hash continuity, and whole-body mutation testing. |
 | [setup-rattle (CS21B043)](https://github.com/CS21B043/setup-rattle) | Rattle | Tool | N/A | 0 | Apache-2.0 | GitHub Action downloading a hash-verified, reproducibly bootstrapped Rattle binary onto Linux x86-64 CI machines so workflows can run upstream Bazel proof builds. |
 
 ## Editor support
@@ -310,6 +327,7 @@ _Standalone programs written in Rattle: CLIs, servers, renderers, engines and si
 | [ranotion](https://github.com/nwnuyhs/ranotion) | Rattle | App | Memory-safe | 1 | Apache-2.0 | Block-based personal notes application featuring a slash-command editor and a backend service compiled in Rattle's Rust dialect. |
 | [io](https://github.com/AsyncFuncAI/io) | Rattle | App | End-to-end | 0 | MIT | Partial port of the oi coding agent's core routines into Rattle with differential tests and performance measurements against the upstream implementation. |
 | [rattle-automata](https://github.com/aarondcarr/rattle-automata) | Rattle | App | End-to-end | 0 | Apache-2.0 | Two verified Rattle executables: a rule-proved cellular automaton and a tiny stack-machine compiler proved to match its source semantics, with an unofficial prebuilt Linux compiler attached as a release. |
+| [rattle-cat](https://github.com/mikekelly/rattle-cat) | Rattle | App | End-to-end | 0 | MIT | A throwaway ACME certificate authority and enrolment client assembled from the crates above: it hands out an ML-DSA-65 certificate over PQ TLS, and a launcher runs issuance, policy-denial and lost-reply scenarios afresh and accepts a run only if its recorded evidence matches the published claims. |
 | [rattlebrain](https://github.com/rattlebarbor/rattlebrain) | Rattle | App | End-to-end | 0 | MIT | Spiking neural network simulation of 7,424 leaky integrate-and-fire neurons written in Rattle's Rust dialect and compiled with O3 for paper-trading experiments. |
 | [rattledex](https://github.com/Decryptu/rattledex) | Rattle | App | Partial | 0 | MIT | Terminal Pokemon sprite viewer ported from zigdex and goosedex into Rattle, compiled as a verified O3 executable with byte-identical rendering output. |
 
@@ -336,6 +354,7 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 | [awesome-rattle (mikamika06)](https://github.com/mikamika06/awesome-rattle) | Rattle + AnTT | Learning | N/A | 24 | CC0-1.0 | Community-curated index of research papers, tutorials, prebuilt toolchains and third-party repositories for Rattle and AnTT. |
 | [awesome-rattle (rattlelang)](https://github.com/rattlelang/awesome-rattle) | Rattle + AnTT | Learning | N/A | 15 | CC0-1.0 | CC0-licensed curated list of Rattle and AnTT crates, tools and guided pointers into upstream specifications and proofs. |
 | [awesome-rattle (lahavi)](https://github.com/lahavi/awesome-rattle) | Rattle + AnTT | Learning | N/A | 10 | CC0-1.0 | Curated markdown directory indexing guides, discussions, tooling and community links for Rattle and AnTT. |
+| [Awesome Rattle Finance](https://github.com/henryzhangpku/awesome-rattle-finance) | Rattle | Learning | N/A | 9 | Apache-2.0 | English and Chinese directory pairing browser experiments with Rattle sources and community libraries. Examples cover drawdowns, trading costs and valuation using portable WebAssembly builds. |
 | [rattlebyexample](https://github.com/drpaneas/rattlebyexample) | Rattle + AnTT | Learning | N/A | 4 | Apache-2.0 | Interactive offline-capable tutorial site teaching Rattle and AnTT contracts through sixty-five annotated example programs and setup guides. |
 | [rattle-example](https://github.com/luojia65/rattle-example) | Rattle | Learning | End-to-end | 3 | WTFPL | Minimal external Bazel workspace demonstrating custom repository rules and proof layout for standalone Rattle projects. |
 | [rattlings](https://github.com/fkodom/rattlings) | Rattle + AnTT | Learning | End-to-end | 3 | MIT | Rustlings-style interactive exercise suite with over two hundred fifty .rt and three hundred forty .antt files guiding learners from basic syntax to writing AnTT proofs. |
@@ -349,4 +368,4 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-21T14:38:12Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-21T14:39:20Z`. Do not edit `README.md` or `index.json` by hand.

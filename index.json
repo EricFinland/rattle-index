@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-21T14:38:12Z",
-  "meta_fetched_at": "2026-12-21T14:38:01Z",
-  "audited_at": "2026-12-21T14:38:11Z",
+  "generated_at": "2026-12-21T14:39:20Z",
+  "meta_fetched_at": "2026-12-21T14:39:04Z",
+  "audited_at": "2026-12-21T14:39:20Z",
   "compat": {
     "toolchain": "0.1.0",
     "upstream_commit": "3237c1496bb7",
@@ -42,13 +42,13 @@
       "id": "crypto-and-security",
       "title": "Cryptography and security",
       "scope": "Hashes, ciphers, signatures, post-quantum schemes, TLS and security-critical verified primitives.",
-      "count": 9
+      "count": 23
     },
     {
       "id": "networking",
       "title": "Networking and web",
       "scope": "Sockets, HTTP clients and servers, web frameworks, URLs and network protocols.",
-      "count": 9
+      "count": 10
     },
     {
       "id": "databases",
@@ -102,13 +102,13 @@
       "id": "domain-specific",
       "title": "Domain-specific",
       "scope": "Libraries for a specific domain such as finance, market making, blockchains or hardware.",
-      "count": 21
+      "count": 22
     },
     {
       "id": "toolchains-and-builds",
       "title": "Toolchains, builds and packaging",
       "scope": "Prebuilt toolchains, Docker images, GitHub Actions, Bazel rules and package helpers.",
-      "count": 13
+      "count": 14
     },
     {
       "id": "testing",
@@ -132,7 +132,7 @@
       "id": "applications",
       "title": "Applications",
       "scope": "Standalone programs written in Rattle: CLIs, servers, renderers, engines and simulations.",
-      "count": 5
+      "count": 6
     },
     {
       "id": "benchmarks",
@@ -144,7 +144,7 @@
       "id": "learning",
       "title": "Learning and examples",
       "scope": "Tutorials, guides, annotated examples, starter templates, workshops and curated resource lists.",
-      "count": 13
+      "count": 14
     }
   ],
   "entries": [
@@ -978,6 +978,58 @@
           "ran_at": "2026-12-21T11:45:31Z"
         }
       }
+    },
+    {
+      "id": "henryzhangpku-awesome-rattle-finance",
+      "name": "Awesome Rattle Finance",
+      "ecosystem": "rattle",
+      "kind": "learning-resource",
+      "category": "learning",
+      "tags": [
+        "awesome-list",
+        "finance",
+        "webassembly"
+      ],
+      "description": "English and Chinese directory pairing browser experiments with Rattle sources and community libraries. Examples cover drawdowns, trading costs and valuation using portable WebAssembly builds.",
+      "repo": "https://github.com/henryzhangpku/awesome-rattle-finance",
+      "url": "https://github.com/henryzhangpku/awesome-rattle-finance",
+      "page": "https://safdafang.github.io/rattle-index/e/henryzhangpku-awesome-rattle-finance/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v1.0.0",
+      "tag_count": 1,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T08:53:21Z",
+      "created": "2026-12-20T07:21:42Z",
+      "stars": 9,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": null
     },
     {
       "id": "rattlelang-rattle",
@@ -2818,6 +2870,76 @@
           "ran_at": "2026-12-21T12:07:51Z"
         }
       }
+    },
+    {
+      "id": "machatter1-rattle-queue",
+      "name": "Diamondback",
+      "ecosystem": "both",
+      "kind": "crate",
+      "category": "domain-specific",
+      "tags": [
+        "job-queue",
+        "leases",
+        "retries",
+        "workers"
+      ],
+      "description": "An in-memory queue for dispatching work under time-limited leases. Each retry gets a distinct receipt so an earlier attempt cannot mark the new one complete.",
+      "repo": "https://github.com/MacHatter1/rattle-queue",
+      "url": "https://github.com/MacHatter1/rattle-queue",
+      "page": "https://safdafang.github.io/rattle-index/e/machatter1-rattle-queue/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T15:43:22Z",
+      "created": "2026-12-19T20:13:26Z",
+      "stars": 1,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_queue",
+        "targets": [
+          "//:rattle_queue"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_queue\")\ngit_override(\n    module_name = \"rattle_queue\",\n    remote = \"https://github.com/MacHatter1/rattle-queue.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_queue//:rattle_queue\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 7,
+        "rs_dialect_files": 0,
+        "antt_files": 2,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": true,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 3,
+        "holes": 0
+      },
+      "compat": null
     },
     {
       "id": "shiqimei-formspec",
@@ -8072,6 +8194,80 @@
       }
     },
     {
+      "id": "mikekelly-rattle-cat",
+      "name": "rattle-cat",
+      "ecosystem": "rattle",
+      "kind": "app",
+      "category": "applications",
+      "tags": [
+        "acme",
+        "certificate-authority",
+        "post-quantum",
+        "ml-dsa",
+        "tls13",
+        "tracer-bullet"
+      ],
+      "description": "A throwaway ACME certificate authority and enrolment client assembled from the crates above: it hands out an ML-DSA-65 certificate over PQ TLS, and a launcher runs issuance, policy-denial and lost-reply scenarios afresh and accepts a run only if its recorded evidence matches the published claims.",
+      "repo": "https://github.com/mikekelly/rattle-cat",
+      "url": "https://github.com/mikekelly/rattle-cat",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-cat/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:24:16Z",
+      "created": "2026-12-21T00:30:50Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_cat",
+        "targets": [
+          "//app/ca:ca",
+          "//app/enroll:enroll",
+          "//acme/model:cat_acme"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_cat\")\ngit_override(\n    module_name = \"rattle_cat\",\n    remote = \"https://github.com/mikekelly/rattle-cat.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_cat//app/ca:ca\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 29,
+        "rs_dialect_files": 0,
+        "antt_files": 93,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 19,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
       "id": "ezra-zhao-rattle-cheatsheet",
       "name": "rattle-cheatsheet",
       "ecosystem": "both",
@@ -8130,6 +8326,81 @@
           "ran_at": "2026-12-21T12:07:31Z"
         }
       }
+    },
+    {
+      "id": "mikekelly-rattle-composite-mldsa",
+      "name": "rattle-composite-mldsa",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "composite-signatures",
+        "rfc10073",
+        "ml-dsa",
+        "ecdsa",
+        "p384",
+        "ed448",
+        "post-quantum",
+        "x509",
+        "signature"
+      ],
+      "description": "All three RFC 10073 composites that pair ML-DSA with P-384 ECDSA or Ed448, built on sibling Rattle crates: M′ construction, key and signature layouts and the ECDSA and Ed448 parts carry proofs, while the ML-DSA halves are tested against Appendix E and OpenSSL.",
+      "repo": "https://github.com/mikekelly/rattle-composite-mldsa",
+      "url": "https://github.com/mikekelly/rattle-composite-mldsa",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-composite-mldsa/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:18:52Z",
+      "created": "2026-12-20T09:55:59Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_composite_mldsa",
+        "targets": [
+          "//composite_mldsa:composite_mldsa"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_composite_mldsa\")\ngit_override(\n    module_name = \"rattle_composite_mldsa\",\n    remote = \"https://github.com/mikekelly/rattle-composite-mldsa.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_composite_mldsa//composite_mldsa:composite_mldsa\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 7,
+        "rs_dialect_files": 0,
+        "antt_files": 5,
+        "bazel_files": 2,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 7,
+        "holes": 0
+      },
+      "compat": null
     },
     {
       "id": "thetradoor-rattle-contract-review",
@@ -8617,6 +8888,78 @@
           "ran_at": "2026-12-21T11:45:10Z"
         }
       }
+    },
+    {
+      "id": "mikekelly-rattle-ed448",
+      "name": "rattle-ed448",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "ed448",
+        "eddsa",
+        "rfc8032",
+        "signature",
+        "fiat-crypto"
+      ],
+      "description": "Ed448 key derivation, signing and verification on fiat-crypto's p448 field and rattle-sha3's verified SHAKE256. Proved against a projective spec, and against an affine RFC 8032 spec given a single named Edwards group-law hypothesis.",
+      "repo": "https://github.com/mikekelly/rattle-ed448",
+      "url": "https://github.com/mikekelly/rattle-ed448",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-ed448/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:18:28Z",
+      "created": "2026-12-20T08:28:27Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_ed448",
+        "targets": [
+          "//ed448:ed448",
+          "//ed448spec:ed448spec"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_ed448\")\ngit_override(\n    module_name = \"rattle_ed448\",\n    remote = \"https://github.com/mikekelly/rattle-ed448.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_ed448//ed448:ed448\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 12,
+        "rs_dialect_files": 0,
+        "antt_files": 43,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": true,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 8,
+        "holes": 0
+      },
+      "compat": null
     },
     {
       "id": "christopherkarani-rattle-editors",
@@ -9219,6 +9562,229 @@
       }
     },
     {
+      "id": "mikekelly-rattle-http",
+      "name": "rattle-http",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "pq-acme",
+        "rattle-cat",
+        "ml-dsa",
+        "signature-log",
+        "interfaces",
+        "threat-model"
+      ],
+      "description": "Hub of the rattle-cat effort: its pinned PQ TLS/ACME profile, cross-crate contracts, a composition argument with an explicit ledger of what remains unproved, and a small crate that records every ML-DSA call per operation so callers can cite a fresh log entry in proofs.",
+      "repo": "https://github.com/mikekelly/rattle-http",
+      "url": "https://github.com/mikekelly/rattle-http",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-http/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:22:03Z",
+      "created": "2026-12-21T00:08:55Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_http_shared",
+        "targets": [
+          "//rattle_http_shared:rattle_http_shared"
+        ],
+        "subdir": "shared",
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_http_shared\")\ngit_override(\n    module_name = \"rattle_http_shared\",\n    remote = \"https://github.com/mikekelly/rattle-http.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_http_shared//rattle_http_shared:rattle_http_shared\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 6,
+        "rs_dialect_files": 0,
+        "antt_files": 11,
+        "bazel_files": 3,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 23,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "mikekelly-rattle-http1",
+      "name": "rattle-http1",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "networking",
+      "tags": [
+        "http1",
+        "rfc9112",
+        "parser",
+        "sans-io",
+        "http-client",
+        "http-server"
+      ],
+      "description": "A strict, size-limited HTTP/1.1 parser and serializer with event-driven client and server state machines, each step equal to an RFC 9112 model. Theorems cover partition stability, suffix preservation and that refused input is never dispatched; tested over hundreds of thousands of byte splits of its fixtures.",
+      "repo": "https://github.com/mikekelly/rattle-http1",
+      "url": "https://github.com/mikekelly/rattle-http1",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-http1/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:22:14Z",
+      "created": "2026-12-21T00:07:38Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_http1",
+        "targets": [
+          "//engine:http1_engine",
+          "//wire:http1_wire",
+          "//encode:http1_encode"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_http1\")\ngit_override(\n    module_name = \"rattle_http1\",\n    remote = \"https://github.com/mikekelly/rattle-http1.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_http1//engine:http1_engine\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 9,
+        "rs_dialect_files": 0,
+        "antt_files": 50,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": true,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 119,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "mikekelly-rattle-jose",
+      "name": "rattle-jose",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "jws",
+        "jose",
+        "ml-dsa",
+        "rfc9964",
+        "acme",
+        "json",
+        "base64url",
+        "pem"
+      ],
+      "description": "Flattened-JWS checking and signing for ACME with ML-DSA-65 keys: the verdict is computed on exactly the bytes received, never a re-encoding, and refusals follow a fixed order. Includes a size-bounded JSON reader, strict base64url, PEM and key thumbprints, with signatures cross-checked against OpenSSL.",
+      "repo": "https://github.com/mikekelly/rattle-jose",
+      "url": "https://github.com/mikekelly/rattle-jose",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-jose/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:20:23Z",
+      "created": "2026-12-21T00:16:24Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_jose",
+        "targets": [
+          "//jws:jose_jws",
+          "//sign:jose_sign",
+          "//json:jose_json",
+          "//thumb:jose_thumb"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_jose\")\ngit_override(\n    module_name = \"rattle_jose\",\n    remote = \"https://github.com/mikekelly/rattle-jose.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_jose//jws:jose_jws\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 13,
+        "rs_dialect_files": 0,
+        "antt_files": 61,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": true,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 42,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
       "id": "muncleuscles-rattle-json-ratchets",
       "name": "rattle-json-ratchets",
       "ecosystem": "both",
@@ -9627,6 +10193,152 @@
       }
     },
     {
+      "id": "mikekelly-rattle-mldsa",
+      "name": "rattle-mldsa",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "ml-dsa",
+        "dilithium",
+        "fips204",
+        "post-quantum",
+        "signature",
+        "libcrux-port"
+      ],
+      "description": "ML-DSA in its 65 and 87 parameter sets, ported from libcrux-ml-dsa's portable code: panic-free, with arithmetic, rounding and the public-key and signature codecs verified against an AnTT model of FIPS 204; signatures match OpenSSL 3.5 byte for byte, hedged ones included.",
+      "repo": "https://github.com/mikekelly/rattle-mldsa",
+      "url": "https://github.com/mikekelly/rattle-mldsa",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-mldsa/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:19:03Z",
+      "created": "2026-12-20T08:55:22Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_mldsa",
+        "targets": [
+          "//mldsa:mldsa",
+          "//fips204:fips204"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_mldsa\")\ngit_override(\n    module_name = \"rattle_mldsa\",\n    remote = \"https://github.com/mikekelly/rattle-mldsa.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_mldsa//mldsa:mldsa\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 40,
+        "rs_dialect_files": 0,
+        "antt_files": 47,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 10,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "mikekelly-rattle-mlkem",
+      "name": "rattle-mlkem",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "ml-kem",
+        "kyber",
+        "fips203",
+        "post-quantum",
+        "kem",
+        "symcrypt-port"
+      ],
+      "description": "The ML-KEM-768 and -1024 parameter sets from SymCrypt's Lean-verified Rust: total except SampleNTT and its callers, with 28 NTT, sampling, codec and arithmetic kernels proved against a FIPS 203 twin; whole operations checked on ACVP, Wycheproof, CCTV and OpenSSL.",
+      "repo": "https://github.com/mikekelly/rattle-mlkem",
+      "url": "https://github.com/mikekelly/rattle-mlkem",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-mlkem/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:18:36Z",
+      "created": "2026-12-20T04:33:52Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_mlkem",
+        "targets": [
+          "//mlkem:mlkem",
+          "//fips203:fips203"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_mlkem\")\ngit_override(\n    module_name = \"rattle_mlkem\",\n    remote = \"https://github.com/mikekelly/rattle-mlkem.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_mlkem//mlkem:mlkem\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 9,
+        "rs_dialect_files": 0,
+        "antt_files": 30,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 71,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
       "id": "safdafang-rattle-noise",
       "name": "rattle-noise",
       "ecosystem": "rattle",
@@ -9788,6 +10500,80 @@
       }
     },
     {
+      "id": "mikekelly-rattle-p384",
+      "name": "rattle-p384",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "p384",
+        "secp384r1",
+        "ecdsa",
+        "ecdh",
+        "rfc6979",
+        "nist-curve",
+        "fiat-crypto"
+      ],
+      "description": "Key agreement and SHA-384 signatures on P-384, using fiat-crypto's fields and AUCurves' complete RCB formulas, with RFC 6979 nonces and strict DER. Proved against a projective spec, and against affine FIPS 186-5/SEC 1 specs under named group-law hypotheses.",
+      "repo": "https://github.com/mikekelly/rattle-p384",
+      "url": "https://github.com/mikekelly/rattle-p384",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-p384/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:18:54Z",
+      "created": "2026-12-20T06:22:12Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_p384",
+        "targets": [
+          "//p384:p384",
+          "//p384spec:p384spec"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_p384\")\ngit_override(\n    module_name = \"rattle_p384\",\n    remote = \"https://github.com/mikekelly/rattle-p384.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_p384//p384:p384\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 15,
+        "rs_dialect_files": 0,
+        "antt_files": 62,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": true,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 11,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
       "id": "dalangdalang934-rattle-perps",
       "name": "rattle-perps",
       "ecosystem": "rattle",
@@ -9865,6 +10651,82 @@
           "ran_at": "2026-12-21T11:57:07Z"
         }
       }
+    },
+    {
+      "id": "mikekelly-rattle-pki",
+      "name": "rattle-pki",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "x509",
+        "pkcs10",
+        "der",
+        "ml-dsa",
+        "path-validation",
+        "post-quantum",
+        "certificates"
+      ],
+      "description": "X.509 for a two-tier ML-DSA test PKI: exact DER decoding, two-certificate chain checks, CSR verification and leaf, intermediate and root issuance, where the issuing key is provably bound to its issuer. Chains it makes pass openssl verify in strict mode.",
+      "repo": "https://github.com/mikekelly/rattle-pki",
+      "url": "https://github.com/mikekelly/rattle-pki",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-pki/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:21:15Z",
+      "created": "2026-12-21T00:16:06Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_pki",
+        "targets": [
+          "//pki:pki_api",
+          "//validate:pki_validate",
+          "//x509:pki_x509",
+          "//csr:pki_csr"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_pki\")\ngit_override(\n    module_name = \"rattle_pki\",\n    remote = \"https://github.com/mikekelly/rattle-pki.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_pki//pki:pki_api\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 13,
+        "rs_dialect_files": 0,
+        "antt_files": 76,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": true,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 53,
+        "holes": 0
+      },
+      "compat": null
     },
     {
       "id": "image-rt-rattle-png",
@@ -10109,6 +10971,213 @@
       }
     },
     {
+      "id": "adamm285-dev-rattle-scales",
+      "name": "rattle-scales",
+      "ecosystem": "both",
+      "kind": "tool",
+      "category": "toolchains-and-builds",
+      "tags": [
+        "package-manager",
+        "build-tool",
+        "spec-audit",
+        "lockfile",
+        "mutation-testing",
+        "attestation"
+      ],
+      "description": "Standalone workspace driver and contract auditor built in Rattle with a zero-axiom proved planner, static-pie ELF64 checks, lockfile hash continuity, and whole-body mutation testing.",
+      "repo": "https://github.com/adamm285-dev/rattle-scales",
+      "url": "https://github.com/adamm285-dev/rattle-scales",
+      "page": "https://safdafang.github.io/rattle-index/e/adamm285-dev-rattle-scales/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.4.0",
+      "tag_count": 9,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:29:55Z",
+      "created": "2026-12-20T00:06:29Z",
+      "stars": 0,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux",
+        "windows"
+      ],
+      "native": {
+        "foreign_shims": true,
+        "system_libs": {},
+        "tools": [
+          "python3"
+        ]
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "mikekelly-rattle-secp384r1mlkem1024",
+      "name": "rattle-secp384r1mlkem1024",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "secp384r1mlkem1024",
+        "hybrid-kem",
+        "tls13",
+        "rfc10024",
+        "post-quantum",
+        "ml-kem",
+        "p384"
+      ],
+      "description": "TLS 1.3 hybrid group SecP384r1MLKEM1024 (RFC 10024, 0x11ED) composed from rattle-p384 and rattle-mlkem: layout, P-384 halves, outcomes and alerts proved, ML-KEM-1024 halves tested, with OpenSSL EVP interop.",
+      "repo": "https://github.com/mikekelly/rattle-secp384r1mlkem1024",
+      "url": "https://github.com/mikekelly/rattle-secp384r1mlkem1024",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-secp384r1mlkem1024/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:18:30Z",
+      "created": "2026-12-20T08:24:25Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_secp384r1mlkem1024",
+        "targets": [
+          "//secp384r1mlkem1024:secp384r1mlkem1024"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_secp384r1mlkem1024\")\ngit_override(\n    module_name = \"rattle_secp384r1mlkem1024\",\n    remote = \"https://github.com/mikekelly/rattle-secp384r1mlkem1024.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_secp384r1mlkem1024//secp384r1mlkem1024:secp384r1mlkem1024\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 3,
+        "rs_dialect_files": 0,
+        "antt_files": 4,
+        "bazel_files": 2,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 3,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "mikekelly-rattle-sha2",
+      "name": "rattle-sha2",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "sha256",
+        "sha384",
+        "sha512",
+        "hmac",
+        "sha2",
+        "fips180",
+        "hacl-port"
+      ],
+      "description": "HACL*'s SHA-2 family and its HMACs, ported via libcrux: the 256-bit hash as a single call bounded at 2^61-1 bytes, and the 384- and 512-bit hashes in single-call, incremental and keyed forms, each verified against an AnTT transcription of the F* model whose message schedule is shown to be FIPS 180-4's.",
+      "repo": "https://github.com/mikekelly/rattle-sha2",
+      "url": "https://github.com/mikekelly/rattle-sha2",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-sha2/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:23:37Z",
+      "created": "2026-12-20T06:17:10Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_sha2",
+        "targets": [
+          "//sha2:sha2",
+          "//fips180:fips180"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_sha2\")\ngit_override(\n    module_name = \"rattle_sha2\",\n    remote = \"https://github.com/mikekelly/rattle-sha2.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_sha2//sha2:sha2\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 8,
+        "rs_dialect_files": 0,
+        "antt_files": 44,
+        "bazel_files": 3,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": true,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 46,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
       "id": "quantumkets385-rattle-sha256sum",
       "name": "rattle-sha256sum",
       "ecosystem": "rattle",
@@ -10187,6 +11256,80 @@
           "ran_at": "2026-12-21T12:39:11Z"
         }
       }
+    },
+    {
+      "id": "mikekelly-rattle-sha3",
+      "name": "rattle-sha3",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "sha3",
+        "shake",
+        "keccak",
+        "fips202",
+        "hash",
+        "symcrypt-port"
+      ],
+      "description": "SHA3-224/256/384/512 and SHAKE128/256 ported from SymCrypt's Lean-verified Rust. Keccak-f, the streaming sponge and all six one-shots carry AnTT contracts tying them to a FIPS 202 twin; checked on NIST vectors and against hashlib.",
+      "repo": "https://github.com/mikekelly/rattle-sha3",
+      "url": "https://github.com/mikekelly/rattle-sha3",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-sha3/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:18:27Z",
+      "created": "2026-12-20T01:23:10Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_sha3",
+        "targets": [
+          "//keccak:keccak",
+          "//sha3:sha3",
+          "//fips202:fips202"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_sha3\")\ngit_override(\n    module_name = \"rattle_sha3\",\n    remote = \"https://github.com/mikekelly/rattle-sha3.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_sha3//keccak:keccak\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 5,
+        "rs_dialect_files": 0,
+        "antt_files": 23,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 33,
+        "holes": 0
+      },
+      "compat": null
     },
     {
       "id": "gizmax-rattle-skill",
@@ -10405,6 +11548,81 @@
           "ran_at": "2026-12-21T13:13:39Z"
         }
       }
+    },
+    {
+      "id": "mikekelly-rattle-tls",
+      "name": "rattle-tls",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "tls13",
+        "post-quantum",
+        "x25519mlkem768",
+        "ml-dsa",
+        "aes-gcm",
+        "sans-io"
+      ],
+      "description": "Sans-IO TLS 1.3 peers fixed to a single hybrid-PQ suite: AES-256-GCM records and the key schedule are verified, the handshake acceptance rules match a specification table, and client completion carries proved facts about the chain and transcript. Talks to openssl s_client and s_server.",
+      "repo": "https://github.com/mikekelly/rattle-tls",
+      "url": "https://github.com/mikekelly/rattle-tls",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-tls/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:23:55Z",
+      "created": "2026-12-21T00:21:33Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_tls",
+        "targets": [
+          "//tls/engine:tls_engine",
+          "//record:tls13record",
+          "//keys:tls13keys",
+          "//gcm:aesgcm"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_tls\")\ngit_override(\n    module_name = \"rattle_tls\",\n    remote = \"https://github.com/mikekelly/rattle-tls.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_tls//tls/engine:tls_engine\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 21,
+        "rs_dialect_files": 0,
+        "antt_files": 94,
+        "bazel_files": 4,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": true,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 44,
+        "holes": 0
+      },
+      "compat": null
     },
     {
       "id": "safdafang-rattle-tls",
@@ -10712,6 +11930,151 @@
       }
     },
     {
+      "id": "mikekelly-rattle-x25519",
+      "name": "rattle-x25519",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "x25519",
+        "curve25519",
+        "rfc7748",
+        "ecdh",
+        "hacl-port"
+      ],
+      "description": "X25519 ported from HACL*'s Curve25519_51 (via libcrux), shown for every input to match AnTT transcriptions of both HACL*'s F* spec and the RFC 7748 ladder; tested with RFC, Wycheproof and ACVP vectors and against OpenSSL.",
+      "repo": "https://github.com/mikekelly/rattle-x25519",
+      "url": "https://github.com/mikekelly/rattle-x25519",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-x25519/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:18:03Z",
+      "created": "2026-12-20T04:10:52Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_x25519",
+        "targets": [
+          "//x25519:x25519",
+          "//rfc7748:rfc7748"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_x25519\")\ngit_override(\n    module_name = \"rattle_x25519\",\n    remote = \"https://github.com/mikekelly/rattle-x25519.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_x25519//x25519:x25519\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 7,
+        "rs_dialect_files": 0,
+        "antt_files": 31,
+        "bazel_files": 3,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": true,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 12,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
+      "id": "mikekelly-rattle-x25519mlkem768",
+      "name": "rattle-x25519mlkem768",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "crypto-and-security",
+      "tags": [
+        "x25519mlkem768",
+        "hybrid-kem",
+        "tls13",
+        "rfc10024",
+        "post-quantum",
+        "ml-kem",
+        "x25519"
+      ],
+      "description": "TLS 1.3 hybrid group X25519MLKEM768 (RFC 10024, 0x11EC) built on rattle-mlkem and rattle-x25519. Share and secret layout, X25519 halves, outcomes and alerts are proved; the ML-KEM halves are tested, including OpenSSL EVP interop.",
+      "repo": "https://github.com/mikekelly/rattle-x25519mlkem768",
+      "url": "https://github.com/mikekelly/rattle-x25519mlkem768",
+      "page": "https://safdafang.github.io/rattle-index/e/mikekelly-rattle-x25519mlkem768/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T01:18:26Z",
+      "created": "2026-12-20T04:54:00Z",
+      "stars": 0,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattle_x25519mlkem768",
+        "targets": [
+          "//x25519mlkem768:x25519mlkem768"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_x25519mlkem768\")\ngit_override(\n    module_name = \"rattle_x25519mlkem768\",\n    remote = \"https://github.com/mikekelly/rattle-x25519mlkem768.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_x25519mlkem768//x25519mlkem768:x25519mlkem768\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 3,
+        "rs_dialect_files": 0,
+        "antt_files": 6,
+        "bazel_files": 2,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 9,
+        "holes": 0
+      },
+      "compat": null
+    },
+    {
       "id": "safdafang-rattle-x509",
       "name": "rattle-x509",
       "ecosystem": "rattle",
@@ -10815,7 +12178,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-21T10:09:42Z",
+      "last_commit": "2026-12-21T14:38:15Z",
       "created": "2026-12-19T00:17:45Z",
       "stars": 0,
       "license": "Apache-2.0",

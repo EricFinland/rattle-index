@@ -1,12 +1,59 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T14:38:01Z",
+ "fetched_at": "2026-12-21T14:39:04Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
     "commit": "15ee90ba9e51a6d5ae2e923cd578c907b7dbcb7b",
     "first_seen": "2026-12-19",
     "date": "2026-12-18"
+   }
+  },
+  "adamm285-dev-rattle-scales": {
+   "v0.4.0": {
+    "commit": "6fd4cea020e6e073349c2d6fa360f6f15bc6d9a9",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-21"
+   },
+   "v0.3.3": {
+    "commit": "039abd37f61abfe5bae691b913d8fa2abe30f920",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-20"
+   },
+   "v0.3.2": {
+    "commit": "31581791383441bbc3a70f25ebf2c6777bd78304",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-20"
+   },
+   "v0.3.1": {
+    "commit": "c67e0e6d42012fae91be83fa478ce0b737da5dca",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-20"
+   },
+   "v0.3.0": {
+    "commit": "0be6651da007f8ffb7eb6d52f1eb7f4f459a0879",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-20"
+   },
+   "v0.2.2": {
+    "commit": "0eb4f5a966ca90ac956c388860e8375ce425c125",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-20"
+   },
+   "v0.2.1": {
+    "commit": "575dc440104f185bd2be5f0578688f5206fdc9a6",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-20"
+   },
+   "v0.2.0": {
+    "commit": "80361368cb896aacdc69339528799f8a8256ec01",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-20"
+   },
+   "v0.1.0": {
+    "commit": "0dc6b8562343bcf86e6163be6b46c7c31262188c",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-20"
    }
   },
   "anshuldesai-rjq": {
@@ -531,6 +578,13 @@
     "commit": "b778b4940e1821368d6e46aa711a426ff7827694",
     "first_seen": "2026-12-19",
     "date": "2026-12-18"
+   }
+  },
+  "henryzhangpku-awesome-rattle-finance": {
+   "v1.0.0": {
+    "commit": "a5a44fbc571d6e60d37d24611e3b5f4c5cbf667e",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-20"
    }
   },
   "iluebbe-coilback": {

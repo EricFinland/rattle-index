@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T14:38:01Z",
+ "fetched_at": "2026-12-21T14:39:04Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -28,6 +28,20 @@
    "upstream_description": "A cellular automaton in Anthropic's Rattle with a machine-checked proof, plus an unofficial prebuilt Rattle compiler (x86-64 Linux).",
    "last_commit": "2026-12-19T05:19:51Z",
    "latest_tag_commit": "15ee90ba9e51a6d5ae2e923cd578c907b7dbcb7b"
+  },
+  "adamm285-dev-rattle-scales": {
+   "exists": true,
+   "repo_id": "R_kgDOWaJruQ",
+   "default_branch": "main",
+   "latest_tag": "v0.4.0",
+   "tag_count": 9,
+   "created": "2026-12-20T00:06:29Z",
+   "stars": 0,
+   "archived": false,
+   "license": "Apache-2.0",
+   "upstream_description": "Zero-Bazel package manager, formally proved build planner, and adversarial spec auditor for Anthropic's Rattle",
+   "last_commit": "2026-12-21T01:29:55Z",
+   "latest_tag_commit": "6fd4cea020e6e073349c2d6fa360f6f15bc6d9a9"
   },
   "aeyakovenko-percolator-antt": {
    "exists": true,
@@ -892,6 +906,20 @@
    "upstream_description": "Kurokeep rebuilt in Rattle: a proved AI gateway (pre-alpha research)",
    "last_commit": "2026-12-19T10:50:25Z"
   },
+  "henryzhangpku-awesome-rattle-finance": {
+   "exists": true,
+   "repo_id": "R_kgDOWaaYFA",
+   "default_branch": "main",
+   "latest_tag": "v1.0.0",
+   "tag_count": 1,
+   "created": "2026-12-20T07:21:42Z",
+   "stars": 9,
+   "archived": false,
+   "license": "Apache-2.0",
+   "upstream_description": "Awesome Rattle Finance — a curated directory of quantitative finance projects using Anthropic’s Rattle. Try free browser demos for backtesting, portfolio risk and DCF valuation.",
+   "last_commit": "2026-12-20T08:53:21Z",
+   "latest_tag_commit": "a5a44fbc571d6e60d37d24611e3b5f4c5cbf667e"
+  },
   "i098-rattle-wasm": {
    "exists": true,
    "repo_id": "R_kgDOWZFRNg",
@@ -903,7 +931,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-21T10:09:42Z"
+   "last_commit": "2026-12-21T14:38:15Z"
   },
   "iluebbe-coilback": {
    "exists": true,
@@ -1190,6 +1218,19 @@
    "upstream_description": "My example project of the Rattle programming language, in https://github.com/anthropics/rattle. WTFPL licensed.",
    "last_commit": "2026-12-19T10:58:11Z"
   },
+  "machatter1-rattle-queue": {
+   "exists": true,
+   "repo_id": "R_kgDOWZ_-Wg",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-19T20:13:26Z",
+   "stars": 1,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "Diamondback · A native Rattle queue with expiring leases, retries and stale acknowledgement checks. Try to break it in the interactive simulator.",
+   "last_commit": "2026-12-20T15:43:22Z"
+  },
   "mikamika06-awesome-rattle": {
    "exists": true,
    "repo_id": "R_kgDOWY3FcQ",
@@ -1284,6 +1325,214 @@
    "upstream_description": "Unofficial prebuilt binaries and installer for Anthropic's Rattle language (x86-64 Linux). Skip the 6-hour bootstrap.",
    "last_commit": "2026-12-19T16:11:31Z",
    "latest_tag_commit": "447252e354c0505d4d2e61003aa9652b365cd364"
+  },
+  "mikekelly-rattle-cat": {
+   "exists": true,
+   "repo_id": "R_kgDOWbP6cg",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-21T00:30:50Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "An ephemeral ACME CA (rattle-cat) issuing ML-DSA certificates over post-quantum TLS 1.3, built in Rattle from proved components, with an evidence-checking acceptance launcher; claims table separates proved, reviewed and tested",
+   "last_commit": "2026-12-21T01:24:16Z"
+  },
+  "mikekelly-rattle-composite-mldsa": {
+   "exists": true,
+   "repo_id": "R_kgDOWahqiw",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-20T09:55:59Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "Composite ML-DSA signatures (RFC 10073) in Rattle: MLDSA65/87-ECDSA-P384-SHA512 and MLDSA87-Ed448-SHAKE256; message representative, layouts and classical halves proved, ML-DSA halves tested",
+   "last_commit": "2026-12-21T01:18:52Z"
+  },
+  "mikekelly-rattle-ed448": {
+   "exists": true,
+   "repo_id": "R_kgDOWadZmQ",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-20T08:28:27Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "Ed448 (RFC 8032) in Rattle: fiat-crypto field and rattle-sha3's proved SHAKE256; equivalence to the RFC's affine spec proved under one stated hypothesis",
+   "last_commit": "2026-12-21T01:18:28Z"
+  },
+  "mikekelly-rattle-http": {
+   "exists": true,
+   "repo_id": "R_kgDOWbPC0w",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-21T00:08:55Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "Programme index, frozen interfaces, theorem and profile for rattle-cat (post-quantum ACME + TLS 1.3 + HTTP/1.1 in Rattle), and the shared crate that logs every ML-DSA sign and verify per operation",
+   "last_commit": "2026-12-21T01:22:03Z"
+  },
+  "mikekelly-rattle-http1": {
+   "exists": true,
+   "repo_id": "R_kgDOWbO_qg",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-21T00:07:38Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "HTTP/1.1 in Rattle for a bounded profile: request and response parsing, serialization and sans-IO client and server engines, proved equal to an RFC 9112 twin; differential-tested against Python's http.client and http.server",
+   "last_commit": "2026-12-21T01:22:14Z"
+  },
+  "mikekelly-rattle-jose": {
+   "exists": true,
+   "repo_id": "R_kgDOWbPWIQ",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-21T00:16:24Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "JOSE for ACME in Rattle: ML-DSA-65 JWS verification and signing (RFC 9964) over the original encoded bytes, AKP thumbprints, bounded JSON, base64url and PEM, proved against twins; OpenSSL-interoperable",
+   "last_commit": "2026-12-21T01:20:23Z"
+  },
+  "mikekelly-rattle-mldsa": {
+   "exists": true,
+   "repo_id": "R_kgDOWaesFw",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-20T08:55:22Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "ML-DSA-65 and ML-DSA-87 (FIPS 204) in Rattle, ported from libcrux-ml-dsa: safety proved, arithmetic and encodings proved against a FIPS 204 twin, OpenSSL-interoperable",
+   "last_commit": "2026-12-21T01:19:03Z"
+  },
+  "mikekelly-rattle-mlkem": {
+   "exists": true,
+   "repo_id": "R_kgDOWaTiZg",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-20T04:33:52Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "ML-KEM-768 and ML-KEM-1024 (FIPS 203) in Rattle, ported from SymCrypt's verified Rust, with functional proofs of the kernels against FIPS 203",
+   "last_commit": "2026-12-21T01:18:36Z"
+  },
+  "mikekelly-rattle-p384": {
+   "exists": true,
+   "repo_id": "R_kgDOWaXzKA",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-20T06:22:12Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "P-384 (secp384r1) ECDH and ECDSA with SHA-384 in Rattle: fiat-crypto fields, RCB complete formulas, RFC 6979 nonces, strict DER; proved against a code-level spec, and against the affine spec under stated hypotheses",
+   "last_commit": "2026-12-21T01:18:54Z"
+  },
+  "mikekelly-rattle-pki": {
+   "exists": true,
+   "repo_id": "R_kgDOWbPVTg",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-21T00:16:06Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "Strict DER, X.509 path validation, PKCS#10 CSR checks and ML-DSA-87/65 certificate issuance in Rattle for a post-quantum test PKI: decoders, validator and issuer binding proved; chains interoperate with OpenSSL 3.5",
+   "last_commit": "2026-12-21T01:21:15Z"
+  },
+  "mikekelly-rattle-secp384r1mlkem1024": {
+   "exists": true,
+   "repo_id": "R_kgDOWadN4A",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-20T08:24:25Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "The SecP384r1MLKEM1024 hybrid key exchange (RFC 10024) in Rattle: layout, outcomes and P-384 parts proved, on rattle-mlkem's ML-KEM-1024 and rattle-p384's ECDH",
+   "last_commit": "2026-12-21T01:18:30Z"
+  },
+  "mikekelly-rattle-sha2": {
+   "exists": true,
+   "repo_id": "R_kgDOWaXlpg",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-20T06:17:10Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "SHA-256, SHA-384, SHA-512 and HMAC in Rattle, ported from HACL*: one-shot SHA-256 (up to 2^61-1 bytes) and one-shot, streaming and HMAC SHA-384/512, proved against HACL*'s F* specification",
+   "last_commit": "2026-12-21T01:23:37Z"
+  },
+  "mikekelly-rattle-sha3": {
+   "exists": true,
+   "repo_id": "R_kgDOWaMjBg",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-20T01:23:10Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "SHA-3 and SHAKE (FIPS 202) in Rattle, ported from SymCrypt's verified Rust: Keccak-f, the sponge and the one-shot hashes proved against FIPS 202",
+   "last_commit": "2026-12-21T01:18:27Z"
+  },
+  "mikekelly-rattle-tls": {
+   "exists": true,
+   "repo_id": "R_kgDOWbPjcw",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-21T00:21:33Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "TLS 1.3 client and server in Rattle for one post-quantum profile (X25519MLKEM768, ML-DSA certificates, AES-256-GCM): record layer, key schedule and acceptance matrix proved against twins; handshakes interoperate with OpenSSL 3.5",
+   "last_commit": "2026-12-21T01:23:55Z"
+  },
+  "mikekelly-rattle-x25519": {
+   "exists": true,
+   "repo_id": "R_kgDOWaSruQ",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-20T04:10:52Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "X25519 (RFC 7748) in Rattle, ported from HACL*'s verified Curve25519, proved equal to RFC 7748 for every input",
+   "last_commit": "2026-12-21T01:18:03Z"
+  },
+  "mikekelly-rattle-x25519mlkem768": {
+   "exists": true,
+   "repo_id": "R_kgDOWaUSqw",
+   "default_branch": "main",
+   "latest_tag": null,
+   "tag_count": 0,
+   "created": "2026-12-20T04:54:00Z",
+   "stars": 0,
+   "archived": false,
+   "license": "MIT",
+   "upstream_description": "The X25519MLKEM768 hybrid key exchange (RFC 10024) in Rattle, on proved ML-KEM-768 and X25519 components",
+   "last_commit": "2026-12-21T01:18:26Z"
   },
   "mikolalysenko-ratdis": {
    "exists": true,
