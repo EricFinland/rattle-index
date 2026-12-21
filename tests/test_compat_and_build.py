@@ -58,6 +58,33 @@ class TestCompatAndBuild(unittest.TestCase):
         self.assertFalse(compat.keep_proof_result(proved, dict(code, status="fail")))
         self.assertFalse(compat.keep_proof_result(None, code))
 
+    def test_antt_dependency_mounts_are_rewritten(self):
+        import json
+        with tempfile.TemporaryDirectory() as td:
+            td = pathlib.Path(td)
+            root = td / "repo"
+            root.mkdir()
+            lib = td / "lib"
+            (lib / "native").mkdir(parents=True)
+            (root / "antt-project.json").write_text(json.dumps({"name": "perc", "mounts": {"std": "../s", "svm": "../svm-antt"}}))
+
+            def fake_clone(repo, ref, dest, env):
+                dest.mkdir(parents=True)
+                (dest / "antt-project.json").write_text(json.dumps({"name": "svm", "mounts": {"std": "../rattle-src/std", "svm": "."}}))
+                return 0, "", 0
+
+            real = compat.clone_repo
+            compat.clone_repo = fake_clone
+            try:
+                resolved = []
+                compat.rewrite_antt_project(root / "antt-project.json", lib, {"svm": ("https://x/svm", "main", None)}, td, {}, resolved)
+            finally:
+                compat.clone_repo = real
+            self.assertEqual(resolved, ["svm"])
+            dep = json.loads((td / "deps" / "svm" / "antt-project.json").read_text())["mounts"]
+            self.assertEqual(dep["std"], str(lib))
+            self.assertEqual(dep["svm"], ".")
+
     def test_plan_modes(self):
         m = {"exists": True, "default_branch": "main", "latest_tag": None}
         e_bazel = {"kind": "crate", "repo": "https://github.com/a/b", "build": {"system": "bazel"}}

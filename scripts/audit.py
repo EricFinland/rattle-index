@@ -31,7 +31,7 @@ GITHUB = re.compile(r"^https://github\.com/([^/]+/[^/]+)$")
 OUT = ROOT / "data" / "audit.json"
 
 # Bump when the scan or the tier rules change: every entry is audited again on the next run.
-ALGORITHM = 4
+ALGORITHM = 5
 MAX_ARCHIVE_BYTES = 1024 * 1024 * 1024
 MAX_FILE_BYTES = 2 * 1024 * 1024
 
@@ -490,7 +490,9 @@ def scan(entry, paths, texts):
 
     mounts, axioms, native_exts = set(), [], set()
     mount_paths = {}
-    for ap in depth_order(by_base.get("antt-project.json", [])):
+    # Projects under tests/, examples/, benches/ or fuzz/ are fixtures: a test that an axiom is refused
+    # carries one on purpose. They do not describe what the project itself rests on.
+    for ap in depth_order(p for p in by_base.get("antt-project.json", []) if not is_test_path(p)):
         for k, v in antt_mount_paths(texts.get(ap) or "").items():
             mount_paths.setdefault(k, v)
         ms, axs, exts = parse_antt_project(texts.get(ap) or "")
@@ -531,6 +533,8 @@ def scan(entry, paths, texts):
                 partial_fns += len(PARTIAL_FN.findall(clean))
 
     for p in antt_paths:
+        if is_test_path(p):
+            continue
         clean = strip_line_comments(texts.get(p) or "", "--")
         for ax in ANTT_AXIOM.findall(clean):
             if ax not in axioms:

@@ -105,6 +105,16 @@ class TestScan(unittest.TestCase):
         self.assertIn("///examples:demo", info["rattle_targets"])
         self.assertEqual(info["label_style"], "external")
 
+    def test_test_fixtures_do_not_add_axioms(self):
+        info = scan({
+            "antt-project.json": '{"name": "p", "mounts": {"std": "../std"}}',
+            "src/Lib.antt": "def x : Type 0 := Nat\n",
+            "tests/false-proofs/axiom-not-allowed/src/Lib.antt": "axiom chosen : Empty\n",
+            "tests/false-proofs/axiom-not-allowed/antt-project.json": '{"name": "t", "axioms": true}',
+        }, {"kind": "proof-lib", "ecosystem": "antt", "native": {"foreign_shims": False}})
+        self.assertEqual(info["axioms"], [])
+        self.assertEqual(info["tier"], "antt-proved")
+
     def test_in_tree_label_style(self):
         info = scan({
             "BUILD.bazel": 'load("//bazel:rules.bzl", "rattle_library")\nrattle_library(name = "x", deps = ["//library/std"])\n',

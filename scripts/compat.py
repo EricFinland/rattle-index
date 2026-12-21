@@ -439,6 +439,44 @@ def find_antt_lib(home):
     return None
 
 
+def rewrite_antt_project(proj_path, antt_lib, antt_mounts, work, env, resolved, depth=0):
+    """Point an antt-project.json's mounts at things that exist on the runner.
+
+    std and native go to the toolchain's AnTT library. A mount on another indexed AnTT project
+    (e.g. "svm": "../svm-antt") is cloned under work/deps, and its own project file is rewritten the
+    same way, a few levels deep.
+    """
+    if not proj_path.exists() or depth > 3:
+        return
+    try:
+        doc = json.loads(proj_path.read_text(encoding="utf-8"))
+    except ValueError:
+        return
+    mounts = doc.get("mounts") or {}
+    if antt_lib and "std" in mounts:
+        mounts["std"] = str(antt_lib)
+    if antt_lib and "native" in mounts and (antt_lib / "native").exists():
+        mounts["native"] = str(antt_lib / "native")
+    for name, path in list(mounts.items()):
+        if name in ("std", "native") or (proj_path.parent / str(path)).exists():
+            continue
+        dep = antt_mounts.get(name)
+        if not dep:
+            continue
+        repo, dep_ref, dep_sub = dep
+        dest = work / "deps" / name
+        if not dest.exists():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if clone_repo(repo, dep_ref, dest, env)[0] != 0:
+                continue
+            dep_root = dest / dep_sub if dep_sub else dest
+            rewrite_antt_project(dep_root / "antt-project.json", antt_lib, antt_mounts, work, env, resolved, depth + 1)
+        mounts[name] = str(dest / dep_sub) if dep_sub else str(dest)
+        resolved.append(name)
+    doc["mounts"] = mounts
+    proj_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+
+
 def run_antt(e, ref, work, env, home, antt_mounts=None):
     antt = find_antt_bin(home)
     if not antt:
@@ -456,33 +494,7 @@ def run_antt(e, ref, work, env, home, antt_mounts=None):
 
     antt_lib = find_antt_lib(home)
     resolved = []
-    if proj_path.exists():
-        try:
-            doc = json.loads(proj_path.read_text(encoding="utf-8"))
-            mounts = doc.get("mounts") or {}
-            if antt_lib and "std" in mounts:
-                mounts["std"] = str(antt_lib)
-            if antt_lib and "native" in mounts and (antt_lib / "native").exists():
-                mounts["native"] = str(antt_lib / "native")
-            # A mount on another indexed AnTT project (e.g. "svm": "../svm-antt") is cloned beside it.
-            for name, path in list(mounts.items()):
-                if name in ("std", "native") or (proj_path.parent / str(path)).exists():
-                    continue
-                dep = (antt_mounts or {}).get(name)
-                if not dep:
-                    continue
-                repo, dep_ref, dep_sub = dep
-                dest = work / "deps" / name
-                if not dest.exists():
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    if clone_repo(repo, dep_ref, dest, env)[0] != 0:
-                        continue
-                mounts[name] = str(dest / dep_sub) if dep_sub else str(dest)
-                resolved.append(name)
-            doc["mounts"] = mounts
-            proj_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
-        except ValueError:
-            pass
+    rewrite_antt_project(proj_path, antt_lib, antt_mounts or {}, work, env, resolved)
 
     check_dir = (e.get("compat") or {}).get("antt_check_dir") or ("src" if (cwd / "src").is_dir() else ".")
     env_antt = dict(env, ANTT_CACHE_DIR=str(work / "antt-cache"))
