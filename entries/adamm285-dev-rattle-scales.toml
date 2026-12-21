@@ -1,0 +1,16 @@
+id = "adamm285-dev-rattle-scales"
+name = "rattle-scales"
+ecosystem = "both"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-manager", "build-tool", "spec-audit", "lockfile", "mutation-testing", "attestation"]
+repo = "https://github.com/adamm285-dev/rattle-scales"
+description = "Standalone workspace driver and contract auditor built in Rattle with a zero-axiom proved planner, static-pie ELF64 checks, lockfile hash continuity, and whole-body mutation testing."
+platforms = ["linux", "windows"]
+
+[native]
+foreign_shims = true
+tools = ["python3"]
+
+[compat]
+skip = "standalone workspace driver and spec auditor tool"
