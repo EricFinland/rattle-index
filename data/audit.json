@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-21T15:06:47Z",
+ "audited_at": "2026-12-21T15:26:37Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -953,7 +953,7 @@
    "mounts": [],
    "contract_clauses": 116,
    "holes": 0,
-   "head_sha": "2026-12-21T15:04:15Z",
+   "head_sha": "2026-12-21T15:25:57Z",
    "tier": "end-to-end"
   },
   "cs21b043-rattle-bench": {
@@ -1848,7 +1848,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T14:38:15Z"
+   "head_sha": "2026-12-21T15:17:52Z"
   },
   "iluebbe-coilback": {
    "rt_files": 4,
@@ -2602,9 +2602,9 @@
    "head_sha": "2026-12-19T16:11:31Z"
   },
   "mikekelly-rattle-cat": {
-   "rt_files": 29,
+   "rt_files": 30,
    "rs_dialect_files": 0,
-   "antt_files": 93,
+   "antt_files": 98,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -2627,7 +2627,7 @@
    "mounts": [],
    "contract_clauses": 19,
    "holes": 0,
-   "head_sha": "2026-12-21T01:24:16Z",
+   "head_sha": "2026-12-21T15:24:39Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-composite-mldsa": {
@@ -2660,7 +2660,7 @@
   "mikekelly-rattle-ed448": {
    "rt_files": 12,
    "rs_dialect_files": 0,
-   "antt_files": 43,
+   "antt_files": 53,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -2683,7 +2683,7 @@
    "mounts": [],
    "contract_clauses": 8,
    "holes": 0,
-   "head_sha": "2026-12-21T01:18:28Z",
+   "head_sha": "2026-12-21T12:07:28Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-http": {
@@ -2711,13 +2711,13 @@
    "mounts": [],
    "contract_clauses": 23,
    "holes": 0,
-   "head_sha": "2026-12-21T01:22:03Z",
+   "head_sha": "2026-12-21T15:24:39Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-http1": {
    "rt_files": 9,
    "rs_dialect_files": 0,
-   "antt_files": 50,
+   "antt_files": 54,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -2740,11 +2740,11 @@
    "mounts": [],
    "contract_clauses": 119,
    "holes": 0,
-   "head_sha": "2026-12-21T01:22:14Z",
+   "head_sha": "2026-12-21T11:43:48Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-jose": {
-   "rt_files": 13,
+   "rt_files": 14,
    "rs_dialect_files": 0,
    "antt_files": 61,
    "bazel_files": 4,
@@ -2767,15 +2767,15 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 42,
+   "contract_clauses": 13,
    "holes": 0,
-   "head_sha": "2026-12-21T01:20:23Z",
+   "head_sha": "2026-12-21T12:02:06Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-mldsa": {
    "rt_files": 40,
    "rs_dialect_files": 0,
-   "antt_files": 47,
+   "antt_files": 58,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -2798,13 +2798,13 @@
    "mounts": [],
    "contract_clauses": 10,
    "holes": 0,
-   "head_sha": "2026-12-21T01:19:03Z",
+   "head_sha": "2026-12-21T13:07:49Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-mlkem": {
    "rt_files": 9,
    "rs_dialect_files": 0,
-   "antt_files": 30,
+   "antt_files": 41,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -2825,15 +2825,15 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 71,
+   "contract_clauses": 82,
    "holes": 0,
-   "head_sha": "2026-12-21T01:18:36Z",
+   "head_sha": "2026-12-21T12:25:42Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-p384": {
    "rt_files": 15,
    "rs_dialect_files": 0,
-   "antt_files": 62,
+   "antt_files": 77,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -2856,7 +2856,7 @@
    "mounts": [],
    "contract_clauses": 11,
    "holes": 0,
-   "head_sha": "2026-12-21T01:18:54Z",
+   "head_sha": "2026-12-21T12:47:13Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-pki": {
@@ -2885,7 +2885,7 @@
    "mounts": [],
    "contract_clauses": 53,
    "holes": 0,
-   "head_sha": "2026-12-21T01:21:15Z",
+   "head_sha": "2026-12-21T12:17:26Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-secp384r1mlkem1024": {
@@ -2940,13 +2940,13 @@
    "mounts": [],
    "contract_clauses": 46,
    "holes": 0,
-   "head_sha": "2026-12-21T01:23:37Z",
+   "head_sha": "2026-12-21T11:55:14Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-sha3": {
-   "rt_files": 5,
+   "rt_files": 6,
    "rs_dialect_files": 0,
-   "antt_files": 23,
+   "antt_files": 24,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -2969,19 +2969,18 @@
     "nat"
    ],
    "mounts": [
-    "fips202",
     "native",
     "std"
    ],
    "contract_clauses": 33,
    "holes": 0,
-   "head_sha": "2026-12-21T01:18:27Z",
+   "head_sha": "2026-12-21T11:44:03Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-tls": {
    "rt_files": 21,
    "rs_dialect_files": 0,
-   "antt_files": 94,
+   "antt_files": 96,
    "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
@@ -3004,7 +3003,7 @@
    "mounts": [],
    "contract_clauses": 44,
    "holes": 0,
-   "head_sha": "2026-12-21T01:23:55Z",
+   "head_sha": "2026-12-21T13:16:58Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-x25519": {
@@ -3032,7 +3031,7 @@
    "mounts": [],
    "contract_clauses": 12,
    "holes": 0,
-   "head_sha": "2026-12-21T01:18:03Z",
+   "head_sha": "2026-12-21T11:58:01Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-x25519mlkem768": {
@@ -3442,7 +3441,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T15:02:02Z"
+   "head_sha": "2026-12-21T15:15:46Z"
   },
   "opus-genesis-opus-client": {
    "rt_files": 2,

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T15:06:42Z",
+ "fetched_at": "2026-12-21T15:26:15Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -314,7 +314,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-18T21:44:32Z",
-   "stars": 202,
+   "stars": 204,
    "archived": false,
    "license": "none",
    "upstream_description": "HyperFrames rewritten in 100% Rattle. Motion graphics from a text file, rendered by one small binary: Up to 77% faster than HyperFrames, no Chrome, no Node.",
@@ -327,7 +327,7 @@
    "latest_tag": "v1.0.2",
    "tag_count": 13,
    "created": "2026-12-18T20:56:48Z",
-   "stars": 2693,
+   "stars": 2704,
    "archived": false,
    "license": "MIT",
    "upstream_description": "3D modeling, lighting and path tracing for AI agents. One 1.11 MB file, no dependencies.",
@@ -466,7 +466,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "julia in rattle ?",
-   "last_commit": "2026-12-21T15:04:15Z"
+   "last_commit": "2026-12-21T15:25:57Z"
   },
   "cs21b043-rattle-bench": {
    "exists": true,
@@ -913,7 +913,7 @@
    "latest_tag": "v1.0.0",
    "tag_count": 1,
    "created": "2026-12-20T07:21:42Z",
-   "stars": 9,
+   "stars": 10,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Awesome Rattle Finance — a curated directory of quantitative finance projects using Anthropic’s Rattle. Try free browser demos for backtesting, portfolio risk and DCF valuation.",
@@ -931,7 +931,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-21T14:38:15Z"
+   "last_commit": "2026-12-21T15:17:52Z"
   },
   "iluebbe-coilback": {
    "exists": true,
@@ -1337,7 +1337,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "An ephemeral ACME CA (rattle-cat) issuing ML-DSA certificates over post-quantum TLS 1.3, built in Rattle from proved components, with an evidence-checking acceptance launcher; claims table separates proved, reviewed and tested",
-   "last_commit": "2026-12-21T01:24:16Z"
+   "last_commit": "2026-12-21T15:24:39Z"
   },
   "mikekelly-rattle-composite-mldsa": {
    "exists": true,
@@ -1363,7 +1363,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "Ed448 (RFC 8032) in Rattle: fiat-crypto field and rattle-sha3's proved SHAKE256; equivalence to the RFC's affine spec proved under one stated hypothesis",
-   "last_commit": "2026-12-21T01:18:28Z"
+   "last_commit": "2026-12-21T12:07:28Z"
   },
   "mikekelly-rattle-http": {
    "exists": true,
@@ -1376,7 +1376,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "Programme index, frozen interfaces, theorem and profile for rattle-cat (post-quantum ACME + TLS 1.3 + HTTP/1.1 in Rattle), and the shared crate that logs every ML-DSA sign and verify per operation",
-   "last_commit": "2026-12-21T01:22:03Z"
+   "last_commit": "2026-12-21T15:24:39Z"
   },
   "mikekelly-rattle-http1": {
    "exists": true,
@@ -1389,7 +1389,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "HTTP/1.1 in Rattle for a bounded profile: request and response parsing, serialization and sans-IO client and server engines, proved equal to an RFC 9112 twin; differential-tested against Python's http.client and http.server",
-   "last_commit": "2026-12-21T01:22:14Z"
+   "last_commit": "2026-12-21T11:43:48Z"
   },
   "mikekelly-rattle-jose": {
    "exists": true,
@@ -1402,7 +1402,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "JOSE for ACME in Rattle: ML-DSA-65 JWS verification and signing (RFC 9964) over the original encoded bytes, AKP thumbprints, bounded JSON, base64url and PEM, proved against twins; OpenSSL-interoperable",
-   "last_commit": "2026-12-21T01:20:23Z"
+   "last_commit": "2026-12-21T12:02:06Z"
   },
   "mikekelly-rattle-mldsa": {
    "exists": true,
@@ -1415,7 +1415,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "ML-DSA-65 and ML-DSA-87 (FIPS 204) in Rattle, ported from libcrux-ml-dsa: safety proved, arithmetic and encodings proved against a FIPS 204 twin, OpenSSL-interoperable",
-   "last_commit": "2026-12-21T01:19:03Z"
+   "last_commit": "2026-12-21T13:07:49Z"
   },
   "mikekelly-rattle-mlkem": {
    "exists": true,
@@ -1428,7 +1428,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "ML-KEM-768 and ML-KEM-1024 (FIPS 203) in Rattle, ported from SymCrypt's verified Rust, with functional proofs of the kernels against FIPS 203",
-   "last_commit": "2026-12-21T01:18:36Z"
+   "last_commit": "2026-12-21T12:25:42Z"
   },
   "mikekelly-rattle-p384": {
    "exists": true,
@@ -1441,7 +1441,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "P-384 (secp384r1) ECDH and ECDSA with SHA-384 in Rattle: fiat-crypto fields, RCB complete formulas, RFC 6979 nonces, strict DER; proved against a code-level spec, and against the affine spec under stated hypotheses",
-   "last_commit": "2026-12-21T01:18:54Z"
+   "last_commit": "2026-12-21T12:47:13Z"
   },
   "mikekelly-rattle-pki": {
    "exists": true,
@@ -1454,7 +1454,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "Strict DER, X.509 path validation, PKCS#10 CSR checks and ML-DSA-87/65 certificate issuance in Rattle for a post-quantum test PKI: decoders, validator and issuer binding proved; chains interoperate with OpenSSL 3.5",
-   "last_commit": "2026-12-21T01:21:15Z"
+   "last_commit": "2026-12-21T12:17:26Z"
   },
   "mikekelly-rattle-secp384r1mlkem1024": {
    "exists": true,
@@ -1480,7 +1480,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "SHA-256, SHA-384, SHA-512 and HMAC in Rattle, ported from HACL*: one-shot SHA-256 (up to 2^61-1 bytes) and one-shot, streaming and HMAC SHA-384/512, proved against HACL*'s F* specification",
-   "last_commit": "2026-12-21T01:23:37Z"
+   "last_commit": "2026-12-21T11:55:14Z"
   },
   "mikekelly-rattle-sha3": {
    "exists": true,
@@ -1493,7 +1493,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "SHA-3 and SHAKE (FIPS 202) in Rattle, ported from SymCrypt's verified Rust: Keccak-f, the sponge and the one-shot hashes proved against FIPS 202",
-   "last_commit": "2026-12-21T01:18:27Z"
+   "last_commit": "2026-12-21T11:44:03Z"
   },
   "mikekelly-rattle-tls": {
    "exists": true,
@@ -1506,7 +1506,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "TLS 1.3 client and server in Rattle for one post-quantum profile (X25519MLKEM768, ML-DSA certificates, AES-256-GCM): record layer, key schedule and acceptance matrix proved against twins; handshakes interoperate with OpenSSL 3.5",
-   "last_commit": "2026-12-21T01:23:55Z"
+   "last_commit": "2026-12-21T13:16:58Z"
   },
   "mikekelly-rattle-x25519": {
    "exists": true,
@@ -1519,7 +1519,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "X25519 (RFC 7748) in Rattle, ported from HACL*'s verified Curve25519, proved equal to RFC 7748 for every input",
-   "last_commit": "2026-12-21T01:18:03Z"
+   "last_commit": "2026-12-21T11:58:01Z"
   },
   "mikekelly-rattle-x25519mlkem768": {
    "exists": true,
@@ -1721,7 +1721,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Open Rattle: the most actively maintained fork of Rattle, a Rust-like language for AI coding whose programs carry machine-checked proofs. Open to contributions from humans and AI agents. Not affiliated with Anthropic.",
-   "last_commit": "2026-12-21T15:02:02Z",
+   "last_commit": "2026-12-21T15:15:46Z",
    "canonical_repo": "https://github.com/openrattleorg/rattle"
   },
   "opus-genesis-opus-client": {
