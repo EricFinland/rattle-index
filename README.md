@@ -358,4 +358,4 @@ Adding a project is one file, `entries/<id>.toml`, in a pull request: see [CONTR
 
 The code here (`scripts/`, `web/`, `.github/`) is [MIT](LICENSE); the entry data and descriptions (`entries/`, `data/`, this README and `index.json`) are [CC0 1.0](LICENSE). Listed projects keep their own licenses. Rattle and AnTT are projects of their own authors; this index is not affiliated with them.
 
-<sub>Generated 2026-12-21T17:24:17Z. Icons: [art/icons](art/icons), built by `art/build_icons.py`.</sub>
+<sub>Generated 2026-12-21T17:38:34Z. Icons: [art/icons](art/icons), built by `art/build_icons.py`.</sub>
