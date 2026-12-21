@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T13:14:50Z",
+ "fetched_at": "2026-12-21T13:25:42Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -313,7 +313,7 @@
    "latest_tag": "v1.0.2",
    "tag_count": 13,
    "created": "2026-12-18T20:56:48Z",
-   "stars": 2652,
+   "stars": 2656,
    "archived": false,
    "license": "MIT",
    "upstream_description": "3D modeling, lighting and path tracing for AI agents. One 1.11 MB file, no dependencies.",
@@ -452,7 +452,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "julia in rattle ?",
-   "last_commit": "2026-12-21T13:11:32Z"
+   "last_commit": "2026-12-21T13:16:48Z"
   },
   "cs21b043-rattle-bench": {
    "exists": true,
@@ -1349,7 +1349,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Verified RFC 8259 JSON Parser Race & AnTT Soundness Arena (Anthropic Rattle + AnTT, Paradigm nanoclimb, GenLayer Studionet)",
-   "last_commit": "2026-12-21T13:14:32Z",
+   "last_commit": "2026-12-21T13:15:54Z",
    "latest_tag_commit": "291db2dddeb396e4a8ec5bb56d1b83ffd6949fd1"
   },
   "new1direction-rattle": {

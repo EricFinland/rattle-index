@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-21T13:15:08Z",
+ "audited_at": "2026-12-21T13:25:46Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -908,7 +908,7 @@
   "crutcher-jattle": {
    "rt_files": 105,
    "rs_dialect_files": 0,
-   "antt_files": 198,
+   "antt_files": 199,
    "bazel_files": 2,
    "has_specs": true,
    "has_proofs": true,
@@ -929,7 +929,7 @@
    "mounts": [],
    "contract_clauses": 116,
    "holes": 0,
-   "head_sha": "2026-12-21T13:11:32Z",
+   "head_sha": "2026-12-21T13:16:48Z",
    "tier": "end-to-end"
   },
   "cs21b043-rattle-bench": {
@@ -2655,7 +2655,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T13:14:32Z"
+   "head_sha": "2026-12-21T13:15:54Z"
   },
   "new1direction-rattle": {
    "tier": "not-applicable",

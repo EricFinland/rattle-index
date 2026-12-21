@@ -1,48 +1,97 @@
 {
  "version": 1,
- "updated_at": "2026-12-20T11:01:08Z",
+ "updated_at": "2026-12-21T13:25:59Z",
  "entries": {
   "aeyakovenko-percolator-antt": {
    "url": "https://github.com/aeyakovenko/percolator-antt",
-   "status": "pending",
-   "requested_at": "2026-12-20T11:01:00Z",
-   "checked_at": "2026-12-20T11:01:00Z"
+   "status": "archived",
+   "snapshot": "3b8eafe39f749444bd0751029781755f5a3e125f",
+   "last_visit": "2026-12-20T11:01:12Z",
+   "checked_at": "2026-12-21T13:25:47Z"
   },
   "aeyakovenko-svm-antt": {
    "url": "https://github.com/aeyakovenko/svm-antt",
-   "status": "pending",
-   "requested_at": "2026-12-20T11:01:02Z",
-   "checked_at": "2026-12-20T11:01:02Z"
+   "status": "archived",
+   "snapshot": "decfb7a3ca6846ce77a769c22e5a702111a64868",
+   "last_visit": "2026-12-20T11:01:12Z",
+   "checked_at": "2026-12-21T13:25:47Z"
   },
   "apenugon-rattle-beancount": {
    "url": "https://github.com/apenugon/rattle-beancount",
-   "status": "pending",
-   "requested_at": "2026-12-20T11:01:06Z",
-   "checked_at": "2026-12-20T11:01:06Z"
+   "status": "archived",
+   "snapshot": "8377131abf0efdca7d84edab53004ec38dc19e7e",
+   "last_visit": "2026-12-20T11:01:12Z",
+   "checked_at": "2026-12-21T13:25:49Z"
   },
   "apenugon-rattle-dinero": {
    "url": "https://github.com/apenugon/rattle-dinero",
+   "status": "archived",
+   "snapshot": "5a70adad898f4163734d7db229f687f85b11f966",
+   "last_visit": "2026-12-20T11:01:12Z",
+   "checked_at": "2026-12-21T13:25:50Z"
+  },
+  "apenugon-rattle-fin": {
+   "url": "https://github.com/apenugon/rattle-fin",
    "status": "pending",
-   "requested_at": "2026-12-20T11:01:07Z",
-   "checked_at": "2026-12-20T11:01:07Z"
+   "requested_at": "2026-12-21T13:25:52Z",
+   "checked_at": "2026-12-21T13:25:52Z"
+  },
+  "apenugon-rattle-spliit": {
+   "url": "https://github.com/apenugon/rattle-spliit",
+   "status": "pending",
+   "requested_at": "2026-12-21T13:25:53Z",
+   "checked_at": "2026-12-21T13:25:53Z"
+  },
+  "asdat-games-rattle-economy": {
+   "url": "https://github.com/asdat-games/rattle-economy",
+   "status": "pending",
+   "requested_at": "2026-12-21T13:25:54Z",
+   "checked_at": "2026-12-21T13:25:54Z"
+  },
+  "asdat-rattle-ledger": {
+   "url": "https://github.com/asdat/rattle-ledger",
+   "status": "pending",
+   "requested_at": "2026-12-21T13:25:55Z",
+   "checked_at": "2026-12-21T13:25:55Z"
+  },
+  "augustesirois-coldrattle": {
+   "url": "https://github.com/augustesirois/coldrattle",
+   "status": "pending",
+   "requested_at": "2026-12-21T13:25:57Z",
+   "checked_at": "2026-12-21T13:25:57Z"
+  },
+  "bionicles-rattlebones": {
+   "url": "https://github.com/bionicles/rattlebones",
+   "status": "pending",
+   "requested_at": "2026-12-21T13:25:58Z",
+   "checked_at": "2026-12-21T13:25:58Z"
   },
   "boracomet-rattly": {
    "url": "https://github.com/boracomet/rattly",
-   "status": "pending",
-   "requested_at": "2026-12-20T11:00:59Z",
-   "checked_at": "2026-12-20T11:00:59Z"
+   "status": "archived",
+   "snapshot": "8033c04b8e707e00fecd33a51bfe558a6f3fe2f1",
+   "last_visit": "2026-12-20T11:01:02Z",
+   "checked_at": "2026-12-21T13:25:46Z"
   },
   "bruce3401-rattle-mm": {
    "url": "https://github.com/bruce3401/rattle-mm",
+   "status": "archived",
+   "snapshot": "df6739fac1c2c4b83b33d6331550b122769f6831",
+   "last_visit": "2026-12-20T11:01:12Z",
+   "checked_at": "2026-12-21T13:25:48Z"
+  },
+  "xuckless-ratio": {
+   "url": "https://github.com/xuckless/ratio",
    "status": "pending",
-   "requested_at": "2026-12-20T11:01:03Z",
-   "checked_at": "2026-12-20T11:01:03Z"
+   "requested_at": "2026-12-21T13:25:50Z",
+   "checked_at": "2026-12-21T13:25:50Z"
   },
   "zdgsd-rattle-json": {
    "url": "https://github.com/Zdgsd/rattle-json",
-   "status": "pending",
-   "requested_at": "2026-12-20T11:01:05Z",
-   "checked_at": "2026-12-20T11:01:05Z"
+   "status": "archived",
+   "snapshot": "d89b9c6ee4a60d8760f75768461880015b93830d",
+   "last_visit": "2026-12-20T11:01:12Z",
+   "checked_at": "2026-12-21T13:25:49Z"
   }
  }
 }
