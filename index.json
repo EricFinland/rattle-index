@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-21T15:26:37Z",
+  "generated_at": "2026-12-21T17:24:17Z",
   "meta_fetched_at": "2026-12-21T15:26:15Z",
-  "audited_at": "2026-12-21T15:26:37Z",
+  "audited_at": "2026-12-21T17:23:10Z",
   "compat": {
     "toolchain": "0.1.0",
     "upstream_commit": "3237c1496bb7",
@@ -189,7 +189,7 @@
         "system": "bazel",
         "module": "bob",
         "targets": [
-          "//:bob"
+          "//:bob_proved"
         ],
         "subdir": null,
         "mount": null,
@@ -199,7 +199,8 @@
         "ref": "v1.0.2",
         "pinned": true,
         "commit": "cdb261336e2c0286ad12db4316a3606a3cc390ab",
-        "snippet": "bazel_dep(name = \"bob\")\ngit_override(\n    module_name = \"bob\",\n    remote = \"https://github.com/Bndrwe/bob.git\",\n    commit = \"cdb261336e2c0286ad12db4316a3606a3cc390ab\",\n)\n# In BUILD.bazel deps: \"@bob//:bob\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"bob\")\ngit_override(\n    module_name = \"bob\",\n    remote = \"https://github.com/Bndrwe/bob.git\",\n    commit = \"cdb261336e2c0286ad12db4316a3606a3cc390ab\",\n)\n# In BUILD.bazel deps: \"@bob//:bob_proved\""
       },
       "audit": {
         "tier": "partial",
@@ -213,12 +214,15 @@
         "has_foreign_shims": false,
         "has_rust_dialect": false,
         "proved_false_targets": [
-          "//:bob_with_symbols"
+          "//:bob_with_symbols",
+          "//tools/strip:strip"
         ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 9,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v1.0.2"
       },
       "compat": {
         "linux": {
@@ -278,6 +282,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": null
       },
       "audit": {
@@ -295,7 +300,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -357,7 +364,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -423,7 +432,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.4.0"
       },
       "compat": {
         "linux": {
@@ -485,7 +496,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -547,12 +560,13 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_web\")\ngit_override(\n    module_name = \"rattle_web\",\n    remote = \"https://github.com/boracomet/rattly.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_web//:rattle_web\""
       },
       "audit": {
         "tier": "unproved",
         "rt_files": 0,
-        "rs_dialect_files": 3,
+        "rs_dialect_files": 36,
         "antt_files": 0,
         "bazel_files": 4,
         "has_specs": false,
@@ -569,7 +583,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -630,7 +646,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -692,7 +710,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "rattle-native-aarch64-macos-2026-12-20"
       },
       "compat": {
         "linux": {
@@ -751,7 +771,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -809,6 +831,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "// antt-project.json -> \"mounts\":\n\"perc\": \"../percolator-antt\""
       },
       "audit": {
@@ -826,7 +849,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -887,7 +912,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v1.0.0"
       },
       "compat": null
     },
@@ -939,7 +966,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -990,7 +1019,8 @@
         "system": "bazel",
         "module": "rattlesnake",
         "targets": [
-          "//vm:rattlesnake"
+          "//vm:vm",
+          "//runner:runner"
         ],
         "subdir": null,
         "mount": null,
@@ -1000,7 +1030,8 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "6fd568f46d4cdd02161ae38ecf0bbd8c6437a68f",
-        "snippet": "bazel_dep(name = \"rattlesnake\")\ngit_override(\n    module_name = \"rattlesnake\",\n    remote = \"https://github.com/BastianMIllan/rattlesnake.git\",\n    commit = \"6fd568f46d4cdd02161ae38ecf0bbd8c6437a68f\",\n)\n# In BUILD.bazel deps: \"@rattlesnake//vm:rattlesnake\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"rattlesnake\")\ngit_override(\n    module_name = \"rattlesnake\",\n    remote = \"https://github.com/BastianMIllan/rattlesnake.git\",\n    commit = \"6fd568f46d4cdd02161ae38ecf0bbd8c6437a68f\",\n)\n# In BUILD.bazel deps: \"@rattlesnake//vm:vm\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -1016,8 +1047,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 177,
-        "holes": 0
+        "contract_clauses": 180,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -1082,7 +1115,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -1145,7 +1180,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.4-arm64-macos"
       },
       "compat": {
         "linux": {
@@ -1196,7 +1233,7 @@
         "system": "bazel",
         "module": "lanternwold",
         "targets": [
-          "//:wold"
+          "//wold:wold"
         ],
         "subdir": null,
         "mount": null,
@@ -1206,24 +1243,27 @@
         "ref": "v0.1.1",
         "pinned": true,
         "commit": "3f43e6c95d05f46a39e1886559c6f9c1d58f1bb4",
-        "snippet": "bazel_dep(name = \"lanternwold\")\ngit_override(\n    module_name = \"lanternwold\",\n    remote = \"https://github.com/mikamika06/lanternwold.git\",\n    commit = \"3f43e6c95d05f46a39e1886559c6f9c1d58f1bb4\",\n)\n# In BUILD.bazel deps: \"@lanternwold//:wold\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"lanternwold\")\ngit_override(\n    module_name = \"lanternwold\",\n    remote = \"https://github.com/mikamika06/lanternwold.git\",\n    commit = \"3f43e6c95d05f46a39e1886559c6f9c1d58f1bb4\",\n)\n# In BUILD.bazel deps: \"@lanternwold//wold:wold\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 1,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 32,
         "antt_files": 1,
-        "bazel_files": 4,
+        "bazel_files": 7,
         "has_specs": false,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 2,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.1"
       },
       "compat": {
         "linux": {
@@ -1275,7 +1315,8 @@
         "system": "bazel",
         "module": "rattlesol",
         "targets": [
-          "//:lib"
+          "//client:rattlesol",
+          "//lib:lib"
         ],
         "subdir": null,
         "mount": null,
@@ -1285,7 +1326,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"rattlesol\")\ngit_override(\n    module_name = \"rattlesol\",\n    remote = \"https://github.com/RattleSolana/Rattle-Solana-Client.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattlesol//:lib\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"rattlesol\")\ngit_override(\n    module_name = \"rattlesol\",\n    remote = \"https://github.com/RattleSolana/Rattle-Solana-Client.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattlesol//client:rattlesol\""
       },
       "audit": {
         "tier": "memory-safe",
@@ -1302,7 +1344,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -1368,7 +1412,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.2.0"
       },
       "compat": {
         "linux": {
@@ -1430,7 +1476,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v1.1.1"
       },
       "compat": {
         "linux": {
@@ -1492,7 +1540,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.5.0"
       },
       "compat": {
         "linux": {
@@ -1554,7 +1604,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -1616,7 +1668,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -1678,7 +1732,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -1736,6 +1792,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "// antt-project.json -> \"mounts\":\n\"svm\": \"../svm-antt\""
       },
       "audit": {
@@ -1753,7 +1810,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -1813,6 +1872,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_example\")\ngit_override(\n    module_name = \"rattle_example\",\n    remote = \"https://github.com/luojia65/rattle-example.git\",\n    branch = \"main\",\n)"
       },
       "audit": {
@@ -1830,7 +1890,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 1,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -1892,7 +1954,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "build-3237c1496"
       },
       "compat": {
         "linux": {
@@ -1956,7 +2020,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -2018,7 +2084,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "x86-run-3237c14"
       },
       "compat": {
         "linux": {
@@ -2076,14 +2144,15 @@
         "ref": "rattle-3237c14",
         "pinned": true,
         "commit": "d877896242b18fa079b73c70882405efc3940387",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattlings\")\ngit_override(\n    module_name = \"rattlings\",\n    remote = \"https://github.com/fkodom/rattlings.git\",\n    commit = \"d877896242b18fa079b73c70882405efc3940387\",\n)"
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 252,
+        "rt_files": 180,
         "rs_dialect_files": 0,
-        "antt_files": 346,
-        "bazel_files": 3,
+        "antt_files": 242,
+        "bazel_files": 180,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -2092,8 +2161,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 230,
+        "partial_fns": 0,
+        "holes": 2,
+        "audited_ref": "rattle-3237c14"
       },
       "compat": {
         "linux": {
@@ -2152,7 +2223,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -2214,6 +2287,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"llm_rattle\")\ngit_override(\n    module_name = \"llm_rattle\",\n    remote = \"https://github.com/bruce3401/llm.rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@llm_rattle//:llm\""
       },
       "audit": {
@@ -2232,8 +2306,10 @@
         ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 4,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -2296,27 +2372,36 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"ratio\")\ngit_override(\n    module_name = \"ratio\",\n    remote = \"https://github.com/xuckless/ratio.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@ratio//:ratio\""
       },
       "audit": {
         "tier": "partial",
         "rt_files": 22,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 2,
         "antt_files": 5,
-        "bazel_files": 3,
+        "bazel_files": 9,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": true,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [
+          "//bench/echo_load_rs:echo_load_rs",
+          "//bench/ratio_tpc:ratio_tpc",
           "//examples/echo:echo",
-          "//examples/files:files"
+          "//examples/files:files",
+          "//examples/pipeline:pipeline",
+          "//examples/rust_echo:rust_echo",
+          "//examples/timers:timers",
+          "//examples/udp_echo:udp_echo"
         ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 44,
-        "holes": 0
+        "contract_clauses": 213,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -2383,7 +2468,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.7.0"
       },
       "compat": {
         "linux": {
@@ -2446,7 +2533,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.1"
       },
       "compat": {
         "linux": {
@@ -2507,10 +2596,11 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "// antt-project.json -> \"mounts\":\n\"L1\": \"../rattle-mm\""
       },
       "audit": {
-        "tier": "end-to-end",
+        "tier": "antt-proved",
         "rt_files": 1,
         "rs_dialect_files": 0,
         "antt_files": 2,
@@ -2524,7 +2614,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -2587,7 +2679,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -2650,7 +2744,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -2714,7 +2810,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1"
       },
       "compat": {
         "linux": {
@@ -2773,6 +2871,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"sattle\")\ngit_override(\n    module_name = \"sattle\",\n    remote = \"https://github.com/ozanerdem/sattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@sattle//:sattle\""
       },
       "audit": {
@@ -2780,7 +2879,7 @@
         "rt_files": 14,
         "rs_dialect_files": 0,
         "antt_files": 14,
-        "bazel_files": 4,
+        "bazel_files": 8,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -2788,13 +2887,18 @@
         "has_rust_dialect": true,
         "proved_false_targets": [
           "//:sattle",
+          "//certificate:check",
           "//dimacs:dimacs",
-          "//dimacs:read_source"
+          "//dimacs:read_source",
+          "//examples/strategies:strategies",
+          "//working:working"
         ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 19,
-        "holes": 0
+        "contract_clauses": 20,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -2860,7 +2964,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v1.0.2"
       },
       "compat": {
         "linux": {
@@ -2920,6 +3026,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_queue\")\ngit_override(\n    module_name = \"rattle_queue\",\n    remote = \"https://github.com/MacHatter1/rattle-queue.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_queue//:rattle_queue\""
       },
       "audit": {
@@ -2927,7 +3034,7 @@
         "rt_files": 7,
         "rs_dialect_files": 0,
         "antt_files": 2,
-        "bazel_files": 4,
+        "bazel_files": 6,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -2936,8 +3043,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 3,
-        "holes": 0
+        "contract_clauses": 12,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -2980,7 +3089,7 @@
         "system": "bazel",
         "module": "formspec",
         "targets": [
-          "//:formspec"
+          "//:formspec_core"
         ],
         "subdir": null,
         "mount": null,
@@ -2990,7 +3099,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"formspec\")\ngit_override(\n    module_name = \"formspec\",\n    remote = \"https://github.com/shiqimei/formspec.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@formspec//:formspec\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"formspec\")\ngit_override(\n    module_name = \"formspec\",\n    remote = \"https://github.com/shiqimei/formspec.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@formspec//:formspec_core\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -3006,8 +3116,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 6,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -3070,24 +3182,38 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"jattle\")\ngit_override(\n    module_name = \"jattle\",\n    remote = \"https://github.com/crutcher/jattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@jattle//crates/syntax:syntax\""
       },
       "audit": {
-        "tier": "end-to-end",
+        "tier": "partial",
         "rt_files": 106,
         "rs_dialect_files": 0,
-        "antt_files": 202,
-        "bazel_files": 2,
+        "antt_files": 204,
+        "bazel_files": 42,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": true,
         "has_foreign_shims": false,
         "has_rust_dialect": false,
-        "proved_false_targets": [],
+        "proved_false_targets": [
+          "//crates/ast/driver:ast_driver_unproved",
+          "//crates/base/driver:base_driver_unproved",
+          "//crates/bigfloat/driver:bigfloat_driver_unproved",
+          "//crates/bigint/driver:bigint_driver_unproved",
+          "//crates/eval/driver:eval_driver_unproved",
+          "//crates/lower/driver:lower_driver_unproved",
+          "//crates/nat/driver:nat_driver_unproved",
+          "//crates/syntax/driver:syntax_driver_unproved",
+          "//tests/conformance/lexer:lex_unproved",
+          "//tests/driver:driver_unproved"
+        ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 116,
-        "holes": 0
+        "contract_clauses": 2364,
+        "partial_fns": 156,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -3150,14 +3276,15 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"lector\")\ngit_override(\n    module_name = \"lector\",\n    remote = \"https://github.com/olivetty/lector.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@lector//:lector\""
       },
       "audit": {
         "tier": "partial",
         "rt_files": 5,
-        "rs_dialect_files": 3,
+        "rs_dialect_files": 55,
         "antt_files": 2,
-        "bazel_files": 4,
+        "bazel_files": 6,
         "has_specs": false,
         "has_proofs": true,
         "has_lemmas": false,
@@ -3168,8 +3295,10 @@
         ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 83,
-        "holes": 0
+        "contract_clauses": 85,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -3232,6 +3361,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"ranotion\")\ngit_override(\n    module_name = \"ranotion\",\n    remote = \"https://github.com/nwnuyhs/ranotion.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@ranotion//:ranotion\""
       },
       "audit": {
@@ -3249,7 +3379,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -3314,7 +3446,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -3377,7 +3511,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -3444,7 +3580,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.2.0"
       },
       "compat": {
         "linux": {
@@ -3506,7 +3644,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -3568,7 +3708,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -3628,24 +3770,29 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "9ff71e995c8016cda01b219808921e89da9b0005",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle-json\")\ngit_override(\n    module_name = \"rattle-json\",\n    remote = \"https://github.com/Zdgsd/rattle-json.git\",\n    commit = \"9ff71e995c8016cda01b219808921e89da9b0005\",\n)\n# In BUILD.bazel deps: \"@rattle-json//:json\""
       },
       "audit": {
-        "tier": "end-to-end",
+        "tier": "unproved",
         "rt_files": 5,
         "rs_dialect_files": 0,
-        "antt_files": 5,
+        "antt_files": 2,
         "bazel_files": 1,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
         "has_rust_dialect": false,
-        "proved_false_targets": [],
+        "proved_false_targets": [
+          "//:json"
+        ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 3,
-        "holes": 0
+        "contract_clauses": 0,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -3698,7 +3845,7 @@
         "system": "bazel",
         "module": null,
         "targets": [
-          "//:steppers"
+          "//examples/ode:steppers"
         ],
         "subdir": null,
         "mount": null,
@@ -3708,14 +3855,15 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"rattle_ode\")\ngit_override(\n    module_name = \"rattle_ode\",\n    remote = \"https://github.com/vicgalle/rattle-ode.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_ode//:steppers\""
+        "in_tree": "examples/ode",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch main https://github.com/vicgalle/rattle-ode.git /tmp/rattle-ode\nmkdir -p examples/ode && cp -r /tmp/rattle-ode/. examples/ode/\nbazel build //examples/ode:steppers"
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 18,
         "rs_dialect_files": 0,
         "antt_files": 150,
-        "bazel_files": 4,
+        "bazel_files": 8,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -3724,8 +3872,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 23,
-        "holes": 0
+        "contract_clauses": 100,
+        "partial_fns": 19,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -3778,7 +3928,7 @@
         "system": "bazel",
         "module": "rattler",
         "targets": [
-          "//:rattler"
+          "//engine:rattler"
         ],
         "subdir": null,
         "mount": null,
@@ -3788,24 +3938,27 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"rattler\")\ngit_override(\n    module_name = \"rattler\",\n    remote = \"https://github.com/oryxonchain/rattleR.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattler//:rattler\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"rattler\")\ngit_override(\n    module_name = \"rattler\",\n    remote = \"https://github.com/oryxonchain/rattleR.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattler//engine:rattler\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 2,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 9,
         "antt_files": 3,
         "bazel_files": 4,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 16,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -3869,6 +4022,7 @@
         "ref": "v0.11.0",
         "pinned": true,
         "commit": "a8b30b4feb872dfeb87db979f268aeabe97340a6",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rjaq\")\ngit_override(\n    module_name = \"rjaq\",\n    remote = \"https://github.com/Constantine3/rjaq.git\",\n    commit = \"a8b30b4feb872dfeb87db979f268aeabe97340a6\",\n)\n# In BUILD.bazel deps: \"@rjaq//:rjaq\""
       },
       "audit": {
@@ -3885,8 +4039,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 207,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.11.0"
       },
       "compat": {
         "linux": {
@@ -3947,19 +4103,20 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rules_rattle\")\ngit_override(\n    module_name = \"rules_rattle\",\n    remote = \"https://github.com/TraceMachina/rules_rattle.git\",\n    branch = \"main\",\n)"
       },
       "audit": {
-        "tier": "unproved",
+        "tier": "partial",
         "rt_files": 1,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 2,
         "antt_files": 0,
-        "bazel_files": 3,
+        "bazel_files": 4,
         "has_specs": false,
         "has_proofs": false,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [
           "//examples/answer:answer",
           "//examples/app:app"
@@ -3967,7 +4124,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -4026,7 +4185,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -4091,7 +4252,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.0.261220"
       },
       "compat": {
         "linux": {
@@ -4151,6 +4314,7 @@
         "ref": "v0.1.0-poc.43",
         "pinned": true,
         "commit": "5b0e0112a2b2deefc75f1ce04a6750d537b19376",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"akashi\")\ngit_override(\n    module_name = \"akashi\",\n    remote = \"https://github.com/relationalproof/akashi.git\",\n    commit = \"5b0e0112a2b2deefc75f1ce04a6750d537b19376\",\n)\n# In BUILD.bazel deps: \"@akashi//:akashi\""
       },
       "audit": {
@@ -4158,7 +4322,7 @@
         "rt_files": 29,
         "rs_dialect_files": 0,
         "antt_files": 5,
-        "bazel_files": 4,
+        "bazel_files": 5,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -4167,8 +4331,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 59,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0-poc.43"
       },
       "compat": {
         "linux": {
@@ -4225,6 +4391,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "// antt-project.json -> \"mounts\":\n\"antt_gauss\": \"../antt-gauss\""
       },
       "audit": {
@@ -4242,7 +4409,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -4309,7 +4478,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -4372,7 +4543,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -4435,7 +4608,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v1.2.0"
       },
       "compat": {
         "linux": {
@@ -4496,6 +4671,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "// antt-project.json -> \"mounts\":\n\"btcpq\": \"../btc-pq-antt\""
       },
       "audit": {
@@ -4513,7 +4689,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -4577,14 +4755,15 @@
         "ref": "v0.1.0-alpha.1",
         "pinned": true,
         "commit": "3a3a1edef22f33b4c66742a9e7d616a5b5773201",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"coil\")\ngit_override(\n    module_name = \"coil\",\n    remote = \"https://github.com/chalfel/coil.git\",\n    commit = \"3a3a1edef22f33b4c66742a9e7d616a5b5773201\",\n)\n# In BUILD.bazel deps: \"@coil//:coil\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 0,
-        "rs_dialect_files": 3,
+        "rs_dialect_files": 9,
         "antt_files": 1,
-        "bazel_files": 3,
+        "bazel_files": 2,
         "has_specs": false,
         "has_proofs": true,
         "has_lemmas": false,
@@ -4594,7 +4773,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0-alpha.1"
       },
       "compat": {
         "linux": {
@@ -4647,7 +4828,7 @@
         "module": "coilback",
         "targets": [
           "//coilback:coilback",
-          "//:coilback_cli"
+          "//cli:coilback_cli"
         ],
         "subdir": null,
         "mount": null,
@@ -4657,24 +4838,27 @@
         "ref": "v0.1.2",
         "pinned": true,
         "commit": "2199f4301d0bdd03852c429e89eadbca0f92cab1",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"coilback\")\ngit_override(\n    module_name = \"coilback\",\n    remote = \"https://github.com/iluebbe/coilback.git\",\n    commit = \"2199f4301d0bdd03852c429e89eadbca0f92cab1\",\n)\n# In BUILD.bazel deps: \"@coilback//coilback:coilback\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 4,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 1,
         "antt_files": 12,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 6,
-        "holes": 0
+        "contract_clauses": 25,
+        "partial_fns": 6,
+        "holes": 0,
+        "audited_ref": "v0.1.2"
       },
       "compat": {
         "linux": {
@@ -4728,7 +4912,7 @@
         "module": "coilcsv",
         "targets": [
           "//coilcsv:coilcsv",
-          "//:coilcsv_cli"
+          "//cli:coilcsv_cli"
         ],
         "subdir": null,
         "mount": null,
@@ -4738,24 +4922,27 @@
         "ref": "v0.1.2",
         "pinned": true,
         "commit": "7cdfec506d331dd6ba57ccecc699df730540445b",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"coilcsv\")\ngit_override(\n    module_name = \"coilcsv\",\n    remote = \"https://github.com/iluebbe/coilcsv.git\",\n    commit = \"7cdfec506d331dd6ba57ccecc699df730540445b\",\n)\n# In BUILD.bazel deps: \"@coilcsv//coilcsv:coilcsv\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 4,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 1,
         "antt_files": 12,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 9,
-        "holes": 0
+        "contract_clauses": 15,
+        "partial_fns": 3,
+        "holes": 0,
+        "audited_ref": "v0.1.2"
       },
       "compat": {
         "linux": {
@@ -4809,7 +4996,7 @@
         "module": "coildate",
         "targets": [
           "//coildate:coildate",
-          "//:coildate_cli"
+          "//cli:coildate_cli"
         ],
         "subdir": null,
         "mount": null,
@@ -4819,24 +5006,27 @@
         "ref": "v0.1.2",
         "pinned": true,
         "commit": "8b7fda01b8ae2db22d994af95a8b46a501a85995",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"coildate\")\ngit_override(\n    module_name = \"coildate\",\n    remote = \"https://github.com/iluebbe/coildate.git\",\n    commit = \"8b7fda01b8ae2db22d994af95a8b46a501a85995\",\n)\n# In BUILD.bazel deps: \"@coildate//coildate:coildate\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 3,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 1,
         "antt_files": 8,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 13,
-        "holes": 0
+        "contract_clauses": 28,
+        "partial_fns": 1,
+        "holes": 0,
+        "audited_ref": "v0.1.2"
       },
       "compat": {
         "linux": {
@@ -4890,7 +5080,7 @@
         "module": "coildiff",
         "targets": [
           "//coildiff:coildiff",
-          "//:coildiff_cli"
+          "//cli:coildiff_cli"
         ],
         "subdir": null,
         "mount": null,
@@ -4900,24 +5090,27 @@
         "ref": "v0.1.1",
         "pinned": true,
         "commit": "5d74b2a09735503623a101acb70909ef655d6a3a",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"coildiff\")\ngit_override(\n    module_name = \"coildiff\",\n    remote = \"https://github.com/iluebbe/coildiff.git\",\n    commit = \"5d74b2a09735503623a101acb70909ef655d6a3a\",\n)\n# In BUILD.bazel deps: \"@coildiff//coildiff:coildiff\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 4,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 1,
         "antt_files": 9,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 5,
-        "holes": 0
+        "contract_clauses": 29,
+        "partial_fns": 3,
+        "holes": 0,
+        "audited_ref": "v0.1.1"
       },
       "compat": {
         "linux": {
@@ -4971,7 +5164,7 @@
         "module": "coilmend",
         "targets": [
           "//coilmend:coilmend",
-          "//:coilmend_cli"
+          "//cli:coilmend_cli"
         ],
         "subdir": null,
         "mount": null,
@@ -4981,24 +5174,27 @@
         "ref": "v0.1.2",
         "pinned": true,
         "commit": "359ba97071dc0195124dbdb5684c42af012b323c",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"coilmend\")\ngit_override(\n    module_name = \"coilmend\",\n    remote = \"https://github.com/iluebbe/coilmend.git\",\n    commit = \"359ba97071dc0195124dbdb5684c42af012b323c\",\n)\n# In BUILD.bazel deps: \"@coilmend//coilmend:coilmend\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 6,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 1,
         "antt_files": 20,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 20,
-        "holes": 0
+        "contract_clauses": 35,
+        "partial_fns": 6,
+        "holes": 0,
+        "audited_ref": "v0.1.2"
       },
       "compat": {
         "linux": {
@@ -5051,7 +5247,7 @@
         "module": "coilregex",
         "targets": [
           "//coilregex:coilregex",
-          "//:coilregex_cli"
+          "//cli:coilregex_cli"
         ],
         "subdir": null,
         "mount": null,
@@ -5061,24 +5257,27 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "c6cdef8e777c164b07524ace4cc43a5144d85040",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"coilregex\")\ngit_override(\n    module_name = \"coilregex\",\n    remote = \"https://github.com/iluebbe/coilregex.git\",\n    commit = \"c6cdef8e777c164b07524ace4cc43a5144d85040\",\n)\n# In BUILD.bazel deps: \"@coilregex//coilregex:coilregex\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 6,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 1,
         "antt_files": 18,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 27,
-        "holes": 0
+        "contract_clauses": 41,
+        "partial_fns": 4,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -5132,7 +5331,7 @@
         "module": "coilroute",
         "targets": [
           "//coilroute:coilroute",
-          "//:coilroute_cli"
+          "//cli:coilroute_cli"
         ],
         "subdir": null,
         "mount": null,
@@ -5142,24 +5341,27 @@
         "ref": "v0.1.1",
         "pinned": true,
         "commit": "b8c9d3c0c350fae4dae884d5ba88febdf32172d6",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"coilroute\")\ngit_override(\n    module_name = \"coilroute\",\n    remote = \"https://github.com/iluebbe/coilroute.git\",\n    commit = \"b8c9d3c0c350fae4dae884d5ba88febdf32172d6\",\n)\n# In BUILD.bazel deps: \"@coilroute//coilroute:coilroute\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 4,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 1,
         "antt_files": 11,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 3,
-        "holes": 0
+        "contract_clauses": 11,
+        "partial_fns": 3,
+        "holes": 0,
+        "audited_ref": "v0.1.1"
       },
       "compat": {
         "linux": {
@@ -5213,7 +5415,7 @@
         "module": "coilson",
         "targets": [
           "//coilson:coilson",
-          "//:coilson_cli"
+          "//cli:coilson_cli"
         ],
         "subdir": null,
         "mount": null,
@@ -5223,24 +5425,27 @@
         "ref": "v0.1.2",
         "pinned": true,
         "commit": "21ad7073eb4210c91eb3564391a5488dfbb6db36",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"coilson\")\ngit_override(\n    module_name = \"coilson\",\n    remote = \"https://github.com/iluebbe/coilson.git\",\n    commit = \"21ad7073eb4210c91eb3564391a5488dfbb6db36\",\n)\n# In BUILD.bazel deps: \"@coilson//coilson:coilson\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 6,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 1,
         "antt_files": 25,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 12,
-        "holes": 0
+        "contract_clauses": 34,
+        "partial_fns": 12,
+        "holes": 0,
+        "audited_ref": "v0.1.2"
       },
       "compat": {
         "linux": {
@@ -5294,7 +5499,7 @@
         "module": "coiltile",
         "targets": [
           "//coiltile:coiltile",
-          "//:coiltile_cli"
+          "//cli:coiltile_cli"
         ],
         "subdir": null,
         "mount": null,
@@ -5304,24 +5509,27 @@
         "ref": "v0.1.1",
         "pinned": true,
         "commit": "6b884b55a75add0d3c6c8cf0b128fb9d68aafb92",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"coiltile\")\ngit_override(\n    module_name = \"coiltile\",\n    remote = \"https://github.com/iluebbe/coiltile.git\",\n    commit = \"6b884b55a75add0d3c6c8cf0b128fb9d68aafb92\",\n)\n# In BUILD.bazel deps: \"@coiltile//coiltile:coiltile\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 16,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 1,
         "antt_files": 40,
         "bazel_files": 3,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 10,
-        "holes": 0
+        "contract_clauses": 144,
+        "partial_fns": 11,
+        "holes": 0,
+        "audited_ref": "v0.1.1"
       },
       "compat": {
         "linux": {
@@ -5383,6 +5591,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "// antt-project.json -> \"mounts\":\n\"cold\": \"../coldrattle\""
       },
       "audit": {
@@ -5400,7 +5609,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -5463,7 +5674,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -5514,9 +5727,9 @@
         "system": "bazel",
         "module": null,
         "targets": [
-          "//:evenstep"
+          "//evenstep:evenstep"
         ],
-        "subdir": null,
+        "subdir": "engine",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -5524,7 +5737,8 @@
         "ref": "v0.8.14",
         "pinned": true,
         "commit": "fd84928456c028f811b122ae8d17739f2874481f",
-        "snippet": "bazel_dep(name = \"evenstep\")\ngit_override(\n    module_name = \"evenstep\",\n    remote = \"https://github.com/ngomes82/evenstep.git\",\n    commit = \"fd84928456c028f811b122ae8d17739f2874481f\",\n)\n# In BUILD.bazel deps: \"@evenstep//:evenstep\""
+        "in_tree": "evenstep",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch v0.8.14 https://github.com/ngomes82/evenstep.git /tmp/evenstep\nmkdir -p evenstep && cp -r /tmp/evenstep/engine/. evenstep/\nbazel build //evenstep:evenstep"
       },
       "audit": {
         "tier": "end-to-end",
@@ -5540,8 +5754,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 7,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.8.14"
       },
       "compat": {
         "linux": {
@@ -5603,12 +5819,13 @@
         "ref": "v0.1.0-alpha.1",
         "pinned": true,
         "commit": "5fa55d56e56c986f74811c65b0e434b2b974518a",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"fang\")\ngit_override(\n    module_name = \"fang\",\n    remote = \"https://github.com/chalfel/fang.git\",\n    commit = \"5fa55d56e56c986f74811c65b0e434b2b974518a\",\n)\n# In BUILD.bazel deps: \"@fang//:fang\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 0,
-        "rs_dialect_files": 3,
+        "rs_dialect_files": 9,
         "antt_files": 1,
         "bazel_files": 2,
         "has_specs": false,
@@ -5620,7 +5837,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0-alpha.1"
       },
       "compat": {
         "linux": {
@@ -5682,6 +5901,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"fang\")\ngit_override(\n    module_name = \"fang\",\n    remote = \"https://github.com/grandimam/fang.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@fang//core:fang_core\""
       },
       "audit": {
@@ -5689,19 +5909,22 @@
         "rt_files": 18,
         "rs_dialect_files": 0,
         "antt_files": 5,
-        "bazel_files": 3,
+        "bazel_files": 4,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
         "has_rust_dialect": true,
         "proved_false_targets": [
-          "//examples/hello:hello_unproved"
+          "//examples/hello:hello_unproved",
+          "//examples/notes:notes_unproved"
         ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 32,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -5754,9 +5977,9 @@
         "system": "bazel",
         "module": null,
         "targets": [
-          "//:certhead"
+          "//examples/certhead:certhead"
         ],
-        "subdir": null,
+        "subdir": "proof/certhead",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -5764,13 +5987,14 @@
         "ref": "proof-binaries",
         "pinned": true,
         "commit": "60e37963e1b59c921dcee6ac52cbded4579abcc8",
-        "snippet": "bazel_dep(name = \"fireworks_certhead\")\ngit_override(\n    module_name = \"fireworks_certhead\",\n    remote = \"https://github.com/Ungter/fireworks.git\",\n    commit = \"60e37963e1b59c921dcee6ac52cbded4579abcc8\",\n)\n# In BUILD.bazel deps: \"@fireworks_certhead//:certhead\""
+        "in_tree": "examples/certhead",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch proof-binaries https://github.com/Ungter/fireworks.git /tmp/fireworks (CertHead)\nmkdir -p examples/certhead && cp -r /tmp/fireworks (CertHead)/proof/certhead/. examples/certhead/\nbazel build //examples/certhead:certhead"
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 3,
         "rs_dialect_files": 0,
-        "antt_files": 14,
+        "antt_files": 12,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
@@ -5780,8 +6004,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 21,
-        "holes": 0
+        "contract_clauses": 13,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "proof-binaries"
       },
       "compat": {
         "linux": {
@@ -5843,6 +6069,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"gjc_rattle\")\ngit_override(\n    module_name = \"gjc_rattle\",\n    remote = \"https://github.com/yazzang-homelab/gjc-rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@gjc_rattle//:gjc_hot\""
       },
       "audit": {
@@ -5863,8 +6090,10 @@
         ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 5,
-        "holes": 0
+        "contract_clauses": 14,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -5928,7 +6157,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.1"
       },
       "compat": {
         "linux": {
@@ -5987,7 +6218,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"io\")\ngit_override(\n    module_name = \"io\",\n    remote = \"https://github.com/AsyncFuncAI/io.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@io//:iocore\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"io\")\ngit_override(\n    module_name = \"io\",\n    remote = \"https://github.com/AsyncFuncAI/io.git\",\n    branch = \"main\",\n    strip_prefix = \"core\",\n)\n# In BUILD.bazel deps: \"@io//:iocore\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -6003,8 +6235,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 2,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -6067,24 +6301,27 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"kurokeep\")\ngit_override(\n    module_name = \"kurokeep\",\n    remote = \"https://github.com/greglum/kurokeep-rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@kurokeep//...\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 28,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 1,
         "antt_files": 67,
-        "bazel_files": 4,
+        "bazel_files": 8,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": true,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 9,
-        "holes": 0
+        "contract_clauses": 176,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -6146,7 +6383,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -6207,7 +6446,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -6257,9 +6498,9 @@
         "system": "bazel",
         "module": null,
         "targets": [
-          "//machine:svm"
+          "//:svm"
         ],
-        "subdir": null,
+        "subdir": "native/svm",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -6267,7 +6508,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"opus_client\")\ngit_override(\n    module_name = \"opus_client\",\n    remote = \"https://github.com/opus-genesis/opus-client.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@opus_client//machine:svm\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"opus_client\")\ngit_override(\n    module_name = \"opus_client\",\n    remote = \"https://github.com/opus-genesis/opus-client.git\",\n    branch = \"main\",\n    strip_prefix = \"native/svm\",\n)\n# In BUILD.bazel deps: \"@opus_client//:svm\""
       },
       "audit": {
         "tier": "with-axioms",
@@ -6285,10 +6527,13 @@
         "axioms": [
           "Prim.Axiom.ac",
           "Prim.Axiom.lem",
-          "ml.Base.Choice.eps"
+          "ml.Base.Choice.eps",
+          "pub"
         ],
-        "contract_clauses": 41,
-        "holes": 0
+        "contract_clauses": 50,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -6341,7 +6586,7 @@
         "module": "parquet_rt",
         "targets": [
           "//parquet:parquet",
-          "//:pqrt"
+          "//cli:pqrt"
         ],
         "subdir": null,
         "mount": null,
@@ -6351,11 +6596,12 @@
         "ref": "v0.1.0-alpha.1",
         "pinned": true,
         "commit": "ced5cf440862b147fb6b7c2efb586b81b30744f9",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"parquet_rt\")\ngit_override(\n    module_name = \"parquet_rt\",\n    remote = \"https://github.com/relationalproof/parquet-rt.git\",\n    commit = \"ced5cf440862b147fb6b7c2efb586b81b30744f9\",\n)\n# In BUILD.bazel deps: \"@parquet_rt//parquet:parquet\""
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 43,
+        "rt_files": 10,
         "rs_dialect_files": 0,
         "antt_files": 2,
         "bazel_files": 2,
@@ -6367,8 +6613,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 4,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0-alpha.1"
       },
       "compat": {
         "linux": {
@@ -6431,12 +6679,13 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"php_parser_in_rattle\")\ngit_override(\n    module_name = \"php_parser_in_rattle\",\n    remote = \"https://github.com/TomasVotruba/php-parser-in-rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@php_parser_in_rattle//:php_parser_in_rattle\""
       },
       "audit": {
         "tier": "partial",
         "rt_files": 0,
-        "rs_dialect_files": 3,
+        "rs_dialect_files": 8,
         "antt_files": 0,
         "bazel_files": 1,
         "has_specs": false,
@@ -6450,7 +6699,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -6504,7 +6755,7 @@
         "system": "bazel",
         "module": null,
         "targets": [
-          "//:pocket_snake"
+          "//examples/pocket_snake:pocket_snake"
         ],
         "subdir": null,
         "mount": null,
@@ -6514,7 +6765,8 @@
         "ref": "v1.0.0",
         "pinned": true,
         "commit": "d685d8c49d8a49f74abd2ec18aca42e42ca1e011",
-        "snippet": "bazel_dep(name = \"pocket_snake\")\ngit_override(\n    module_name = \"pocket_snake\",\n    remote = \"https://github.com/Ticklect/pocket-snake.git\",\n    commit = \"d685d8c49d8a49f74abd2ec18aca42e42ca1e011\",\n)\n# In BUILD.bazel deps: \"@pocket_snake//:pocket_snake\""
+        "in_tree": "examples/pocket_snake",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch v1.0.0 https://github.com/Ticklect/pocket-snake.git /tmp/pocket-snake\nmkdir -p examples/pocket_snake && cp -r /tmp/pocket-snake/. examples/pocket_snake/\nbazel build //examples/pocket_snake:pocket_snake"
       },
       "audit": {
         "tier": "partial",
@@ -6533,7 +6785,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 1,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v1.0.0"
       },
       "compat": {
         "linux": {
@@ -6596,7 +6850,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -6647,7 +6903,6 @@
         "system": "bazel",
         "module": "qedb",
         "targets": [
-          "//:qedb_embed",
           "//:qedb"
         ],
         "subdir": null,
@@ -6658,14 +6913,15 @@
         "ref": "v0.1.0-alpha.1",
         "pinned": true,
         "commit": "62b58f91cb3938cd96e62f0617762e618f09f9cb",
-        "snippet": "bazel_dep(name = \"qedb\")\ngit_override(\n    module_name = \"qedb\",\n    remote = \"https://github.com/relationalproof/qedb.git\",\n    commit = \"62b58f91cb3938cd96e62f0617762e618f09f9cb\",\n)\n# In BUILD.bazel deps: \"@qedb//:qedb_embed\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"qedb\")\ngit_override(\n    module_name = \"qedb\",\n    remote = \"https://github.com/relationalproof/qedb.git\",\n    commit = \"62b58f91cb3938cd96e62f0617762e618f09f9cb\",\n)\n# In BUILD.bazel deps: \"@qedb//:qedb\""
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 24,
+        "rt_files": 9,
         "rs_dialect_files": 0,
         "antt_files": 1,
-        "bazel_files": 2,
+        "bazel_files": 1,
         "has_specs": false,
         "has_proofs": true,
         "has_lemmas": false,
@@ -6674,8 +6930,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 38,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0-alpha.1"
       },
       "compat": {
         "linux": {
@@ -6739,13 +6997,14 @@
         "ref": "v0.1.0-alpha.1",
         "pinned": true,
         "commit": "0f8854b0a8080ba093faeb504692be49ca8b0c7a",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rason\")\ngit_override(\n    module_name = \"rason\",\n    remote = \"https://github.com/relationalproof/rason.git\",\n    commit = \"0f8854b0a8080ba093faeb504692be49ca8b0c7a\",\n)\n# In BUILD.bazel deps: \"@rason//:rason\""
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 23,
+        "rt_files": 18,
         "rs_dialect_files": 0,
-        "antt_files": 21,
+        "antt_files": 8,
         "bazel_files": 3,
         "has_specs": true,
         "has_proofs": true,
@@ -6755,8 +7014,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 2,
-        "holes": 0
+        "contract_clauses": 24,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0-alpha.1"
       },
       "compat": {
         "linux": {
@@ -6820,6 +7081,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"ratdis\")\ngit_override(\n    module_name = \"ratdis\",\n    remote = \"https://github.com/mikolalysenko/ratdis.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@ratdis//:ratdis\""
       },
       "audit": {
@@ -6836,8 +7098,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 40,
-        "holes": 0
+        "contract_clauses": 1580,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -6902,6 +7166,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"ratgnix\")\ngit_override(\n    module_name = \"ratgnix\",\n    remote = \"https://github.com/mikolalysenko/ratgnix.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@ratgnix//:ratgnix\""
       },
       "audit": {
@@ -6909,7 +7174,7 @@
         "rt_files": 63,
         "rs_dialect_files": 0,
         "antt_files": 13,
-        "bazel_files": 4,
+        "bazel_files": 11,
         "has_specs": false,
         "has_proofs": true,
         "has_lemmas": false,
@@ -6918,8 +7183,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 1,
-        "holes": 0
+        "contract_clauses": 20,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -6981,6 +7248,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "rattle build --unproved --crate-name ratterm src/ratterm.rt"
       },
       "audit": {
@@ -6998,7 +7266,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -7060,7 +7330,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -7124,7 +7396,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -7186,7 +7460,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "extras-v0.1.0"
       },
       "compat": {
         "linux": {
@@ -7249,7 +7525,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -7313,7 +7591,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -7374,7 +7654,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -7434,6 +7716,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "9dcbcf8775ec31a9b9b87d1bc34f23d69c7d6f67",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_amm\")\ngit_override(\n    module_name = \"rattle_amm\",\n    remote = \"https://github.com/dalangdalang934/rattle-amm.git\",\n    commit = \"9dcbcf8775ec31a9b9b87d1bc34f23d69c7d6f67\",\n)\n# In BUILD.bazel deps: \"@rattle_amm//:rattle_amm\""
       },
       "audit": {
@@ -7450,8 +7733,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 3,
-        "holes": 0
+        "contract_clauses": 2,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -7513,6 +7798,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_args\")\ngit_override(\n    module_name = \"rattle_args\",\n    remote = \"https://github.com/freakynit/rattle-args.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_args//:rattle_args\""
       },
       "audit": {
@@ -7530,7 +7816,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -7594,7 +7882,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -7660,7 +7950,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -7709,7 +8001,7 @@
         "system": "bazel",
         "module": null,
         "targets": [
-          "//:automata"
+          "//projects/automata:automata"
         ],
         "subdir": null,
         "mount": null,
@@ -7719,14 +8011,15 @@
         "ref": "build-3237c1496",
         "pinned": true,
         "commit": "15ee90ba9e51a6d5ae2e923cd578c907b7dbcb7b",
-        "snippet": "bazel_dep(name = \"rattle_automata\")\ngit_override(\n    module_name = \"rattle_automata\",\n    remote = \"https://github.com/aarondcarr/rattle-automata.git\",\n    commit = \"15ee90ba9e51a6d5ae2e923cd578c907b7dbcb7b\",\n)\n# In BUILD.bazel deps: \"@rattle_automata//:automata\""
+        "in_tree": "projects/automata",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch build-3237c1496 https://github.com/aarondcarr/rattle-automata.git /tmp/rattle-automata\nmkdir -p projects/automata && cp -r /tmp/rattle-automata/. projects/automata/\nbazel build //projects/automata:automata"
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 9,
+        "rt_files": 1,
         "rs_dialect_files": 0,
-        "antt_files": 6,
-        "bazel_files": 2,
+        "antt_files": 3,
+        "bazel_files": 1,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -7735,8 +8028,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 11,
-        "holes": 0
+        "contract_clauses": 1,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "build-3237c1496"
       },
       "compat": {
         "linux": {
@@ -7800,6 +8095,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "26c56ee8d078ecf68a5a8d4503712276fe3fe1da",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_base32\")\ngit_override(\n    module_name = \"rattle_base32\",\n    remote = \"https://github.com/dalangdalang934/rattle-base32.git\",\n    commit = \"26c56ee8d078ecf68a5a8d4503712276fe3fe1da\",\n)\n# In BUILD.bazel deps: \"@rattle_base32//:rattle_base32\""
       },
       "audit": {
@@ -7817,7 +8113,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 3,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -7879,6 +8177,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_beancount\")\ngit_override(\n    module_name = \"rattle_beancount\",\n    remote = \"https://github.com/apenugon/rattle-beancount.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_beancount//:rattle_beancount\""
       },
       "audit": {
@@ -7896,7 +8195,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 37,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -7951,7 +8252,7 @@
         "targets": [
           "//:rattle_bench"
         ],
-        "subdir": null,
+        "subdir": "rattle-bench",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -7959,7 +8260,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"rattle_bench\")\ngit_override(\n    module_name = \"rattle_bench\",\n    remote = \"https://github.com/apenugon/rattle-bench.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_bench//:rattle_bench\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"rattle_bench\")\ngit_override(\n    module_name = \"rattle_bench\",\n    remote = \"https://github.com/apenugon/rattle-bench.git\",\n    branch = \"main\",\n    strip_prefix = \"rattle-bench\",\n)\n# In BUILD.bazel deps: \"@rattle_bench//:rattle_bench\""
       },
       "audit": {
         "tier": "unproved",
@@ -7973,14 +8275,16 @@
         "has_foreign_shims": false,
         "has_rust_dialect": false,
         "proved_false_targets": [
-          "//rattle-bench-earlier:rattle_bench_earlier",
-          "//rattle-bench-kernel:rattle_bench_kernel",
-          "//rattle-bench:rattle_bench"
+          "///rattle-bench-earlier:rattle_bench_earlier",
+          "///rattle-bench-kernel:rattle_bench_kernel",
+          "//:rattle_bench"
         ],
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -8043,7 +8347,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "rattle-3237c1496"
       },
       "compat": {
         "linux": {
@@ -8103,7 +8409,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -8163,6 +8471,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "2841c3be1957be2577a7aad4ae382e49b49346c0",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_candles\")\ngit_override(\n    module_name = \"rattle_candles\",\n    remote = \"https://github.com/dalangdalang934/rattle-candles.git\",\n    commit = \"2841c3be1957be2577a7aad4ae382e49b49346c0\",\n)\n# In BUILD.bazel deps: \"@rattle_candles//:rattle_candles\""
       },
       "audit": {
@@ -8180,7 +8489,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 2,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -8246,24 +8557,27 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_cat\")\ngit_override(\n    module_name = \"rattle_cat\",\n    remote = \"https://github.com/mikekelly/rattle-cat.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_cat//app/ca:ca\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 30,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 11,
         "antt_files": 98,
-        "bazel_files": 4,
+        "bazel_files": 22,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 19,
-        "holes": 0
+        "contract_clauses": 574,
+        "partial_fns": 20,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -8316,7 +8630,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -8381,6 +8697,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_composite_mldsa\")\ngit_override(\n    module_name = \"rattle_composite_mldsa\",\n    remote = \"https://github.com/mikekelly/rattle-composite-mldsa.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_composite_mldsa//composite_mldsa:composite_mldsa\""
       },
       "audit": {
@@ -8397,8 +8714,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 7,
-        "holes": 0
+        "contract_clauses": 96,
+        "partial_fns": 9,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -8453,6 +8772,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_contract_review\")\ngit_override(\n    module_name = \"rattle_contract_review\",\n    remote = \"https://github.com/TheTradoor/rattle-contract-review.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_contract_review//:contract_scan\""
       },
       "audit": {
@@ -8470,7 +8790,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 1,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -8539,6 +8861,7 @@
         "ref": "v0.3.0",
         "pinned": true,
         "commit": "f8c04ae78eb9a23abd0f68c13692b89665d924f8",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_crypto\")\ngit_override(\n    module_name = \"rattle_crypto\",\n    remote = \"https://github.com/safdafang/rattle-crypto.git\",\n    commit = \"f8c04ae78eb9a23abd0f68c13692b89665d924f8\",\n)\n# In BUILD.bazel deps: \"@rattle_crypto//:rattle_crypto\""
       },
       "audit": {
@@ -8546,7 +8869,7 @@
         "rt_files": 24,
         "rs_dialect_files": 0,
         "antt_files": 41,
-        "bazel_files": 4,
+        "bazel_files": 16,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -8555,8 +8878,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 6,
-        "holes": 0
+        "contract_clauses": 217,
+        "partial_fns": 30,
+        "holes": 0,
+        "audited_ref": "v0.3.0"
       },
       "compat": {
         "linux": {
@@ -8618,6 +8943,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "96ce32884aab3c5cc4197dc7acaf4f17a04f9047",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_cycles\")\ngit_override(\n    module_name = \"rattle_cycles\",\n    remote = \"https://github.com/dalangdalang934/rattle-cycles.git\",\n    commit = \"96ce32884aab3c5cc4197dc7acaf4f17a04f9047\",\n)\n# In BUILD.bazel deps: \"@rattle_cycles//:rattle_cycles\""
       },
       "audit": {
@@ -8635,7 +8961,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 3,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -8697,6 +9025,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_dinero\")\ngit_override(\n    module_name = \"rattle_dinero\",\n    remote = \"https://github.com/apenugon/rattle-dinero.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_dinero//:rattle_dinero\""
       },
       "audit": {
@@ -8714,7 +9043,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 40,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -8779,6 +9110,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "890ab1a10ba549b42c5f5bcc24bab60d025d1d7b",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_dns\")\ngit_override(\n    module_name = \"rattle_dns\",\n    remote = \"https://github.com/safdafang/rattle-dns.git\",\n    commit = \"890ab1a10ba549b42c5f5bcc24bab60d025d1d7b\",\n)\n# In BUILD.bazel deps: \"@rattle_dns//:rattle_dns\""
       },
       "audit": {
@@ -8786,7 +9118,7 @@
         "rt_files": 5,
         "rs_dialect_files": 0,
         "antt_files": 9,
-        "bazel_files": 4,
+        "bazel_files": 5,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -8795,8 +9127,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 31,
-        "holes": 0
+        "contract_clauses": 99,
+        "partial_fns": 17,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -8858,7 +9192,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"rattle_economy\")\ngit_override(\n    module_name = \"rattle_economy\",\n    remote = \"https://github.com/asdat-games/rattle-economy.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_economy//:economy\""
+        "in_tree": null,
+        "snippet": "# The repository has no MODULE.bazel, so it cannot be a bazel_dep.\n# Copy economy/ into a module of yours that has bazel_dep(name = \"rattle\").\ngit clone --depth 1 --branch main https://github.com/asdat-games/rattle-economy.git"
       },
       "audit": {
         "tier": "end-to-end",
@@ -8874,8 +9209,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 1,
-        "holes": 0
+        "contract_clauses": 7,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -8940,6 +9277,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_ed448\")\ngit_override(\n    module_name = \"rattle_ed448\",\n    remote = \"https://github.com/mikekelly/rattle-ed448.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_ed448//ed448:ed448\""
       },
       "audit": {
@@ -8947,7 +9285,7 @@
         "rt_files": 12,
         "rs_dialect_files": 0,
         "antt_files": 53,
-        "bazel_files": 4,
+        "bazel_files": 5,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": true,
@@ -8956,8 +9294,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 8,
-        "holes": 0
+        "contract_clauses": 174,
+        "partial_fns": 2,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -9011,7 +9351,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -9073,7 +9415,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.3.0"
       },
       "compat": {
         "linux": {
@@ -9134,6 +9478,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_fin\")\ngit_override(\n    module_name = \"rattle_fin\",\n    remote = \"https://github.com/apenugon/rattle-fin.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_fin//:rattle_fin\""
       },
       "audit": {
@@ -9141,7 +9486,7 @@
         "rt_files": 11,
         "rs_dialect_files": 0,
         "antt_files": 19,
-        "bazel_files": 4,
+        "bazel_files": 6,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -9150,8 +9495,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 72,
-        "holes": 0
+        "contract_clauses": 85,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -9214,6 +9561,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "116fdde33bc3250d779b3ecdd39e484051f8ffd0",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_finance\")\ngit_override(\n    module_name = \"rattle_finance\",\n    remote = \"https://github.com/dalangdalang934/rattle-finance.git\",\n    commit = \"116fdde33bc3250d779b3ecdd39e484051f8ffd0\",\n)\n# In BUILD.bazel deps: \"@rattle_finance//:rattle_finance\""
       },
       "audit": {
@@ -9231,7 +9579,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 5,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -9293,6 +9643,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "707df1f40b255bda00f58d4da142a4b284d65bdc",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_funding\")\ngit_override(\n    module_name = \"rattle_funding\",\n    remote = \"https://github.com/dalangdalang934/rattle-funding.git\",\n    commit = \"707df1f40b255bda00f58d4da142a4b284d65bdc\",\n)\n# In BUILD.bazel deps: \"@rattle_funding//:rattle_funding\""
       },
       "audit": {
@@ -9310,7 +9661,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 2,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -9372,6 +9725,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "cc020f29cd8a919911a8fba995444d0bd045812f",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_fx\")\ngit_override(\n    module_name = \"rattle_fx\",\n    remote = \"https://github.com/dalangdalang934/rattle-fx.git\",\n    commit = \"cc020f29cd8a919911a8fba995444d0bd045812f\",\n)\n# In BUILD.bazel deps: \"@rattle_fx//:rattle_fx\""
       },
       "audit": {
@@ -9389,7 +9743,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 3,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -9451,6 +9807,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "fcb69404e7cae1810fec4d455f291225d493f7ae",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_grid\")\ngit_override(\n    module_name = \"rattle_grid\",\n    remote = \"https://github.com/dalangdalang934/rattle-grid.git\",\n    commit = \"fcb69404e7cae1810fec4d455f291225d493f7ae\",\n)\n# In BUILD.bazel deps: \"@rattle_grid//:rattle_grid\""
       },
       "audit": {
@@ -9468,7 +9825,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 2,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -9530,6 +9889,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_hangul\")\ngit_override(\n    module_name = \"rattle_hangul\",\n    remote = \"https://github.com/kmsk99/rattle-hangul.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_hangul//...\""
       },
       "audit": {
@@ -9542,12 +9902,14 @@
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 25,
-        "holes": 0
+        "contract_clauses": 161,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -9612,7 +9974,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"rattle_http_shared\")\ngit_override(\n    module_name = \"rattle_http_shared\",\n    remote = \"https://github.com/mikekelly/rattle-http.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_http_shared//rattle_http_shared:rattle_http_shared\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"rattle_http_shared\")\ngit_override(\n    module_name = \"rattle_http_shared\",\n    remote = \"https://github.com/mikekelly/rattle-http.git\",\n    branch = \"main\",\n    strip_prefix = \"shared\",\n)\n# In BUILD.bazel deps: \"@rattle_http_shared//rattle_http_shared:rattle_http_shared\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -9628,8 +9991,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 23,
-        "holes": 0
+        "contract_clauses": 141,
+        "partial_fns": 24,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -9686,6 +10051,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_http1\")\ngit_override(\n    module_name = \"rattle_http1\",\n    remote = \"https://github.com/mikekelly/rattle-http1.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_http1//engine:http1_engine\""
       },
       "audit": {
@@ -9693,7 +10059,7 @@
         "rt_files": 9,
         "rs_dialect_files": 0,
         "antt_files": 54,
-        "bazel_files": 4,
+        "bazel_files": 9,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": true,
@@ -9702,8 +10068,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 119,
-        "holes": 0
+        "contract_clauses": 176,
+        "partial_fns": 2,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -9763,6 +10131,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_jose\")\ngit_override(\n    module_name = \"rattle_jose\",\n    remote = \"https://github.com/mikekelly/rattle-jose.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_jose//jws:jose_jws\""
       },
       "audit": {
@@ -9770,7 +10139,7 @@
         "rt_files": 14,
         "rs_dialect_files": 0,
         "antt_files": 61,
-        "bazel_files": 4,
+        "bazel_files": 8,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": true,
@@ -9779,8 +10148,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 13,
-        "holes": 0
+        "contract_clauses": 166,
+        "partial_fns": 12,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -9835,7 +10206,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "ffi-latest"
       },
       "compat": {
         "linux": {
@@ -9896,7 +10269,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -9956,7 +10331,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"rattle_ledger\")\ngit_override(\n    module_name = \"rattle_ledger\",\n    remote = \"https://github.com/asdat/rattle-ledger.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_ledger//:ledger\""
+        "in_tree": null,
+        "snippet": "# The repository has no MODULE.bazel, so it cannot be a bazel_dep.\n# Copy ledger/ into a module of yours that has bazel_dep(name = \"rattle\").\ngit clone --depth 1 --branch main https://github.com/asdat/rattle-ledger.git"
       },
       "audit": {
         "tier": "end-to-end",
@@ -9972,8 +10348,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 1,
-        "holes": 0
+        "contract_clauses": 7,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -10038,6 +10416,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "d27b10f4089dd2f9b490d2959242344778289ca7",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_lz4\")\ngit_override(\n    module_name = \"rattle_lz4\",\n    remote = \"https://github.com/safdafang/rattle-lz4.git\",\n    commit = \"d27b10f4089dd2f9b490d2959242344778289ca7\",\n)\n# In BUILD.bazel deps: \"@rattle_lz4//:rattle_lz4\""
       },
       "audit": {
@@ -10045,7 +10424,7 @@
         "rt_files": 6,
         "rs_dialect_files": 0,
         "antt_files": 12,
-        "bazel_files": 4,
+        "bazel_files": 6,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -10054,8 +10433,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 22,
-        "holes": 0
+        "contract_clauses": 45,
+        "partial_fns": 20,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -10119,7 +10500,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -10181,7 +10564,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -10244,6 +10629,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_mldsa\")\ngit_override(\n    module_name = \"rattle_mldsa\",\n    remote = \"https://github.com/mikekelly/rattle-mldsa.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_mldsa//mldsa:mldsa\""
       },
       "audit": {
@@ -10260,8 +10646,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 10,
-        "holes": 0
+        "contract_clauses": 528,
+        "partial_fns": 15,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -10317,6 +10705,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_mlkem\")\ngit_override(\n    module_name = \"rattle_mlkem\",\n    remote = \"https://github.com/mikekelly/rattle-mlkem.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_mlkem//mlkem:mlkem\""
       },
       "audit": {
@@ -10333,8 +10722,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 82,
-        "holes": 0
+        "contract_clauses": 186,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -10390,6 +10781,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "1eaf712cf356c7b0110ab5ab2e91150c350d9d68",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_noise\")\ngit_override(\n    module_name = \"rattle_noise\",\n    remote = \"https://github.com/safdafang/rattle-noise.git\",\n    commit = \"1eaf712cf356c7b0110ab5ab2e91150c350d9d68\",\n)\n# In BUILD.bazel deps: \"@rattle_noise//:rattle_noise\""
       },
       "audit": {
@@ -10397,7 +10789,7 @@
         "rt_files": 8,
         "rs_dialect_files": 0,
         "antt_files": 15,
-        "bazel_files": 4,
+        "bazel_files": 7,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -10406,8 +10798,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 19,
-        "holes": 0
+        "contract_clauses": 128,
+        "partial_fns": 27,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -10469,6 +10863,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "f0eaf744bc61846a31dea5b295055d7daad7bcc7",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_orderbook\")\ngit_override(\n    module_name = \"rattle_orderbook\",\n    remote = \"https://github.com/dalangdalang934/rattle-orderbook.git\",\n    commit = \"f0eaf744bc61846a31dea5b295055d7daad7bcc7\",\n)\n# In BUILD.bazel deps: \"@rattle_orderbook//:rattle_orderbook\""
       },
       "audit": {
@@ -10486,7 +10881,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 3,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -10552,6 +10949,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_p384\")\ngit_override(\n    module_name = \"rattle_p384\",\n    remote = \"https://github.com/mikekelly/rattle-p384.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_p384//p384:p384\""
       },
       "audit": {
@@ -10559,7 +10957,7 @@
         "rt_files": 15,
         "rs_dialect_files": 0,
         "antt_files": 77,
-        "bazel_files": 4,
+        "bazel_files": 5,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": true,
@@ -10568,8 +10966,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 11,
-        "holes": 0
+        "contract_clauses": 194,
+        "partial_fns": 2,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -10622,6 +11022,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "aa803bfa03a6323404bd551eaa7c8ce0fb52ca6e",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_perps\")\ngit_override(\n    module_name = \"rattle_perps\",\n    remote = \"https://github.com/dalangdalang934/rattle-perps.git\",\n    commit = \"aa803bfa03a6323404bd551eaa7c8ce0fb52ca6e\",\n)\n# In BUILD.bazel deps: \"@rattle_perps//:rattle_perps\""
       },
       "audit": {
@@ -10639,7 +11040,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 2,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -10707,6 +11110,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_pki\")\ngit_override(\n    module_name = \"rattle_pki\",\n    remote = \"https://github.com/mikekelly/rattle-pki.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_pki//pki:pki_api\""
       },
       "audit": {
@@ -10714,7 +11118,7 @@
         "rt_files": 13,
         "rs_dialect_files": 0,
         "antt_files": 76,
-        "bazel_files": 4,
+        "bazel_files": 11,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": true,
@@ -10723,8 +11127,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 53,
-        "holes": 0
+        "contract_clauses": 460,
+        "partial_fns": 17,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -10770,7 +11176,7 @@
         "module": "rattle_png",
         "targets": [
           "//pngcodec:pngcodec",
-          "//:rpng"
+          "//cli:rpng"
         ],
         "subdir": null,
         "mount": null,
@@ -10780,14 +11186,15 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "1d87de948047acd4969ce68d3178a6c8fd9f8751",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_png\")\ngit_override(\n    module_name = \"rattle_png\",\n    remote = \"https://github.com/image-rt/rattle-png.git\",\n    commit = \"1d87de948047acd4969ce68d3178a6c8fd9f8751\",\n)\n# In BUILD.bazel deps: \"@rattle_png//pngcodec:pngcodec\""
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 27,
+        "rt_files": 9,
         "rs_dialect_files": 0,
-        "antt_files": 16,
-        "bazel_files": 4,
+        "antt_files": 9,
+        "bazel_files": 3,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -10796,8 +11203,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 23,
-        "holes": 0
+        "contract_clauses": 18,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -10860,6 +11269,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "9deb1d13bcd8fad5b5e118c7a15b99d26c64296e",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_risk\")\ngit_override(\n    module_name = \"rattle_risk\",\n    remote = \"https://github.com/dalangdalang934/rattle-risk.git\",\n    commit = \"9deb1d13bcd8fad5b5e118c7a15b99d26c64296e\",\n)\n# In BUILD.bazel deps: \"@rattle_risk//:rattle_risk\""
       },
       "audit": {
@@ -10877,7 +11287,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 2,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -10929,7 +11341,7 @@
         "system": "bazel",
         "module": null,
         "targets": [
-          "//:rattle_rng"
+          "//rattle_rng:rattle_rng"
         ],
         "subdir": null,
         "mount": null,
@@ -10939,12 +11351,13 @@
         "ref": "v0.1.0-preview.3",
         "pinned": true,
         "commit": "1d4959cd917bdd8e574df05ec7993c5e63c7cb16",
-        "snippet": "bazel_dep(name = \"rattle_rng\")\ngit_override(\n    module_name = \"rattle_rng\",\n    remote = \"https://github.com/ngomes82/rattle-rng.git\",\n    commit = \"1d4959cd917bdd8e574df05ec7993c5e63c7cb16\",\n)\n# In BUILD.bazel deps: \"@rattle_rng//:rattle_rng\""
+        "in_tree": "rattle_rng",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch v0.1.0-preview.3 https://github.com/ngomes82/rattle-rng.git /tmp/rattle-rng\nmkdir -p rattle_rng && cp -r /tmp/rattle-rng/. rattle_rng/\nbazel build //rattle_rng:rattle_rng"
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 1,
-        "rs_dialect_files": 2,
+        "rs_dialect_files": 4,
         "antt_files": 7,
         "bazel_files": 2,
         "has_specs": true,
@@ -10955,8 +11368,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 7,
-        "holes": 0
+        "contract_clauses": 15,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0-preview.3"
       },
       "compat": {
         "linux": {
@@ -11026,7 +11441,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.4.0"
       },
       "compat": null
     },
@@ -11082,24 +11499,27 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_secp384r1mlkem1024\")\ngit_override(\n    module_name = \"rattle_secp384r1mlkem1024\",\n    remote = \"https://github.com/mikekelly/rattle-secp384r1mlkem1024.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_secp384r1mlkem1024//secp384r1mlkem1024:secp384r1mlkem1024\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 3,
         "rs_dialect_files": 0,
-        "antt_files": 4,
+        "antt_files": 7,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
-        "has_lemmas": false,
+        "has_lemmas": true,
         "has_foreign_shims": false,
         "has_rust_dialect": false,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 3,
-        "holes": 0
+        "contract_clauses": 17,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -11156,6 +11576,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_sha2\")\ngit_override(\n    module_name = \"rattle_sha2\",\n    remote = \"https://github.com/mikekelly/rattle-sha2.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_sha2//sha2:sha2\""
       },
       "audit": {
@@ -11172,8 +11593,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 46,
-        "holes": 0
+        "contract_clauses": 103,
+        "partial_fns": 2,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -11217,9 +11640,9 @@
         "system": "bazel",
         "module": null,
         "targets": [
-          "//:rattle_sha256sum"
+          "//rattle_sha256sum:rattle_sha256sum"
         ],
-        "subdir": null,
+        "subdir": "crate",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -11227,7 +11650,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"rattle_sha256sum\")\ngit_override(\n    module_name = \"rattle_sha256sum\",\n    remote = \"https://github.com/quantumkets385/rattle-sha256sum.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_sha256sum//:rattle_sha256sum\""
+        "in_tree": "rattle_sha256sum",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch main https://github.com/quantumkets385/rattle-sha256sum.git /tmp/rattle-sha256sum\nmkdir -p rattle_sha256sum && cp -r /tmp/rattle-sha256sum/crate/. rattle_sha256sum/\nbazel build //rattle_sha256sum:rattle_sha256sum"
       },
       "audit": {
         "tier": "end-to-end",
@@ -11244,7 +11668,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 6,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -11310,6 +11736,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_sha3\")\ngit_override(\n    module_name = \"rattle_sha3\",\n    remote = \"https://github.com/mikekelly/rattle-sha3.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_sha3//keccak:keccak\""
       },
       "audit": {
@@ -11317,7 +11744,7 @@
         "rt_files": 6,
         "rs_dialect_files": 0,
         "antt_files": 24,
-        "bazel_files": 4,
+        "bazel_files": 5,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -11326,8 +11753,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 33,
-        "holes": 0
+        "contract_clauses": 92,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -11384,7 +11813,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v1.0.0"
       },
       "compat": {
         "linux": {
@@ -11443,6 +11874,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_spliit\")\ngit_override(\n    module_name = \"rattle_spliit\",\n    remote = \"https://github.com/apenugon/rattle-spliit.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_spliit//:rattle_spliit\""
       },
       "audit": {
@@ -11460,7 +11892,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 15,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -11519,24 +11953,30 @@
         "ref": "m0",
         "pinned": true,
         "commit": "6c3d7f95819b7d35b7dc78df187b838a5796df22",
+        "in_tree": null,
         "snippet": "// antt-project.json -> \"mounts\":\n\"Solana\": \"../rattle-svm (ZODs-Labs)\""
       },
       "audit": {
-        "tier": "antt-proved",
+        "tier": "antt-with-axioms",
         "rt_files": 0,
         "rs_dialect_files": 0,
-        "antt_files": 102,
+        "antt_files": 16,
         "bazel_files": 0,
-        "has_specs": true,
+        "has_specs": false,
         "has_proofs": false,
         "has_lemmas": false,
         "has_foreign_shims": false,
         "has_rust_dialect": false,
         "proved_false_targets": [],
         "unproved_modules": [],
-        "axioms": [],
+        "axioms": [
+          "chosen",
+          "probe.chosen"
+        ],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "m0"
       },
       "compat": {
         "linux": {
@@ -11603,6 +12043,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_tls\")\ngit_override(\n    module_name = \"rattle_tls\",\n    remote = \"https://github.com/mikekelly/rattle-tls.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_tls//tls/engine:tls_engine\""
       },
       "audit": {
@@ -11610,7 +12051,7 @@
         "rt_files": 21,
         "rs_dialect_files": 0,
         "antt_files": 96,
-        "bazel_files": 4,
+        "bazel_files": 20,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": true,
@@ -11619,8 +12060,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 44,
-        "holes": 0
+        "contract_clauses": 597,
+        "partial_fns": 31,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -11677,6 +12120,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "86fde260e1ba36088a51e45d6a3c6c36e177f523",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_tls\")\ngit_override(\n    module_name = \"rattle_tls\",\n    remote = \"https://github.com/safdafang/rattle-tls.git\",\n    commit = \"86fde260e1ba36088a51e45d6a3c6c36e177f523\",\n)\n# In BUILD.bazel deps: \"@rattle_tls//:rattle_tls\""
       },
       "audit": {
@@ -11684,7 +12128,7 @@
         "rt_files": 8,
         "rs_dialect_files": 0,
         "antt_files": 16,
-        "bazel_files": 4,
+        "bazel_files": 8,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -11693,8 +12137,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 40,
-        "holes": 0
+        "contract_clauses": 228,
+        "partial_fns": 54,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -11757,13 +12203,14 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"verified_systems\")\ngit_override(\n    module_name = \"verified_systems\",\n    remote = \"https://github.com/Andersonlimahw/rattle-verified-systems-poc.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@verified_systems//:systems\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 4,
         "rs_dialect_files": 0,
-        "antt_files": 7,
+        "antt_files": 5,
         "bazel_files": 1,
         "has_specs": true,
         "has_proofs": true,
@@ -11773,8 +12220,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 5,
-        "holes": 0
+        "contract_clauses": 14,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -11837,6 +12286,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "69c6960fb0738f07877921afc4dddb36fce5c545",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_vpvr\")\ngit_override(\n    module_name = \"rattle_vpvr\",\n    remote = \"https://github.com/dalangdalang934/rattle-vpvr.git\",\n    commit = \"69c6960fb0738f07877921afc4dddb36fce5c545\",\n)\n# In BUILD.bazel deps: \"@rattle_vpvr//:rattle_vpvr\""
       },
       "audit": {
@@ -11854,7 +12304,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 4,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -11918,7 +12370,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.2.0"
       },
       "compat": {
         "linux": {
@@ -11980,6 +12434,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_x25519\")\ngit_override(\n    module_name = \"rattle_x25519\",\n    remote = \"https://github.com/mikekelly/rattle-x25519.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_x25519//x25519:x25519\""
       },
       "audit": {
@@ -11996,8 +12451,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 12,
-        "holes": 0
+        "contract_clauses": 78,
+        "partial_fns": 2,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -12053,24 +12510,27 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_x25519mlkem768\")\ngit_override(\n    module_name = \"rattle_x25519mlkem768\",\n    remote = \"https://github.com/mikekelly/rattle-x25519mlkem768.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_x25519mlkem768//x25519mlkem768:x25519mlkem768\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 3,
         "rs_dialect_files": 0,
-        "antt_files": 6,
+        "antt_files": 9,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
-        "has_lemmas": false,
+        "has_lemmas": true,
         "has_foreign_shims": false,
         "has_rust_dialect": false,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 9,
-        "holes": 0
+        "contract_clauses": 19,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": null
     },
@@ -12127,6 +12587,7 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "d30989c00548fd90301cf5318e64be1f63b81ef6",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattle_x509\")\ngit_override(\n    module_name = \"rattle_x509\",\n    remote = \"https://github.com/safdafang/rattle-x509.git\",\n    commit = \"d30989c00548fd90301cf5318e64be1f63b81ef6\",\n)\n# In BUILD.bazel deps: \"@rattle_x509//:rattle_x509\""
       },
       "audit": {
@@ -12134,7 +12595,7 @@
         "rt_files": 6,
         "rs_dialect_files": 0,
         "antt_files": 11,
-        "bazel_files": 4,
+        "bazel_files": 6,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -12143,8 +12604,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 51,
-        "holes": 0
+        "contract_clauses": 106,
+        "partial_fns": 19,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -12208,7 +12671,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -12270,24 +12735,27 @@
         "ref": "claude/zealous-ramanujan-6d4w3p",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattlebones\")\ngit_override(\n    module_name = \"rattlebones\",\n    remote = \"https://github.com/bionicles/rattlebones.git\",\n    branch = \"claude/zealous-ramanujan-6d4w3p\",\n)\n# In BUILD.bazel deps: \"@rattlebones//semver:semver\""
       },
       "audit": {
-        "tier": "end-to-end",
+        "tier": "memory-safe",
         "rt_files": 0,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 18,
         "antt_files": 0,
         "bazel_files": 3,
         "has_specs": false,
         "has_proofs": false,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "claude/zealous-ramanujan-6d4w3p"
       },
       "compat": {
         "linux": {
@@ -12341,7 +12809,7 @@
         "targets": [
           "//:rattlebrain"
         ],
-        "subdir": null,
+        "subdir": "brain",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -12349,24 +12817,27 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "933d46e75f3851f197e30b625b3deb1a45673a26",
-        "snippet": "bazel_dep(name = \"rattlebrain\")\ngit_override(\n    module_name = \"rattlebrain\",\n    remote = \"https://github.com/rattlebarbor/rattlebrain.git\",\n    commit = \"933d46e75f3851f197e30b625b3deb1a45673a26\",\n)\n# In BUILD.bazel deps: \"@rattlebrain//:rattlebrain\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"rattlebrain\")\ngit_override(\n    module_name = \"rattlebrain\",\n    remote = \"https://github.com/rattlebarbor/rattlebrain.git\",\n    commit = \"933d46e75f3851f197e30b625b3deb1a45673a26\",\n    strip_prefix = \"brain\",\n)\n# In BUILD.bazel deps: \"@rattlebrain//:rattlebrain\""
       },
       "audit": {
-        "tier": "end-to-end",
+        "tier": "memory-safe",
         "rt_files": 0,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 2,
         "antt_files": 0,
         "bazel_files": 1,
         "has_specs": false,
         "has_proofs": false,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -12428,12 +12899,13 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "dc6f66836274862c995371dde9d1c8142ac3f7f2",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattledex\")\ngit_override(\n    module_name = \"rattledex\",\n    remote = \"https://github.com/Decryptu/rattledex.git\",\n    commit = \"dc6f66836274862c995371dde9d1c8142ac3f7f2\",\n)\n# In BUILD.bazel deps: \"@rattledex//:rattledex\""
       },
       "audit": {
         "tier": "partial",
         "rt_files": 0,
-        "rs_dialect_files": 3,
+        "rs_dialect_files": 6,
         "antt_files": 1,
         "bazel_files": 2,
         "has_specs": false,
@@ -12447,7 +12919,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -12517,7 +12991,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.3"
       },
       "compat": {
         "linux": {
@@ -12578,15 +13054,16 @@
         "ref": "v0.1.0-poc.1",
         "pinned": true,
         "commit": "a4c8dfbbd8f6299b7eea104d985b285c24960310",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rattlekv\")\ngit_override(\n    module_name = \"rattlekv\",\n    remote = \"https://github.com/relationalproof/RattleKV.git\",\n    commit = \"a4c8dfbbd8f6299b7eea104d985b285c24960310\",\n)\n# In BUILD.bazel deps: \"@rattlekv//:rattlekv\""
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 19,
+        "rt_files": 8,
         "rs_dialect_files": 0,
-        "antt_files": 3,
-        "bazel_files": 2,
-        "has_specs": true,
+        "antt_files": 1,
+        "bazel_files": 1,
+        "has_specs": false,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
@@ -12594,8 +13071,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 3,
-        "holes": 0
+        "contract_clauses": 16,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0-poc.1"
       },
       "compat": {
         "linux": {
@@ -12650,7 +13129,7 @@
         "targets": [
           "//:rattlesnake_core"
         ],
-        "subdir": null,
+        "subdir": "core",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -12658,7 +13137,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"rattlesnake_virtual_list\")\ngit_override(\n    module_name = \"rattlesnake_virtual_list\",\n    remote = \"https://github.com/AsyncFuncAI/rattlesnake.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattlesnake_virtual_list//:rattlesnake_core\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"rattlesnake_virtual_list\")\ngit_override(\n    module_name = \"rattlesnake_virtual_list\",\n    remote = \"https://github.com/AsyncFuncAI/rattlesnake.git\",\n    branch = \"main\",\n    strip_prefix = \"core\",\n)\n# In BUILD.bazel deps: \"@rattlesnake_virtual_list//:rattlesnake_core\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -12675,7 +13155,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 3,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -12728,7 +13210,7 @@
         "system": "bazel",
         "module": "rattlewire",
         "targets": [
-          "//:rattlewire"
+          "//:ws_wire"
         ],
         "subdir": null,
         "mount": null,
@@ -12738,15 +13220,16 @@
         "ref": "v0.1.0-alpha.1",
         "pinned": true,
         "commit": "b678b645fb0e7b06bc32ab7ffa7a737b227b9c71",
-        "snippet": "bazel_dep(name = \"rattlewire\")\ngit_override(\n    module_name = \"rattlewire\",\n    remote = \"https://github.com/relationalproof/RattleWire.git\",\n    commit = \"b678b645fb0e7b06bc32ab7ffa7a737b227b9c71\",\n)\n# In BUILD.bazel deps: \"@rattlewire//:rattlewire\""
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"rattlewire\")\ngit_override(\n    module_name = \"rattlewire\",\n    remote = \"https://github.com/relationalproof/RattleWire.git\",\n    commit = \"b678b645fb0e7b06bc32ab7ffa7a737b227b9c71\",\n)\n# In BUILD.bazel deps: \"@rattlewire//:ws_wire\""
       },
       "audit": {
         "tier": "with-axioms",
-        "rt_files": 46,
+        "rt_files": 7,
         "rs_dialect_files": 0,
-        "antt_files": 16,
-        "bazel_files": 4,
-        "has_specs": true,
+        "antt_files": 1,
+        "bazel_files": 1,
+        "has_specs": false,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": true,
@@ -12754,8 +13237,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
+        "contract_clauses": 6,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0-alpha.1"
       },
       "compat": {
         "linux": {
@@ -12818,14 +13303,15 @@
         "ref": "v0.3.0",
         "pinned": true,
         "commit": "a248455f8abeb69638139f10387354e9dd29180a",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"rjq\")\ngit_override(\n    module_name = \"rjq\",\n    remote = \"https://github.com/AnshulDesai/rjq.git\",\n    commit = \"a248455f8abeb69638139f10387354e9dd29180a\",\n)\n# In BUILD.bazel deps: \"@rjq//:rjq\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 10,
-        "rs_dialect_files": 3,
+        "rs_dialect_files": 54,
         "antt_files": 45,
-        "bazel_files": 4,
+        "bazel_files": 12,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": true,
@@ -12834,8 +13320,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 37,
-        "holes": 0
+        "contract_clauses": 147,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.3.0"
       },
       "compat": {
         "linux": {
@@ -12887,7 +13375,7 @@
         "system": "bazel",
         "module": null,
         "targets": [
-          "//:policy"
+          "//sandcastle_router/policy:policy"
         ],
         "subdir": "rattle/policy",
         "mount": null,
@@ -12897,7 +13385,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"sandcastle_verified_router\")\ngit_override(\n    module_name = \"sandcastle_verified_router\",\n    remote = \"https://github.com/gizmax/sandcastle-verified-router.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@sandcastle_verified_router//:policy\""
+        "in_tree": "sandcastle_router/policy",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch main https://github.com/gizmax/sandcastle-verified-router.git /tmp/sandcastle-verified-router\nmkdir -p sandcastle_router/policy && cp -r /tmp/sandcastle-verified-router/rattle/policy/. sandcastle_router/policy/\nbazel build //sandcastle_router/policy:policy"
       },
       "audit": {
         "tier": "end-to-end",
@@ -12913,8 +13402,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 2,
-        "holes": 0
+        "contract_clauses": 8,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -12975,24 +13466,27 @@
         "ref": "experiment-57",
         "pinned": true,
         "commit": "29c143b571bf04822381bb38d1a155409846c7cd",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"sasso_rattle\")\ngit_override(\n    module_name = \"sasso_rattle\",\n    remote = \"https://github.com/momiji-rs/sasso-rattle.git\",\n    commit = \"29c143b571bf04822381bb38d1a155409846c7cd\",\n)"
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 3,
-        "rs_dialect_files": 0,
+        "rs_dialect_files": 3,
         "antt_files": 7,
-        "bazel_files": 4,
+        "bazel_files": 8,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
+        "has_rust_dialect": true,
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 4,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "experiment-57"
       },
       "compat": {
         "linux": {
@@ -13054,7 +13548,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v1.0.3"
       },
       "compat": {
         "linux": {
@@ -13116,6 +13612,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"sidewinder\")\ngit_override(\n    module_name = \"sidewinder\",\n    remote = \"https://github.com/oddurs/sidewinder.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@sidewinder//avx2:chacha20_avx2\""
       },
       "audit": {
@@ -13123,7 +13620,7 @@
         "rt_files": 7,
         "rs_dialect_files": 0,
         "antt_files": 40,
-        "bazel_files": 4,
+        "bazel_files": 7,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -13132,8 +13629,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 51,
-        "holes": 0
+        "contract_clauses": 105,
+        "partial_fns": 5,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -13201,7 +13700,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -13263,7 +13764,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -13313,7 +13816,7 @@
         "system": "bazel",
         "module": null,
         "targets": [
-          "//:swmm_xsect"
+          "//rattle:swmm_xsect"
         ],
         "subdir": null,
         "mount": null,
@@ -13323,13 +13826,14 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"swmm5_xsect_rattle\")\ngit_override(\n    module_name = \"swmm5_xsect_rattle\",\n    remote = \"https://github.com/SWMMBobSWMM6/swmm5-xsect-rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@swmm5_xsect_rattle//:swmm_xsect\""
+        "in_tree": null,
+        "snippet": "# The repository has no MODULE.bazel, so it cannot be a bazel_dep.\n# Copy its BUILD.bazel and sources into a module of yours that has bazel_dep(name = \"rattle\").\ngit clone --depth 1 --branch main https://github.com/SWMMBobSWMM6/swmm5-xsect-rattle.git"
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 1,
         "rs_dialect_files": 0,
-        "antt_files": 8,
+        "antt_files": 7,
         "bazel_files": 1,
         "has_specs": true,
         "has_proofs": true,
@@ -13339,8 +13843,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 6,
-        "holes": 0
+        "contract_clauses": 31,
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -13402,6 +13908,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"termforge_rattle\")\ngit_override(\n    module_name = \"termforge_rattle\",\n    remote = \"https://github.com/KakiGit/termforge-rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@termforge_rattle//:termforge_rattle\""
       },
       "audit": {
@@ -13419,7 +13926,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -13482,6 +13991,7 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"termpire_rattle\")\ngit_override(\n    module_name = \"termpire_rattle\",\n    remote = \"https://github.com/KakiGit/termpire-rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@termpire_rattle//:termpire_rattle\""
       },
       "audit": {
@@ -13499,7 +14009,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -13565,7 +14077,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 38,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "main"
       },
       "compat": {
         "linux": {
@@ -13631,7 +14145,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "master"
       },
       "compat": {
         "linux": {
@@ -13691,12 +14207,13 @@
         "ref": "v0.1.0-alpha.1",
         "pinned": true,
         "commit": "59a54a2e3dd7913af7aa575ee2630ab1049ed24c",
+        "in_tree": null,
         "snippet": "bazel_dep(name = \"venom\")\ngit_override(\n    module_name = \"venom\",\n    remote = \"https://github.com/chalfel/venom.git\",\n    commit = \"59a54a2e3dd7913af7aa575ee2630ab1049ed24c\",\n)\n# In BUILD.bazel deps: \"@venom//:venom\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 0,
-        "rs_dialect_files": 3,
+        "rs_dialect_files": 8,
         "antt_files": 1,
         "bazel_files": 2,
         "has_specs": false,
@@ -13708,7 +14225,9 @@
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
-        "holes": 0
+        "partial_fns": 0,
+        "holes": 0,
+        "audited_ref": "v0.1.0-alpha.1"
       },
       "compat": {
         "linux": {
