@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-21T15:41:27Z",
+ "audited_at": "2026-12-21T21:20:18Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -75,7 +75,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T01:29:55Z"
+   "head_sha": "2026-12-21T18:47:46Z"
   },
   "aeyakovenko-percolator-antt": {
    "rt_files": 0,
@@ -677,7 +677,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T08:47:29Z",
+   "head_sha": "2026-12-21T20:19:19Z",
    "tier": "partial"
   },
   "boracomet-rattly": {
@@ -930,9 +930,9 @@
    "tier": "end-to-end"
   },
   "crutcher-jattle": {
-   "rt_files": 106,
+   "rt_files": 108,
    "rs_dialect_files": 0,
-   "antt_files": 202,
+   "antt_files": 208,
    "bazel_files": 2,
    "has_specs": true,
    "has_proofs": true,
@@ -951,9 +951,9 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 116,
+   "contract_clauses": 123,
    "holes": 0,
-   "head_sha": "2026-12-21T15:39:38Z",
+   "head_sha": "2026-12-21T21:14:07Z",
    "tier": "end-to-end"
   },
   "cs21b043-rattle-bench": {
@@ -1848,7 +1848,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T15:17:52Z"
+   "head_sha": "2026-12-21T21:18:00Z"
   },
   "iluebbe-coilback": {
    "rt_files": 4,
@@ -2347,7 +2347,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T09:34:26Z"
+   "head_sha": "2026-12-21T16:58:51Z"
   },
   "linyiru-awesome-rattle": {
    "tier": "not-applicable",
@@ -3216,7 +3216,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-20T19:55:07Z"
+   "head_sha": "2026-12-21T21:08:06Z"
   },
   "ngomes82-evenstep": {
    "rt_files": 33,
@@ -3441,7 +3441,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T15:40:53Z"
+   "head_sha": "2026-12-21T21:09:33Z"
   },
   "opus-genesis-opus-client": {
    "rt_files": 2,
@@ -3534,7 +3534,7 @@
    "tier": "end-to-end"
   },
   "ozanerdem-sattle": {
-   "rt_files": 14,
+   "rt_files": 15,
    "rs_dialect_files": 0,
    "antt_files": 14,
    "bazel_files": 4,
@@ -3564,7 +3564,7 @@
    "mounts": [],
    "contract_clauses": 19,
    "holes": 0,
-   "head_sha": "2026-12-21T06:44:15Z",
+   "head_sha": "2026-12-21T19:39:05Z",
    "tier": "partial"
   },
   "ozayyyy-antt-lemma-search": {
@@ -3685,7 +3685,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T07:22:05Z"
+   "head_sha": "2026-12-21T20:56:07Z"
   },
   "punnerud-rattle": {
    "tier": "not-applicable",
@@ -3709,7 +3709,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T12:58:25Z"
+   "head_sha": "2026-12-21T20:45:20Z"
   },
   "quantumkets385-btc-pq-antt": {
    "rt_files": 0,
@@ -4780,7 +4780,7 @@
    "rt_files": 22,
    "rs_dialect_files": 0,
    "antt_files": 5,
-   "bazel_files": 3,
+   "bazel_files": 4,
    "has_specs": true,
    "has_proofs": true,
    "has_lemmas": false,
@@ -4789,10 +4789,12 @@
    "module_name": "ratio",
    "rattle_targets": [
     "//:ratio",
+    "//bench/ratio_tpc:ratio_tpc",
     "//examples/echo:echo",
     "//examples/files:files"
    ],
    "proved_false_targets": [
+    "//bench/ratio_tpc:ratio_tpc",
     "//examples/echo:echo",
     "//examples/files:files"
    ],
@@ -4804,7 +4806,7 @@
    "mounts": [],
    "contract_clauses": 44,
    "holes": 0,
-   "head_sha": "2026-12-21T14:09:13Z",
+   "head_sha": "2026-12-21T20:03:46Z",
    "tier": "partial"
   },
   "xymoxy-rattle": {
@@ -4829,7 +4831,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T12:34:14Z"
+   "head_sha": "2026-12-21T19:38:24Z"
   },
   "yazzang-homelab-gjc-rattle": {
    "rt_files": 4,
