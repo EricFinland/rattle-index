@@ -116,7 +116,7 @@ def toml_entry(e):
     if "build" in e:
         b = e["build"]
         lines += ["", "[build]", f"system = {q(b['system'])}"]
-        for k in ("module", "targets", "subdir", "mount", "project_file", "native_extensions", "entry"):
+        for k in ("module", "targets", "subdir", "in_tree", "mount", "project_file", "native_extensions", "entry"):
             if k in b:
                 lines.append(f"{k} = {q(b[k])}")
     n = e["native"]

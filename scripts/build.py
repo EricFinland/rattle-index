@@ -398,6 +398,7 @@ def write_index_json(cats, entries, meta_doc, audit_doc, compat_doc, at):
 
 
 README_ICON = ".github/assets/icons"
+README_LIMIT = 500 * 1024
 README_TIER_SHORT = {
     "end-to-end": "end-to-end", "antt-proved": "AnTT proved", "with-axioms": "with axioms",
     "antt-with-axioms": "AnTT + axioms", "memory-safe": "memory-safe", "partial": "partial", "unproved": "unproved",
@@ -414,27 +415,32 @@ def ri(name, alt, size=18):
     return f'<img src="{README_ICON}/{name}.svg" width="{size}" height="{size}" align="absmiddle" alt="{h(alt)}" title="{h(alt)}">'
 
 
+def ri_small(name, alt=""):
+    """A small icon beside its own label in an entry line. Kept short: GitHub stops rendering a README at 500 KiB."""
+    return f'<img src="{README_ICON}/{name}.svg" height="14" align="absmiddle" alt="{h(alt)}">'
+
+
 def readme_entry(x):
     tier = tier_of(x)
     eco = ECOS.get(x["ecosystem"], x["ecosystem"])
     facts = [KINDS.get(x["kind"], x["kind"]).lower()]
     if x["stars"]:
-        facts.append(f'{ri("star", "stars", 14)} {x["stars"]}')
+        facts.append(f'{ri_small("star", "stars")} {x["stars"]}')
     if x["latest_tag"]:
         facts.append(md_escape(x["latest_tag"]))
     if tier != "not-applicable":
-        facts.append(f'{ri(tier, TIERS.get(tier, tier), 14)} {README_TIER_SHORT.get(tier, tier)}')
+        facts.append(f'{ri_small(tier)} {README_TIER_SHORT.get(tier, tier)}')
     cs = ci_of(x)
     if cs in README_CI:
-        facts.append(f'{ri(CI_ICON[cs], README_CI[cs], 14)} CI {CI_LABELS.get(cs, cs)}')
+        facts.append(f'{ri_small(CI_ICON[cs])} CI {CI_LABELS.get(cs, cs)}')
     if x["license"] == "none":
-        facts.append(f'{ri("warn", "no license", 14)} no license')
+        facts.append(f'{ri_small("warn")} no license')
     if x["archived"]:
-        facts.append(f'{ri("archived", "archived", 14)} archived')
+        facts.append(f'{ri_small("archived")} archived')
     tail = f"<br><sub>{' · '.join(facts)}</sub>"
     unavailable = " **repository unavailable**" if not x["available"] else ""
     return (
-        f'- {ri(ECO_ICON.get(x["ecosystem"], "rattle"), eco)} **[{md_escape(x["name"])}]({x["url"]})** '
+        f'- ![{eco}][{ECO_ICON.get(x["ecosystem"], "rattle")}] **[{md_escape(x["name"])}]({x["url"]})** '
         f'{md_escape(x["description"])}{unavailable}{tail}'
     )
 
@@ -556,7 +562,13 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         "",
         f"<sub>Generated {at}. Icons: [art/icons](art/icons), built by `art/build_icons.py`.</sub>",
     ]
-    (ROOT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # Entry lines name their ecosystem icon by reference, which is far shorter than an <img> tag on each.
+    lines += ["", *(f'[{icon}]: {README_ICON}/{icon}.svg "{h(ECOS[eco])}"' for eco, icon in ECO_ICON.items())]
+    text = "\n".join(lines) + "\n"
+    size = len(text.encode("utf-8"))
+    if size > README_LIMIT:
+        print(f"warning: README.md is {size // 1024} KiB; GitHub shows only the first {README_LIMIT // 1024} KiB")
+    (ROOT / "README.md").write_text(text, encoding="utf-8")
 
 
 ACTIVE = ' class="active" aria-current="page"'
