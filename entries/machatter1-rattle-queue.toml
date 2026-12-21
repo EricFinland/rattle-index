@@ -1,0 +1,17 @@
+id = "machatter1-rattle-queue"
+name = "Diamondback"
+ecosystem = "both"
+kind = "crate"
+category = "domain-specific"
+tags = ["job-queue", "leases", "retries", "workers"]
+repo = "https://github.com/MacHatter1/rattle-queue"
+description = "An in-memory queue for dispatching work under time-limited leases. Each retry gets a distinct receipt so an earlier attempt cannot mark the new one complete."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_queue"
+targets = ["//:rattle_queue"]
+
+[native]
+foreign_shims = false
