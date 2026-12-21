@@ -36,13 +36,13 @@
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest(".copy");
     if (!b || !navigator.clipboard) return;
-    const prev = b.textContent;
+    const prev = b.innerHTML;
     navigator.clipboard.writeText(b.dataset.copy).then(() => {
       b.classList.add("done");
       b.textContent = "Copied";
       setTimeout(() => {
         b.classList.remove("done");
-        b.textContent = prev;
+        b.innerHTML = prev;
       }, 1400);
     }, () => {});
   });
@@ -75,6 +75,17 @@
       if (el) el.addEventListener("change", apply);
     }
   }
+
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const t = ev.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    const box = document.querySelector('input[type="search"]');
+    if (!box) return;
+    ev.preventDefault();
+    box.focus();
+    box.select();
+  });
 
   const filtersBtn = document.getElementById("filters-toggle");
   if (filtersBtn) {
@@ -149,29 +160,34 @@
     "memory-safe": 3, partial: 2, unproved: 1, "not-applicable": 0,
   };
 
+  const ECO_ICON = { rattle: "rattle", antt: "antt", both: "rattle-antt" };
+  const CI_ICON = { proved: "pass", axioms: "axioms", code: "code", fail: "fail", timeout: "timeout", untested: "untested" };
+  const icon = (n) => `<svg class="i" aria-hidden="true"><use href="assets/icons.svg#i-${esc(n)}"/></svg>`;
+
   function renderCard(x) {
     const tierBadge = x.tr && x.tr !== "not-applicable"
-      ? `<span class="badge tier-${esc(x.tr)}" title="Static verification tier">${esc(TIERS[x.tr] || x.tr)}</span>`
+      ? `<span class="badge tier-${esc(x.tr)}" title="Static verification tier">${icon(x.tr)}${esc(TIERS[x.tr] || x.tr)}</span>`
       : "";
-    const compatBadge = x.cs && x.cs !== "skip"
-      ? `<span class="badge st-${esc(x.cs)}" title="CI status on Linux x86-64">CI ${esc(x.cs)}</span>`
+    const ciBadge = x.cs && x.cs !== "skip"
+      ? `<span class="badge st-${esc(x.cs)}" title="CI result on Linux x86-64">${icon(CI_ICON[x.cs] || "skip")}CI ${esc(x.cs)}</span>`
       : "";
     const tags = x.t.slice(0, 4).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
     const side = [];
-    if (x.r) side.push(`<span class="stars" title="GitHub stars">${x.s}</span>`);
-    if (!x.av) side.push('<span class="flag">unavailable</span>');
-    if (x.ar) side.push('<span class="flag soft">archived</span>');
-    if (x.up) side.push(`<span title="Last commit ${esc(x.up)}">updated ${esc(x.ag)}</span>`);
-    if (x.tg) side.push(`<span class="mono" title="Latest tag">${esc(x.tg)}</span>`);
-    if (x.lc === "none") side.push('<span class="flag">no license</span>');
-    else if (x.lc) side.push(`<span>${esc(x.lc)}</span>`);
-    if (x.sn) side.push(`<button type="button" class="copy" data-copy="${esc(x.sn)}">Copy snippet</button>`);
+    if (x.r) side.push(`<span class="fact stars" title="GitHub stars">${icon("star")}${x.s}</span>`);
+    if (!x.av) side.push(`<span class="fact flag">${icon("warn")}unavailable</span>`);
+    if (x.ar) side.push(`<span class="fact flag soft">${icon("archived")}archived</span>`);
+    if (x.up) side.push(`<span class="fact" title="Last commit ${esc(x.up)}">${icon("clock")}${esc(x.ag)}</span>`);
+    if (x.tg) side.push(`<span class="fact mono" title="Latest tag">${icon("tag")}${esc(x.tg)}</span>`);
+    if (x.lc === "none") side.push(`<span class="fact flag">${icon("warn")}no license</span>`);
+    else if (x.lc) side.push(`<span class="fact">${icon("license")}${esc(x.lc)}</span>`);
+    if (x.sn) side.push(`<button type="button" class="copy" data-copy="${esc(x.sn)}">${icon("copy")}Copy snippet</button>`);
 
     return `<article class="row">
+      <div class="tile">${icon(x.c)}</div>
       <div class="row-main">
         <h3 class="row-title"><a href="e/${esc(x.id)}/">${esc(x.n)}</a><span class="row-owner">${esc(x.o || "")}</span></h3>
         <p class="row-desc">${esc(x.d)}</p>
-        <div class="row-meta"><span class="badge eco-${esc(x.ec)}">${esc(ECOS[x.ec] || x.ec)}</span><span class="badge kind-pill">${esc(KINDS[x.k] || x.k)}</span>${tierBadge}${compatBadge}<span class="tags">${tags}</span></div>
+        <div class="row-meta"><span class="badge eco">${icon(ECO_ICON[x.ec] || "rattle")}${esc(ECOS[x.ec] || x.ec)}</span><span class="badge">${icon(x.k)}${esc(KINDS[x.k] || x.k)}</span>${tierBadge}${ciBadge}<span class="tags">${tags}</span></div>
       </div>
       <div class="row-side">${side.join("")}</div>
     </article>`;
@@ -253,7 +269,8 @@
     if (!btn || btn.disabled) return;
     page = +btn.dataset.p;
     render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const cat = document.getElementById("catalog");
+    if (cat) cat.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   [q, sortSel, hasBuild, pureOnly, taggedOnly, licensedOnly].forEach((el) => {
