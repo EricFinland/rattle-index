@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T15:26:15Z",
+ "fetched_at": "2026-12-21T15:41:23Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -327,7 +327,7 @@
    "latest_tag": "v1.0.2",
    "tag_count": 13,
    "created": "2026-12-18T20:56:48Z",
-   "stars": 2704,
+   "stars": 2710,
    "archived": false,
    "license": "MIT",
    "upstream_description": "3D modeling, lighting and path tracing for AI agents. One 1.11 MB file, no dependencies.",
@@ -466,7 +466,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "julia in rattle ?",
-   "last_commit": "2026-12-21T15:25:57Z"
+   "last_commit": "2026-12-21T15:39:38Z"
   },
   "cs21b043-rattle-bench": {
    "exists": true,
@@ -1242,7 +1242,7 @@
    "archived": false,
    "license": "CC0-1.0",
    "upstream_description": "A curated list for Anthropic's Rattle and AnTT: official docs, papers, prebuilt compilers, 33 tools and 74 community projects, most starred first. Every entry checked. Unofficial.",
-   "last_commit": "2026-12-21T10:39:03Z"
+   "last_commit": "2026-12-21T15:39:15Z"
   },
   "mikamika06-elf-in-browser": {
    "exists": true,
@@ -1350,7 +1350,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "Composite ML-DSA signatures (RFC 10073) in Rattle: MLDSA65/87-ECDSA-P384-SHA512 and MLDSA87-Ed448-SHAKE256; message representative, layouts and classical halves proved, ML-DSA halves tested",
-   "last_commit": "2026-12-21T01:18:52Z"
+   "last_commit": "2026-12-21T13:21:35Z"
   },
   "mikekelly-rattle-ed448": {
    "exists": true,
@@ -1467,7 +1467,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "The SecP384r1MLKEM1024 hybrid key exchange (RFC 10024) in Rattle: layout, outcomes and P-384 parts proved, on rattle-mlkem's ML-KEM-1024 and rattle-p384's ECDH",
-   "last_commit": "2026-12-21T01:18:30Z"
+   "last_commit": "2026-12-21T13:21:35Z"
   },
   "mikekelly-rattle-sha2": {
    "exists": true,
@@ -1532,7 +1532,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "The X25519MLKEM768 hybrid key exchange (RFC 10024) in Rattle, on proved ML-KEM-768 and X25519 components",
-   "last_commit": "2026-12-21T01:18:26Z"
+   "last_commit": "2026-12-21T13:21:35Z"
   },
   "mikolalysenko-ratdis": {
    "exists": true,
@@ -1721,7 +1721,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Open Rattle: the most actively maintained fork of Rattle, a Rust-like language for AI coding whose programs carry machine-checked proofs. Open to contributions from humans and AI agents. Not affiliated with Anthropic.",
-   "last_commit": "2026-12-21T15:15:46Z",
+   "last_commit": "2026-12-21T15:40:53Z",
    "canonical_repo": "https://github.com/openrattleorg/rattle"
   },
   "opus-genesis-opus-client": {

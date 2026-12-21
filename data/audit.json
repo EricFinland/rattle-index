@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-21T15:26:37Z",
+ "audited_at": "2026-12-21T15:41:27Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -953,7 +953,7 @@
    "mounts": [],
    "contract_clauses": 116,
    "holes": 0,
-   "head_sha": "2026-12-21T15:25:57Z",
+   "head_sha": "2026-12-21T15:39:38Z",
    "tier": "end-to-end"
   },
   "cs21b043-rattle-bench": {
@@ -2450,7 +2450,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T10:39:03Z"
+   "head_sha": "2026-12-21T15:39:15Z"
   },
   "mikamika06-elf-in-browser": {
    "tier": "not-applicable",
@@ -2654,7 +2654,7 @@
    "mounts": [],
    "contract_clauses": 7,
    "holes": 0,
-   "head_sha": "2026-12-21T01:18:52Z",
+   "head_sha": "2026-12-21T13:21:35Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-ed448": {
@@ -2891,11 +2891,11 @@
   "mikekelly-rattle-secp384r1mlkem1024": {
    "rt_files": 3,
    "rs_dialect_files": 0,
-   "antt_files": 4,
+   "antt_files": 7,
    "bazel_files": 2,
    "has_specs": true,
    "has_proofs": true,
-   "has_lemmas": false,
+   "has_lemmas": true,
    "has_antt_project": false,
    "has_module_bazel": true,
    "module_name": "rattle_secp384r1mlkem1024",
@@ -2910,9 +2910,9 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 3,
+   "contract_clauses": 5,
    "holes": 0,
-   "head_sha": "2026-12-21T01:18:30Z",
+   "head_sha": "2026-12-21T13:21:35Z",
    "tier": "end-to-end"
   },
   "mikekelly-rattle-sha2": {
@@ -3037,11 +3037,11 @@
   "mikekelly-rattle-x25519mlkem768": {
    "rt_files": 3,
    "rs_dialect_files": 0,
-   "antt_files": 6,
+   "antt_files": 9,
    "bazel_files": 2,
    "has_specs": true,
    "has_proofs": true,
-   "has_lemmas": false,
+   "has_lemmas": true,
    "has_antt_project": false,
    "has_module_bazel": true,
    "module_name": "rattle_x25519mlkem768",
@@ -3056,9 +3056,9 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 9,
+   "contract_clauses": 12,
    "holes": 0,
-   "head_sha": "2026-12-21T01:18:26Z",
+   "head_sha": "2026-12-21T13:21:35Z",
    "tier": "end-to-end"
   },
   "mikolalysenko-ratdis": {
@@ -3441,7 +3441,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T15:15:46Z"
+   "head_sha": "2026-12-21T15:40:53Z"
   },
   "opus-genesis-opus-client": {
    "rt_files": 2,
