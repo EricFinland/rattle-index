@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-21T17:38:34Z",
+  "generated_at": "2026-12-21T17:41:48Z",
   "meta_fetched_at": "2026-12-21T15:26:15Z",
-  "audited_at": "2026-12-21T17:37:42Z",
+  "audited_at": "2026-12-21T17:40:58Z",
   "compat": {
     "toolchain": "0.1.0",
     "upstream_commit": "3237c1496bb7",
@@ -297,7 +297,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:54:08Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "bndrwe-andrewframes",
@@ -378,7 +382,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:46Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "open-rattles-rattle",
@@ -445,7 +453,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:38:34Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "rattlesolana-rattle-svm",
@@ -516,7 +528,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:45Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "fatihuzuntas-rattle-anything",
@@ -583,7 +599,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "boracomet-rattly",
@@ -675,7 +695,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:54:26Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikamika06-awesome-rattle",
@@ -739,7 +763,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:28:27Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "punnerud-rattle",
@@ -806,7 +834,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:41Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "rattlelang-awesome-rattle",
@@ -870,7 +902,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:41Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "aeyakovenko-percolator-antt",
@@ -953,7 +989,18 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:43:27Z"
         }
-      }
+      },
+      "deps": [
+        {
+          "id": "aeyakovenko-svm-antt",
+          "via": "AnTT mount svm"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "aeyakovenko-svm-antt"
+      ],
+      "trust_closure": null
     },
     {
       "id": "henryzhangpku-awesome-rattle-finance",
@@ -1010,7 +1057,11 @@
         "holes": 0,
         "audited_ref": "v1.0.0"
       },
-      "compat": null
+      "compat": null,
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "lahavi-awesome-rattle",
@@ -1074,7 +1125,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:28:27Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "bastianmillan-rattlesnake",
@@ -1203,7 +1258,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "rattlelang-rattle",
@@ -1270,7 +1329,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:11Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "xymoxy-rattle",
@@ -1338,7 +1401,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:12:54Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikamika06-lanternwold",
@@ -1442,7 +1509,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:29:37Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "rattlesolana-rattle-solana-client",
@@ -1528,7 +1599,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:45Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "rattle-tools-rattle-toolchain",
@@ -1596,7 +1671,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:11Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "rattle-tools-setup-rattle",
@@ -1663,7 +1742,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:41Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ephemeral6-openscilang",
@@ -1730,7 +1813,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "bruce3401-rattle-arm64",
@@ -1797,7 +1884,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:54:26Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikamika06-rattle-wasm",
@@ -1864,7 +1955,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:29:37Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "drpaneas-rattlebyexample",
@@ -1931,7 +2026,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:51Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "aeyakovenko-svm-antt",
@@ -2014,7 +2113,14 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:43:32Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [
+        "aeyakovenko-percolator-antt",
+        "augustesirois-coldrattle"
+      ],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "luojia65-rattle-example",
@@ -2095,7 +2201,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:28:27Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "decryptu-rattle-prebuilt",
@@ -2162,7 +2272,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:57:23Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "pete-builds-rattle-workshop",
@@ -2231,7 +2345,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:10Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikamika06-rattleup",
@@ -2298,7 +2416,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:29:37Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "fkodom-rattlings",
@@ -2701,7 +2823,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "linyiru-awesome-rattle",
@@ -2765,7 +2891,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:28:27Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "bruce3401-llm-rattle",
@@ -2867,7 +2997,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:55:46Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "xuckless-ratio",
@@ -3555,7 +3689,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:38Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "new1direction-rattle",
@@ -3624,7 +3762,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:42Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "zdgsd-rattle-doctor",
@@ -3692,7 +3834,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:12:54Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "bruce3401-rattle-mm",
@@ -3778,7 +3924,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:54:26Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "zdgsd-rattle-pm",
@@ -3844,7 +3994,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:56Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mukkandi-sridhar-rattle-specgap",
@@ -3912,7 +4066,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:42Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ngomes82-rattle-toolchain",
@@ -3981,7 +4139,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:43Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ozanerdem-sattle",
@@ -4143,7 +4305,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:08Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "flisk-sh-codeql-rattle",
@@ -4212,7 +4378,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:51Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "machatter1-rattle-queue",
@@ -4382,7 +4552,11 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "shiqimei-formspec",
@@ -4519,7 +4693,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:08Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "crutcher-jattle",
@@ -4920,7 +5098,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:05Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "olivetty-lector",
@@ -5020,7 +5202,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:38Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "nwnuyhs-ranotion",
@@ -5106,7 +5292,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:49:43Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "orbitalronin94-rattle",
@@ -5173,7 +5363,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:38Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "innovisora-ai-rattle-alu",
@@ -5241,7 +5435,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:08:16Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "euansmith2-rattle-assure",
@@ -5313,7 +5511,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dhruvildarji-rattle-audit",
@@ -5380,7 +5582,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "doxa-labs-rattle-coffee-bench",
@@ -5447,7 +5653,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:51Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "zdgsd-rattle-json",
@@ -5535,7 +5745,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:13:39Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "vicgalle-rattle-ode",
@@ -5954,7 +6168,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:12:54Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "oryxonchain-rattler",
@@ -6125,7 +6343,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:41Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "constantine3-rjaq",
@@ -6966,7 +7188,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:06:43Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "tracemachina-rules-rattle",
@@ -7050,7 +7276,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:35Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "aahmed-se-sublime-rattle",
@@ -7114,7 +7344,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:43:32Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "zeroae-antt",
@@ -7184,7 +7418,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:13:39Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "relationalproof-akashi",
@@ -7502,7 +7740,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:51:00Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "kaito-zero-antt-gauss",
@@ -7582,7 +7824,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:08:16Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ozayyyy-antt-lemma-search",
@@ -7652,7 +7898,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:10Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "zwade-antt-vscode",
@@ -7720,7 +7970,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:13:39Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "beig-rules-awesome-rattle",
@@ -7788,7 +8042,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "quantumkets385-btc-pq-antt",
@@ -7874,7 +8132,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:41Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "chalfel-coil",
@@ -7961,7 +8223,14 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:56:42Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [
+        "chalfel-fang",
+        "chalfel-venom"
+      ],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "iluebbe-coilback",
@@ -8160,7 +8429,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:18:43Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "iluebbe-coilcsv",
@@ -8302,7 +8575,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:48Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "iluebbe-coildate",
@@ -8508,7 +8785,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:08:03Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "iluebbe-coildiff",
@@ -8612,7 +8893,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:18:56Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "iluebbe-coilmend",
@@ -8869,7 +9154,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:19:01Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "iluebbe-coilregex",
@@ -9124,7 +9413,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:19:07Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "iluebbe-coilroute",
@@ -9238,7 +9531,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:08:16Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "iluebbe-coilson",
@@ -9432,7 +9729,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:19:12Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "iluebbe-coiltile",
@@ -9919,7 +10220,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:19:16Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "augustesirois-coldrattle",
@@ -10003,7 +10308,18 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:27Z"
         }
-      }
+      },
+      "deps": [
+        {
+          "id": "aeyakovenko-svm-antt",
+          "via": "AnTT mount svm"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "aeyakovenko-svm-antt"
+      ],
+      "trust_closure": null
     },
     {
       "id": "mikamika06-elf-in-browser",
@@ -10069,7 +10385,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:28:27Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ngomes82-evenstep",
@@ -10212,7 +10532,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:38:33Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "chalfel-fang",
@@ -10297,7 +10621,18 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:54:43Z"
         }
-      }
+      },
+      "deps": [
+        {
+          "id": "chalfel-coil",
+          "via": "bazel_dep coil"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "chalfel-coil"
+      ],
+      "trust_closure": null
     },
     {
       "id": "grandimam-fang",
@@ -10602,7 +10937,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:08:22Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ungter-fireworks",
@@ -10755,7 +11094,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:12:53Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "yazzang-homelab-gjc-rattle",
@@ -10948,7 +11291,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:56Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikamika06-hiss",
@@ -11015,7 +11362,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:29:25Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "asyncfuncai-io",
@@ -11116,7 +11467,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:26Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "greglum-kurokeep-rattle",
@@ -11570,7 +11925,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:18:23Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "euansmith2-learn-rattle",
@@ -11634,7 +11993,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "tom-r-main-openrattle",
@@ -11700,7 +12063,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:02:47Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "opus-genesis-opus-client",
@@ -12172,7 +12539,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:38:35Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "relationalproof-parquet-rt",
@@ -12296,7 +12667,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:51:03Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "tomasvotruba-php-parser-in-rattle",
@@ -12384,7 +12759,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:12:47Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ticklect-pocket-snake",
@@ -12484,7 +12863,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:35Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "vpetreski-proofloop",
@@ -12549,7 +12932,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:35Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "relationalproof-qedb",
@@ -12898,7 +13285,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:51:06Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "relationalproof-rason",
@@ -13107,7 +13498,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:51:20Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikolalysenko-ratdis",
@@ -13637,7 +14032,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:37Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikolalysenko-ratgnix",
@@ -13836,7 +14235,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:38:28Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "kakigit-ratterm",
@@ -13918,7 +14321,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:19:19Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "irvinebroque-rattle",
@@ -13985,7 +14392,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:19:19Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "pmarreck-rattle",
@@ -14054,7 +14465,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:10Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ralpberry-labs-rattle",
@@ -14121,7 +14536,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:11Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "samg-coder-rattle",
@@ -14189,7 +14608,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:02:47Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "wcygan-rattle",
@@ -14258,7 +14681,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:35Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "zwade-rattle",
@@ -14324,7 +14751,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:56Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-amm",
@@ -14424,7 +14855,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:55:15Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "freakynit-rattle-args",
@@ -14509,7 +14944,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:08:06Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ari92p-rattle-arm64",
@@ -14576,7 +15015,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:10Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ozayyyy-rattle-attest",
@@ -14647,7 +15090,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:10Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "aarondcarr-rattle-automata",
@@ -14743,7 +15190,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:43:27Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-base32",
@@ -14854,7 +15305,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:55:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "apenugon-rattle-beancount",
@@ -15245,7 +15700,18 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:44:54Z"
         }
-      }
+      },
+      "deps": [
+        {
+          "id": "apenugon-rattle-fin",
+          "via": "bazel_dep rattle_fin"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "apenugon-rattle-fin"
+      ],
+      "trust_closure": null
     },
     {
       "id": "apenugon-rattle-bench",
@@ -15332,7 +15798,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:44:55Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "cs21b043-rattle-bench",
@@ -15400,7 +15870,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:05Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikamika06-rattle-by-example",
@@ -15465,7 +15939,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:28:27Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-candles",
@@ -15565,7 +16043,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:21Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-cat",
@@ -15946,7 +16428,68 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-http",
+          "via": "bazel_dep rattle_http_shared"
+        },
+        {
+          "id": "mikekelly-rattle-pki",
+          "via": "bazel_dep rattle_pki"
+        },
+        {
+          "id": "mikekelly-rattle-http1",
+          "via": "bazel_dep rattle_http1"
+        },
+        {
+          "id": "mikekelly-rattle-jose",
+          "via": "bazel_dep rattle_jose"
+        },
+        {
+          "id": "mikekelly-rattle-tls",
+          "via": "bazel_dep rattle_tls"
+        },
+        {
+          "id": "mikekelly-rattle-x25519mlkem768",
+          "via": "bazel_dep rattle_x25519mlkem768"
+        },
+        {
+          "id": "mikekelly-rattle-mlkem",
+          "via": "bazel_dep rattle_mlkem"
+        },
+        {
+          "id": "mikekelly-rattle-x25519",
+          "via": "bazel_dep rattle_x25519"
+        },
+        {
+          "id": "mikekelly-rattle-mldsa",
+          "via": "bazel_dep rattle_mldsa"
+        },
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        },
+        {
+          "id": "mikekelly-rattle-sha2",
+          "via": "bazel_dep rattle_sha2"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "mikekelly-rattle-http",
+        "mikekelly-rattle-http1",
+        "mikekelly-rattle-jose",
+        "mikekelly-rattle-mldsa",
+        "mikekelly-rattle-mlkem",
+        "mikekelly-rattle-pki",
+        "mikekelly-rattle-sha2",
+        "mikekelly-rattle-sha3",
+        "mikekelly-rattle-tls",
+        "mikekelly-rattle-x25519",
+        "mikekelly-rattle-x25519mlkem768"
+      ],
+      "trust_closure": null
     },
     {
       "id": "ezra-zhao-rattle-cheatsheet",
@@ -16011,7 +16554,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-composite-mldsa",
@@ -16433,7 +16980,38 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-mldsa",
+          "via": "bazel_dep rattle_mldsa"
+        },
+        {
+          "id": "mikekelly-rattle-ed448",
+          "via": "bazel_dep rattle_ed448"
+        },
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        },
+        {
+          "id": "mikekelly-rattle-p384",
+          "via": "bazel_dep rattle_p384"
+        },
+        {
+          "id": "mikekelly-rattle-sha2",
+          "via": "bazel_dep rattle_sha2"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "mikekelly-rattle-ed448",
+        "mikekelly-rattle-mldsa",
+        "mikekelly-rattle-p384",
+        "mikekelly-rattle-sha2",
+        "mikekelly-rattle-sha3"
+      ],
+      "trust_closure": null
     },
     {
       "id": "thetradoor-rattle-contract-review",
@@ -16521,7 +17099,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:34Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "safdafang-rattle-crypto",
@@ -16999,7 +17581,15 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:33Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [
+        "safdafang-rattle-noise",
+        "safdafang-rattle-tls",
+        "safdafang-rattle-x509"
+      ],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-cycles",
@@ -17109,7 +17699,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:55:47Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "apenugon-rattle-dinero",
@@ -17500,7 +18094,18 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:53:49Z"
         }
-      }
+      },
+      "deps": [
+        {
+          "id": "apenugon-rattle-fin",
+          "via": "bazel_dep rattle_fin"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "apenugon-rattle-fin"
+      ],
+      "trust_closure": null
     },
     {
       "id": "safdafang-rattle-dns",
@@ -18140,7 +18745,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:49Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "asdat-games-rattle-economy",
@@ -18267,7 +18876,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:10Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-ed448",
@@ -19004,7 +19617,20 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        }
+      ],
+      "used_by": [
+        "mikekelly-rattle-composite-mldsa"
+      ],
+      "transitive_deps": [
+        "mikekelly-rattle-sha3"
+      ],
+      "trust_closure": null
     },
     {
       "id": "christopherkarani-rattle-editors",
@@ -19070,7 +19696,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:56:43Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "beig-rules-rattle-examples-fa",
@@ -19137,7 +19767,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:53:54Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "apenugon-rattle-fin",
@@ -19524,7 +20158,15 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:10Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [
+        "apenugon-rattle-beancount",
+        "apenugon-rattle-dinero",
+        "apenugon-rattle-spliit"
+      ],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-finance",
@@ -19649,7 +20291,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:56:04Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-funding",
@@ -19749,7 +20395,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:56:20Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-fx",
@@ -19860,7 +20510,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:56:34Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-grid",
@@ -19959,7 +20613,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:36Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "kmsk99-rattle-hangul",
@@ -20383,7 +21041,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:29:20Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-http",
@@ -20802,7 +21464,28 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-mldsa",
+          "via": "bazel_dep rattle_mldsa"
+        },
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        }
+      ],
+      "used_by": [
+        "mikekelly-rattle-cat",
+        "mikekelly-rattle-jose",
+        "mikekelly-rattle-pki",
+        "mikekelly-rattle-tls"
+      ],
+      "transitive_deps": [
+        "mikekelly-rattle-mldsa",
+        "mikekelly-rattle-sha3"
+      ],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-http1",
@@ -21183,7 +21866,13 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [],
+      "used_by": [
+        "mikekelly-rattle-cat"
+      ],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-jose",
@@ -21626,7 +22315,35 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-sha2",
+          "via": "bazel_dep rattle_sha2"
+        },
+        {
+          "id": "mikekelly-rattle-http",
+          "via": "bazel_dep rattle_http_shared"
+        },
+        {
+          "id": "mikekelly-rattle-mldsa",
+          "via": "bazel_dep rattle_mldsa"
+        },
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        }
+      ],
+      "used_by": [
+        "mikekelly-rattle-cat"
+      ],
+      "transitive_deps": [
+        "mikekelly-rattle-http",
+        "mikekelly-rattle-mldsa",
+        "mikekelly-rattle-sha2",
+        "mikekelly-rattle-sha3"
+      ],
+      "trust_closure": null
     },
     {
       "id": "muncleuscles-rattle-json-ratchets",
@@ -21693,7 +22410,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:38:32Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "rudycelekli-rattle-lang",
@@ -21759,7 +22480,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:15Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "asdat-rattle-ledger",
@@ -21886,7 +22611,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:11Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "safdafang-rattle-lz4",
@@ -22178,7 +22907,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:02:09Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "s-0-a-r-rattle-macos",
@@ -22245,7 +22978,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:01:24Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "saromanov-rattle-matmul",
@@ -22312,7 +23049,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:40:07Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-mldsa",
@@ -22898,7 +23639,25 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        }
+      ],
+      "used_by": [
+        "mikekelly-rattle-cat",
+        "mikekelly-rattle-composite-mldsa",
+        "mikekelly-rattle-http",
+        "mikekelly-rattle-jose",
+        "mikekelly-rattle-pki",
+        "mikekelly-rattle-tls"
+      ],
+      "transitive_deps": [
+        "mikekelly-rattle-sha3"
+      ],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-mlkem",
@@ -23440,7 +24199,23 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        }
+      ],
+      "used_by": [
+        "mikekelly-rattle-cat",
+        "mikekelly-rattle-secp384r1mlkem1024",
+        "mikekelly-rattle-tls",
+        "mikekelly-rattle-x25519mlkem768"
+      ],
+      "transitive_deps": [
+        "mikekelly-rattle-sha3"
+      ],
+      "trust_closure": null
     },
     {
       "id": "safdafang-rattle-noise",
@@ -24093,7 +24868,18 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:02:31Z"
         }
-      }
+      },
+      "deps": [
+        {
+          "id": "safdafang-rattle-crypto",
+          "via": "bazel_dep rattle_crypto"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "safdafang-rattle-crypto"
+      ],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-orderbook",
@@ -24203,7 +24989,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:56:51Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-p384",
@@ -24913,7 +25703,21 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-sha2",
+          "via": "bazel_dep rattle_sha2"
+        }
+      ],
+      "used_by": [
+        "mikekelly-rattle-composite-mldsa",
+        "mikekelly-rattle-secp384r1mlkem1024"
+      ],
+      "transitive_deps": [
+        "mikekelly-rattle-sha2"
+      ],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-perps",
@@ -25013,7 +25817,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:57:07Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-pki",
@@ -25579,7 +26387,36 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-sha2",
+          "via": "bazel_dep rattle_sha2"
+        },
+        {
+          "id": "mikekelly-rattle-http",
+          "via": "bazel_dep rattle_http_shared"
+        },
+        {
+          "id": "mikekelly-rattle-mldsa",
+          "via": "bazel_dep rattle_mldsa"
+        },
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        }
+      ],
+      "used_by": [
+        "mikekelly-rattle-cat",
+        "mikekelly-rattle-tls"
+      ],
+      "transitive_deps": [
+        "mikekelly-rattle-http",
+        "mikekelly-rattle-mldsa",
+        "mikekelly-rattle-sha2",
+        "mikekelly-rattle-sha3"
+      ],
+      "trust_closure": null
     },
     {
       "id": "image-rt-rattle-png",
@@ -25731,7 +26568,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:19:19Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-risk",
@@ -25831,7 +26672,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:57:23Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ngomes82-rattle-rng",
@@ -25970,7 +26815,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:43Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "adamm285-dev-rattle-scales",
@@ -26035,7 +26884,11 @@
         "holes": 0,
         "audited_ref": "v0.4.0"
       },
-      "compat": null
+      "compat": null,
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-secp384r1mlkem1024",
@@ -26231,7 +27084,33 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-mlkem",
+          "via": "bazel_dep rattle_mlkem"
+        },
+        {
+          "id": "mikekelly-rattle-p384",
+          "via": "bazel_dep rattle_p384"
+        },
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        },
+        {
+          "id": "mikekelly-rattle-sha2",
+          "via": "bazel_dep rattle_sha2"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "mikekelly-rattle-mlkem",
+        "mikekelly-rattle-p384",
+        "mikekelly-rattle-sha2",
+        "mikekelly-rattle-sha3"
+      ],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-sha2",
@@ -26770,7 +27649,19 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [],
+      "used_by": [
+        "mikekelly-rattle-cat",
+        "mikekelly-rattle-composite-mldsa",
+        "mikekelly-rattle-jose",
+        "mikekelly-rattle-p384",
+        "mikekelly-rattle-pki",
+        "mikekelly-rattle-secp384r1mlkem1024",
+        "mikekelly-rattle-tls"
+      ],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "quantumkets385-rattle-sha256sum",
@@ -26901,7 +27792,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:11Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-sha3",
@@ -27331,7 +28226,23 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [],
+      "used_by": [
+        "mikekelly-rattle-cat",
+        "mikekelly-rattle-composite-mldsa",
+        "mikekelly-rattle-ed448",
+        "mikekelly-rattle-http",
+        "mikekelly-rattle-jose",
+        "mikekelly-rattle-mldsa",
+        "mikekelly-rattle-mlkem",
+        "mikekelly-rattle-pki",
+        "mikekelly-rattle-secp384r1mlkem1024",
+        "mikekelly-rattle-tls",
+        "mikekelly-rattle-x25519mlkem768"
+      ],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "gizmax-rattle-skill",
@@ -27400,7 +28311,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:08:07Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "apenugon-rattle-spliit",
@@ -27620,7 +28535,18 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:53:54Z"
         }
-      }
+      },
+      "deps": [
+        {
+          "id": "apenugon-rattle-fin",
+          "via": "bazel_dep rattle_fin"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "apenugon-rattle-fin"
+      ],
+      "trust_closure": null
     },
     {
       "id": "zods-labs-rattle-svm",
@@ -27704,7 +28630,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:13:39Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-tls",
@@ -28108,7 +29038,55 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-sha2",
+          "via": "bazel_dep rattle_sha2"
+        },
+        {
+          "id": "mikekelly-rattle-x25519mlkem768",
+          "via": "bazel_dep rattle_x25519mlkem768"
+        },
+        {
+          "id": "mikekelly-rattle-mldsa",
+          "via": "bazel_dep rattle_mldsa"
+        },
+        {
+          "id": "mikekelly-rattle-mlkem",
+          "via": "bazel_dep rattle_mlkem"
+        },
+        {
+          "id": "mikekelly-rattle-x25519",
+          "via": "bazel_dep rattle_x25519"
+        },
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        },
+        {
+          "id": "mikekelly-rattle-http",
+          "via": "bazel_dep rattle_http_shared"
+        },
+        {
+          "id": "mikekelly-rattle-pki",
+          "via": "bazel_dep rattle_pki"
+        }
+      ],
+      "used_by": [
+        "mikekelly-rattle-cat"
+      ],
+      "transitive_deps": [
+        "mikekelly-rattle-http",
+        "mikekelly-rattle-mldsa",
+        "mikekelly-rattle-mlkem",
+        "mikekelly-rattle-pki",
+        "mikekelly-rattle-sha2",
+        "mikekelly-rattle-sha3",
+        "mikekelly-rattle-x25519",
+        "mikekelly-rattle-x25519mlkem768"
+      ],
+      "trust_closure": null
     },
     {
       "id": "safdafang-rattle-tls",
@@ -28592,7 +29570,23 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:40:07Z"
         }
-      }
+      },
+      "deps": [
+        {
+          "id": "safdafang-rattle-crypto",
+          "via": "bazel_dep rattle_crypto"
+        },
+        {
+          "id": "safdafang-rattle-x509",
+          "via": "bazel_dep rattle_x509"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "safdafang-rattle-crypto",
+        "safdafang-rattle-x509"
+      ],
+      "trust_closure": null
     },
     {
       "id": "andersonlimahw-rattle-verified-systems-poc",
@@ -28765,7 +29759,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:53:32Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "dalangdalang934-rattle-vpvr",
@@ -28879,7 +29877,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:51Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "justbecauselabs-rattle-wasm",
@@ -28946,7 +29948,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:19:19Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-x25519",
@@ -29470,7 +30476,15 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [],
+      "used_by": [
+        "mikekelly-rattle-cat",
+        "mikekelly-rattle-tls",
+        "mikekelly-rattle-x25519mlkem768"
+      ],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "mikekelly-rattle-x25519mlkem768",
@@ -29645,7 +30659,31 @@
         "holes": 0,
         "audited_ref": "main"
       },
-      "compat": null
+      "compat": null,
+      "deps": [
+        {
+          "id": "mikekelly-rattle-mlkem",
+          "via": "bazel_dep rattle_mlkem"
+        },
+        {
+          "id": "mikekelly-rattle-x25519",
+          "via": "bazel_dep rattle_x25519"
+        },
+        {
+          "id": "mikekelly-rattle-sha3",
+          "via": "bazel_dep rattle_sha3"
+        }
+      ],
+      "used_by": [
+        "mikekelly-rattle-cat",
+        "mikekelly-rattle-tls"
+      ],
+      "transitive_deps": [
+        "mikekelly-rattle-mlkem",
+        "mikekelly-rattle-sha3",
+        "mikekelly-rattle-x25519"
+      ],
+      "trust_closure": null
     },
     {
       "id": "safdafang-rattle-x509",
@@ -30147,7 +31185,20 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:02:47Z"
         }
-      }
+      },
+      "deps": [
+        {
+          "id": "safdafang-rattle-crypto",
+          "via": "bazel_dep rattle_crypto"
+        }
+      ],
+      "used_by": [
+        "safdafang-rattle-tls"
+      ],
+      "transitive_deps": [
+        "safdafang-rattle-crypto"
+      ],
+      "trust_closure": null
     },
     {
       "id": "i098-rattle-wasm",
@@ -30214,7 +31265,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:31Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "bionicles-rattlebones",
@@ -30301,7 +31356,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:46Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "rattlebarbor-rattlebrain",
@@ -30386,7 +31445,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:11Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "decryptu-rattledex",
@@ -30474,7 +31537,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:24Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ohernandezdev-rattlekit",
@@ -30546,7 +31613,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:26Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "relationalproof-rattlekv",
@@ -30755,7 +31826,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:01:20Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "asyncfuncai-rattlesnake",
@@ -30865,7 +31940,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:27Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "relationalproof-rattlewire",
@@ -30989,7 +32068,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:39:15Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "anshuldesai-rjq",
@@ -31425,7 +32508,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:44:52Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "gizmax-sandcastle-verified-router",
@@ -31548,7 +32635,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:08:07Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "momiji-rs-sasso-rattle",
@@ -31660,7 +32751,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:38:32Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "cs21b043-setup-rattle",
@@ -31727,7 +32822,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:54:59Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "oddurs-sidewinder",
@@ -32159,7 +33258,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:26Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "ozayyyy-specguard",
@@ -32230,7 +33333,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:41Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "astrocodelp-stellarfirm-rattle-lab",
@@ -32297,7 +33404,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:45:11Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "swmmbobswmm6-swmm5-xsect-rattle",
@@ -32532,7 +33643,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:13Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "kakigit-termforge-rattle",
@@ -32618,7 +33733,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:18:16Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "kakigit-termpire-rattle",
@@ -32704,7 +33823,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:28:21Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "saromanov-textcheck",
@@ -32929,7 +34052,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:02:47Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "edom-editor-tree-sitter-antt",
@@ -33000,7 +34127,11 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:51Z"
         }
-      }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
     },
     {
       "id": "chalfel-venom",
@@ -33085,7 +34216,18 @@
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T11:54:59Z"
         }
-      }
+      },
+      "deps": [
+        {
+          "id": "chalfel-coil",
+          "via": "bazel_dep coil"
+        }
+      ],
+      "used_by": [],
+      "transitive_deps": [
+        "chalfel-coil"
+      ],
+      "trust_closure": null
     }
   ]
 }

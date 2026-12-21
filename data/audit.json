@@ -1,7 +1,7 @@
 {
  "version": 1,
- "algorithm": 3,
- "audited_at": "2026-12-21T17:37:42Z",
+ "algorithm": 4,
+ "audited_at": "2026-12-21T17:40:58Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -24,6 +24,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -33,7 +35,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T06:48:51Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T06:48:51Z#44136fa3"
   },
   "aarondcarr-rattle-automata": {
    "rt_files": 1,
@@ -57,6 +59,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 1,
    "partial_fns": 0,
    "holes": 0,
@@ -78,7 +82,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "build-3237c1496",
-   "source": "a3:tag:build-3237c1496@15ee90ba9e51a6d5ae2e923cd578c907b7dbcb7b#c9170adc"
+   "source": "a4:tag:build-3237c1496@15ee90ba9e51a6d5ae2e923cd578c907b7dbcb7b#c9170adc"
   },
   "adamm285-dev-rattle-scales": {
    "tier": "not-applicable",
@@ -101,6 +105,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -110,7 +116,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.4.0",
-   "source": "a3:tag:v0.4.0@6fd4cea020e6e073349c2d6fa360f6f15bc6d9a9#44136fa3"
+   "source": "a4:tag:v0.4.0@6fd4cea020e6e073349c2d6fa360f6f15bc6d9a9#44136fa3"
   },
   "aeyakovenko-percolator-antt": {
    "rt_files": 0,
@@ -138,6 +144,10 @@
     "std",
     "svm"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "svm": "../svm-antt"
+   },
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -148,7 +158,7 @@
    "cli_build": null,
    "tier": "antt-proved",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T21:36:05Z#7a65ab14"
+   "source": "a4:branch:main@2026-12-19T21:36:05Z#7a65ab14"
   },
   "aeyakovenko-svm-antt": {
    "rt_files": 0,
@@ -176,6 +186,10 @@
     "std",
     "svm"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "svm": "../../.."
+   },
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -186,7 +200,7 @@
    "cli_build": null,
    "tier": "antt-proved",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T20:58:54Z#4cde94c0"
+   "source": "a4:branch:main@2026-12-19T20:58:54Z#4cde94c0"
   },
   "andersonlimahw-rattle-verified-systems-poc": {
    "rt_files": 4,
@@ -217,6 +231,8 @@
     "native",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 14,
    "partial_fns": 0,
    "holes": 0,
@@ -313,7 +329,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T03:45:13Z#21454cbd"
+   "source": "a4:branch:main@2026-12-19T03:45:13Z#21454cbd"
   },
   "anshuldesai-rjq": {
    "rt_files": 10,
@@ -351,6 +367,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 147,
    "partial_fns": 0,
    "holes": 0,
@@ -712,7 +730,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.3.0",
-   "source": "a3:tag:v0.3.0@a248455f8abeb69638139f10387354e9dd29180a#07710275"
+   "source": "a4:tag:v0.3.0@a248455f8abeb69638139f10387354e9dd29180a#07710275"
   },
   "apenugon-rattle-beancount": {
    "rt_files": 2,
@@ -739,6 +757,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_fin",
+     "path": "../rattle-fin"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 37,
    "partial_fns": 0,
    "holes": 0,
@@ -1054,7 +1079,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T09:20:48Z#656d1cb2"
+   "source": "a4:branch:main@2026-12-19T09:20:48Z#656d1cb2"
   },
   "apenugon-rattle-bench": {
    "rt_files": 3,
@@ -1088,6 +1113,65 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "memchr",
+     "path": "/home/akul/DevProjects/rattle-seeds/memchr"
+    },
+    {
+     "module": "hex",
+     "path": "/home/akul/DevProjects/rattle-seeds/hex"
+    },
+    {
+     "module": "itoa",
+     "path": "/home/akul/DevProjects/rattle-seeds/itoa"
+    },
+    {
+     "module": "atoi",
+     "path": "/home/akul/DevProjects/rattle-seeds/atoi"
+    },
+    {
+     "module": "utf8",
+     "path": "/home/akul/DevProjects/rattle-seeds/utf8"
+    },
+    {
+     "module": "xxhash",
+     "path": "/home/akul/DevProjects/rattle-seeds/xxhash"
+    },
+    {
+     "module": "uuid",
+     "path": "/home/akul/DevProjects/rattle-seeds/uuid"
+    },
+    {
+     "module": "percent_encoding",
+     "path": "/home/akul/DevProjects/rattle-seeds/percent_encoding"
+    },
+    {
+     "module": "bitset",
+     "path": "/home/akul/DevProjects/rattle-seeds/bitset"
+    },
+    {
+     "module": "civil_time",
+     "path": "/home/akul/DevProjects/rattle-seeds/civil_time"
+    },
+    {
+     "module": "radix_sort",
+     "path": "/home/akul/DevProjects/rattle-seeds/radix_sort"
+    },
+    {
+     "module": "fastrand",
+     "path": "/home/akul/DevProjects/rattle-seeds/fastrand"
+    },
+    {
+     "module": "ringbuf",
+     "path": "/home/akul/DevProjects/rattle-seeds/ringbuf"
+    },
+    {
+     "module": "lz4",
+     "path": "/home/akul/DevProjects/rattle-seeds/lz4"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -1098,7 +1182,7 @@
    "cli_build": null,
    "tier": "unproved",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T16:02:09Z#18a7e836"
+   "source": "a4:branch:main@2026-12-19T16:02:09Z#18a7e836"
   },
   "apenugon-rattle-dinero": {
    "rt_files": 2,
@@ -1125,6 +1209,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_fin",
+     "path": "../rattle-fin"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 40,
    "partial_fns": 0,
    "holes": 0,
@@ -1440,7 +1531,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T09:20:45Z#0b575d53"
+   "source": "a4:branch:main@2026-12-19T09:20:45Z#0b575d53"
   },
   "apenugon-rattle-fin": {
    "rt_files": 11,
@@ -1471,6 +1562,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 85,
    "partial_fns": 0,
    "holes": 0,
@@ -1782,7 +1875,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T09:20:44Z#4e40b041"
+   "source": "a4:branch:main@2026-12-19T09:20:44Z#4e40b041"
   },
   "apenugon-rattle-spliit": {
    "rt_files": 2,
@@ -1809,6 +1902,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_fin",
+     "path": "../rattle-fin"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 15,
    "partial_fns": 0,
    "holes": 0,
@@ -1954,7 +2054,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T09:20:47Z#a0cb7013"
+   "source": "a4:branch:main@2026-12-19T09:20:47Z#a0cb7013"
   },
   "ari92p-rattle-arm64": {
    "tier": "not-applicable",
@@ -1977,6 +2077,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -1986,7 +2088,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T21:19:48Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T21:19:48Z#44136fa3"
   },
   "asdat-games-rattle-economy": {
    "rt_files": 1,
@@ -2010,6 +2112,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 7,
    "partial_fns": 0,
    "holes": 0,
@@ -2061,7 +2165,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T20:35:50Z#2f79aa65"
+   "source": "a4:branch:main@2026-12-19T20:35:50Z#2f79aa65"
   },
   "asdat-rattle-ledger": {
    "rt_files": 1,
@@ -2085,6 +2189,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 7,
    "partial_fns": 0,
    "holes": 0,
@@ -2136,7 +2242,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T20:35:49Z#567f7ae0"
+   "source": "a4:branch:main@2026-12-19T20:35:49Z#567f7ae0"
   },
   "astrocodelp-stellarfirm-rattle-lab": {
    "tier": "not-applicable",
@@ -2159,6 +2265,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2168,7 +2276,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T02:12:58Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T02:12:58Z#44136fa3"
   },
   "asyncfuncai-io": {
    "rt_files": 1,
@@ -2194,6 +2302,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 2,
    "partial_fns": 0,
    "holes": 0,
@@ -2221,7 +2331,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T00:29:20Z#975d78c5"
+   "source": "a4:branch:main@2026-12-19T00:29:20Z#975d78c5"
   },
   "asyncfuncai-rattlesnake": {
    "rt_files": 1,
@@ -2247,6 +2357,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 3,
    "partial_fns": 0,
    "holes": 0,
@@ -2282,7 +2394,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T00:47:08Z#3b1801e9"
+   "source": "a4:branch:main@2026-12-19T00:47:08Z#3b1801e9"
   },
   "augustesirois-coldrattle": {
    "rt_files": 0,
@@ -2310,6 +2422,10 @@
     "std",
     "svm"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "svm": "../svm-antt"
+   },
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2320,7 +2436,7 @@
    "cli_build": null,
    "tier": "antt-proved",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T13:11:49Z#4d6a8fdd"
+   "source": "a4:branch:main@2026-12-19T13:11:49Z#4d6a8fdd"
   },
   "bastianmillan-rattlesnake": {
    "rt_files": 3,
@@ -2347,6 +2463,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 180,
    "partial_fns": 0,
    "holes": 0,
@@ -2398,7 +2516,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@6fd568f46d4cdd02161ae38ecf0bbd8c6437a68f#5223d313"
+   "source": "a4:tag:v0.1.0@6fd568f46d4cdd02161ae38ecf0bbd8c6437a68f#5223d313"
   },
   "beig-rules-awesome-rattle": {
    "tier": "not-applicable",
@@ -2421,6 +2539,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2430,7 +2550,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v1.2.0",
-   "source": "a3:tag:v1.2.0@2317d51882246ffa0def903f2062a381c84d27ad#44136fa3"
+   "source": "a4:tag:v1.2.0@2317d51882246ffa0def903f2062a381c84d27ad#44136fa3"
   },
   "beig-rules-rattle-examples-fa": {
    "tier": "not-applicable",
@@ -2453,6 +2573,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2462,7 +2584,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.3.0",
-   "source": "a3:tag:v0.3.0@96564b88cb6d7961ffedff11672859dff68242d8#44136fa3"
+   "source": "a4:tag:v0.3.0@96564b88cb6d7961ffedff11672859dff68242d8#44136fa3"
   },
   "bionicles-rattlebones": {
    "rt_files": 0,
@@ -2490,6 +2612,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2500,7 +2624,7 @@
    "cli_build": null,
    "tier": "memory-safe",
    "ref": "claude/zealous-ramanujan-6d4w3p",
-   "source": "a3:branch:claude/zealous-ramanujan-6d4w3p@2026-12-18T20:55:00Z#e762783a"
+   "source": "a4:branch:claude/zealous-ramanujan-6d4w3p@2026-12-18T20:55:00Z#e762783a"
   },
   "bndrwe-andrewframes": {
    "rt_files": 9,
@@ -2522,6 +2646,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2532,7 +2658,7 @@
    "cli_build": null,
    "tier": "unproved",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T11:36:16Z#e39c5d33"
+   "source": "a4:branch:main@2026-12-21T11:36:16Z#e39c5d33"
   },
   "bndrwe-bob": {
    "rt_files": 15,
@@ -2564,6 +2690,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 9,
    "partial_fns": 0,
    "holes": 0,
@@ -2635,7 +2763,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "v1.0.2",
-   "source": "a3:tag:v1.0.2@cdb261336e2c0286ad12db4316a3606a3cc390ab#a8310f38"
+   "source": "a4:tag:v1.0.2@cdb261336e2c0286ad12db4316a3606a3cc390ab#a8310f38"
   },
   "boracomet-rattly": {
    "rt_files": 0,
@@ -2669,6 +2797,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2679,7 +2809,7 @@
    "cli_build": null,
    "tier": "unproved",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T13:14:59Z#70af417e"
+   "source": "a4:branch:main@2026-12-19T13:14:59Z#70af417e"
   },
   "bruce3401-llm-rattle": {
    "rt_files": 10,
@@ -2709,6 +2839,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 4,
    "partial_fns": 0,
    "holes": 0,
@@ -2731,7 +2863,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T09:04:29Z#37b6d5e1"
+   "source": "a4:branch:main@2026-12-19T09:04:29Z#37b6d5e1"
   },
   "bruce3401-rattle-arm64": {
    "tier": "not-applicable",
@@ -2754,6 +2886,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2763,7 +2897,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-20T00:11:28Z#44136fa3"
+   "source": "a4:branch:main@2026-12-20T00:11:28Z#44136fa3"
   },
   "bruce3401-rattle-mm": {
    "rt_files": 1,
@@ -2790,6 +2924,8 @@
     "native",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2800,7 +2936,7 @@
    "cli_build": null,
    "tier": "antt-proved",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T23:40:12Z#81c81954"
+   "source": "a4:branch:main@2026-12-19T23:40:12Z#81c81954"
   },
   "chalfel-coil": {
    "rt_files": 0,
@@ -2827,6 +2963,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2837,7 +2975,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0-alpha.1",
-   "source": "a3:tag:v0.1.0-alpha.1@3a3a1edef22f33b4c66742a9e7d616a5b5773201#8376d44f"
+   "source": "a4:tag:v0.1.0-alpha.1@3a3a1edef22f33b4c66742a9e7d616a5b5773201#8376d44f"
   },
   "chalfel-fang": {
    "rt_files": 0,
@@ -2864,6 +3002,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "coil",
+     "remote": "https://github.com/chalfel/coil.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2874,7 +3019,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0-alpha.1",
-   "source": "a3:tag:v0.1.0-alpha.1@5fa55d56e56c986f74811c65b0e434b2b974518a#233ae9ba"
+   "source": "a4:tag:v0.1.0-alpha.1@5fa55d56e56c986f74811c65b0e434b2b974518a#233ae9ba"
   },
   "chalfel-venom": {
    "rt_files": 0,
@@ -2901,6 +3046,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "coil",
+     "remote": "https://github.com/chalfel/coil.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2911,7 +3063,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0-alpha.1",
-   "source": "a3:tag:v0.1.0-alpha.1@59a54a2e3dd7913af7aa575ee2630ab1049ed24c#3975b19f"
+   "source": "a4:tag:v0.1.0-alpha.1@59a54a2e3dd7913af7aa575ee2630ab1049ed24c#3975b19f"
   },
   "christopherkarani-rattle-editors": {
    "tier": "not-applicable",
@@ -2934,6 +3086,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -2943,7 +3097,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T22:08:35Z#44136fa3"
+   "source": "a4:branch:main@2026-12-18T22:08:35Z#44136fa3"
   },
   "constantine3-rjaq": {
    "rt_files": 65,
@@ -2969,6 +3123,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 207,
    "partial_fns": 0,
    "holes": 0,
@@ -3733,7 +3889,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.11.0",
-   "source": "a3:tag:v0.11.0@a8b30b4feb872dfeb87db979f268aeabe97340a6#e2d33cc3"
+   "source": "a4:tag:v0.11.0@a8b30b4feb872dfeb87db979f268aeabe97340a6#e2d33cc3"
   },
   "crutcher-jattle": {
    "rt_files": 106,
@@ -3809,6 +3965,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 2365,
    "partial_fns": 157,
    "holes": 0,
@@ -4124,7 +4282,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T15:25:57Z#80143b97"
+   "source": "a4:branch:main@2026-12-21T15:25:57Z#80143b97"
   },
   "cs21b043-rattle-bench": {
    "tier": "not-applicable",
@@ -4147,6 +4305,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -4156,7 +4316,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "rattle-3237c1496",
-   "source": "a3:tag:rattle-3237c1496@d21b3b83f40ebed8be336708bba34515d7056074#44136fa3"
+   "source": "a4:tag:rattle-3237c1496@d21b3b83f40ebed8be336708bba34515d7056074#44136fa3"
   },
   "cs21b043-setup-rattle": {
    "tier": "not-applicable",
@@ -4179,6 +4339,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -4188,7 +4350,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v1.0.3",
-   "source": "a3:tag:v1.0.3@0f790c421bc7aa635cd3db409cca551f849e0fa5#44136fa3"
+   "source": "a4:tag:v1.0.3@0f790c421bc7aa635cd3db409cca551f849e0fa5#44136fa3"
   },
   "dalangdalang934-rattle-amm": {
    "rt_files": 5,
@@ -4215,6 +4377,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 2,
    "partial_fns": 0,
    "holes": 0,
@@ -4240,7 +4404,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@9dcbcf8775ec31a9b9b87d1bc34f23d69c7d6f67#92af89c3"
+   "source": "a4:tag:v0.1.0@9dcbcf8775ec31a9b9b87d1bc34f23d69c7d6f67#92af89c3"
   },
   "dalangdalang934-rattle-base32": {
    "rt_files": 5,
@@ -4267,6 +4431,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 3,
    "partial_fns": 0,
    "holes": 0,
@@ -4302,7 +4468,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@26c56ee8d078ecf68a5a8d4503712276fe3fe1da#11de4623"
+   "source": "a4:tag:v0.1.0@26c56ee8d078ecf68a5a8d4503712276fe3fe1da#11de4623"
   },
   "dalangdalang934-rattle-candles": {
    "rt_files": 5,
@@ -4329,6 +4495,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 2,
    "partial_fns": 0,
    "holes": 0,
@@ -4354,7 +4522,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@2841c3be1957be2577a7aad4ae382e49b49346c0#f5d44687"
+   "source": "a4:tag:v0.1.0@2841c3be1957be2577a7aad4ae382e49b49346c0#f5d44687"
   },
   "dalangdalang934-rattle-cycles": {
    "rt_files": 5,
@@ -4381,6 +4549,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 3,
    "partial_fns": 0,
    "holes": 0,
@@ -4416,7 +4586,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@96ce32884aab3c5cc4197dc7acaf4f17a04f9047#aba766b1"
+   "source": "a4:tag:v0.1.0@96ce32884aab3c5cc4197dc7acaf4f17a04f9047#aba766b1"
   },
   "dalangdalang934-rattle-finance": {
    "rt_files": 7,
@@ -4443,6 +4613,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 5,
    "partial_fns": 0,
    "holes": 0,
@@ -4492,7 +4664,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@116fdde33bc3250d779b3ecdd39e484051f8ffd0#33b2ca18"
+   "source": "a4:tag:v0.1.0@116fdde33bc3250d779b3ecdd39e484051f8ffd0#33b2ca18"
   },
   "dalangdalang934-rattle-funding": {
    "rt_files": 5,
@@ -4519,6 +4691,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 2,
    "partial_fns": 0,
    "holes": 0,
@@ -4544,7 +4718,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@707df1f40b255bda00f58d4da142a4b284d65bdc#2e82c223"
+   "source": "a4:tag:v0.1.0@707df1f40b255bda00f58d4da142a4b284d65bdc#2e82c223"
   },
   "dalangdalang934-rattle-fx": {
    "rt_files": 5,
@@ -4571,6 +4745,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 3,
    "partial_fns": 0,
    "holes": 0,
@@ -4606,7 +4782,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@cc020f29cd8a919911a8fba995444d0bd045812f#5f9b4632"
+   "source": "a4:tag:v0.1.0@cc020f29cd8a919911a8fba995444d0bd045812f#5f9b4632"
   },
   "dalangdalang934-rattle-grid": {
    "rt_files": 5,
@@ -4633,6 +4809,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 2,
    "partial_fns": 0,
    "holes": 0,
@@ -4658,7 +4836,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@fcb69404e7cae1810fec4d455f291225d493f7ae#4e15c3df"
+   "source": "a4:tag:v0.1.0@fcb69404e7cae1810fec4d455f291225d493f7ae#4e15c3df"
   },
   "dalangdalang934-rattle-orderbook": {
    "rt_files": 5,
@@ -4685,6 +4863,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 3,
    "partial_fns": 0,
    "holes": 0,
@@ -4720,7 +4900,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@f0eaf744bc61846a31dea5b295055d7daad7bcc7#f9a8d4a2"
+   "source": "a4:tag:v0.1.0@f0eaf744bc61846a31dea5b295055d7daad7bcc7#f9a8d4a2"
   },
   "dalangdalang934-rattle-perps": {
    "rt_files": 5,
@@ -4747,6 +4927,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 2,
    "partial_fns": 0,
    "holes": 0,
@@ -4772,7 +4954,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@aa803bfa03a6323404bd551eaa7c8ce0fb52ca6e#eef322fc"
+   "source": "a4:tag:v0.1.0@aa803bfa03a6323404bd551eaa7c8ce0fb52ca6e#eef322fc"
   },
   "dalangdalang934-rattle-risk": {
    "rt_files": 5,
@@ -4799,6 +4981,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 2,
    "partial_fns": 0,
    "holes": 0,
@@ -4824,7 +5008,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@9deb1d13bcd8fad5b5e118c7a15b99d26c64296e#bed19d79"
+   "source": "a4:tag:v0.1.0@9deb1d13bcd8fad5b5e118c7a15b99d26c64296e#bed19d79"
   },
   "dalangdalang934-rattle-vpvr": {
    "rt_files": 5,
@@ -4851,6 +5035,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 4,
    "partial_fns": 0,
    "holes": 0,
@@ -4890,7 +5076,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@69c6960fb0738f07877921afc4dddb36fce5c545#9d367e94"
+   "source": "a4:tag:v0.1.0@69c6960fb0738f07877921afc4dddb36fce5c545#9d367e94"
   },
   "decryptu-rattle-prebuilt": {
    "tier": "not-applicable",
@@ -4913,6 +5099,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -4922,7 +5110,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "build-3237c1496",
-   "source": "a3:tag:build-3237c1496@055b735aa81301c2d9a488e7e9ec064c0fec4c8b#44136fa3"
+   "source": "a4:tag:build-3237c1496@055b735aa81301c2d9a488e7e9ec064c0fec4c8b#44136fa3"
   },
   "decryptu-rattledex": {
    "rt_files": 0,
@@ -4952,6 +5140,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -4962,7 +5152,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@dc6f66836274862c995371dde9d1c8142ac3f7f2#f7d55506"
+   "source": "a4:tag:v0.1.0@dc6f66836274862c995371dde9d1c8142ac3f7f2#f7d55506"
   },
   "dhruvildarji-rattle-audit": {
    "tier": "not-applicable",
@@ -4985,6 +5175,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -4994,7 +5186,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T20:21:32Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T20:21:32Z#44136fa3"
   },
   "doxa-labs-rattle-coffee-bench": {
    "tier": "not-applicable",
@@ -5017,6 +5209,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5026,7 +5220,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-20T09:43:01Z#44136fa3"
+   "source": "a4:branch:main@2026-12-20T09:43:01Z#44136fa3"
   },
   "drpaneas-rattlebyexample": {
    "tier": "not-applicable",
@@ -5049,6 +5243,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5058,7 +5254,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T11:25:13Z#44136fa3"
+   "source": "a4:branch:main@2026-12-21T11:25:13Z#44136fa3"
   },
   "edom-editor-tree-sitter-antt": {
    "tier": "not-applicable",
@@ -5081,6 +5277,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5090,7 +5288,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "master",
-   "source": "a3:branch:master@2026-12-18T22:32:00Z#44136fa3"
+   "source": "a4:branch:master@2026-12-18T22:32:00Z#44136fa3"
   },
   "ephemeral6-openscilang": {
    "tier": "not-applicable",
@@ -5113,6 +5311,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5122,7 +5322,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.5.0",
-   "source": "a3:tag:v0.5.0@17f483142c5c88b2f1117991376bae5c96a39cbc#44136fa3"
+   "source": "a4:tag:v0.5.0@17f483142c5c88b2f1117991376bae5c96a39cbc#44136fa3"
   },
   "euansmith2-learn-rattle": {
    "tier": "not-applicable",
@@ -5145,6 +5345,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5154,7 +5356,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T22:06:19Z#44136fa3"
+   "source": "a4:branch:main@2026-12-18T22:06:19Z#44136fa3"
   },
   "euansmith2-rattle-assure": {
    "tier": "not-applicable",
@@ -5177,6 +5379,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5186,7 +5390,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.2.0",
-   "source": "a3:tag:v0.2.0@9392e0f0d39f5263e3aaf4b9ecea819251272595#44136fa3"
+   "source": "a4:tag:v0.2.0@9392e0f0d39f5263e3aaf4b9ecea819251272595#44136fa3"
   },
   "ezra-zhao-rattle-cheatsheet": {
    "tier": "not-applicable",
@@ -5209,6 +5413,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5218,7 +5424,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T00:11:20Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T00:11:20Z#44136fa3"
   },
   "fatihuzuntas-rattle-anything": {
    "tier": "not-applicable",
@@ -5241,6 +5447,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5250,7 +5458,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@6e57b02b5d756822a7f5822e56f5faa8d898bacb#44136fa3"
+   "source": "a4:tag:v0.1.0@6e57b02b5d756822a7f5822e56f5faa8d898bacb#44136fa3"
   },
   "fkodom-rattlings": {
    "rt_files": 180,
@@ -5455,6 +5663,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 230,
    "partial_fns": 0,
    "holes": 2,
@@ -5787,7 +5997,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "rattle-3237c14",
-   "source": "a3:tag:rattle-3237c14@d877896242b18fa079b73c70882405efc3940387#6061c9aa"
+   "source": "a4:tag:rattle-3237c14@d877896242b18fa079b73c70882405efc3940387#6061c9aa"
   },
   "flisk-sh-codeql-rattle": {
    "tier": "not-applicable",
@@ -5810,6 +6020,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5819,7 +6031,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v1.0.2",
-   "source": "a3:tag:v1.0.2@f586eac12d28ee4b8b32f348911f1f1a87ef8951#44136fa3"
+   "source": "a4:tag:v1.0.2@f586eac12d28ee4b8b32f348911f1f1a87ef8951#44136fa3"
   },
   "freakynit-rattle-args": {
    "rt_files": 3,
@@ -5847,6 +6059,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5857,7 +6071,7 @@
    "cli_build": null,
    "tier": "memory-safe",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T10:08:39Z#434f2f9e"
+   "source": "a4:branch:main@2026-12-19T10:08:39Z#434f2f9e"
   },
   "gizmax-rattle-skill": {
    "tier": "not-applicable",
@@ -5880,6 +6094,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -5889,7 +6105,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v1.0.0",
-   "source": "a3:tag:v1.0.0@b778b4940e1821368d6e46aa711a426ff7827694#44136fa3"
+   "source": "a4:tag:v1.0.0@b778b4940e1821368d6e46aa711a426ff7827694#44136fa3"
   },
   "gizmax-sandcastle-verified-router": {
    "rt_files": 4,
@@ -5921,6 +6137,8 @@
     "native",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 8,
    "partial_fns": 0,
    "holes": 0,
@@ -5968,7 +6186,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T01:09:03Z#7c9c3dd8"
+   "source": "a4:branch:main@2026-12-19T01:09:03Z#7c9c3dd8"
   },
   "grandimam-fang": {
    "rt_files": 18,
@@ -6008,6 +6226,10 @@
     "native",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "Rattle.fang_core.specs": ".."
+   },
    "contract_clauses": 32,
    "partial_fns": 0,
    "holes": 0,
@@ -6235,7 +6457,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T21:51:00Z#1845c9ee"
+   "source": "a4:branch:main@2026-12-18T21:51:00Z#1845c9ee"
   },
   "greglum-kurokeep-rattle": {
    "rt_files": 28,
@@ -6268,6 +6490,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 176,
    "partial_fns": 0,
    "holes": 0,
@@ -6645,7 +6869,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T10:50:25Z#31ca499b"
+   "source": "a4:branch:main@2026-12-19T10:50:25Z#31ca499b"
   },
   "henryzhangpku-awesome-rattle-finance": {
    "tier": "not-applicable",
@@ -6668,6 +6892,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -6677,7 +6903,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v1.0.0",
-   "source": "a3:tag:v1.0.0@a5a44fbc571d6e60d37d24611e3b5f4c5cbf667e#44136fa3"
+   "source": "a4:tag:v1.0.0@a5a44fbc571d6e60d37d24611e3b5f4c5cbf667e#44136fa3"
   },
   "i098-rattle-wasm": {
    "tier": "not-applicable",
@@ -6700,6 +6926,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -6709,7 +6937,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T15:17:52Z#44136fa3"
+   "source": "a4:branch:main@2026-12-21T15:17:52Z#44136fa3"
   },
   "iluebbe-coilback": {
    "rt_files": 4,
@@ -6736,6 +6964,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 25,
    "partial_fns": 6,
    "holes": 0,
@@ -6858,7 +7088,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.2",
-   "source": "a3:tag:v0.1.2@2199f4301d0bdd03852c429e89eadbca0f92cab1#ecc9af82"
+   "source": "a4:tag:v0.1.2@2199f4301d0bdd03852c429e89eadbca0f92cab1#ecc9af82"
   },
   "iluebbe-coilcsv": {
    "rt_files": 4,
@@ -6885,6 +7115,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 15,
    "partial_fns": 3,
    "holes": 0,
@@ -6950,7 +7182,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.2",
-   "source": "a3:tag:v0.1.2@7cdfec506d331dd6ba57ccecc699df730540445b#0442d811"
+   "source": "a4:tag:v0.1.2@7cdfec506d331dd6ba57ccecc699df730540445b#0442d811"
   },
   "iluebbe-coildate": {
    "rt_files": 3,
@@ -6977,6 +7209,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 28,
    "partial_fns": 1,
    "holes": 0,
@@ -7106,7 +7340,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.2",
-   "source": "a3:tag:v0.1.2@8b7fda01b8ae2db22d994af95a8b46a501a85995#5b15a094"
+   "source": "a4:tag:v0.1.2@8b7fda01b8ae2db22d994af95a8b46a501a85995#5b15a094"
   },
   "iluebbe-coildiff": {
    "rt_files": 4,
@@ -7133,6 +7367,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 29,
    "partial_fns": 3,
    "holes": 0,
@@ -7160,7 +7396,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.1",
-   "source": "a3:tag:v0.1.1@5d74b2a09735503623a101acb70909ef655d6a3a#b8b93bd8"
+   "source": "a4:tag:v0.1.1@5d74b2a09735503623a101acb70909ef655d6a3a#b8b93bd8"
   },
   "iluebbe-coilmend": {
    "rt_files": 6,
@@ -7187,6 +7423,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 35,
    "partial_fns": 6,
    "holes": 0,
@@ -7367,7 +7605,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.2",
-   "source": "a3:tag:v0.1.2@359ba97071dc0195124dbdb5684c42af012b323c#ce000cb9"
+   "source": "a4:tag:v0.1.2@359ba97071dc0195124dbdb5684c42af012b323c#ce000cb9"
   },
   "iluebbe-coilregex": {
    "rt_files": 6,
@@ -7394,6 +7632,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 41,
    "partial_fns": 4,
    "holes": 0,
@@ -7573,7 +7813,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@c6cdef8e777c164b07524ace4cc43a5144d85040#0f6e5385"
+   "source": "a4:tag:v0.1.0@c6cdef8e777c164b07524ace4cc43a5144d85040#0f6e5385"
   },
   "iluebbe-coilroute": {
    "rt_files": 4,
@@ -7600,6 +7840,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 11,
    "partial_fns": 3,
    "holes": 0,
@@ -7637,7 +7879,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.1",
-   "source": "a3:tag:v0.1.1@b8c9d3c0c350fae4dae884d5ba88febdf32172d6#a770b308"
+   "source": "a4:tag:v0.1.1@b8c9d3c0c350fae4dae884d5ba88febdf32172d6#a770b308"
   },
   "iluebbe-coilson": {
    "rt_files": 6,
@@ -7664,6 +7906,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 34,
    "partial_fns": 12,
    "holes": 0,
@@ -7781,7 +8025,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.2",
-   "source": "a3:tag:v0.1.2@21ad7073eb4210c91eb3564391a5488dfbb6db36#b25ac2c2"
+   "source": "a4:tag:v0.1.2@21ad7073eb4210c91eb3564391a5488dfbb6db36#b25ac2c2"
   },
   "iluebbe-coiltile": {
    "rt_files": 16,
@@ -7809,6 +8053,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 144,
    "partial_fns": 11,
    "holes": 0,
@@ -8219,7 +8465,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.1",
-   "source": "a3:tag:v0.1.1@6b884b55a75add0d3c6c8cf0b128fb9d68aafb92#75606975"
+   "source": "a4:tag:v0.1.1@6b884b55a75add0d3c6c8cf0b128fb9d68aafb92#75606975"
   },
   "image-rt-rattle-png": {
    "rt_files": 9,
@@ -8247,6 +8493,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 18,
    "partial_fns": 0,
    "holes": 0,
@@ -8320,7 +8568,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@1d87de948047acd4969ce68d3178a6c8fd9f8751#152da021"
+   "source": "a4:tag:v0.1.0@1d87de948047acd4969ce68d3178a6c8fd9f8751#152da021"
   },
   "innovisora-ai-rattle-alu": {
    "tier": "not-applicable",
@@ -8343,6 +8591,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -8352,7 +8602,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@3c35f5dfe8525398a6d533b5fc74de671d002f7c#44136fa3"
+   "source": "a4:tag:v0.1.0@3c35f5dfe8525398a6d533b5fc74de671d002f7c#44136fa3"
   },
   "irvinebroque-rattle": {
    "tier": "not-applicable",
@@ -8375,6 +8625,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -8384,7 +8636,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-20T00:15:14Z#44136fa3"
+   "source": "a4:branch:main@2026-12-20T00:15:14Z#44136fa3"
   },
   "justbecauselabs-rattle-wasm": {
    "tier": "not-applicable",
@@ -8407,6 +8659,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -8416,7 +8670,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.2.0",
-   "source": "a3:tag:v0.2.0@296f8053b213695970ca73b9b6ba85028b080544#44136fa3"
+   "source": "a4:tag:v0.2.0@296f8053b213695970ca73b9b6ba85028b080544#44136fa3"
   },
   "kaito-zero-antt-gauss": {
    "rt_files": 0,
@@ -8440,6 +8694,8 @@
    "mounts": [
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -8450,7 +8706,7 @@
    "cli_build": null,
    "tier": "antt-proved",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T10:45:02Z#933f9f8f"
+   "source": "a4:branch:main@2026-12-19T10:45:02Z#933f9f8f"
   },
   "kakigit-ratterm": {
    "rt_files": 2,
@@ -8472,6 +8728,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -8482,7 +8740,7 @@
    "cli_build": null,
    "tier": "unproved",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T08:32:11Z#af16dd0a"
+   "source": "a4:branch:main@2026-12-19T08:32:11Z#af16dd0a"
   },
   "kakigit-termforge-rattle": {
    "rt_files": 1,
@@ -8508,6 +8766,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -8518,7 +8778,7 @@
    "cli_build": null,
    "tier": "memory-safe",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T06:49:57Z#edd586ff"
+   "source": "a4:branch:main@2026-12-19T06:49:57Z#edd586ff"
   },
   "kakigit-termpire-rattle": {
    "rt_files": 2,
@@ -8544,6 +8804,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -8554,7 +8816,7 @@
    "cli_build": null,
    "tier": "memory-safe",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T08:34:09Z#feb2fa22"
+   "source": "a4:branch:main@2026-12-19T08:34:09Z#feb2fa22"
   },
   "kmsk99-rattle-hangul": {
    "rt_files": 9,
@@ -8582,6 +8844,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 161,
    "partial_fns": 0,
    "holes": 0,
@@ -8930,7 +9194,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T12:12:33Z#c91d71ca"
+   "source": "a4:branch:main@2026-12-19T12:12:33Z#c91d71ca"
   },
   "lahavi-awesome-rattle": {
    "tier": "not-applicable",
@@ -8953,6 +9217,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -8962,7 +9228,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T09:34:26Z#44136fa3"
+   "source": "a4:branch:main@2026-12-21T09:34:26Z#44136fa3"
   },
   "linyiru-awesome-rattle": {
    "tier": "not-applicable",
@@ -8985,6 +9251,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -8994,7 +9262,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T00:38:36Z#44136fa3"
+   "source": "a4:branch:main@2026-12-21T00:38:36Z#44136fa3"
   },
   "luojia65-rattle-example": {
    "rt_files": 1,
@@ -9020,6 +9288,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 1,
    "partial_fns": 0,
    "holes": 0,
@@ -9030,7 +9300,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T10:58:11Z#9cc07938"
+   "source": "a4:branch:main@2026-12-19T10:58:11Z#9cc07938"
   },
   "machatter1-rattle-queue": {
    "rt_files": 7,
@@ -9062,6 +9332,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 12,
    "partial_fns": 0,
    "holes": 0,
@@ -9166,7 +9438,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-20T15:43:22Z#f09555a0"
+   "source": "a4:branch:main@2026-12-20T15:43:22Z#f09555a0"
   },
   "mikamika06-awesome-rattle": {
    "tier": "not-applicable",
@@ -9189,6 +9461,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -9198,7 +9472,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T10:39:03Z#44136fa3"
+   "source": "a4:branch:main@2026-12-21T10:39:03Z#44136fa3"
   },
   "mikamika06-elf-in-browser": {
    "tier": "not-applicable",
@@ -9221,6 +9495,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -9230,7 +9506,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T23:12:28Z#44136fa3"
+   "source": "a4:branch:main@2026-12-18T23:12:28Z#44136fa3"
   },
   "mikamika06-hiss": {
    "tier": "not-applicable",
@@ -9253,6 +9529,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -9262,7 +9540,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.1.1",
-   "source": "a3:tag:v0.1.1@0c1c81b0eb0a1175f245d5efeb5548161b3e2fbf#44136fa3"
+   "source": "a4:tag:v0.1.1@0c1c81b0eb0a1175f245d5efeb5548161b3e2fbf#44136fa3"
   },
   "mikamika06-lanternwold": {
    "rt_files": 1,
@@ -9294,6 +9572,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 2,
    "partial_fns": 0,
    "holes": 0,
@@ -9321,7 +9601,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.1",
-   "source": "a3:tag:v0.1.1@3f43e6c95d05f46a39e1886559c6f9c1d58f1bb4#483465eb"
+   "source": "a4:tag:v0.1.1@3f43e6c95d05f46a39e1886559c6f9c1d58f1bb4#483465eb"
   },
   "mikamika06-rattle-by-example": {
    "tier": "not-applicable",
@@ -9344,6 +9624,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -9353,7 +9635,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T19:28:36Z#44136fa3"
+   "source": "a4:branch:main@2026-12-18T19:28:36Z#44136fa3"
   },
   "mikamika06-rattle-wasm": {
    "tier": "not-applicable",
@@ -9376,6 +9658,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -9385,7 +9669,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@f96a367f10e12a466566d5af5021a575fe243e32#44136fa3"
+   "source": "a4:tag:v0.1.0@f96a367f10e12a466566d5af5021a575fe243e32#44136fa3"
   },
   "mikamika06-rattleup": {
    "tier": "not-applicable",
@@ -9408,6 +9692,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -9417,7 +9703,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "x86-run-3237c14",
-   "source": "a3:tag:x86-run-3237c14@447252e354c0505d4d2e61003aa9652b365cd364#44136fa3"
+   "source": "a4:tag:x86-run-3237c14@447252e354c0505d4d2e61003aa9652b365cd364#44136fa3"
   },
   "mikekelly-rattle-cat": {
    "rt_files": 30,
@@ -9464,6 +9750,53 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_http_shared",
+     "remote": "https://github.com/mikekelly/rattle-http.git"
+    },
+    {
+     "module": "rattle_pki",
+     "remote": "https://github.com/mikekelly/rattle-pki.git"
+    },
+    {
+     "module": "rattle_http1",
+     "remote": "https://github.com/mikekelly/rattle-http1.git"
+    },
+    {
+     "module": "rattle_jose",
+     "remote": "https://github.com/mikekelly/rattle-jose.git"
+    },
+    {
+     "module": "rattle_tls",
+     "remote": "https://github.com/mikekelly/rattle-tls.git"
+    },
+    {
+     "module": "rattle_x25519mlkem768",
+     "remote": "https://github.com/mikekelly/rattle-x25519mlkem768.git"
+    },
+    {
+     "module": "rattle_mlkem",
+     "remote": "https://github.com/mikekelly/rattle-mlkem.git"
+    },
+    {
+     "module": "rattle_x25519",
+     "remote": "https://github.com/mikekelly/rattle-x25519.git"
+    },
+    {
+     "module": "rattle_mldsa",
+     "remote": "https://github.com/mikekelly/rattle-mldsa.git"
+    },
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    },
+    {
+     "module": "rattle_sha2",
+     "remote": "https://github.com/mikekelly/rattle-sha2.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 574,
    "partial_fns": 20,
    "holes": 0,
@@ -9775,7 +10108,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T15:24:39Z#a4acda35"
+   "source": "a4:branch:main@2026-12-21T15:24:39Z#a4acda35"
   },
   "mikekelly-rattle-composite-mldsa": {
    "rt_files": 7,
@@ -9802,6 +10135,29 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_mldsa",
+     "remote": "https://github.com/mikekelly/rattle-mldsa.git"
+    },
+    {
+     "module": "rattle_ed448",
+     "remote": "https://github.com/mikekelly/rattle-ed448.git"
+    },
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    },
+    {
+     "module": "rattle_p384",
+     "remote": "https://github.com/mikekelly/rattle-p384.git"
+    },
+    {
+     "module": "rattle_sha2",
+     "remote": "https://github.com/mikekelly/rattle-sha2.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 96,
    "partial_fns": 9,
    "holes": 0,
@@ -10153,7 +10509,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T01:18:52Z#b0eec6e6"
+   "source": "a4:branch:main@2026-12-21T01:18:52Z#b0eec6e6"
   },
   "mikekelly-rattle-ed448": {
    "rt_files": 12,
@@ -10183,6 +10539,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 174,
    "partial_fns": 2,
    "holes": 0,
@@ -10852,7 +11215,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T12:07:28Z#312edd55"
+   "source": "a4:branch:main@2026-12-21T12:07:28Z#312edd55"
   },
   "mikekelly-rattle-http": {
    "rt_files": 6,
@@ -10880,6 +11243,17 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_mldsa",
+     "remote": "https://github.com/mikekelly/rattle-mldsa.git"
+    },
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 141,
    "partial_fns": 24,
    "holes": 0,
@@ -11231,7 +11605,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T15:24:39Z#5f92d3f3"
+   "source": "a4:branch:main@2026-12-21T15:24:39Z#5f92d3f3"
   },
   "mikekelly-rattle-http1": {
    "rt_files": 9,
@@ -11265,6 +11639,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 176,
    "partial_fns": 2,
    "holes": 0,
@@ -11576,7 +11952,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T11:43:48Z#b7c331f9"
+   "source": "a4:branch:main@2026-12-21T11:43:48Z#b7c331f9"
   },
   "mikekelly-rattle-jose": {
    "rt_files": 14,
@@ -11609,6 +11985,25 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_sha2",
+     "remote": "https://github.com/mikekelly/rattle-sha2.git"
+    },
+    {
+     "module": "rattle_http_shared",
+     "remote": "https://github.com/mikekelly/rattle-http.git"
+    },
+    {
+     "module": "rattle_mldsa",
+     "remote": "https://github.com/mikekelly/rattle-mldsa.git"
+    },
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 166,
    "partial_fns": 12,
    "holes": 0,
@@ -11979,7 +12374,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T12:02:06Z#fbe7d2e2"
+   "source": "a4:branch:main@2026-12-21T12:02:06Z#fbe7d2e2"
   },
   "mikekelly-rattle-mldsa": {
    "rt_files": 40,
@@ -12008,6 +12403,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 528,
    "partial_fns": 15,
    "holes": 0,
@@ -12525,7 +12927,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T13:07:49Z#dd4470fe"
+   "source": "a4:branch:main@2026-12-21T13:07:49Z#dd4470fe"
   },
   "mikekelly-rattle-mlkem": {
    "rt_files": 9,
@@ -12554,6 +12956,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 186,
    "partial_fns": 0,
    "holes": 0,
@@ -13027,7 +13436,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T12:25:42Z#9953d9f6"
+   "source": "a4:branch:main@2026-12-21T12:25:42Z#9953d9f6"
   },
   "mikekelly-rattle-p384": {
    "rt_files": 15,
@@ -13057,6 +13466,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_sha2",
+     "remote": "https://github.com/mikekelly/rattle-sha2.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 194,
    "partial_fns": 2,
    "holes": 0,
@@ -13697,7 +14113,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T12:47:13Z#e270341e"
+   "source": "a4:branch:main@2026-12-21T12:47:13Z#e270341e"
   },
   "mikekelly-rattle-pki": {
    "rt_files": 13,
@@ -13733,6 +14149,25 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_sha2",
+     "remote": "https://github.com/mikekelly/rattle-sha2.git"
+    },
+    {
+     "module": "rattle_http_shared",
+     "remote": "https://github.com/mikekelly/rattle-http.git"
+    },
+    {
+     "module": "rattle_mldsa",
+     "remote": "https://github.com/mikekelly/rattle-mldsa.git"
+    },
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 460,
    "partial_fns": 17,
    "holes": 0,
@@ -14227,7 +14662,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T12:17:26Z#74bfa4e7"
+   "source": "a4:branch:main@2026-12-21T12:17:26Z#74bfa4e7"
   },
   "mikekelly-rattle-secp384r1mlkem1024": {
    "rt_files": 3,
@@ -14254,6 +14689,25 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_mlkem",
+     "remote": "https://github.com/mikekelly/rattle-mlkem.git"
+    },
+    {
+     "module": "rattle_p384",
+     "remote": "https://github.com/mikekelly/rattle-p384.git"
+    },
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    },
+    {
+     "module": "rattle_sha2",
+     "remote": "https://github.com/mikekelly/rattle-sha2.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 17,
    "partial_fns": 0,
    "holes": 0,
@@ -14381,7 +14835,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T01:18:30Z#177273b5"
+   "source": "a4:branch:main@2026-12-21T01:18:30Z#177273b5"
   },
   "mikekelly-rattle-sha2": {
    "rt_files": 8,
@@ -14409,6 +14863,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 103,
    "partial_fns": 2,
    "holes": 0,
@@ -14878,7 +15334,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T11:55:14Z#f4b41924"
+   "source": "a4:branch:main@2026-12-21T11:55:14Z#f4b41924"
   },
   "mikekelly-rattle-sha3": {
    "rt_files": 6,
@@ -14913,6 +15369,8 @@
     "native",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 92,
    "partial_fns": 0,
    "holes": 0,
@@ -15273,7 +15731,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T11:44:03Z#6e835cd7"
+   "source": "a4:branch:main@2026-12-21T11:44:03Z#6e835cd7"
   },
   "mikekelly-rattle-tls": {
    "rt_files": 21,
@@ -15318,6 +15776,41 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_sha2",
+     "remote": "https://github.com/mikekelly/rattle-sha2.git"
+    },
+    {
+     "module": "rattle_x25519mlkem768",
+     "remote": "https://github.com/mikekelly/rattle-x25519mlkem768.git"
+    },
+    {
+     "module": "rattle_mldsa",
+     "remote": "https://github.com/mikekelly/rattle-mldsa.git"
+    },
+    {
+     "module": "rattle_mlkem",
+     "remote": "https://github.com/mikekelly/rattle-mlkem.git"
+    },
+    {
+     "module": "rattle_x25519",
+     "remote": "https://github.com/mikekelly/rattle-x25519.git"
+    },
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    },
+    {
+     "module": "rattle_http_shared",
+     "remote": "https://github.com/mikekelly/rattle-http.git"
+    },
+    {
+     "module": "rattle_pki",
+     "remote": "https://github.com/mikekelly/rattle-pki.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 597,
    "partial_fns": 31,
    "holes": 0,
@@ -15651,7 +16144,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T13:16:58Z#5939c3ae"
+   "source": "a4:branch:main@2026-12-21T13:16:58Z#5939c3ae"
   },
   "mikekelly-rattle-x25519": {
    "rt_files": 7,
@@ -15679,6 +16172,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 78,
    "partial_fns": 2,
    "holes": 0,
@@ -16135,7 +16630,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T11:58:01Z#2e3a8dbd"
+   "source": "a4:branch:main@2026-12-21T11:58:01Z#2e3a8dbd"
   },
   "mikekelly-rattle-x25519mlkem768": {
    "rt_files": 3,
@@ -16162,6 +16657,21 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_mlkem",
+     "remote": "https://github.com/mikekelly/rattle-mlkem.git"
+    },
+    {
+     "module": "rattle_x25519",
+     "remote": "https://github.com/mikekelly/rattle-x25519.git"
+    },
+    {
+     "module": "rattle_sha3",
+     "remote": "https://github.com/mikekelly/rattle-sha3.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 19,
    "partial_fns": 0,
    "holes": 0,
@@ -16268,7 +16778,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T01:18:26Z#d3a391b3"
+   "source": "a4:branch:main@2026-12-21T01:18:26Z#d3a391b3"
   },
   "mikolalysenko-ratdis": {
    "rt_files": 42,
@@ -16294,6 +16804,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 1580,
    "partial_fns": 0,
    "holes": 0,
@@ -16746,7 +17258,7 @@
    "cli_build": "unproved",
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-20T18:28:04Z#4bedf020"
+   "source": "a4:branch:main@2026-12-20T18:28:04Z#4bedf020"
   },
   "mikolalysenko-ratgnix": {
    "rt_files": 63,
@@ -16782,6 +17294,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 20,
    "partial_fns": 0,
    "holes": 0,
@@ -16903,7 +17417,7 @@
    "cli_build": "unproved",
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T23:56:33Z#26989625"
+   "source": "a4:branch:main@2026-12-19T23:56:33Z#26989625"
   },
   "momiji-rs-sasso-rattle": {
    "rt_files": 3,
@@ -16938,6 +17452,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 4,
    "partial_fns": 0,
    "holes": 0,
@@ -16979,7 +17495,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "experiment-57",
-   "source": "a3:tag:experiment-57@29c143b571bf04822381bb38d1a155409846c7cd#e796c9c6"
+   "source": "a4:tag:experiment-57@29c143b571bf04822381bb38d1a155409846c7cd#e796c9c6"
   },
   "mukkandi-sridhar-rattle-specgap": {
    "tier": "not-applicable",
@@ -17002,6 +17518,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -17011,7 +17529,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-20T11:05:03Z#44136fa3"
+   "source": "a4:branch:main@2026-12-20T11:05:03Z#44136fa3"
   },
   "muncleuscles-rattle-json-ratchets": {
    "tier": "not-applicable",
@@ -17034,6 +17552,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -17043,7 +17563,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "ffi-latest",
-   "source": "a3:tag:ffi-latest@291db2dddeb396e4a8ec5bb56d1b83ffd6949fd1#44136fa3"
+   "source": "a4:tag:ffi-latest@291db2dddeb396e4a8ec5bb56d1b83ffd6949fd1#44136fa3"
   },
   "new1direction-rattle": {
    "tier": "not-applicable",
@@ -17066,6 +17586,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -17075,7 +17597,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.7.0",
-   "source": "a3:tag:v0.7.0@1e2a74985a493bf2affaeb8886080753e2513f0d#44136fa3"
+   "source": "a4:tag:v0.7.0@1e2a74985a493bf2affaeb8886080753e2513f0d#44136fa3"
   },
   "ngomes82-evenstep": {
    "rt_files": 33,
@@ -17100,6 +17622,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 7,
    "partial_fns": 0,
    "holes": 0,
@@ -17167,7 +17691,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.8.14",
-   "source": "a3:tag:v0.8.14@fd84928456c028f811b122ae8d17739f2874481f#996e43be"
+   "source": "a4:tag:v0.8.14@fd84928456c028f811b122ae8d17739f2874481f#996e43be"
   },
   "ngomes82-rattle-rng": {
    "rt_files": 1,
@@ -17192,6 +17716,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 15,
    "partial_fns": 0,
    "holes": 0,
@@ -17255,7 +17781,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0-preview.3",
-   "source": "a3:tag:v0.1.0-preview.3@1d4959cd917bdd8e574df05ec7993c5e63c7cb16#f2ae8747"
+   "source": "a4:tag:v0.1.0-preview.3@1d4959cd917bdd8e574df05ec7993c5e63c7cb16#f2ae8747"
   },
   "ngomes82-rattle-toolchain": {
    "tier": "not-applicable",
@@ -17278,6 +17804,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -17287,7 +17815,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.1",
-   "source": "a3:tag:v0.1@0f464ae9e6d7ec2fd49f39a058e315738676e0a8#44136fa3"
+   "source": "a4:tag:v0.1@0f464ae9e6d7ec2fd49f39a058e315738676e0a8#44136fa3"
   },
   "nwnuyhs-ranotion": {
    "rt_files": 0,
@@ -17313,6 +17841,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -17323,7 +17853,7 @@
    "cli_build": "unproved",
    "tier": "memory-safe",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T15:35:45Z#5053c010"
+   "source": "a4:branch:main@2026-12-19T15:35:45Z#5053c010"
   },
   "oddurs-sidewinder": {
    "rt_files": 7,
@@ -17367,6 +17897,14 @@
     "native",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "Rattle.chacha20_avx2.specs": ".",
+    "Rattle.chacha20_spec.specs": "../spec",
+    "RattleAssembly": "../.rattle/rattle/logic/assembly",
+    "RattleIeee": "../.rattle/rattle/logic/semantics/ieee",
+    "RattleIntegers": "../.rattle/rattle/logic/semantics/integers"
+   },
    "contract_clauses": 105,
    "partial_fns": 5,
    "holes": 0,
@@ -17722,7 +18260,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T01:23:44Z#b7bf0d94"
+   "source": "a4:branch:main@2026-12-21T01:23:44Z#b7bf0d94"
   },
   "ohernandezdev-rattlekit": {
    "tier": "not-applicable",
@@ -17745,6 +18283,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -17754,7 +18294,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.1.3",
-   "source": "a3:tag:v0.1.3@be30e9cefd63a820aef61bcf3cb34bd2c3cec5b4#44136fa3"
+   "source": "a4:tag:v0.1.3@be30e9cefd63a820aef61bcf3cb34bd2c3cec5b4#44136fa3"
   },
   "olivetty-lector": {
    "rt_files": 5,
@@ -17788,6 +18328,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 85,
    "partial_fns": 0,
    "holes": 0,
@@ -17809,7 +18351,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T23:15:09Z#9ea1ca43"
+   "source": "a4:branch:main@2026-12-19T23:15:09Z#9ea1ca43"
   },
   "open-rattles-rattle": {
    "tier": "not-applicable",
@@ -17832,6 +18374,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -17841,7 +18385,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T15:15:46Z#44136fa3"
+   "source": "a4:branch:main@2026-12-21T15:15:46Z#44136fa3"
   },
   "opus-genesis-opus-client": {
    "rt_files": 2,
@@ -17879,6 +18423,10 @@
     "native",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "ml": "../../spec/translated"
+   },
    "contract_clauses": 50,
    "partial_fns": 0,
    "holes": 0,
@@ -18271,7 +18819,7 @@
    "cli_build": null,
    "tier": "with-axioms",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T12:23:13Z#e74edc40"
+   "source": "a4:branch:main@2026-12-19T12:23:13Z#e74edc40"
   },
   "orbitalronin94-rattle": {
    "tier": "not-applicable",
@@ -18294,6 +18842,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18303,7 +18853,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T13:51:04Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T13:51:04Z#44136fa3"
   },
   "oryxonchain-rattler": {
    "rt_files": 2,
@@ -18332,6 +18882,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 16,
    "partial_fns": 0,
    "holes": 0,
@@ -18427,7 +18979,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-20T02:16:49Z#03ed8ef3"
+   "source": "a4:branch:main@2026-12-20T02:16:49Z#03ed8ef3"
   },
   "ozanerdem-sattle": {
    "rt_files": 14,
@@ -18468,6 +19020,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 20,
    "partial_fns": 0,
    "holes": 0,
@@ -18549,7 +19103,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T06:44:15Z#52eeff17"
+   "source": "a4:branch:main@2026-12-21T06:44:15Z#52eeff17"
   },
   "ozayyyy-antt-lemma-search": {
    "tier": "not-applicable",
@@ -18572,6 +19126,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18581,7 +19137,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T05:58:36Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T05:58:36Z#44136fa3"
   },
   "ozayyyy-rattle-attest": {
    "tier": "not-applicable",
@@ -18604,6 +19160,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18613,7 +19171,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T05:58:29Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T05:58:29Z#44136fa3"
   },
   "ozayyyy-specguard": {
    "tier": "not-applicable",
@@ -18636,6 +19194,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18645,7 +19205,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T05:57:54Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T05:57:54Z#44136fa3"
   },
   "pete-builds-rattle-workshop": {
    "tier": "not-applicable",
@@ -18668,6 +19228,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18677,7 +19239,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T23:20:50Z#44136fa3"
+   "source": "a4:branch:main@2026-12-18T23:20:50Z#44136fa3"
   },
   "pmarreck-rattle": {
    "tier": "not-applicable",
@@ -18700,6 +19262,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18709,7 +19273,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T07:22:05Z#44136fa3"
+   "source": "a4:branch:main@2026-12-21T07:22:05Z#44136fa3"
   },
   "punnerud-rattle": {
    "tier": "not-applicable",
@@ -18732,6 +19296,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18741,7 +19307,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "rattle-native-aarch64-macos-2026-12-20",
-   "source": "a3:tag:rattle-native-aarch64-macos-2026-12-20@07a12b43d647f6d9bffb1625e9fc3f532fa7367e#44136fa3"
+   "source": "a4:tag:rattle-native-aarch64-macos-2026-12-20@07a12b43d647f6d9bffb1625e9fc3f532fa7367e#44136fa3"
   },
   "quantumkets385-btc-pq-antt": {
    "rt_files": 0,
@@ -18769,6 +19335,10 @@
     "native",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "btcpq": ".."
+   },
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18779,7 +19349,7 @@
    "cli_build": null,
    "tier": "antt-proved",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T05:45:08Z#c4b1fe75"
+   "source": "a4:branch:main@2026-12-19T05:45:08Z#c4b1fe75"
   },
   "quantumkets385-rattle-sha256sum": {
    "rt_files": 3,
@@ -18804,6 +19374,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 6,
    "partial_fns": 0,
    "holes": 0,
@@ -18859,7 +19431,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T12:37:49Z#4588b4e0"
+   "source": "a4:branch:main@2026-12-19T12:37:49Z#4588b4e0"
   },
   "ralpberry-labs-rattle": {
    "tier": "not-applicable",
@@ -18882,6 +19454,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18891,7 +19465,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "extras-v0.1.0",
-   "source": "a3:tag:extras-v0.1.0@d2106e102bf87268ca67b317a12759ae1927d44e#44136fa3"
+   "source": "a4:tag:extras-v0.1.0@d2106e102bf87268ca67b317a12759ae1927d44e#44136fa3"
   },
   "rattle-tools-rattle-toolchain": {
    "tier": "not-applicable",
@@ -18914,6 +19488,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18923,7 +19499,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.2.0",
-   "source": "a3:tag:v0.2.0@6687c108fc90aaa44c34bedfceeaacc3df989d3c#44136fa3"
+   "source": "a4:tag:v0.2.0@6687c108fc90aaa44c34bedfceeaacc3df989d3c#44136fa3"
   },
   "rattle-tools-setup-rattle": {
    "tier": "not-applicable",
@@ -18946,6 +19522,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18955,7 +19533,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v1.1.1",
-   "source": "a3:tag:v1.1.1@d5a03439d1a164d01f1c1e18240df91b64705531#44136fa3"
+   "source": "a4:tag:v1.1.1@d5a03439d1a164d01f1c1e18240df91b64705531#44136fa3"
   },
   "rattlebarbor-rattlebrain": {
    "rt_files": 0,
@@ -18981,6 +19559,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -18991,7 +19571,7 @@
    "cli_build": null,
    "tier": "memory-safe",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@933d46e75f3851f197e30b625b3deb1a45673a26#9c60bed6"
+   "source": "a4:tag:v0.1.0@933d46e75f3851f197e30b625b3deb1a45673a26#9c60bed6"
   },
   "rattlelang-awesome-rattle": {
    "tier": "not-applicable",
@@ -19014,6 +19594,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -19023,7 +19605,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T11:10:34Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T11:10:34Z#44136fa3"
   },
   "rattlelang-rattle": {
    "tier": "not-applicable",
@@ -19046,6 +19628,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -19055,7 +19639,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-20T16:12:30Z#44136fa3"
+   "source": "a4:branch:main@2026-12-20T16:12:30Z#44136fa3"
   },
   "rattlesolana-rattle-solana-client": {
    "rt_files": 217,
@@ -19082,6 +19666,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -19092,7 +19678,7 @@
    "cli_build": "unproved",
    "tier": "memory-safe",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T23:47:32Z#0c8e4c51"
+   "source": "a4:branch:main@2026-12-18T23:47:32Z#0c8e4c51"
   },
   "rattlesolana-rattle-svm": {
    "tier": "not-applicable",
@@ -19115,6 +19701,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -19124,7 +19712,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.4.0",
-   "source": "a3:tag:v0.4.0@f8f0eee584b57490a6821973b0a8f91bdc2fa01c#44136fa3"
+   "source": "a4:tag:v0.4.0@f8f0eee584b57490a6821973b0a8f91bdc2fa01c#44136fa3"
   },
   "relationalproof-akashi": {
    "rt_files": 29,
@@ -19154,6 +19742,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 59,
    "partial_fns": 0,
    "holes": 0,
@@ -19397,7 +19987,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0-poc.43",
-   "source": "a3:tag:v0.1.0-poc.43@5b0e0112a2b2deefc75f1ce04a6750d537b19376#b8334a3c"
+   "source": "a4:tag:v0.1.0-poc.43@5b0e0112a2b2deefc75f1ce04a6750d537b19376#b8334a3c"
   },
   "relationalproof-parquet-rt": {
    "rt_files": 10,
@@ -19424,6 +20014,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 4,
    "partial_fns": 0,
    "holes": 0,
@@ -19471,7 +20063,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0-alpha.1",
-   "source": "a3:tag:v0.1.0-alpha.1@ced5cf440862b147fb6b7c2efb586b81b30744f9#e24020cd"
+   "source": "a4:tag:v0.1.0-alpha.1@ced5cf440862b147fb6b7c2efb586b81b30744f9#e24020cd"
   },
   "relationalproof-qedb": {
    "rt_files": 9,
@@ -19497,6 +20089,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 38,
    "partial_fns": 0,
    "holes": 0,
@@ -19769,7 +20363,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0-alpha.1",
-   "source": "a3:tag:v0.1.0-alpha.1@62b58f91cb3938cd96e62f0617762e618f09f9cb#18ea3ef9"
+   "source": "a4:tag:v0.1.0-alpha.1@62b58f91cb3938cd96e62f0617762e618f09f9cb#18ea3ef9"
   },
   "relationalproof-rason": {
    "rt_files": 18,
@@ -19797,6 +20391,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 24,
    "partial_fns": 0,
    "holes": 0,
@@ -19930,7 +20526,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0-alpha.1",
-   "source": "a3:tag:v0.1.0-alpha.1@0f8854b0a8080ba093faeb504692be49ca8b0c7a#7c9fb463"
+   "source": "a4:tag:v0.1.0-alpha.1@0f8854b0a8080ba093faeb504692be49ca8b0c7a#7c9fb463"
   },
   "relationalproof-rattlekv": {
    "rt_files": 8,
@@ -19956,6 +20552,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 16,
    "partial_fns": 0,
    "holes": 0,
@@ -20088,7 +20686,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0-poc.1",
-   "source": "a3:tag:v0.1.0-poc.1@a4c8dfbbd8f6299b7eea104d985b285c24960310#df5158c0"
+   "source": "a4:tag:v0.1.0-poc.1@a4c8dfbbd8f6299b7eea104d985b285c24960310#df5158c0"
   },
   "relationalproof-rattlewire": {
    "rt_files": 7,
@@ -20115,6 +20713,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 6,
    "partial_fns": 0,
    "holes": 0,
@@ -20162,7 +20762,7 @@
    "cli_build": null,
    "tier": "with-axioms",
    "ref": "v0.1.0-alpha.1",
-   "source": "a3:tag:v0.1.0-alpha.1@b678b645fb0e7b06bc32ab7ffa7a737b227b9c71#15138890"
+   "source": "a4:tag:v0.1.0-alpha.1@b678b645fb0e7b06bc32ab7ffa7a737b227b9c71#15138890"
   },
   "rudycelekli-rattle-lang": {
    "tier": "not-applicable",
@@ -20185,6 +20785,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -20194,7 +20796,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T00:47:29Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T00:47:29Z#44136fa3"
   },
   "s-0-a-r-rattle-macos": {
    "tier": "not-applicable",
@@ -20217,6 +20819,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -20226,7 +20830,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T00:25:00Z#44136fa3"
+   "source": "a4:branch:main@2026-12-21T00:25:00Z#44136fa3"
   },
   "safdafang-rattle-crypto": {
    "rt_files": 24,
@@ -20267,6 +20871,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 217,
    "partial_fns": 30,
    "holes": 0,
@@ -20664,7 +21270,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.3.0",
-   "source": "a3:tag:v0.3.0@f8c04ae78eb9a23abd0f68c13692b89665d924f8#26ba555c"
+   "source": "a4:tag:v0.3.0@f8c04ae78eb9a23abd0f68c13692b89665d924f8#26ba555c"
   },
   "safdafang-rattle-dns": {
    "rt_files": 5,
@@ -20694,6 +21300,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 99,
    "partial_fns": 17,
    "holes": 0,
@@ -21257,7 +21865,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@890ab1a10ba549b42c5f5bcc24bab60d025d1d7b#82ec390c"
+   "source": "a4:tag:v0.1.0@890ab1a10ba549b42c5f5bcc24bab60d025d1d7b#82ec390c"
   },
   "safdafang-rattle-lz4": {
    "rt_files": 6,
@@ -21288,6 +21896,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 45,
    "partial_fns": 20,
    "holes": 0,
@@ -21503,7 +22113,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@d27b10f4089dd2f9b490d2959242344778289ca7#55e51be5"
+   "source": "a4:tag:v0.1.0@d27b10f4089dd2f9b490d2959242344778289ca7#55e51be5"
   },
   "safdafang-rattle-noise": {
    "rt_files": 8,
@@ -21535,6 +22145,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_crypto",
+     "remote": "https://github.com/safdafang/rattle-crypto.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 128,
    "partial_fns": 27,
    "holes": 0,
@@ -22110,7 +22727,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@1eaf712cf356c7b0110ab5ab2e91150c350d9d68#4709d26a"
+   "source": "a4:tag:v0.1.0@1eaf712cf356c7b0110ab5ab2e91150c350d9d68#4709d26a"
   },
   "safdafang-rattle-tls": {
    "rt_files": 8,
@@ -22143,6 +22760,17 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_crypto",
+     "remote": "https://github.com/safdafang/rattle-crypto.git"
+    },
+    {
+     "module": "rattle_x509",
+     "remote": "https://github.com/safdafang/rattle-x509.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 228,
    "partial_fns": 54,
    "holes": 0,
@@ -22548,7 +23176,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@86fde260e1ba36088a51e45d6a3c6c36e177f523#76fab390"
+   "source": "a4:tag:v0.1.0@86fde260e1ba36088a51e45d6a3c6c36e177f523#76fab390"
   },
   "safdafang-rattle-x509": {
    "rt_files": 6,
@@ -22579,6 +23207,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "rattle_crypto",
+     "remote": "https://github.com/safdafang/rattle-crypto.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 106,
    "partial_fns": 19,
    "holes": 0,
@@ -23002,7 +23637,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@d30989c00548fd90301cf5318e64be1f63b81ef6#9dd5178c"
+   "source": "a4:tag:v0.1.0@d30989c00548fd90301cf5318e64be1f63b81ef6#9dd5178c"
   },
   "samg-coder-rattle": {
    "tier": "not-applicable",
@@ -23025,6 +23660,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -23034,7 +23671,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T23:52:47Z#44136fa3"
+   "source": "a4:branch:main@2026-12-18T23:52:47Z#44136fa3"
   },
   "saromanov-rattle-matmul": {
    "tier": "not-applicable",
@@ -23057,6 +23694,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -23066,7 +23705,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T11:34:42Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T11:34:42Z#44136fa3"
   },
   "saromanov-textcheck": {
    "rt_files": 1,
@@ -23088,6 +23727,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 38,
    "partial_fns": 0,
    "holes": 0,
@@ -23255,7 +23896,7 @@
    "cli_build": "proved",
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T07:58:06Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T07:58:06Z#44136fa3"
   },
   "shiqimei-formspec": {
    "rt_files": 21,
@@ -23291,6 +23932,11 @@
     "native",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "FormSpec": "theory",
+    "Preservation": "../preservation"
+   },
    "contract_clauses": 6,
    "partial_fns": 0,
    "holes": 0,
@@ -23352,7 +23998,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T17:02:35Z#b95b6d96"
+   "source": "a4:branch:main@2026-12-19T17:02:35Z#b95b6d96"
   },
   "swmmbobswmm6-swmm5-xsect-rattle": {
    "rt_files": 1,
@@ -23383,6 +24029,11 @@
     "native",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "RattleIeee": "../../rattle/rattle/logic/semantics/ieee",
+    "RattleIntegers": "../../rattle/rattle/logic/semantics/integers"
+   },
    "contract_clauses": 31,
    "partial_fns": 0,
    "holes": 0,
@@ -23543,7 +24194,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T12:31:30Z#a42a0c86"
+   "source": "a4:branch:main@2026-12-19T12:31:30Z#a42a0c86"
   },
   "thetradoor-rattle-contract-review": {
    "rt_files": 1,
@@ -23569,6 +24220,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 1,
    "partial_fns": 0,
    "holes": 0,
@@ -23579,7 +24232,7 @@
    "cli_build": "unproved",
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T22:08:53Z#a6b24162"
+   "source": "a4:branch:main@2026-12-18T22:08:53Z#a6b24162"
   },
   "ticklect-pocket-snake": {
    "rt_files": 3,
@@ -23606,6 +24259,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 1,
    "partial_fns": 0,
    "holes": 0,
@@ -23627,7 +24282,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "v1.0.0",
-   "source": "a3:tag:v1.0.0@d685d8c49d8a49f74abd2ec18aca42e42ca1e011#90313451"
+   "source": "a4:tag:v1.0.0@d685d8c49d8a49f74abd2ec18aca42e42ca1e011#90313451"
   },
   "tom-r-main-openrattle": {
    "tier": "not-applicable",
@@ -23650,6 +24305,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -23659,7 +24316,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T02:09:04Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T02:09:04Z#44136fa3"
   },
   "tomasvotruba-php-parser-in-rattle": {
    "rt_files": 0,
@@ -23688,6 +24345,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -23698,7 +24357,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T22:13:45Z#b566afa7"
+   "source": "a4:branch:main@2026-12-18T22:13:45Z#b566afa7"
   },
   "tracemachina-rules-rattle": {
    "rt_files": 1,
@@ -23729,6 +24388,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -23739,7 +24400,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T21:23:23Z#8dfeb01f"
+   "source": "a4:branch:main@2026-12-18T21:23:23Z#8dfeb01f"
   },
   "ungter-fireworks": {
    "rt_files": 3,
@@ -23786,6 +24447,26 @@
     "seplogic",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "RattleFloats": "../../logic/floats",
+    "RattleIeee": "../../logic/semantics/ieee",
+    "RattleIntegers": "../../logic/semantics/integers",
+    "RattleSep": "../../logic/sep",
+    "RattleTriples": "../../logic/triples",
+    "RattleAssertions": "../../logic/assertions",
+    "RattleDenotation": "../../logic/semantics/denotation",
+    "RattleGuarantees": "../../logic/guarantees",
+    "RattleLanguage": "../../logic/semantics/language",
+    "RattleMachine": "../../logic/semantics/machine",
+    "RattleMemory": "../../logic/semantics/memory",
+    "RattleOwnership": "../../logic/ownership",
+    "RattleSpecs": "../../logic/specs",
+    "RattleTrees": "../../logic/semantics/trees",
+    "collections": "../../../antt/port/collections",
+    "seplogic": "../../../antt/port/seplogic",
+    "reals": "../../../antt/lib/reals"
+   },
    "contract_clauses": 13,
    "partial_fns": 0,
    "holes": 0,
@@ -23863,7 +24544,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "proof-binaries",
-   "source": "a3:tag:proof-binaries@60e37963e1b59c921dcee6ac52cbded4579abcc8#bea29cd6"
+   "source": "a4:tag:proof-binaries@60e37963e1b59c921dcee6ac52cbded4579abcc8#bea29cd6"
   },
   "vicgalle-rattle-ode": {
    "rt_files": 18,
@@ -23913,6 +24594,23 @@
     "reals",
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {
+    "RattleIeee": "../../../logic/semantics/ieee",
+    "RattleIntegers": "../../../logic/semantics/integers",
+    "RattleSep": "../../../logic/sep",
+    "ode": "..",
+    "comparison": "../compare",
+    "odefloat": "../fp",
+    "kinematics": "../motion",
+    "lab": "../lab",
+    "ode64": "../growth",
+    "RattleFloats": "../../../logic/floats",
+    "reals": "../../../../antt/lib/reals",
+    "convergence": "../../analysis",
+    "oracle": "..",
+    "oneulp": "../one"
+   },
    "contract_clauses": 100,
    "partial_fns": 19,
    "holes": 0,
@@ -24256,7 +24954,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T22:02:42Z#46557dcb"
+   "source": "a4:branch:main@2026-12-19T22:02:42Z#46557dcb"
   },
   "vpetreski-proofloop": {
    "tier": "not-applicable",
@@ -24279,6 +24977,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -24288,7 +24988,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T01:38:36Z#44136fa3"
+   "source": "a4:branch:main@2026-12-19T01:38:36Z#44136fa3"
   },
   "wcygan-rattle": {
    "tier": "not-applicable",
@@ -24311,6 +25011,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -24320,7 +25022,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-20T22:16:43Z#44136fa3"
+   "source": "a4:branch:main@2026-12-20T22:16:43Z#44136fa3"
   },
   "xuckless-ratio": {
    "rt_files": 22,
@@ -24364,6 +25066,13 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [
+    {
+     "module": "libratev",
+     "remote": "https://github.com/xuckless/libratev.git"
+    }
+   ],
+   "mount_paths": {},
    "contract_clauses": 213,
    "partial_fns": 0,
    "holes": 0,
@@ -24967,7 +25676,7 @@
    "cli_build": "proved",
    "tier": "partial",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-21T14:09:13Z#3ad0891c"
+   "source": "a4:branch:main@2026-12-21T14:09:13Z#3ad0891c"
   },
   "xymoxy-rattle": {
    "tier": "not-applicable",
@@ -24990,6 +25699,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -24999,7 +25710,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.1.4-arm64-macos",
-   "source": "a3:tag:v0.1.4-arm64-macos@23e1d86d50aeb44bf79bbd6028bfda08609e6bea#44136fa3"
+   "source": "a4:tag:v0.1.4-arm64-macos@23e1d86d50aeb44bf79bbd6028bfda08609e6bea#44136fa3"
   },
   "yazzang-homelab-gjc-rattle": {
    "rt_files": 4,
@@ -25033,6 +25744,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 14,
    "partial_fns": 0,
    "holes": 0,
@@ -25147,7 +25860,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a3:branch:main@2026-12-19T09:49:10Z#25765b24"
+   "source": "a4:branch:main@2026-12-19T09:49:10Z#25765b24"
   },
   "zdgsd-rattle-doctor": {
    "tier": "not-applicable",
@@ -25170,6 +25883,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -25179,7 +25894,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.1.1",
-   "source": "a3:tag:v0.1.1@5c4a65314215a1ff76c0c4b357a4a2ca2721ea14#44136fa3"
+   "source": "a4:tag:v0.1.1@5c4a65314215a1ff76c0c4b357a4a2ca2721ea14#44136fa3"
   },
   "zdgsd-rattle-json": {
    "rt_files": 5,
@@ -25207,6 +25922,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -25217,7 +25934,7 @@
    "cli_build": null,
    "tier": "unproved",
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@9ff71e995c8016cda01b219808921e89da9b0005#8d4d0fa6"
+   "source": "a4:tag:v0.1.0@9ff71e995c8016cda01b219808921e89da9b0005#8d4d0fa6"
   },
   "zdgsd-rattle-pm": {
    "tier": "not-applicable",
@@ -25240,6 +25957,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -25249,7 +25968,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.1.0",
-   "source": "a3:tag:v0.1.0@4d72dfda19c819fd9f47412cdaa7e8330c9080d3#44136fa3"
+   "source": "a4:tag:v0.1.0@4d72dfda19c819fd9f47412cdaa7e8330c9080d3#44136fa3"
   },
   "zeroae-antt": {
    "tier": "not-applicable",
@@ -25272,6 +25991,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -25281,7 +26002,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "v0.0.261220",
-   "source": "a3:tag:v0.0.261220@7cbdf2cf116f8d71f6ad5d3568e19634844f4ad0#44136fa3"
+   "source": "a4:tag:v0.0.261220@7cbdf2cf116f8d71f6ad5d3568e19634844f4ad0#44136fa3"
   },
   "zods-labs-rattle-svm": {
    "rt_files": 0,
@@ -25310,6 +26031,8 @@
    "mounts": [
     "std"
    ],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -25320,7 +26043,7 @@
    "cli_build": null,
    "tier": "antt-with-axioms",
    "ref": "m0",
-   "source": "a3:tag:m0@6c3d7f95819b7d35b7dc78df187b838a5796df22#be159959"
+   "source": "a4:tag:m0@6c3d7f95819b7d35b7dc78df187b838a5796df22#be159959"
   },
   "zwade-antt-vscode": {
    "tier": "not-applicable",
@@ -25343,6 +26066,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -25352,7 +26077,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T21:24:01Z#44136fa3"
+   "source": "a4:branch:main@2026-12-18T21:24:01Z#44136fa3"
   },
   "zwade-rattle": {
    "tier": "not-applicable",
@@ -25375,6 +26100,8 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
+   "module_deps": [],
+   "mount_paths": {},
    "contract_clauses": 0,
    "partial_fns": 0,
    "holes": 0,
@@ -25384,7 +26111,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a3:branch:main@2026-12-18T21:25:02Z#44136fa3"
+   "source": "a4:branch:main@2026-12-18T21:25:02Z#44136fa3"
   }
  }
 }
