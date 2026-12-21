@@ -45,6 +45,13 @@ jobs:
         with:
           version: "0.1.0"
           cache: "false"
+      - name: Show the toolchain layout
+        run: |
+          echo "RATTLE_HOME=${RATTLE_HOME:-unset}"
+          for b in rattle antt bazel; do printf '%s: ' "$b"; command -v "$b" || echo "not on PATH"; done
+          root="${RATTLE_HOME:-}"
+          if [ -z "$root" ] && exe=$(command -v rattle); then root=$(dirname "$(dirname "$(readlink -f "$exe")")"); fi
+          [ -n "$root" ] && find "$root" -maxdepth 5 \( -name antt -type f -o -path '*/antt/lib' -type d \) 2>/dev/null | head -20 || true
       - name: Refresh tags and default branches
         run: python scripts/fetch_meta.py --only "$ONLY" || echo "::warning::could not refresh metadata; using committed data/meta.json"
         env:
@@ -72,6 +79,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
           STALE: ${{ inputs.stale && '1' || '' }}
           PROVE: ${{ inputs.prove && '1' || '' }}
+          COMPAT_CACHE: ${{ runner.temp }}/bazel-cache
         run: |
           python scripts/compat.py run --shard "$SHARD/2" --only "$ONLY" \
             ${STALE:+--stale} ${PROVE:+--prove} --out "compat-linux-$SHARD.json"

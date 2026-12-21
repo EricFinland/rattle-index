@@ -9,18 +9,36 @@ import compat  # noqa: E402
 
 
 class TestCompatAndBuild(unittest.TestCase):
-    def test_strip_rattle_local_override(self):
+    def test_rewrite_local_overrides(self):
         with tempfile.TemporaryDirectory() as td:
             p = pathlib.Path(td) / "MODULE.bazel"
             p.write_text(
-                'module(name = "demo")\nbazel_dep(name = "rattle")\n'
-                'local_path_override(\n    module_name = "rattle",\n    path = "../rattle/rattle",\n)\n',
+                'module(name = "demo")\nbazel_dep(name = "rattle")\nbazel_dep(name = "dinero")\n'
+                'local_path_override(\n    module_name = "rattle",\n    path = "../rattle/rattle",\n)\n'
+                'local_path_override(module_name = "dinero", path = "../rattle-dinero")\n'
+                'local_path_override(module_name = "unknown", path = "../x")\n',
                 encoding="utf-8",
             )
-            compat.strip_rattle_local_override(p)
+            mods = {"dinero": ("https://github.com/a/rattle-dinero", "v1", "abc123")}
+            self.assertEqual(compat.rewrite_local_overrides(p, mods), ["dinero"])
             out = p.read_text(encoding="utf-8")
-            self.assertNotIn("local_path_override(", out)
+            self.assertNotIn('module_name = "rattle",', out)
+            self.assertIn('git_override(module_name = "dinero", remote = "https://github.com/a/rattle-dinero.git", commit = "abc123")', out)
+            self.assertIn('local_path_override(module_name = "unknown"', out)
             self.assertIn('bazel_dep(name = "rattle")', out)
+
+    def test_force_rmtree_read_only(self):
+        import os
+        import stat
+        with tempfile.TemporaryDirectory() as td:
+            d = pathlib.Path(td) / "out" / "ro"
+            d.mkdir(parents=True)
+            f = d / "file"
+            f.write_text("x", encoding="utf-8")
+            os.chmod(f, stat.S_IREAD)
+            os.chmod(d, stat.S_IREAD | stat.S_IEXEC)
+            compat.force_rmtree(pathlib.Path(td) / "out")
+            self.assertFalse((pathlib.Path(td) / "out").exists())
 
     def test_plan_modes(self):
         m = {"exists": True, "default_branch": "main", "latest_tag": None}
