@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-sha3"
+name = "rattle-sha3"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["sha3", "shake", "keccak", "fips202", "hash", "symcrypt-port"]
+repo = "https://github.com/mikekelly/rattle-sha3"
+description = "SHA3-224/256/384/512 and SHAKE128/256 ported from SymCrypt's Lean-verified Rust. Keccak-f, the streaming sponge and all six one-shots carry AnTT contracts tying them to a FIPS 202 twin; checked on NIST vectors and against hashlib."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_sha3"
+targets = ["//keccak:keccak", "//sha3:sha3", "//fips202:fips202"]
+
+[native]
+foreign_shims = false

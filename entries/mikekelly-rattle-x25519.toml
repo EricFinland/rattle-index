@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-x25519"
+name = "rattle-x25519"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["x25519", "curve25519", "rfc7748", "ecdh", "hacl-port"]
+repo = "https://github.com/mikekelly/rattle-x25519"
+description = "X25519 ported from HACL*'s Curve25519_51 (via libcrux), shown for every input to match AnTT transcriptions of both HACL*'s F* spec and the RFC 7748 ladder; tested with RFC, Wycheproof and ACVP vectors and against OpenSSL."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_x25519"
+targets = ["//x25519:x25519", "//rfc7748:rfc7748"]
+
+[native]
+foreign_shims = false

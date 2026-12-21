@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-cat"
+name = "rattle-cat"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["acme", "certificate-authority", "post-quantum", "ml-dsa", "tls13", "tracer-bullet"]
+repo = "https://github.com/mikekelly/rattle-cat"
+description = "A throwaway ACME certificate authority and enrolment client assembled from the crates above: it hands out an ML-DSA-65 certificate over PQ TLS, and a launcher runs issuance, policy-denial and lost-reply scenarios afresh and accepts a run only if its recorded evidence matches the published claims."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_cat"
+targets = ["//app/ca:ca", "//app/enroll:enroll", "//acme/model:cat_acme"]
+
+[native]
+foreign_shims = false

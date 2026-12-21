@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-mlkem"
+name = "rattle-mlkem"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["ml-kem", "kyber", "fips203", "post-quantum", "kem", "symcrypt-port"]
+repo = "https://github.com/mikekelly/rattle-mlkem"
+description = "The ML-KEM-768 and -1024 parameter sets from SymCrypt's Lean-verified Rust: total except SampleNTT and its callers, with 28 NTT, sampling, codec and arithmetic kernels proved against a FIPS 203 twin; whole operations checked on ACVP, Wycheproof, CCTV and OpenSSL."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_mlkem"
+targets = ["//mlkem:mlkem", "//fips203:fips203"]
+
+[native]
+foreign_shims = false

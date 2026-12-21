@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-jose"
+name = "rattle-jose"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["jws", "jose", "ml-dsa", "rfc9964", "acme", "json", "base64url", "pem"]
+repo = "https://github.com/mikekelly/rattle-jose"
+description = "Flattened-JWS checking and signing for ACME with ML-DSA-65 keys: the verdict is computed on exactly the bytes received, never a re-encoding, and refusals follow a fixed order. Includes a size-bounded JSON reader, strict base64url, PEM and key thumbprints, with signatures cross-checked against OpenSSL."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_jose"
+targets = ["//jws:jose_jws", "//sign:jose_sign", "//json:jose_json", "//thumb:jose_thumb"]
+
+[native]
+foreign_shims = false

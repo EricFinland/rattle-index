@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-secp384r1mlkem1024"
+name = "rattle-secp384r1mlkem1024"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["secp384r1mlkem1024", "hybrid-kem", "tls13", "rfc10024", "post-quantum", "ml-kem", "p384"]
+repo = "https://github.com/mikekelly/rattle-secp384r1mlkem1024"
+description = "TLS 1.3 hybrid group SecP384r1MLKEM1024 (RFC 10024, 0x11ED) composed from rattle-p384 and rattle-mlkem: layout, P-384 halves, outcomes and alerts proved, ML-KEM-1024 halves tested, with OpenSSL EVP interop."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_secp384r1mlkem1024"
+targets = ["//secp384r1mlkem1024:secp384r1mlkem1024"]
+
+[native]
+foreign_shims = false

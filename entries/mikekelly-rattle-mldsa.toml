@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-mldsa"
+name = "rattle-mldsa"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["ml-dsa", "dilithium", "fips204", "post-quantum", "signature", "libcrux-port"]
+repo = "https://github.com/mikekelly/rattle-mldsa"
+description = "ML-DSA in its 65 and 87 parameter sets, ported from libcrux-ml-dsa's portable code: panic-free, with arithmetic, rounding and the public-key and signature codecs verified against an AnTT model of FIPS 204; signatures match OpenSSL 3.5 byte for byte, hedged ones included."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_mldsa"
+targets = ["//mldsa:mldsa", "//fips204:fips204"]
+
+[native]
+foreign_shims = false

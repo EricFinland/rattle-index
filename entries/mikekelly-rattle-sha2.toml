@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-sha2"
+name = "rattle-sha2"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["sha256", "sha384", "sha512", "hmac", "sha2", "fips180", "hacl-port"]
+repo = "https://github.com/mikekelly/rattle-sha2"
+description = "HACL*'s SHA-2 family and its HMACs, ported via libcrux: the 256-bit hash as a single call bounded at 2^61-1 bytes, and the 384- and 512-bit hashes in single-call, incremental and keyed forms, each verified against an AnTT transcription of the F* model whose message schedule is shown to be FIPS 180-4's."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_sha2"
+targets = ["//sha2:sha2", "//fips180:fips180"]
+
+[native]
+foreign_shims = false

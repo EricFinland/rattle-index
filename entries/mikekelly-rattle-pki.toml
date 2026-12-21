@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-pki"
+name = "rattle-pki"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["x509", "pkcs10", "der", "ml-dsa", "path-validation", "post-quantum", "certificates"]
+repo = "https://github.com/mikekelly/rattle-pki"
+description = "X.509 for a two-tier ML-DSA test PKI: exact DER decoding, two-certificate chain checks, CSR verification and leaf, intermediate and root issuance, where the issuing key is provably bound to its issuer. Chains it makes pass openssl verify in strict mode."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_pki"
+targets = ["//pki:pki_api", "//validate:pki_validate", "//x509:pki_x509", "//csr:pki_csr"]
+
+[native]
+foreign_shims = false

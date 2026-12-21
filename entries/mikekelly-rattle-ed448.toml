@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-ed448"
+name = "rattle-ed448"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["ed448", "eddsa", "rfc8032", "signature", "fiat-crypto"]
+repo = "https://github.com/mikekelly/rattle-ed448"
+description = "Ed448 key derivation, signing and verification on fiat-crypto's p448 field and rattle-sha3's verified SHAKE256. Proved against a projective spec, and against an affine RFC 8032 spec given a single named Edwards group-law hypothesis."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_ed448"
+targets = ["//ed448:ed448", "//ed448spec:ed448spec"]
+
+[native]
+foreign_shims = false

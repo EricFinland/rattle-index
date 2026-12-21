@@ -1,0 +1,17 @@
+id = "mikekelly-rattle-http1"
+name = "rattle-http1"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http1", "rfc9112", "parser", "sans-io", "http-client", "http-server"]
+repo = "https://github.com/mikekelly/rattle-http1"
+description = "A strict, size-limited HTTP/1.1 parser and serializer with event-driven client and server state machines, each step equal to an RFC 9112 model. Theorems cover partition stability, suffix preservation and that refused input is never dispatched; tested over hundreds of thousands of byte splits of its fixtures."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_http1"
+targets = ["//engine:http1_engine", "//wire:http1_wire", "//encode:http1_encode"]
+
+[native]
+foreign_shims = false

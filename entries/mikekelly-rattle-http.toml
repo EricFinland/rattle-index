@@ -1,0 +1,18 @@
+id = "mikekelly-rattle-http"
+name = "rattle-http"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["pq-acme", "rattle-cat", "ml-dsa", "signature-log", "interfaces", "threat-model"]
+repo = "https://github.com/mikekelly/rattle-http"
+description = "Hub of the rattle-cat effort: its pinned PQ TLS/ACME profile, cross-crate contracts, a composition argument with an explicit ledger of what remains unproved, and a small crate that records every ML-DSA call per operation so callers can cite a fresh log entry in proofs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_http_shared"
+targets = ["//rattle_http_shared:rattle_http_shared"]
+subdir = "shared"
+
+[native]
+foreign_shims = false
