@@ -31,7 +31,7 @@ GITHUB = re.compile(r"^https://github\.com/([^/]+/[^/]+)$")
 OUT = ROOT / "data" / "audit.json"
 
 # Bump when the scan or the tier rules change: every entry is audited again on the next run.
-ALGORITHM = 5
+ALGORITHM = 6
 MAX_ARCHIVE_BYTES = 1024 * 1024 * 1024
 MAX_FILE_BYTES = 2 * 1024 * 1024
 
@@ -176,7 +176,11 @@ def iter_calls(text, names):
 
 
 def parse_build_bazel(text):
-    """Extract rattle targets, proved=False targets, unproved module names and foreign shims."""
+    """Extract rattle targets, proved=False targets, unproved module names and foreign shims.
+
+    Comments are dropped first: a commented-out target or attribute describes nothing that is built.
+    """
+    text = strip_starlark_comments(text)
     targets, proved_false, unproved = [], [], []
     has_shims = bool(SHIMS_ATTR.search(text))
     for m in RATTLE_RULE_START.finditer(text):
@@ -199,12 +203,12 @@ def parse_module_deps(text):
     """[{"module": name, "remote"?: url, "path"?: local path}] for non-dev bazel_deps besides the common ones."""
     overrides = {}
     for _, body, _, _ in iter_calls(text, ("git_override", "archive_override", "local_path_override")):
-        attrs = dict(ATTR.findall(strip_line_comments(body, "#")))
+        attrs = dict(ATTR.findall(strip_starlark_comments(body)))
         if attrs.get("module_name"):
             overrides[attrs["module_name"]] = attrs.get("remote") or attrs.get("urls") or attrs.get("path")
     deps = []
     for _, body, _, _ in iter_calls(text, ("bazel_dep",)):
-        body = strip_line_comments(body, "#")
+        body = strip_starlark_comments(body)
         if re.search(r"\bdev_dependency\s*=\s*True", body):
             continue
         name = dict(ATTR.findall(body)).get("name")
@@ -256,6 +260,57 @@ def strip_line_comments(text, prefix):
     return "\n".join(line.split(prefix, 1)[0] for line in text.splitlines())
 
 
+STARLARK_TOKEN = re.compile(r'"""(?:\\.|[^\\])*?"""|\'\'\'(?:\\.|[^\\])*?\'\'\''
+                            r'|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|#[^\n]*', re.S)
+
+
+def strip_starlark_comments(text):
+    """Remove # comments from Starlark, leaving a # inside a string alone."""
+    return STARLARK_TOKEN.sub(lambda m: "" if m.group().startswith("#") else m.group(), text)
+
+
+CODE_TOKEN = re.compile(r'\br(#*)"|"|\'(?:\\[^\n][^\'\n]*|[^\\\'\n])\'|//|/\*')
+BLOCK_EDGE = re.compile(r"/\*|\*/")
+STRING_END = re.compile(r'(?:[^"\\]|\\.)*"', re.S)
+
+
+def strip_code_comments(text):
+    """Remove // and nested /* */ comments from Rattle or Rust source, keeping strings and line breaks."""
+    out, pos = [], 0
+    while True:
+        m = CODE_TOKEN.search(text, pos)
+        if not m:
+            out.append(text[pos:])
+            return "".join(out)
+        tok = m.group()
+        if tok == "//":
+            out.append(text[pos:m.start()])
+            end = text.find("\n", m.end())
+            pos = end if end != -1 else len(text)
+        elif tok == "/*":
+            out.append(text[pos:m.start()])
+            depth, end = 1, m.end()
+            while depth:
+                e = BLOCK_EDGE.search(text, end)
+                if not e:
+                    end = len(text)
+                    break
+                depth += 1 if e.group() == "/*" else -1
+                end = e.end()
+            out.append("\n" * text.count("\n", m.start(), end) or " ")
+            pos = end
+        else:
+            end = m.end()
+            if tok == '"':
+                e = STRING_END.match(text, end)
+                end = e.end() if e else len(text)
+            elif tok.startswith("r"):
+                close = text.find('"' + m.group(1), end)
+                end = close + 1 + len(m.group(1)) if close != -1 else len(text)
+            out.append(text[pos:end])
+            pos = end
+
+
 def classify_tier(entry, info):
     """Infer a static verification tier from build rules, sources, axioms and shims."""
     has_rattle = bool(info["rattle_targets"] or info["rt_files"] > 0 or info["rs_dialect_files"] > 0)
@@ -281,9 +336,10 @@ def classify_tier(entry, info):
             return "partial"
         if info["has_foreign_shims"] or (entry.get("native") or {}).get("foreign_shims") or info["axioms"]:
             return "with-axioms"
-        if info["contract_clauses"] > 0 or info["has_specs"] or info["has_proofs"]:
+        if info["contract_clauses"] > 0:
             return "end-to-end"
-        # Built through the verifier but states no functional property: memory and type safety only.
+        # Built through the verifier but states no functional property: memory and type safety only. A specs/
+        # or proofs/ directory is not enough, since project templates create one with a one-line stub.
         return "memory-safe"
 
     if has_antt:
@@ -508,7 +564,7 @@ def scan(entry, paths, texts):
     has_rust_dialect = False
     api = []
     for p in rt_paths:
-        clean = strip_line_comments(texts.get(p) or "", "//")
+        clean = strip_code_comments(texts.get(p) or "")
         if not is_test_path(p):
             api.extend(public_contracts(clean, p))
         contract_clauses += len(CONTRACT_CLAUSE.findall(clean))
@@ -520,7 +576,7 @@ def scan(entry, paths, texts):
                    if "rattle_" in (texts.get(bp) or "")}
     if rattle_bazel_count > 0 or entry["ecosystem"] in ("rattle", "both"):
         for p in rs_paths:
-            clean = strip_line_comments(texts.get(p) or "", "//")
+            clean = strip_code_comments(texts.get(p) or "")
             # A .rs file under <crate>/src/ where <crate> has a Rattle BUILD file is Rust-dialect Rattle.
             crate_dir = "" if p.startswith("src/") else (p.split("/src/", 1)[0] if "/src/" in p else None)
             in_rattle_crate = crate_dir is not None and crate_dir in rattle_dirs

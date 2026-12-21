@@ -25,7 +25,10 @@ Each object in `entries[]` combines:
    `has_rust_dialect`, and `audited_ref`, the tag or branch that was scanned). The tier comes from
    reading the source, not from running the prover; use `compat` for what the compiler accepted.
 4. Automated build and proof-checking results from `data/compat.json` (`compat.linux`, with status
-   in `proved`, `axioms`, `code`, `fail`, `timeout`, `skip`).
+   in `proved`, `axioms`, `partial`, `code`, `proof-fail`, `fail`, `timeout`, `skip`). `partial` means
+   the compiler accepted the proofs but the project excludes some targets or modules from them, listed
+   in `proved_false_targets` and `unproved_modules`; `code` means it builds and nothing was proved;
+   `proof-fail` means it builds and the proof build failed. `commit` is the commit that was built.
 
 ## Related endpoints on the site
 

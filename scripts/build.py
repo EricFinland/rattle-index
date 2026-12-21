@@ -402,8 +402,11 @@ README_TIER_SHORT = {
     "end-to-end": "end-to-end", "antt-proved": "AnTT proved", "with-axioms": "with axioms",
     "antt-with-axioms": "AnTT + axioms", "memory-safe": "memory-safe", "partial": "partial", "unproved": "unproved",
 }
-README_CI = {"proved": "CI: proved", "axioms": "CI: proved with axioms", "code": "CI: builds, proofs not run",
-             "fail": "CI: fails", "timeout": "CI: timed out"}
+README_CI = {"proved": "CI: proved", "axioms": "CI: proved with axioms",
+             "partial": "CI: proved except for parts the project excludes", "code": "CI: builds, nothing proved",
+             "proof-fail": "CI: builds, but the proof check fails", "fail": "CI: fails", "timeout": "CI: timed out"}
+# How a CI status reads in a badge, where it differs from its id.
+CI_LABELS = {"partial": "partly proved", "proof-fail": "proofs fail"}
 
 
 def ri(name, alt, size=18):
@@ -423,7 +426,7 @@ def readme_entry(x):
         facts.append(f'{ri(tier, TIERS.get(tier, tier), 14)} {README_TIER_SHORT.get(tier, tier)}')
     cs = ci_of(x)
     if cs in README_CI:
-        facts.append(f'{ri(CI_ICON[cs], README_CI[cs], 14)} CI {cs}')
+        facts.append(f'{ri(CI_ICON[cs], README_CI[cs], 14)} CI {CI_LABELS.get(cs, cs)}')
     if x["license"] == "none":
         facts.append(f'{ri("warn", "no license", 14)} no license')
     if x["archived"]:
@@ -480,7 +483,7 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         f"Crates, AnTT formal models and proof libraries, toolchains, editor support and programs for "
         f"[Rattle](https://github.com/anthropics/rattle) and its proof assistant AnTT: **{n_total}** projects "
         f"({n_rattle} Rattle, {n_antt} AnTT), each described in our own words. A static scan of each repository's "
-        f"source finds **{n_clean}** with specifications or contracts and no axioms, foreign shims, `proved = False` "
+        f"source finds **{n_clean}** with contracts and no axioms, foreign shims, `proved = False` "
         f"targets or `unproved` modules. The scan reads code and does not run the prover: "
         f"**{n_ci}** {'has' if n_ci == 1 else 'have'} had {'its' if n_ci == 1 else 'their'} proofs checked by the compiler in CI so far.",
         "",
@@ -498,11 +501,11 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         "| Mark | Meaning |",
         "|---|---|",
         f'| {ri("rattle", "Rattle")} {ri("antt", "AnTT")} {ri("rattle-antt", "Rattle + AnTT")} | ecosystem: Rattle code, AnTT proofs, or both |',
-        f'| {ri("end-to-end", "end-to-end")} {ri("antt-proved", "AnTT proved")} | static scan: specs or contracts, and no `proved = False`, `unproved` modules, foreign shims or AnTT axioms found. Not a proof check |',
+        f'| {ri("end-to-end", "end-to-end")} {ri("antt-proved", "AnTT proved")} | static scan: contracts, and no `proved = False`, `unproved` modules, foreign shims or AnTT axioms found. Not a proof check |',
         f'| {ri("with-axioms", "with axioms")} | static scan: rests on axioms or foreign (FFI) code |',
         f'| {ri("memory-safe", "memory-safe")} {ri("partial", "partial")} {ri("unproved", "unproved")} | static scan: built through the verifier but states no contracts; some targets or modules unproved; no proofs |',
-        f'| {ri("pass", "proved in CI")} {ri("axioms", "axioms in CI")} {ri("code", "code only")} {ri("fail", "fails")} {ri("timeout", "timeout")} | '
-        f'CI on Linux x86-64{f" with Rattle {md_escape(tc)}" if tc else ""}: proved, proved with axioms, builds without running proofs, fails, timed out |',
+        f'| {ri("pass", "proved in CI")} {ri("axioms", "axioms in CI")} {ri("partial", "partly proved in CI")} {ri("code", "code only")} {ri("fail", "fails")} {ri("timeout", "timeout")} | '
+        f'CI on Linux x86-64{f" with Rattle {md_escape(tc)}" if tc else ""}: proved, proved with axioms, partly proved, builds with nothing proved, code or proofs fail, timed out |',
         f'| {ri("star", "stars")} | stars on the source repository |',
         f'| {ri("warn", "no license")} {ri("archived", "archived")} | no license file, so nobody may reuse the code yet; archived by its author |',
         "",
@@ -559,7 +562,7 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
 ACTIVE = ' class="active" aria-current="page"'
 SITE_ROOT = urllib.parse.urlparse(SITE).path.rstrip("/") + "/"
 ECO_ICON = {"rattle": "rattle", "antt": "antt", "both": "rattle-antt"}
-CI_ICON = {"proved": "pass", "axioms": "axioms", "code": "code", "fail": "fail",
+CI_ICON = {"proved": "pass", "axioms": "axioms", "partial": "partial", "code": "code", "proof-fail": "fail", "fail": "fail",
            "timeout": "timeout", "skip": "skip", "untested": "untested"}
 CAT_TITLES = {}
 
@@ -670,7 +673,7 @@ def tier_badge(tier, root):
 def ci_badge(cs, root):
     if not cs or cs == "skip":
         return ""
-    return f'<span class="badge st-{h(cs)}" title="CI result on Linux x86-64">{icon(CI_ICON.get(cs, "skip"), root)}CI {h(cs)}</span>'
+    return f'<span class="badge st-{h(cs)}" title="CI result on Linux x86-64">{icon(CI_ICON.get(cs, "skip"), root)}CI {h(CI_LABELS.get(cs, cs))}</span>'
 
 
 def cat_tile(cat_id, root, cls="tile"):
@@ -770,7 +773,7 @@ def home_page(cats, entries, ref_time, authors):
       <dl class="figures">
         <div><dt>projects</dt><dd>{n_total}</dd></div>
         <div><dt>authors</dt><dd>{len(authors)}</dd></div>
-        <div title="Static scan of the source: specs or contracts and no escape hatches found"><dt>clean in static scan</dt><dd>{n_clean}</dd></div>
+        <div title="Static scan of the source: contracts and no escape hatches found"><dt>clean in static scan</dt><dd>{n_clean}</dd></div>
         <div title="Proofs accepted by the compiler in the compatibility run"><dt>proof-checked in CI</dt><dd>{n_ci}</dd></div>
       </dl>
     </div>
@@ -962,6 +965,13 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
             rows.append(f"<dt>Stage</dt><dd><code>{h(c_linux['stage'])}</code></dd>")
         if c_linux.get("toolchain"):
             rows.append(f"<dt>Toolchain</dt><dd><code>{h(c_linux['toolchain'])}</code></dd>")
+        if c_linux.get("commit"):
+            rows.append(f"<dt>Commit</dt><dd><code>{h(c_linux['commit'][:12])}</code></dd>")
+        if c_linux.get("proof_checked_at"):
+            rows.append(f"<dt>Proofs checked</dt><dd>{h(c_linux['proof_checked_at'][:10])}</dd>")
+        excluded = (c_linux.get("proved_false_targets") or []) + (c_linux.get("unproved_modules") or [])
+        if excluded:
+            rows.append(f"<dt>Not proved</dt><dd>{', '.join(f'<code>{h(t)}</code>' for t in excluded)}</dd>")
         if note:
             rows.append(f"<dt>Note</dt><dd>{h(note)}</dd>")
         compat_html = panel("CI build &amp; proof check &middot; Linux x86-64", "compilers-and-vms", R,
@@ -1134,7 +1144,8 @@ def compat_page(entries, compat_doc):
         )
     sels = (f'<select id="ce" aria-label="Ecosystem">{ECO_OPTS}</select>'
             '<select id="cs" aria-label="Status"><option value="">All statuses</option><option value="proved">proved</option>'
-            '<option value="axioms">axioms</option><option value="code">code</option><option value="fail">fail</option>'
+            '<option value="axioms">axioms</option><option value="partial">partly proved</option><option value="code">code</option>'
+            '<option value="proof-fail">proofs fail</option><option value="fail">fail</option>'
             '<option value="timeout">timeout</option><option value="skip">skip</option><option value="untested">untested</option></select>')
     body = f"""
 {page_head("Build &amp; proof compatibility", f"Automated Linux x86-64 checks using a precompiled Rattle toolchain and AnTT checker. Toolchain <code>{h(tc)}</code>, last run <code>{h(ran)}</code>.", big_tile("compilers-and-vms", R))}

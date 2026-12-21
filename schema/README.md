@@ -19,12 +19,11 @@ the site's snippet pins (the latest tag, else the default branch) and reads ever
 workflows that call the compiler directly. It does not run the compiler:
 
 - `end-to-end`: Rattle targets (or a script running `rattle-run --proved` / `rattle build`) with
-  contracts, `specs/` or `proofs/`, and no `proved = False`, `unproved` module list, foreign shims or
-  AnTT axioms.
+  contracts, and no `proved = False`, `unproved` module list, foreign shims or AnTT axioms.
 - `with-axioms`: As above, but resting on AnTT `axiom` declarations or foreign `shims`.
 - `partial`: Some targets set `proved = False`, or a target lists `unproved = [...]` modules.
-- `memory-safe`: Built through the verifier but states no contract, spec or proof: memory and type
-  safety only.
+- `memory-safe`: Built through the verifier but states no contract: memory and type safety only. A `specs/`
+  or `proofs/` directory does not change that by itself.
 - `unproved`: Every target sets `proved = False`, or there is Rattle code and nothing that builds it
   with proofs.
 - `antt-proved`: AnTT project with no `axiom` declarations.

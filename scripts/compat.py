@@ -1,12 +1,14 @@
 """Build-test and proof-check Rattle and AnTT entries on Linux x86-64.
 
 Statuses:
-  proved   - Bazel proof build or `antt check` succeeded cleanly without axioms
-  axioms   - proof check succeeded with declared axioms or foreign shims
-  code     - Rattle code built (`--output_groups=code` or `rattle build --unproved`), proofs skipped or failed
-  fail     - clone, code build or proof check failed
-  timeout  - proof check exceeded time or memory limit after code built
-  skip     - entry is not build-tested
+  proved      - Bazel proof build or `antt check` succeeded, with nothing excluded and no axioms
+  axioms      - proof check succeeded with declared axioms or foreign shims
+  partial     - proof check succeeded, but some targets set `proved = False` or list `unproved` modules
+  code        - Rattle code built (`--output_groups=code`); proofs not run, or every target opts out of them
+  proof-fail  - Rattle code built, but the proof build failed
+  fail        - clone, code build or `antt check` failed
+  timeout     - proof check exceeded time or memory limit after code built
+  skip        - entry is not build-tested
 
     python scripts/compat.py libs [--shard 0/2] [--only id,id] [--stale]
     python scripts/compat.py run --out F [--shard 0/2] [--only id,id] [--stale] [--prove]
@@ -29,7 +31,9 @@ import tempfile
 import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from audit import ATTR, iter_calls, strip_line_comments  # noqa: E402
+from audit import (  # noqa: E402
+    ANTT_AXIOM, ATTR, is_test_path, iter_calls, parse_build_bazel, strip_line_comments, strip_starlark_comments,
+)
 from entries import ROOT, load_entries, load_meta  # noqa: E402
 
 OS = {"Linux": "linux", "Darwin": "macos", "Windows": "windows"}.get(platform.system(), "linux")
@@ -191,6 +195,73 @@ def clone_repo(repo_url, ref, dest, env):
     )
 
 
+def head_commit(repo_dir, env):
+    """The commit a clone is at, so a result can be tied to code rather than to a branch name that moves."""
+    rc, out, _ = sh(["git", "rev-parse", "HEAD"], repo_dir, env, 60)
+    out = out.strip()
+    return out if rc == 0 and re.fullmatch(r"[0-9a-f]{40,64}", out) else None
+
+
+def proof_gaps(root, prefix=""):
+    """What the sources under root exclude from the proof build, which Bazel does not report on success.
+
+    Read before building, from every BUILD file and .antt source. Labels are relative to root, below prefix.
+    """
+    root = pathlib.Path(root)
+    gaps = {"targets": [], "proved_false": [], "unproved_modules": [], "shims": False, "axioms": []}
+    for d, dirnames, files in os.walk(root):
+        dirnames[:] = [n for n in dirnames if n != ".git"]
+        rel = pathlib.Path(d).relative_to(root).as_posix()
+        pkg = "/".join(p for p in (prefix.strip("/"), "" if rel == "." else rel) if p)
+        for f in files:
+            is_build = f == "BUILD.bazel" or (f == "BUILD" and "BUILD.bazel" not in files)
+            path = f if rel == "." else f"{rel}/{f}"
+            if not is_build and not (f.endswith(".antt") and not is_test_path(path)):
+                continue
+            try:
+                text = (pathlib.Path(d) / f).read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            if is_build:
+                targets, proved_false, unproved, shims = parse_build_bazel(text)
+                gaps["targets"] += [f"//{pkg}:{t}" for t in targets]
+                gaps["proved_false"] += [f"//{pkg}:{t}" for t in proved_false]
+                gaps["unproved_modules"] += unproved
+                gaps["shims"] = gaps["shims"] or shims
+            else:
+                gaps["axioms"] += ANTT_AXIOM.findall(strip_line_comments(text, "--"))
+    return gaps
+
+
+def full_label(target):
+    """//a/b -> //a/b:b, the form proof_gaps uses."""
+    return target if ":" in target else f"{target}:{target.rstrip('/').rsplit('/', 1)[-1]}"
+
+
+NO_AXIOMS = re.compile(r"\b(?:0|no|zero|without(?: any)?)\s+axioms?\b|\baxioms?(?: used)?\s*[:=]\s*(?:0\b|none\b|\[\s*\])"
+                       r"|\baxiom-free\b", re.I)
+
+
+def log_names_axioms(log):
+    """Whether a successful proof log speaks of axioms, other than to say there are none."""
+    return "axiom" in NO_AXIOMS.sub("", log).lower()
+
+
+def proof_status(e, targets, gaps, log):
+    """(status, extra fields) for a proof build that succeeded: success covers only what was asked to be proved."""
+    pf, asked = set(gaps["proved_false"]), {full_label(t) for t in targets}
+    wildcard = any(t.endswith(("...", ":all", ":*")) for t in targets)
+    if pf and (pf >= set(gaps["targets"]) or (not wildcard and asked <= pf)):
+        return "code", {"detail": "every target built sets proved = False, so nothing was proved"}
+    if pf or gaps["unproved_modules"]:
+        return "partial", {
+            **({"proved_false_targets": sorted(pf)} if pf else {}),
+            **({"unproved_modules": sorted(set(gaps["unproved_modules"]))} if gaps["unproved_modules"] else {}),
+        }
+    shims = gaps["shims"] or (e.get("native") or {}).get("foreign_shims")
+    return ("axioms" if shims or gaps["axioms"] or log_names_axioms(log) else "proved"), {}
+
+
 def indexed_modules(es, ms):
     """{bazel module name: (repo url, ref, commit)} for entries that declare a build.module."""
     out = {}
@@ -229,7 +300,7 @@ def rewrite_local_overrides(module_bazel, modules):
 
     out, pos = [], 0
     for _, body, start, end in iter_calls(text, ("local_path_override",)):
-        name = dict(ATTR.findall(strip_line_comments(body, "#"))).get("module_name")
+        name = dict(ATTR.findall(strip_starlark_comments(body))).get("module_name")
         if not name:
             continue
         out.append(text[pos:start])
@@ -321,7 +392,9 @@ def run_bazel(e, ref, work, env, home, prove=False, code_only=False, modules=Non
         return result("skip", ref, "plan", reason=f"index entry: build.subdir {subdir} does not exist at {ref}")
     targets = (e.get("compat") or {}).get("targets") or build.get("targets") or ["//..."]
     caches = [f"--repository_cache={CACHE_DIR / 'repo'}", f"--disk_cache={CACHE_DIR / 'disk'}"]
-    extra = {}
+    commit = head_commit(repo_dir, env)
+    extra = {"commit": commit} if commit else {}
+    gaps = proof_gaps(cwd, build.get("in_tree") or "")
 
     if build.get("in_tree"):
         # A package of the anthropics/rattle workspace: copy it there and build from the workspace.
@@ -334,7 +407,8 @@ def run_bazel(e, ref, work, env, home, prove=False, code_only=False, modules=Non
         shutil.copytree(cwd, dest, ignore=shutil.ignore_patterns(".git"))
         base_cmd = [*bazel_startup(work, home_rc=False), "build", *caches, "--local_resources=memory=10000"]
         try:
-            return _bazel_steps(e, ref, ws, env, base_cmd, targets, prove, code_only, {"in_tree": build["in_tree"]})
+            return _bazel_steps(e, ref, ws, env, base_cmd, targets, prove, code_only,
+                                {**extra, "in_tree": build["in_tree"]}, gaps)
         finally:
             bazel_shutdown(work, ws, env, home_rc=False)
             force_rmtree(dest)
@@ -358,12 +432,12 @@ def run_bazel(e, ref, work, env, home, prove=False, code_only=False, modules=Non
     base_cmd = [*bazel_startup(work), "build", *override, *caches, "--local_resources=memory=10000"]
 
     try:
-        return _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra)
+        return _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra, gaps)
     finally:
         bazel_shutdown(work, cwd, env)
 
 
-def _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra):
+def _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra, gaps):
     rc, log, secs = sh([*base_cmd, "--output_groups=code", *targets], cwd, env, CODE_TIMEOUT)
     if rc != 0:
         if re.search(r"no such (target|package) '//", log):
@@ -378,13 +452,11 @@ def _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra):
 
     rc, plog, psecs = sh([*base_cmd, *targets], cwd, env, PROVE_TIMEOUT)
     if rc == 0:
-        has_shims = bool((e.get("native") or {}).get("foreign_shims"))
-        has_axioms = "axiom" in plog.lower() or "with-axioms" in plog.lower()
-        st = "axioms" if (has_shims or has_axioms) else "proved"
-        return result(st, ref, "prove", seconds=round(secs + psecs, 1), **extra)
+        st, why = proof_status(e, targets, gaps, plog)
+        return result(st, ref, "prove", seconds=round(secs + psecs, 1), **extra, **why)
     if rc in (-1, 137) or "OutOfMemoryError" in plog:
         return result("timeout", ref, "prove", plog, seconds=round(secs + psecs, 1), **extra)
-    return result("code", ref, "prove", plog, seconds=round(secs + psecs, 1), **extra)
+    return result("proof-fail", ref, "prove", plog, seconds=round(secs + psecs, 1), **extra)
 
 
 def _walk_limited(root, max_depth):
@@ -492,13 +564,14 @@ def run_antt(e, ref, work, env, home, antt_mounts=None):
     proj_path = repo_dir / proj_rel
     cwd = proj_path.parent if proj_path.exists() else repo_dir
 
+    commit = head_commit(repo_dir, env)
     antt_lib = find_antt_lib(home)
     resolved = []
     rewrite_antt_project(proj_path, antt_lib, antt_mounts or {}, work, env, resolved)
 
     check_dir = (e.get("compat") or {}).get("antt_check_dir") or ("src" if (cwd / "src").is_dir() else ".")
     env_antt = dict(env, ANTT_CACHE_DIR=str(work / "antt-cache"))
-    extra = {"resolved_mounts": resolved} if resolved else {}
+    extra = {**({"commit": commit} if commit else {}), **({"resolved_mounts": resolved} if resolved else {})}
     rc, log, secs = sh([antt, "check", check_dir], cwd, env_antt, ANTT_TIMEOUT)
     if rc == 0:
         st = "axioms" if "accepted:with-axioms" in log else "proved"
@@ -517,12 +590,15 @@ def proof_order(ids, prev):
 
 
 def keep_proof_result(old, new):
-    """A run that skipped proofs must not erase a proof result for the same ref and toolchain."""
+    """A run that skipped proofs must not erase a proof result for the same commit and toolchain.
+
+    The ref is not enough: a branch keeps its name when its code changes, and tags get moved.
+    """
     if not old or not new:
         return False
     skipped_proofs = new.get("status") == "code" and new.get("stage") == "code-build"
-    had_proofs = old.get("status") in ("proved", "axioms", "timeout") or old.get("stage") == "prove"
-    same = old.get("ref") == new.get("ref") and old.get("toolchain") == new.get("toolchain")
+    had_proofs = old.get("stage") in ("prove", "antt-check")
+    same = bool(old.get("commit")) and all(old.get(k) == new.get(k) for k in ("commit", "ref", "toolchain"))
     return skipped_proofs and had_proofs and same
 
 

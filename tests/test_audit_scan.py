@@ -124,6 +124,28 @@ class TestScan(unittest.TestCase):
         self.assertEqual(info["module_roots"], [])
 
 
+class TestComments(unittest.TestCase):
+    def test_commented_out_build_code_is_ignored(self):
+        text = ('# rattle_library(name = "old", proved = False, shims = ":c")\n'
+                'rattle_library(\n    name = "a#1",  # proved = False until the proof landed\n    tags = ["#x"],\n)\n')
+        self.assertEqual(audit.parse_build_bazel(text), (["a#1"], [], [], False))
+
+    def test_code_comments_strings_and_lifetimes(self):
+        s = audit.strip_code_comments
+        self.assertEqual(s("a // b\nc"), "a \nc")
+        self.assertEqual(s("a /* x /* ensures { y } */ z */ b"), "a   b")
+        self.assertEqual(s("a /* 1\n2 */ b").count("\n"), 1)
+        self.assertEqual(s('let u = "http://x"; // c'), 'let u = "http://x"; ')
+        self.assertEqual(s('let u = r#"a "/* b"#; k'), 'let u = r#"a "/* b"#; k')
+        self.assertEqual(s("let q = '\"'; // c\nfn f<'a>(x: &'a u8) {} // d"), "let q = '\"'; \nfn f<'a>(x: &'a u8) {} ")
+        self.assertEqual(s("let e = '\\''; /* c */ k"), "let e = '\\'';   k")
+
+    def test_contracts_in_block_comments_do_not_count(self):
+        info = scan({"MODULE.bazel": 'module(name = "m")', "BUILD.bazel": 'rattle_library(name = "x")',
+                     "src/lib.rt": "/* pub fn f() ensures { true } {} */\npub fn g() {}\n"})
+        self.assertEqual((info["contract_clauses"], info["pub_fns"], info["tier"]), (0, 1, "memory-safe"))
+
+
 class TestTiers(unittest.TestCase):
     base = {
         "rattle_targets": ["//:lib"], "proved_false_targets": [], "unproved_modules": [], "rt_files": 3,
@@ -135,6 +157,8 @@ class TestTiers(unittest.TestCase):
     def test_targets_without_any_contract_are_memory_safe(self):
         self.assertEqual(audit.classify_tier(CRATE, dict(self.base)), "memory-safe")
         self.assertEqual(audit.classify_tier(CRATE, dict(self.base, contract_clauses=4)), "end-to-end")
+        folders = dict(self.base, has_specs=True, has_proofs=True)
+        self.assertEqual(audit.classify_tier(CRATE, folders), "memory-safe")
 
     def test_code_without_a_proved_build(self):
         no_targets = dict(self.base, rattle_targets=[], contract_clauses=5)

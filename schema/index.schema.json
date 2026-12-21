@@ -514,7 +514,9 @@
                 "enum": [
                   "proved",
                   "axioms",
+                  "partial",
                   "code",
+                  "proof-fail",
                   "fail",
                   "timeout",
                   "skip"
@@ -531,6 +533,21 @@
               },
               "reason": {
                 "type": "string"
+              },
+              "commit": {
+                "type": "string"
+              },
+              "proved_false_targets": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "unproved_modules": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               },
               "toolchain": {
                 "type": "string"

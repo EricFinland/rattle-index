@@ -161,7 +161,8 @@
   };
 
   const ECO_ICON = { rattle: "rattle", antt: "antt", both: "rattle-antt" };
-  const CI_ICON = { proved: "pass", axioms: "axioms", code: "code", fail: "fail", timeout: "timeout", untested: "untested" };
+  const CI_LABELS = { partial: "partly proved", "proof-fail": "proofs fail" };
+  const CI_ICON = { proved: "pass", axioms: "axioms", partial: "partial", code: "code", "proof-fail": "fail", fail: "fail", timeout: "timeout", untested: "untested" };
   const icon = (n, duo) => `<svg class="i" aria-hidden="true"><use href="assets/icons.svg#${duo ? "d" : "i"}-${esc(n)}"/></svg>`;
 
   function renderCard(x) {
@@ -169,7 +170,7 @@
       ? `<span class="badge tier-${esc(x.tr)}" title="Static verification tier">${icon(x.tr)}${esc(TIERS[x.tr] || x.tr)}</span>`
       : "";
     const ciBadge = x.cs && x.cs !== "skip"
-      ? `<span class="badge st-${esc(x.cs)}" title="CI result on Linux x86-64">${icon(CI_ICON[x.cs] || "skip")}CI ${esc(x.cs)}</span>`
+      ? `<span class="badge st-${esc(x.cs)}" title="CI result on Linux x86-64">${icon(CI_ICON[x.cs] || "skip")}CI ${esc(CI_LABELS[x.cs] || x.cs)}</span>`
       : "";
     const tags = x.t.slice(0, 4).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
     const side = [];
