@@ -107,7 +107,7 @@ def ago(iso, ref_time):
     return f"{days // 365}y ago"
 
 
-def build_snippet(e, m):
+def build_snippet(e, m, a=None):
     """Generate a copyable Bazel MODULE.bazel or AnTT antt-project.json snippet."""
     b = e.get("build")
     if not b:
@@ -116,6 +116,29 @@ def build_snippet(e, m):
     repo = (m or {}).get("canonical_repo") or e.get("repo")
     ref = (m or {}).get("latest_tag") or (m or {}).get("default_branch") or "main"
     commit = (m or {}).get("latest_tag_commit")
+    subdir = (b.get("subdir") or "").strip("/")
+    targets = b.get("targets") or []
+
+    if sys_kind == "bazel" and repo and b.get("in_tree"):
+        # No module of its own: it is a package of the anthropics/rattle workspace.
+        src = f"/tmp/{e['name']}/{subdir}/." if subdir else f"/tmp/{e['name']}/."
+        lines = [
+            "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.",
+            f"git clone --depth 1 --branch {ref} {repo}.git /tmp/{e['name']}",
+            f"mkdir -p {b['in_tree']} && cp -r {src} {b['in_tree']}/",
+        ]
+        if targets:
+            lines.append(f"bazel build {' '.join(targets[:2])}")
+        return "\n".join(lines)
+
+    if sys_kind == "bazel" and repo and a and a.get("source") and not a.get("module_roots"):
+        # BUILD files naming @rattle but no MODULE.bazel: there is no module to depend on.
+        return "\n".join([
+            "# The repository has no MODULE.bazel, so it cannot be a bazel_dep.",
+            f"# Copy {subdir + '/' if subdir else 'its BUILD.bazel and sources'} into a module of yours "
+            "that has bazel_dep(name = \"rattle\").",
+            f"git clone --depth 1 --branch {ref} {repo}.git",
+        ])
 
     if sys_kind == "bazel" and repo:
         mod = b.get("module") or re.sub(r"[^a-z0-9_]+", "_", e["name"].lower()).strip("_")
@@ -126,9 +149,10 @@ def build_snippet(e, m):
             f'    module_name = "{mod}",',
             f'    remote = "{repo}.git",',
             f"    {pin},",
-            ")",
         ]
-        targets = b.get("targets") or []
+        if subdir:
+            lines.append(f'    strip_prefix = "{subdir}",')
+        lines.append(")")
         if targets:
             dep = f"@{mod}{targets[0]}" if targets[0].startswith("//") else f"@{mod}//{targets[0]}"
             lines.append(f'# In BUILD.bazel deps: "{dep}"')
@@ -179,7 +203,8 @@ def model(e, m, audit_rec, compat_rec):
             "ref": ref,
             "pinned": pinned,
             "commit": (m or {}).get("latest_tag_commit"),
-            "snippet": build_snippet(e, m) if available else None,
+            "in_tree": b_raw.get("in_tree"),
+            "snippet": build_snippet(e, m, audit_rec) if available else None,
         }
 
     audit_obj = None
@@ -199,7 +224,12 @@ def model(e, m, audit_rec, compat_rec):
             "unproved_modules": audit_rec.get("unproved_modules") or [],
             "axioms": audit_rec.get("axioms") or [],
             "contract_clauses": audit_rec.get("contract_clauses", 0),
+            "partial_fns": audit_rec.get("partial_fns", 0),
+            "pub_fns": audit_rec.get("pub_fns", 0),
+            "pub_fns_specified": audit_rec.get("pub_fns_specified", 0),
+            "contracts": audit_rec.get("contracts") or [],
             "holes": audit_rec.get("holes", 0),
+            "audited_ref": audit_rec.get("ref"),
         }
 
     compat_obj = None
@@ -244,6 +274,78 @@ def owner_of(x):
     return m.group(1) if m else None
 
 
+TRUST_RANK = {"end-to-end": 0, "antt-proved": 0, "with-axioms": 1, "antt-with-axioms": 1,
+              "memory-safe": 2, "partial": 3, "unproved": 4}
+
+
+def _norm_repo(url):
+    u = (url or "").strip().lower().rstrip("/")
+    u = re.sub(r"\.git$", "", u)
+    u = re.sub(r"^git@github\.com:", "https://github.com/", u)
+    return u
+
+
+def link_dependencies(entries, audit):
+    """Resolve each entry's bazel_deps and AnTT mounts to other entries; fill deps, used_by and trust_closure.
+
+    The trust closure is the weakest static tier among everything an entry transitively depends on: a crate
+    whose own code is end-to-end but which calls a crate resting on axioms rests on those axioms too.
+    """
+    by_id = {x["id"]: x for x in entries}
+    by_module, by_remote, by_name = {}, {}, {}
+    for x in entries:
+        a = audit.get(x["id"]) or {}
+        for mod in {(x.get("build") or {}).get("module"), a.get("module_name")} - {None}:
+            by_module.setdefault(mod, x["id"])
+        for url in {x.get("repo"), x.get("url")} - {None, ""}:
+            by_remote[_norm_repo(url)] = x["id"]
+            by_name.setdefault(_norm_repo(url).rsplit("/", 1)[-1], []).append(x["id"])
+
+    for x in entries:
+        a = audit.get(x["id"]) or {}
+        owner = owner_of(x)
+        deps = []
+
+        def add(dep_id, via):
+            if dep_id and dep_id != x["id"] and all(d["id"] != dep_id for d in deps):
+                deps.append({"id": dep_id, "via": via})
+
+        for d in a.get("module_deps") or []:
+            add(by_remote.get(_norm_repo(d.get("remote"))) or by_module.get(d["module"]), f"bazel_dep {d['module']}")
+        for mount, path in (a.get("mount_paths") or {}).items():
+            parts = [p for p in str(path).replace("\\", "/").split("/") if p not in ("", ".", "..")]
+            if not parts or not str(path).startswith(".."):
+                continue
+            cands = by_name.get(parts[-1].lower(), [])
+            same_owner = [c for c in cands if owner_of(by_id[c]) == owner]
+            pick = (same_owner or cands)[:1]
+            add(pick[0] if pick else None, f"AnTT mount {mount}")
+        x["deps"] = deps
+        x["used_by"] = []
+
+    for x in entries:
+        for d in x["deps"]:
+            by_id[d["id"]]["used_by"].append(x["id"])
+
+    for x in entries:
+        seen, stack, worst = set(), [d["id"] for d in x["deps"]], None
+        while stack:
+            i = stack.pop()
+            if i in seen:
+                continue
+            seen.add(i)
+            stack.extend(d["id"] for d in by_id[i]["deps"])
+        own = TRUST_RANK.get(tier_of(x))
+        weakest = [i for i in seen if TRUST_RANK.get(tier_of(by_id[i])) is not None]
+        if weakest and own is not None:
+            rank = max(TRUST_RANK[tier_of(by_id[i])] for i in weakest)
+            if rank > own:
+                worst = {"tier": next(tier_of(by_id[i]) for i in sorted(weakest) if TRUST_RANK[tier_of(by_id[i])] == rank),
+                         "from": sorted(i for i in weakest if TRUST_RANK[tier_of(by_id[i])] == rank)}
+        x["transitive_deps"] = sorted(seen)
+        x["trust_closure"] = worst
+
+
 def load_all():
     with (ROOT / "schema" / "categories.toml").open("rb") as f:
         cats = tomllib.load(f)["category"]
@@ -260,6 +362,7 @@ def load_all():
     compat = compat_doc.get("results") or {}
 
     entries = [model(e, meta.get(id_), audit.get(id_), compat.get(id_)) for id_, (_, e) in raw_entries.items()]
+    link_dependencies(entries, audit)
     entries.sort(key=lambda x: (-(x["stars"] or 0), x["name"].lower()))
     return cats, entries, meta_doc, audit_doc, compat_doc, history_doc, tags_doc, swh_doc
 
@@ -299,8 +402,11 @@ README_TIER_SHORT = {
     "end-to-end": "end-to-end", "antt-proved": "AnTT proved", "with-axioms": "with axioms",
     "antt-with-axioms": "AnTT + axioms", "memory-safe": "memory-safe", "partial": "partial", "unproved": "unproved",
 }
-README_CI = {"proved": "CI: proved", "axioms": "CI: proved with axioms", "code": "CI: builds, proofs not run",
-             "fail": "CI: fails", "timeout": "CI: timed out"}
+README_CI = {"proved": "CI: proved", "axioms": "CI: proved with axioms",
+             "partial": "CI: proved except for parts the project excludes", "code": "CI: builds, nothing proved",
+             "proof-fail": "CI: builds, but the proof check fails", "fail": "CI: fails", "timeout": "CI: timed out"}
+# How a CI status reads in a badge, where it differs from its id.
+CI_LABELS = {"partial": "partly proved", "proof-fail": "proofs fail"}
 
 
 def ri(name, alt, size=18):
@@ -320,7 +426,7 @@ def readme_entry(x):
         facts.append(f'{ri(tier, TIERS.get(tier, tier), 14)} {README_TIER_SHORT.get(tier, tier)}')
     cs = ci_of(x)
     if cs in README_CI:
-        facts.append(f'{ri(CI_ICON[cs], README_CI[cs], 14)} CI {cs}')
+        facts.append(f'{ri(CI_ICON[cs], README_CI[cs], 14)} CI {CI_LABELS.get(cs, cs)}')
     if x["license"] == "none":
         facts.append(f'{ri("warn", "no license", 14)} no license')
     if x["archived"]:
@@ -337,7 +443,8 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
     n_total = len(entries)
     n_rattle = sum(1 for x in entries if x["ecosystem"] in ("rattle", "both"))
     n_antt = sum(1 for x in entries if x["ecosystem"] in ("antt", "both"))
-    n_proved = sum(1 for x in entries if tier_of(x) in ("end-to-end", "antt-proved"))
+    n_clean = sum(1 for x in entries if tier_of(x) in ("end-to-end", "antt-proved"))
+    n_ci = sum(1 for x in entries if ci_of(x) in ("proved", "axioms"))
     kind_counts = {k: sum(1 for x in entries if x["kind"] == k) for k in KINDS}
     shown_kinds = [k for k in KINDS if kind_counts[k]]
     tc = (compat_doc or {}).get("toolchain")
@@ -362,7 +469,8 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         f'  <a href="{SOURCE}/actions/workflows/update.yml"><img alt="update" src="{SOURCE}/actions/workflows/update.yml/badge.svg"></a>',
         f'  <a href="{SOURCE}/actions/workflows/compat.yml"><img alt="compat" src="{SOURCE}/actions/workflows/compat.yml/badge.svg"></a>',
         f'  <a href="#contents"><img alt="{n_total} entries" src="https://img.shields.io/badge/entries-{n_total}-c4431f"></a>',
-        f'  <a href="{SITE}/verification/"><img alt="{n_proved} proved" src="https://img.shields.io/badge/proved%20(static)-{n_proved}-1d7347"></a>',
+        f'  <a href="{SITE}/verification/"><img alt="{n_clean} pass the static scan" src="https://img.shields.io/badge/static%20scan%20clean-{n_clean}-0d6a82"></a>',
+        f'  <a href="{SITE}/compat/"><img alt="{n_ci} proof-checked in CI" src="https://img.shields.io/badge/proof--checked%20in%20CI-{n_ci}-{"1d7347" if n_ci else "6a7079"}"></a>',
         '  <a href="#licence"><img alt="Licence: MIT and CC0" src="https://img.shields.io/badge/licence-MIT%20%2B%20CC0-6a7079"></a>',
         "</p>",
         "",
@@ -374,8 +482,10 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         "",
         f"Crates, AnTT formal models and proof libraries, toolchains, editor support and programs for "
         f"[Rattle](https://github.com/anthropics/rattle) and its proof assistant AnTT: **{n_total}** projects "
-        f"({n_rattle} Rattle, {n_antt} AnTT), each described in our own words and statically audited for what it "
-        f"actually proves. **{n_proved}** are proved with no axioms, `proved = False` targets or `unproved` modules.",
+        f"({n_rattle} Rattle, {n_antt} AnTT), each described in our own words. A static scan of each repository's "
+        f"source finds **{n_clean}** with contracts and no axioms, foreign shims, `proved = False` "
+        f"targets or `unproved` modules. The scan reads code and does not run the prover: "
+        f"**{n_ci}** {'has' if n_ci == 1 else 'have'} had {'its' if n_ci == 1 else 'their'} proofs checked by the compiler in CI so far.",
         "",
         "> [!NOTE]",
         "> **An index, not a registry.** Every entry links to its author's own repository. Nothing is hosted, "
@@ -391,11 +501,11 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         "| Mark | Meaning |",
         "|---|---|",
         f'| {ri("rattle", "Rattle")} {ri("antt", "AnTT")} {ri("rattle-antt", "Rattle + AnTT")} | ecosystem: Rattle code, AnTT proofs, or both |',
-        f'| {ri("end-to-end", "end-to-end")} {ri("antt-proved", "AnTT proved")} | statically proved: no `proved = False`, `unproved` modules, foreign shims or AnTT axioms found |',
-        f'| {ri("with-axioms", "with axioms")} | proved, but resting on axioms or foreign (FFI) code |',
-        f'| {ri("memory-safe", "memory-safe")} {ri("partial", "partial")} {ri("unproved", "unproved")} | memory-safe without contracts; partly proved; no proofs |',
-        f'| {ri("pass", "proved in CI")} {ri("axioms", "axioms in CI")} {ri("code", "code only")} {ri("fail", "fails")} {ri("timeout", "timeout")} | '
-        f'CI on Linux x86-64{f" with Rattle {md_escape(tc)}" if tc else ""}: proved, proved with axioms, builds without running proofs, fails, timed out |',
+        f'| {ri("end-to-end", "end-to-end")} {ri("antt-proved", "AnTT proved")} | static scan: contracts, and no `proved = False`, `unproved` modules, foreign shims or AnTT axioms found. Not a proof check |',
+        f'| {ri("with-axioms", "with axioms")} | static scan: rests on axioms or foreign (FFI) code |',
+        f'| {ri("memory-safe", "memory-safe")} {ri("partial", "partial")} {ri("unproved", "unproved")} | static scan: built through the verifier but states no contracts; some targets or modules unproved; no proofs |',
+        f'| {ri("pass", "proved in CI")} {ri("axioms", "axioms in CI")} {ri("partial", "partly proved in CI")} {ri("code", "code only")} {ri("fail", "fails")} {ri("timeout", "timeout")} | '
+        f'CI on Linux x86-64{f" with Rattle {md_escape(tc)}" if tc else ""}: proved, proved with axioms, partly proved, builds with nothing proved, code or proofs fail, timed out |',
         f'| {ri("star", "stars")} | stars on the source repository |',
         f'| {ri("warn", "no license")} {ri("archived", "archived")} | no license file, so nobody may reuse the code yet; archived by its author |',
         "",
@@ -452,7 +562,7 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
 ACTIVE = ' class="active" aria-current="page"'
 SITE_ROOT = urllib.parse.urlparse(SITE).path.rstrip("/") + "/"
 ECO_ICON = {"rattle": "rattle", "antt": "antt", "both": "rattle-antt"}
-CI_ICON = {"proved": "pass", "axioms": "axioms", "code": "code", "fail": "fail",
+CI_ICON = {"proved": "pass", "axioms": "axioms", "partial": "partial", "code": "code", "proof-fail": "fail", "fail": "fail",
            "timeout": "timeout", "skip": "skip", "untested": "untested"}
 CAT_TITLES = {}
 
@@ -563,7 +673,7 @@ def tier_badge(tier, root):
 def ci_badge(cs, root):
     if not cs or cs == "skip":
         return ""
-    return f'<span class="badge st-{h(cs)}" title="CI result on Linux x86-64">{icon(CI_ICON.get(cs, "skip"), root)}CI {h(cs)}</span>'
+    return f'<span class="badge st-{h(cs)}" title="CI result on Linux x86-64">{icon(CI_ICON.get(cs, "skip"), root)}CI {h(CI_LABELS.get(cs, cs))}</span>'
 
 
 def cat_tile(cat_id, root, cls="tile"):
@@ -608,7 +718,8 @@ def row_html(x, root, ref_time, compact=False):
 
 def home_page(cats, entries, ref_time, authors):
     n_total = len(entries)
-    n_proved = sum(1 for x in entries if tier_of(x) in ("end-to-end", "antt-proved"))
+    n_clean = sum(1 for x in entries if tier_of(x) in ("end-to-end", "antt-proved"))
+    n_ci = sum(1 for x in entries if ci_of(x) in ("proved", "axioms"))
 
     eco_counts = {k: sum(1 for x in entries if x["ecosystem"] == k) for k in ECOS}
     tier_counts = {}
@@ -662,7 +773,8 @@ def home_page(cats, entries, ref_time, authors):
       <dl class="figures">
         <div><dt>projects</dt><dd>{n_total}</dd></div>
         <div><dt>authors</dt><dd>{len(authors)}</dd></div>
-        <div><dt>proved</dt><dd>{n_proved}</dd></div>
+        <div title="Static scan of the source: contracts and no escape hatches found"><dt>clean in static scan</dt><dd>{n_clean}</dd></div>
+        <div title="Proofs accepted by the compiler in the compatibility run"><dt>proof-checked in CI</dt><dd>{n_ci}</dd></div>
       </dl>
     </div>
     <div class="hero-mark" aria-hidden="true">{LOGO_SVG}</div>
@@ -770,13 +882,20 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
             flags.append("<li><strong>Foreign FFI shims:</strong> links external C or Rust code (treated as an axiom by Rattle).</li>")
         if audit.get("has_rust_dialect"):
             flags.append("<li><strong>Rust dialect:</strong> uses <code>#![dialect(Rust)]</code> or <code>.rs</code> files.</li>")
+        if audit.get("partial_fns"):
+            flags.append(f"<li><strong>Partial functions:</strong> {audit['partial_fns']} marked <code>#[partial]</code>: "
+                         "their contracts hold only if they terminate.</li>")
         if audit.get("holes"):
-            flags.append(f"<li><strong>Open holes (?):</strong> {audit['holes']} detected in sampled <code>.antt</code> files.</li>")
+            flags.append(f"<li><strong>Open holes (?):</strong> {audit['holes']} detected in <code>.antt</code> files.</li>")
         if not flags and tier != "not-applicable":
-            flags.append("<li>No <code>proved = False</code>, <code>unproved</code> lists, foreign shims or AnTT axioms detected statically.</li>")
+            flags.append("<li>No <code>proved = False</code>, <code>unproved</code> lists, foreign shims or AnTT axioms found by the static scan.</li>")
+        if tier != "not-applicable":
+            flags.append("<li>This is a static scan of the source, not a proof check: see <em>CI build &amp; proof check</em> "
+                         "for what the compiler accepted in CI.</li>")
 
         folders = [name for name, key in (("specs/", "has_specs"), ("proofs/", "has_proofs"), ("lemmas/", "has_lemmas")) if audit.get(key)]
-        passport_html = panel("Verification passport &middot; static audit", "shield", R, f"""<div class="badges">
+        ref_note = f" &middot; at <code>{h(audit['audited_ref'])}</code>" if audit.get("audited_ref") else ""
+        passport_html = panel(f"Verification passport &middot; static audit{ref_note}", "shield", R, f"""<div class="badges">
     {tier_badge(tier, R)}
     {"".join(f'<span class="badge">{icon("formal-models", R)}{f}</span>' for f in folders)}
   </div>
@@ -785,10 +904,57 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
     <div class="pstat"><strong>{audit.get('rs_dialect_files', 0)}</strong><span>Rust-dialect .rs</span></div>
     <div class="pstat"><strong>{audit.get('antt_files', 0)}</strong><span>.antt files</span></div>
     <div class="pstat"><strong>{audit.get('bazel_files', 0)}</strong><span>BUILD files</span></div>
-    <div class="pstat"><strong>{audit.get('contract_clauses', 0)}</strong><span>Sampled clauses</span></div>
+    <div class="pstat"><strong>{audit.get('contract_clauses', 0)}</strong><span>Contract clauses</span></div>
+    <div class="pstat"><strong>{audit.get('partial_fns', 0)}</strong><span>Partial fns</span></div>
   </div>
   <h3>Trust assumptions &amp; notes</h3>
   <ul>{"".join(flags)}</ul>""")
+
+    contracts_html = ""
+    if audit and audit.get("pub_fns"):
+        n, k = audit["pub_fns"], audit.get("pub_fns_specified", 0)
+        pct = round(100 * k / n) if n else 0
+        items = []
+        for c in audit.get("contracts") or []:
+            part = ' <span class="badge">#[partial]</span>' if c.get("partial") else ""
+            lis = "".join(
+                f'<li><span class="ck">{h(cl["kind"])}{(" " + h(cl["label"])) if cl.get("label") else ""}</span>'
+                f'<code>{h(cl["text"])}</code></li>'
+                for cl in c["clauses"]
+            )
+            items.append(f'<div class="contract"><h4><code>fn {h(c["fn"])}</code>{part}'
+                         f'<span class="cfile">{h(c["file"])}</span></h4><ul>{lis}</ul></div>')
+        more = ""
+        if k > len(items):
+            more = f'<p class="cnote">Showing {len(items)} of {k} specified functions, shallowest files first.</p>'
+        body = (f'<p class="cnote"><strong>{k}</strong> of <strong>{n}</strong> public functions ({pct}%) state a '
+                "contract. These are the properties the author asks the prover to check; whether it accepted them "
+                "is shown under <em>CI build &amp; proof check</em>.</p>" + "".join(items) + more)
+        contracts_html = panel("What it claims &middot; public API contracts", "formal-models", R, body)
+
+    deps_html = ""
+    by_id = {y["id"]: y for y in entries}
+    if x.get("deps") or x.get("used_by"):
+        def dep_row(i, via=""):
+            y = by_id[i]
+            return (f'<li><a href="{R}e/{h(i)}/">{h(y["name"])}</a> <span class="cfile">{h(owner_of(y) or "")}</span> '
+                    f'{tier_badge(tier_of(y), R) or ""}{(" <span class=cnote>" + h(via) + "</span>") if via else ""}</li>')
+        parts = []
+        tc = x.get("trust_closure")
+        if tc:
+            names = ", ".join(f'<a href="{R}e/{h(i)}/">{h(by_id[i]["name"])}</a>' for i in tc["from"])
+            parts.append(f'<p class="cnote"><strong>Inherited trust:</strong> through its dependencies this project also '
+                         f'rests on {names}, whose static tier is {tier_badge(tc["tier"], R)}. Its own tier describes '
+                         "only its own code.</p>")
+        elif x.get("deps"):
+            n = len(x.get("transitive_deps") or [])
+            parts.append(f'<p class="cnote">All {n} indexed project{"s" if n != 1 else ""} it depends on, directly or '
+                         "not, are at least as strong in the static scan as this one.</p>")
+        if x.get("deps"):
+            parts.append("<h3>Depends on</h3><ul class=\"deplist\">" + "".join(dep_row(d["id"], d["via"]) for d in x["deps"]) + "</ul>")
+        if x.get("used_by"):
+            parts.append("<h3>Used by</h3><ul class=\"deplist\">" + "".join(dep_row(i) for i in sorted(x["used_by"])) + "</ul>")
+        deps_html = panel("Dependencies &amp; trust", "deps", R, "".join(parts))
 
     compat_html = ""
     c_linux = ((x.get("compat") or {}).get("linux"))
@@ -799,6 +965,13 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
             rows.append(f"<dt>Stage</dt><dd><code>{h(c_linux['stage'])}</code></dd>")
         if c_linux.get("toolchain"):
             rows.append(f"<dt>Toolchain</dt><dd><code>{h(c_linux['toolchain'])}</code></dd>")
+        if c_linux.get("commit"):
+            rows.append(f"<dt>Commit</dt><dd><code>{h(c_linux['commit'][:12])}</code></dd>")
+        if c_linux.get("proof_checked_at"):
+            rows.append(f"<dt>Proofs checked</dt><dd>{h(c_linux['proof_checked_at'][:10])}</dd>")
+        excluded = (c_linux.get("proved_false_targets") or []) + (c_linux.get("unproved_modules") or [])
+        if excluded:
+            rows.append(f"<dt>Not proved</dt><dd>{', '.join(f'<code>{h(t)}</code>' for t in excluded)}</dd>")
         if note:
             rows.append(f"<dt>Note</dt><dd>{h(note)}</dd>")
         compat_html = panel("CI build &amp; proof check &middot; Linux x86-64", "compilers-and-vms", R,
@@ -855,6 +1028,8 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
   <div>
     {snippet_html}
     {passport_html}
+    {contracts_html}
+    {deps_html}
     {compat_html}
     {tags_html}
     {sim_html}
@@ -919,6 +1094,10 @@ def verification_page(entries):
             assumptions.append("foreign shims")
         if a.get("has_rust_dialect"):
             assumptions.append("Rust dialect")
+        if a.get("partial_fns"):
+            assumptions.append(f"#[partial] ({a['partial_fns']})")
+        if x.get("trust_closure"):
+            assumptions.append(f"inherits {TIERS.get(x['trust_closure']['tier'], x['trust_closure']['tier'])} via dependencies")
         text = f"{x['name']} {x['id']} {x['description']} {' '.join(x['tags'])} {tier}"
         tb = tier_badge(tier, R) or '<span class="na">N/A</span>'
         rows.append(
@@ -926,6 +1105,7 @@ def verification_page(entries):
             f"{name_cell(x, R)}<td>{eco_badge(x, R)}</td><td>{tb}</td>"
             f'<td class="n">{a.get("rt_files", 0)} / {a.get("antt_files", 0)}</td>'
             f'<td class="n">{a.get("contract_clauses", 0)}</td>'
+            f'<td class="n">{(str(a.get("pub_fns_specified", 0)) + " / " + str(a["pub_fns"])) if a.get("pub_fns") else "–"}</td>'
             f'<td>{h(", ".join(assumptions) or "none detected")}</td></tr>'
         )
     tier_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in TIERS.items())
@@ -938,7 +1118,7 @@ def verification_page(entries):
 {controls(R, "vq", "Filter by project, tag or assumption", sels, "verif-table-count", len(entries))}
 <div class="table-wrap">
   <table id="verif-table">
-    <thead><tr><th>Project</th><th>Ecosystem</th><th>Static tier</th><th class="n">.rt / .antt</th><th class="n">Clauses</th><th>Assumptions / notes</th></tr></thead>
+    <thead><tr><th>Project</th><th>Ecosystem</th><th>Static tier</th><th class="n">.rt / .antt</th><th class="n">Clauses</th><th class="n" title="Public functions with a contract / all public functions">Specified API</th><th>Assumptions / notes</th></tr></thead>
     <tbody>{"".join(rows)}</tbody>
   </table>
 </div>
@@ -964,7 +1144,8 @@ def compat_page(entries, compat_doc):
         )
     sels = (f'<select id="ce" aria-label="Ecosystem">{ECO_OPTS}</select>'
             '<select id="cs" aria-label="Status"><option value="">All statuses</option><option value="proved">proved</option>'
-            '<option value="axioms">axioms</option><option value="code">code</option><option value="fail">fail</option>'
+            '<option value="axioms">axioms</option><option value="partial">partly proved</option><option value="code">code</option>'
+            '<option value="proof-fail">proofs fail</option><option value="fail">fail</option>'
             '<option value="timeout">timeout</option><option value="skip">skip</option><option value="untested">untested</option></select>')
     body = f"""
 {page_head("Build &amp; proof compatibility", f"Automated Linux x86-64 checks using a precompiled Rattle toolchain and AnTT checker. Toolchain <code>{h(tc)}</code>, last run <code>{h(ran)}</code>.", big_tile("compilers-and-vms", R))}
@@ -1082,7 +1263,7 @@ def about_page(entries):
   <div>
     {panel("Principles", "verification-and-auditing", R, f'''<ul>
         <li><strong>Links only:</strong> the index never mirrors, hosts or vendors third-party code.</li>
-        <li><strong>Verification transparency:</strong> every repository is statically audited for <code>proved = False</code>, <code>unproved</code> module lists, foreign FFI shims and AnTT axioms.</li>
+        <li><strong>Verification transparency:</strong> every repository's full source, at the ref the snippet pins, is scanned for <code>proved = False</code>, <code>unproved</code> module lists, foreign FFI shims, AnTT axioms, <code>#[partial]</code> functions and contract clauses. The scan does not run the prover; the compatibility page shows what the compiler itself accepted.</li>
         <li><strong>Original descriptions:</strong> every description is written in our own words and verified against GitHub descriptions.</li>
         <li><strong>Machine readable:</strong> all {len(entries)} entries are exported as <a href="{R}index.json">index.json</a>, <a href="{R}llms.txt">llms.txt</a> and Atom feeds.</li>
       </ul>''')}
@@ -1111,8 +1292,17 @@ def notfound_page():
 
 def badge_svg(x):
     tier = tier_of(x)
-    right = TIERS.get(tier, tier) if tier != "not-applicable" else ECOS.get(x["ecosystem"], x["ecosystem"])
-    color = TIER_COLORS.get(tier, "#6a7079")
+    cs = ci_of(x)
+    if cs in ("proved", "axioms"):
+        # Only a proof check by the compiler earns the green "proved" badge.
+        right = "proved in CI" if cs == "proved" else "proved in CI, axioms"
+        color = TIER_COLORS["end-to-end"] if cs == "proved" else TIER_COLORS.get("with-axioms", "#6a7079")
+    elif tier != "not-applicable":
+        right = f"{TIERS.get(tier, tier)} (static)"
+        color = "#0d6a82" if tier in ("end-to-end", "antt-proved") else TIER_COLORS.get(tier, "#6a7079")
+    else:
+        right = ECOS.get(x["ecosystem"], x["ecosystem"])
+        color = "#6a7079"
     lw = 82
     rw = max(56, len(right) * 7 + 16)
     tw = lw + rw

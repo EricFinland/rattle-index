@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "formspec"
-targets = ["//:formspec"]
+targets = ["//:formspec_core"]
 
 [native]
 foreign_shims = false

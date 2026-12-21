@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "qedb"
-targets = ["//:qedb_embed", "//:qedb"]
+targets = ["//:qedb"]
 
 [native]
 foreign_shims = false

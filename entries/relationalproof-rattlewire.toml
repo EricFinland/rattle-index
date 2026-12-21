@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "rattlewire"
-targets = ["//:rattlewire"]
+targets = ["//:ws_wire"]
 
 [native]
 foreign_shims = true

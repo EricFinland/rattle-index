@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "lanternwold"
-targets = ["//:wold"]
+targets = ["//wold:wold"]
 
 [native]
 foreign_shims = false

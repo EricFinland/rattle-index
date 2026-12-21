@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "coildate"
-targets = ["//coildate:coildate", "//:coildate_cli"]
+targets = ["//coildate:coildate", "//cli:coildate_cli"]
 
 [native]
 foreign_shims = false

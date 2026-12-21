@@ -10,7 +10,8 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//machine:svm"]
+targets = ["//:svm"]
+subdir = "native/svm"
 
 [native]
 foreign_shims = false

@@ -31,20 +31,27 @@ FIELDS = """
     }
   }
 """
-RELEASE = re.compile(r"^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:\.(\d+))?$")
+RELEASE = re.compile(r"^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:\.(\d+))?(?:-([0-9A-Za-z][0-9A-Za-z.-]*))?$")
 FAILED = "FAILED"
 
 
 def latest_tag(nodes):
-    """Return the highest release tag among nodes, or the newest tag if none is semver."""
+    """Return the highest stable version tag, else the highest pre-release, else None.
+
+    Tags that are not versions (build-3237c1496, proof-binaries, ffi-latest, m0) usually mark binary
+    uploads or experiments rather than a source release, so an entry with only those follows its
+    default branch instead.
+    """
     best = None
     for n in nodes:
         m = RELEASE.match(n["name"])
         if m:
-            key = tuple(int(g or 0) for g in m.groups())
+            pre = m.group(5)
+            # Any stable release beats any pre-release; then the highest version wins.
+            key = (pre is None, tuple(int(g or 0) for g in m.groups()[:4]), pre or "")
             if best is None or key > best[0]:
                 best = (key, n)
-    return best[1] if best else (nodes[0] if nodes else None)
+    return best[1] if best else None
 
 
 def commit_of(tag):

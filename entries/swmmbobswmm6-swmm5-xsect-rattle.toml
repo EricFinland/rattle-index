@@ -10,7 +10,7 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//:swmm_xsect"]
+targets = ["//rattle:swmm_xsect"]
 
 [native]
 foreign_shims = false

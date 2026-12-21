@@ -10,7 +10,8 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//:rattle_rng"]
+targets = ["//rattle_rng:rattle_rng"]
+in_tree = "rattle_rng"
 
 [native]
 foreign_shims = false

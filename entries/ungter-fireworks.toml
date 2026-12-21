@@ -10,7 +10,9 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//:certhead"]
+targets = ["//examples/certhead:certhead"]
+subdir = "proof/certhead"
+in_tree = "examples/certhead"
 
 [native]
 foreign_shims = false

@@ -5,7 +5,17 @@
   "description": "One hand-written file, entries/<id>.toml. Facts that change on their own (tags, stars, dates, archived, detected license, static verification audit) are fetched by scripts/fetch_meta.py and scripts/audit.py into data/. See schema/README.md.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "ecosystem", "kind", "category", "tags", "description", "platforms", "native"],
+  "required": [
+    "id",
+    "name",
+    "ecosystem",
+    "kind",
+    "category",
+    "tags",
+    "description",
+    "platforms",
+    "native"
+  ],
   "properties": {
     "id": {
       "description": "Equals the file name without .toml. Lowercase owner and repository joined by '-', e.g. boracomet-rattly. Never changes once published, since index.json consumers key on it.",
@@ -21,21 +31,50 @@
     },
     "ecosystem": {
       "description": "rattle: Rattle language (.rt or Rust dialect .rs with Rattle Bazel rules). antt: AnTT proof assistant (.antt / antt-project.json) without Rattle code. both: combines Rattle crates and standalone AnTT libraries or tooling for both.",
-      "enum": ["rattle", "antt", "both"]
+      "enum": [
+        "rattle",
+        "antt",
+        "both"
+      ]
     },
     "kind": {
       "description": "crate: a Rattle library (rattle_library). proof-lib: an AnTT library, formal model or specification collection. binding: a Rattle crate wrapping C or Rust code via shims/FFI. tool: a developer tool, toolchain, CI action or verifier. editor: editor extension, syntax grammar or LSP client. app: a standalone program written in Rattle. fork: a fork or derivative of anthropics/rattle. learning-resource: tutorials, guides, workshops, examples, benchmarks.",
-      "enum": ["crate", "proof-lib", "binding", "tool", "editor", "app", "fork", "learning-resource"]
+      "enum": [
+        "crate",
+        "proof-lib",
+        "binding",
+        "tool",
+        "editor",
+        "app",
+        "fork",
+        "learning-resource"
+      ]
     },
     "category": {
       "description": "Exactly one; see schema/categories.toml for each one's title and scope.",
       "enum": [
-        "formal-models", "proof-libraries", "verification-and-auditing", "compilers-and-vms",
-        "crypto-and-security", "networking", "databases", "compression-and-archives",
-        "encoding-and-serialization", "text-and-parsing", "math-and-science",
-        "graphics-and-media", "os-and-system", "interop", "domain-specific",
-        "toolchains-and-builds", "testing", "editor-support", "agent-tooling",
-        "applications", "benchmarks", "learning"
+        "formal-models",
+        "proof-libraries",
+        "verification-and-auditing",
+        "compilers-and-vms",
+        "crypto-and-security",
+        "networking",
+        "databases",
+        "compression-and-archives",
+        "encoding-and-serialization",
+        "text-and-parsing",
+        "math-and-science",
+        "graphics-and-media",
+        "os-and-system",
+        "interop",
+        "domain-specific",
+        "toolchains-and-builds",
+        "testing",
+        "editor-support",
+        "agent-tooling",
+        "applications",
+        "benchmarks",
+        "learning"
       ]
     },
     "tags": {
@@ -69,11 +108,18 @@
       "description": "How a user depends on or builds the project. Required for crate, binding and proof-lib.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["system"],
+      "required": [
+        "system"
+      ],
       "properties": {
         "system": {
           "description": "bazel: MODULE.bazel / BUILD.bazel with @rattle rules. antt: antt-project.json / antt check. rattle-cli: direct rattle build invocation. none: not directly built as a Rattle/AnTT target.",
-          "enum": ["bazel", "antt", "rattle-cli", "none"]
+          "enum": [
+            "bazel",
+            "antt",
+            "rattle-cli",
+            "none"
+          ]
         },
         "module": {
           "description": "Bazel module name from MODULE.bazel, e.g. rattle_web.",
@@ -93,6 +139,11 @@
           "description": "Subdirectory containing MODULE.bazel or antt-project.json when not at the repository root.",
           "type": "string",
           "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"
+        },
+        "in_tree": {
+          "description": "For a crate without its own MODULE.bazel that is built as a package inside an anthropics/rattle checkout: the directory under the checkout's rattle/ workspace that build.subdir (or the repository) is copied to, e.g. examples/ode. build.targets are then labels in that workspace, e.g. //examples/ode:steppers.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]*(/[A-Za-z0-9_][A-Za-z0-9._-]*)*$"
         },
         "mount": {
           "description": "Mount name from antt-project.json (the project's \"name\" field).",
@@ -123,7 +174,9 @@
       "description": "Foreign code and host requirements besides Rattle/AnTT and Bazel.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["foreign_shims"],
+      "required": [
+        "foreign_shims"
+      ],
       "properties": {
         "foreign_shims": {
           "description": "True when the crate links C or Rust foreign code (compile_shims / extern), which Rattle treats as an axiom.",
@@ -134,9 +187,15 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "linux": { "$ref": "#/$defs/libs" },
-            "macos": { "$ref": "#/$defs/libs" },
-            "windows": { "$ref": "#/$defs/libs" }
+            "linux": {
+              "$ref": "#/$defs/libs"
+            },
+            "macos": {
+              "$ref": "#/$defs/libs"
+            },
+            "windows": {
+              "$ref": "#/$defs/libs"
+            }
           }
         },
         "tools": {
@@ -149,7 +208,13 @@
       "description": "Platforms the author says it supports. Empty when unstated. Note that upstream Rattle currently targets x86-64 Linux.",
       "type": "array",
       "uniqueItems": true,
-      "items": { "enum": ["linux", "macos", "windows"] }
+      "items": {
+        "enum": [
+          "linux",
+          "macos",
+          "windows"
+        ]
+      }
     },
     "license_override": {
       "description": "Only when GitHub's license detection is wrong or missing but the project clearly states a license: its SPDX id.",
@@ -166,36 +231,102 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "skip": { "type": "string", "description": "Why automated build/proof checking is skipped." },
-        "mode": { "enum": ["bazel", "bazel-code", "antt", "rattle-cli"] },
+        "skip": {
+          "type": "string",
+          "description": "Why automated build/proof checking is skipped."
+        },
+        "mode": {
+          "enum": [
+            "bazel",
+            "bazel-code",
+            "antt",
+            "rattle-cli"
+          ]
+        },
         "targets": {
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
-        "antt_check_dir": { "type": "string" }
+        "antt_check_dir": {
+          "type": "string"
+        }
       }
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "kind": { "enum": ["crate", "binding", "proof-lib"] } } },
-      "then": { "required": ["build", "repo"] }
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "crate",
+              "binding",
+              "proof-lib"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "build",
+          "repo"
+        ]
+      }
     },
     {
-      "if": { "properties": { "kind": { "const": "learning-resource" } } },
-      "then": { "anyOf": [{ "required": ["repo"] }, { "required": ["url"] }] },
-      "else": { "required": ["repo"] }
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "learning-resource"
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "repo"
+            ]
+          },
+          {
+            "required": [
+              "url"
+            ]
+          }
+        ]
+      },
+      "else": {
+        "required": [
+          "repo"
+        ]
+      }
     },
     {
-      "if": { "properties": { "kind": { "const": "fork" } } },
-      "then": { "required": ["upstream_fork"] }
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "fork"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "upstream_fork"
+        ]
+      }
     }
   ],
   "$defs": {
     "libs": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+      }
     }
   }
 }

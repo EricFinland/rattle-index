@@ -13,19 +13,45 @@ The index separates hand-curated facts from automatically fetched facts:
 
 ## Verification tiers (`data/audit.json`)
 
-`scripts/audit.py` inspects each repository's file tree, `BUILD.bazel`, `MODULE.bazel`,
-`antt-project.json`, `.rt`, `.rs` and `.antt` files statically without invoking the compiler:
+`scripts/audit.py` downloads each repository's source archive at the ref the compat runner builds and
+the site's snippet pins (the latest tag, else the default branch) and reads every `BUILD.bazel`,
+`MODULE.bazel`, `antt-project.json`, `.rt`, `.rs` and `.antt` file in it, plus shell scripts and
+workflows that call the compiler directly. It does not run the compiler:
 
-- `end-to-end`: Rattle targets with no `proved = False`, no `unproved` module list, no foreign
-  shims, and no AnTT axioms.
-- `with-axioms`: Proved Rattle targets that rely on AnTT `axiom` declarations or foreign `shims`.
-- `partial`: Mix of proved and unproved targets or explicit `unproved = [...]` module lists.
-- `memory-safe`: Uses Rattle's Rust dialect (`#![dialect(Rust)]` or `.rs` sources) without custom
-  functional contracts.
-- `unproved`: Targets set `proved = False` or build via `rattle build --unproved`.
-- `antt-proved`: Standalone AnTT project with no declared `axiom` statements.
-- `antt-with-axioms`: Standalone AnTT project declaring axioms or enabling axioms in `antt-project.json`.
+- `end-to-end`: Rattle targets (or a script running `rattle-run --proved` / `rattle build`) with
+  contracts, and no `proved = False`, `unproved` module list, foreign shims or AnTT axioms.
+- `with-axioms`: As above, but resting on AnTT `axiom` declarations or foreign `shims`.
+- `partial`: Some targets set `proved = False`, or a target lists `unproved = [...]` modules.
+- `memory-safe`: Built through the verifier but states no contract: memory and type safety only. A `specs/`
+  or `proofs/` directory does not change that by itself.
+- `unproved`: Every target sets `proved = False`, or there is Rattle code and nothing that builds it
+  with proofs.
+- `antt-proved`: AnTT project with no `axiom` declarations.
+- `antt-with-axioms`: AnTT project declaring axioms, or enabling them in `antt-project.json`.
 - `not-applicable`: Tools, editors, forks and learning resources without verifiable Rattle/AnTT targets.
 
-Static auditing is a fast structural signal, not a substitute for running `bazel build` or `antt check`.
-Live build and proof results live separately in `data/compat.json`.
+The audit also counts `#[partial]` functions, whose contracts hold only if they terminate; the site
+lists them under each entry's trust assumptions. `ALGORITHM` in `scripts/audit.py` versions the scan:
+bumping it re-audits every entry on the next run.
+
+The static tier says what the source claims, not what the prover accepted. Build and proof results
+from running the compiler live separately in `data/compat.json`, and only those count as
+"proof-checked in CI" on the site.
+
+## Builds inside an anthropics/rattle checkout
+
+Some crates have no `MODULE.bazel` and load `//bazel:rules.bzl` and `//library/std`: they are meant
+to be copied into the `rattle/` Bazel workspace of an anthropics/rattle checkout. For them set
+`build.in_tree` to the directory they go to there, and write `build.targets` as labels in that
+workspace:
+
+```toml
+[build]
+system = "bazel"
+subdir = "engine"            # the part of the repository that is copied, if not all of it
+in_tree = "evenstep"         # where it goes inside rattle/
+targets = ["//evenstep:evenstep"]
+```
+
+Crates whose BUILD files name `@rattle//...` but have no `MODULE.bazel` need nothing extra: the
+compat runner writes a minimal module around them.

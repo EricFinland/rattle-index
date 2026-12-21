@@ -2,20 +2,36 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://safdafang.github.io/rattle-index/schema/audit.schema.json",
   "title": "Static verification audit of index entries",
-  "description": "data/audit.json, written by scripts/audit.py by inspecting each repository's source tree, BUILD.bazel, MODULE.bazel and antt-project.json without running the compiler.",
+  "description": "data/audit.json, written by scripts/audit.py by scanning every BUILD.bazel, MODULE.bazel, antt-project.json, .rt, .rs and .antt file in each repository's source archive, at the ref the compat runner builds, without running the compiler.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "audited_at", "entries"],
+  "required": [
+    "version",
+    "audited_at",
+    "entries"
+  ],
   "properties": {
-    "version": { "const": 1 },
-    "audited_at": { "type": "string", "format": "date-time" },
+    "version": {
+      "const": 1
+    },
+    "audited_at": {
+      "type": "string",
+      "format": "date-time"
+    },
     "entries": {
       "type": "object",
-      "propertyNames": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["tier", "rt_files", "antt_files", "bazel_files"],
+        "required": [
+          "tier",
+          "rt_files",
+          "antt_files",
+          "bazel_files"
+        ],
         "properties": {
           "tier": {
             "description": "Static verification classification inferred from build rules, contracts, axioms and shims.",
@@ -30,29 +46,233 @@
               "not-applicable"
             ]
           },
-          "rt_files": { "type": "integer", "minimum": 0 },
-          "rs_dialect_files": { "type": "integer", "minimum": 0 },
-          "antt_files": { "type": "integer", "minimum": 0 },
-          "bazel_files": { "type": "integer", "minimum": 0 },
-          "has_specs": { "type": "boolean" },
-          "has_proofs": { "type": "boolean" },
-          "has_lemmas": { "type": "boolean" },
-          "has_antt_project": { "type": "boolean" },
-          "has_module_bazel": { "type": "boolean" },
-          "module_name": { "type": ["string", "null"] },
-          "rattle_targets": { "type": "array", "items": { "type": "string" } },
-          "proved_false_targets": { "type": "array", "items": { "type": "string" } },
-          "unproved_modules": { "type": "array", "items": { "type": "string" } },
-          "has_foreign_shims": { "type": "boolean" },
-          "has_rust_dialect": { "type": "boolean" },
-          "axioms": { "type": "array", "items": { "type": "string" } },
-          "native_extensions": { "type": "array", "items": { "type": "string" } },
-          "mounts": { "type": "array", "items": { "type": "string" } },
-          "contract_clauses": { "type": "integer", "minimum": 0 },
-          "holes": { "type": "integer", "minimum": 0 },
-          "head_sha": { "type": ["string", "null"] }
+          "rt_files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rs_dialect_files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "antt_files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bazel_files": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "has_specs": {
+            "type": "boolean"
+          },
+          "has_proofs": {
+            "type": "boolean"
+          },
+          "has_lemmas": {
+            "type": "boolean"
+          },
+          "has_antt_project": {
+            "type": "boolean"
+          },
+          "has_module_bazel": {
+            "type": "boolean"
+          },
+          "module_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rattle_targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Labels relative to the module root; a label starting with /// lies outside it."
+          },
+          "proved_false_targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unproved_modules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "has_foreign_shims": {
+            "type": "boolean"
+          },
+          "has_rust_dialect": {
+            "type": "boolean"
+          },
+          "axioms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "native_extensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mounts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contract_clauses": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "holes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "module_roots": {
+            "description": "Directories holding a MODULE.bazel, '' for the repository root.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "partial_fns": {
+            "description": "#[partial] functions (and #![partial] crates): proved correct only if they terminate.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "ref": {
+            "description": "Tag or branch that was audited.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "description": "Cache key: the audited ref and the commit (or date) it pointed at.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cli_build": {
+            "description": "For Rattle code built without Bazel: 'proved' if a script runs `rattle-run --proved` or `rattle build` without --unproved, 'unproved' if scripts build only without proofs.",
+            "enum": [
+              "proved",
+              "unproved",
+              null
+            ]
+          },
+          "label_style": {
+            "description": "How Rattle BUILD files name the toolchain: 'external' (@rattle//..., buildable from its own module) or 'in-tree' (//bazel:rules.bzl, //library/std: only inside an anthropics/rattle checkout).",
+            "enum": [
+              "external",
+              "in-tree",
+              null
+            ]
+          },
+          "pub_fns": {
+            "description": "Public functions in Rattle sources outside tests, benches and examples.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "pub_fns_specified": {
+            "description": "Of those, how many carry at least one requires/ensures/invariant/decreases clause.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "contracts": {
+            "description": "Contracts of up to 30 public functions, shallowest files first: what the crate states and asks the prover to check.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fn",
+                "file",
+                "clauses"
+              ],
+              "properties": {
+                "fn": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "partial": {
+                  "type": "boolean"
+                },
+                "clauses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "text"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "requires",
+                          "ensures",
+                          "invariant",
+                          "decreases"
+                        ]
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "module_deps": {
+            "description": "bazel_dep()s of the main MODULE.bazel other than rattle and common rule sets, with the git remote or local path an override gives.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "module"
+              ],
+              "properties": {
+                "module": {
+                  "type": "string"
+                },
+                "remote": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "mount_paths": {
+            "description": "AnTT mounts other than std and native, with the path antt-project.json gives them.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
         }
       }
+    },
+    "algorithm": {
+      "description": "Version of the scan and tier rules; a change re-audits every entry.",
+      "type": "integer",
+      "minimum": 1
     }
   }
 }

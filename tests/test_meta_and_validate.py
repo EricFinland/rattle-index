@@ -17,10 +17,16 @@ class TestFetchMeta(unittest.TestCase):
         ]
         self.assertEqual(fetch_meta.latest_tag(nodes)["name"], "v1.10.0")
 
-    def test_latest_tag_falls_back_to_newest(self):
-        nodes = [{"name": "build-3237c1496", "target": {"oid": "aaa"}}]
-        self.assertEqual(fetch_meta.latest_tag(nodes)["name"], "build-3237c1496")
+    def test_non_version_tags_are_ignored(self):
+        nodes = [{"name": "build-3237c1496", "target": {"oid": "aaa"}}, {"name": "proof-binaries", "target": {"oid": "b"}}]
+        self.assertIsNone(fetch_meta.latest_tag(nodes))
         self.assertIsNone(fetch_meta.latest_tag([]))
+
+    def test_pre_releases_rank_below_their_release(self):
+        nodes = [{"name": n, "target": {"oid": n}} for n in ("v0.1.0-preview.3", "v0.1.0-alpha.1", "build-x")]
+        self.assertEqual(fetch_meta.latest_tag(nodes)["name"], "v0.1.0-preview.3")
+        nodes.append({"name": "v0.1.0", "target": {"oid": "r"}})
+        self.assertEqual(fetch_meta.latest_tag(nodes)["name"], "v0.1.0")
 
     def test_to_meta_tracks_rename_delete_and_hijack(self):
         node = {

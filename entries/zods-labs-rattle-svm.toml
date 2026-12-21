@@ -14,3 +14,6 @@ mount = "Solana"
 
 [native]
 foreign_shims = false
+
+[compat]
+skip = "AnTT corpus checked by the repository's own patched toolchain (toolchain/, verify/), not a standalone antt project"

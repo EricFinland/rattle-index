@@ -9,18 +9,140 @@ import compat  # noqa: E402
 
 
 class TestCompatAndBuild(unittest.TestCase):
-    def test_strip_rattle_local_override(self):
+    def test_rewrite_local_overrides(self):
         with tempfile.TemporaryDirectory() as td:
             p = pathlib.Path(td) / "MODULE.bazel"
             p.write_text(
-                'module(name = "demo")\nbazel_dep(name = "rattle")\n'
-                'local_path_override(\n    module_name = "rattle",\n    path = "../rattle/rattle",\n)\n',
+                'module(name = "demo")\nbazel_dep(name = "rattle")\nbazel_dep(name = "dinero")\n'
+                'local_path_override(\n    module_name = "rattle",\n    path = "../rattle/rattle",\n)\n'
+                'local_path_override(module_name = "dinero", path = "../rattle-dinero")\n'
+                'local_path_override(module_name = "unknown", path = "../x")\n'
+                'local_path_override(\n    module_name = "rattle",\n'
+                '    # A symlink to a checkout (README.md, "Build").\n    path = ".rattle",\n)\n'
+                'bazel_dep(name = "platforms", version = "1.0.0")\n',
                 encoding="utf-8",
             )
-            compat.strip_rattle_local_override(p)
+            mods = {"dinero": ("https://github.com/a/rattle-dinero", "v1", "abc123")}
+            self.assertEqual(compat.rewrite_local_overrides(p, mods), ["dinero"])
             out = p.read_text(encoding="utf-8")
-            self.assertNotIn("local_path_override(", out)
+            self.assertNotIn('module_name = "rattle",', out)
+            self.assertIn('git_override(module_name = "dinero", remote = "https://github.com/a/rattle-dinero.git", commit = "abc123")', out)
+            self.assertIn('local_path_override(module_name = "unknown"', out)
             self.assertIn('bazel_dep(name = "rattle")', out)
+            self.assertNotIn('".rattle"', out)
+            self.assertTrue(out.rstrip().endswith('bazel_dep(name = "platforms", version = "1.0.0")'))
+
+    def test_force_rmtree_read_only(self):
+        import os
+        import stat
+        with tempfile.TemporaryDirectory() as td:
+            d = pathlib.Path(td) / "out" / "ro"
+            d.mkdir(parents=True)
+            f = d / "file"
+            f.write_text("x", encoding="utf-8")
+            os.chmod(f, stat.S_IREAD)
+            os.chmod(d, stat.S_IREAD | stat.S_IEXEC)
+            compat.force_rmtree(pathlib.Path(td) / "out")
+            self.assertFalse((pathlib.Path(td) / "out").exists())
+
+    def test_proof_rotation_and_preservation(self):
+        prev = {
+            "a": {compat.OS: {"proof_checked_at": "2026-12-20T00:00:00Z"}},
+            "b": {compat.OS: {"proof_checked_at": "2026-12-01T00:00:00Z"}},
+        }
+        self.assertEqual(compat.proof_order(["a", "b", "c"], prev), ["c", "b", "a"])
+        proved = {"status": "proved", "stage": "prove", "ref": "main", "commit": "a" * 40, "toolchain": "0.1.0"}
+        code = {"status": "code", "stage": "code-build", "ref": "main", "commit": "a" * 40, "toolchain": "0.1.0"}
+        self.assertTrue(compat.keep_proof_result(proved, code))
+        self.assertFalse(compat.keep_proof_result(proved, dict(code, ref="v2")))
+        # The branch kept its name but moved, or nobody recorded what was proved: the old result says nothing.
+        self.assertFalse(compat.keep_proof_result(proved, dict(code, commit="b" * 40)))
+        no_commit = {k: v for k, v in proved.items() if k != "commit"}
+        self.assertFalse(compat.keep_proof_result(no_commit, {k: v for k, v in code.items() if k != "commit"}))
+        self.assertFalse(compat.keep_proof_result(proved, dict(code, status="fail")))
+        self.assertFalse(compat.keep_proof_result(None, code))
+
+    def test_antt_dependency_mounts_are_rewritten(self):
+        import json
+        with tempfile.TemporaryDirectory() as td:
+            td = pathlib.Path(td)
+            root = td / "repo"
+            root.mkdir()
+            lib = td / "lib"
+            (lib / "native").mkdir(parents=True)
+            (root / "antt-project.json").write_text(json.dumps({"name": "perc", "mounts": {"std": "../s", "svm": "../svm-antt"}}))
+
+            def fake_clone(repo, ref, dest, env):
+                dest.mkdir(parents=True)
+                (dest / "antt-project.json").write_text(json.dumps({"name": "svm", "mounts": {"std": "../rattle-src/std", "svm": "."}}))
+                return 0, "", 0
+
+            real = compat.clone_repo
+            compat.clone_repo = fake_clone
+            try:
+                resolved = []
+                compat.rewrite_antt_project(root / "antt-project.json", lib, {"svm": ("https://x/svm", "main", None)}, td, {}, resolved)
+            finally:
+                compat.clone_repo = real
+            self.assertEqual(resolved, ["svm"])
+            dep = json.loads((td / "deps" / "svm" / "antt-project.json").read_text())["mounts"]
+            self.assertEqual(dep["std"], str(lib))
+            self.assertEqual(dep["svm"], ".")
+
+    def prove(self, files, targets, log="", rc=0, native=None, in_tree=""):
+        """Run the Bazel steps with a stubbed Bazel whose code build passes and proof build returns rc and log."""
+        with tempfile.TemporaryDirectory() as td:
+            for name, text in files.items():
+                p = pathlib.Path(td) / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            gaps = compat.proof_gaps(td, in_tree)
+        runs = iter([(0, "", 1.0), (rc, log, 1.0)])
+        real, compat.sh = compat.sh, lambda *a, **k: next(runs)
+        try:
+            return compat._bazel_steps({"native": native or {}}, "main", ".", {}, ["bazel"], targets, True, False, {}, gaps)
+        finally:
+            compat.sh = real
+
+    def test_proof_build_that_excludes_code_is_not_proved(self):
+        lib = 'rattle_library(name = "a")\n'
+        off = 'rattle_library(name = "b", proved = False)\n'
+        self.assertEqual(self.prove({"BUILD.bazel": lib}, ["//..."])["status"], "proved")
+        r = self.prove({"BUILD.bazel": lib, "net/BUILD.bazel": off}, ["//..."])
+        self.assertEqual((r["status"], r["proved_false_targets"]), ("partial", ["//net:b"]))
+        r = self.prove({"BUILD.bazel": 'rattle_library(name = "a", unproved = ["io"])'}, ["//:a"])
+        self.assertEqual((r["status"], r["unproved_modules"]), ("partial", ["io"]))
+        # Nothing that was built was proved: all targets opt out, or the one asked for does.
+        self.assertEqual(self.prove({"BUILD.bazel": off}, ["//..."])["status"], "code")
+        self.assertEqual(self.prove({"BUILD.bazel": lib, "b/BUILD.bazel": off}, ["//b"])["status"], "code")
+        self.assertEqual(self.prove({"BUILD.bazel": lib, "b/BUILD.bazel": off}, ["//lib/x/b:b"], in_tree="lib/x")["status"], "code")
+        commented = 'rattle_library(\n    name = "a",  # was proved = False\n)\n# rattle_library(name = "old", proved = False)\n'
+        self.assertEqual(self.prove({"BUILD.bazel": commented}, ["//..."])["status"], "proved")
+
+    def test_axioms_come_from_shims_sources_or_the_log(self):
+        lib = {"BUILD.bazel": 'rattle_library(name = "a")\n'}
+        for log in ("checked 12 modules, 0 axioms used", "accepted, no axioms", "axioms: []", "axioms used: none", ""):
+            self.assertEqual(self.prove(lib, ["//:a"], log)["status"], "proved", log)
+        for log in ("accepted:with-axioms", "10 axioms used", "axioms: [Foo.bar]", "0 axioms in a; b uses axiom Foo"):
+            self.assertEqual(self.prove(lib, ["//:a"], log)["status"], "axioms", log)
+        self.assertEqual(self.prove(lib, ["//:a"], native={"foreign_shims": True})["status"], "axioms")
+        self.assertEqual(self.prove({"BUILD.bazel": 'rattle_library(name = "a", shims = ":c")'}, ["//:a"])["status"], "axioms")
+        self.assertEqual(self.prove(dict(lib, **{"proofs/L.antt": "axiom choice : Empty\n"}), ["//:a"])["status"], "axioms")
+        self.assertEqual(self.prove(dict(lib, **{"tests/L.antt": "axiom choice : Empty\n"}), ["//:a"])["status"], "proved")
+
+    def test_failed_proof_build_is_not_reported_as_not_run(self):
+        r = self.prove({"BUILD.bazel": 'rattle_library(name = "a")'}, ["//:a"], "error: postcondition rejected", rc=1)
+        self.assertEqual((r["status"], r["stage"], r["detail"]), ("proof-fail", "prove", "error: postcondition rejected"))
+        self.assertEqual(self.prove({}, ["//:a"], "", rc=-1)["status"], "timeout")
+
+    def test_every_status_has_a_label_icon_and_schema_value(self):
+        import json
+        schema = json.loads((compat.ROOT / "schema" / "index.schema.json").read_text(encoding="utf-8"))
+        text = json.dumps(schema)
+        for st in ("proved", "axioms", "partial", "code", "proof-fail", "fail", "timeout"):
+            self.assertIn(st, build.README_CI)
+            self.assertIn(st, build.CI_ICON)
+            self.assertIn(f'"{st}"', text)
 
     def test_plan_modes(self):
         m = {"exists": True, "default_branch": "main", "latest_tag": None}

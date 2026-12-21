@@ -11,7 +11,7 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "rattle_png"
-targets = ["//pngcodec:pngcodec", "//:rpng"]
+targets = ["//pngcodec:pngcodec", "//cli:rpng"]
 
 [native]
 foreign_shims = false
