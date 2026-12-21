@@ -1,0 +1,17 @@
+id = "jiayaoqijia-fnv-rattle"
+name = "fnv-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["fnv-1a", "non-cryptographic-hash", "hashmap"]
+repo = "https://github.com/jiayaoqijia/fnv-rattle"
+description = "FNV-1a hasher with map and set aliases, proved to equal the textbook definition."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "fnv_rattle"
+targets = ["//fnv:fnv"]
+
+[native]
+foreign_shims = false

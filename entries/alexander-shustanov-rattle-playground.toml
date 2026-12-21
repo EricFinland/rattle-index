@@ -1,0 +1,15 @@
+id = "alexander-shustanov-rattle-playground"
+name = "rattle-playground (alexander-shustanov)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["playground", "contracts", "russian"]
+repo = "https://github.com/alexander-shustanov/rattle-playground"
+description = "Small test program with Russian notes and saved compiler output, showing contracts being proved at build time."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

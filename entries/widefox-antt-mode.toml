@@ -1,0 +1,15 @@
+id = "widefox-antt-mode"
+name = "antt-mode"
+ecosystem = "antt"
+kind = "editor"
+category = "editor-support"
+tags = ["emacs", "major-mode", "proof-assistant"]
+repo = "https://github.com/widefox/antt-mode"
+description = "Emacs major mode for .antt proof files."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

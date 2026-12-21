@@ -1,0 +1,18 @@
+id = "nanda070-rattle-type"
+name = "rattle-type"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["typing-trainer", "terminal", "rust-dialect"]
+repo = "https://github.com/Nanda070/rattle-type"
+description = "Terminal game for practising typing speed that counts mistakes over a handful of phrases. No proofs are attempted."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

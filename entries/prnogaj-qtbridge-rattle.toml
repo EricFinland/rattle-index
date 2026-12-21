@@ -1,0 +1,17 @@
+id = "prnogaj-qtbridge-rattle"
+name = "qtbridge-rattle"
+ecosystem = "rattle"
+kind = "binding"
+category = "interop"
+tags = ["qt", "qml", "gui", "desktop"]
+repo = "https://github.com/prnogaj/qtbridge-rattle"
+description = "Lets Qt Quick applications keep their logic in Rattle while QML handles the interface, with macros for objects, models and signals."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlebridge"
+targets = ["//qt:qt"]
+
+[native]
+foreign_shims = false

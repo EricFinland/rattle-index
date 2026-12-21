@@ -1,0 +1,16 @@
+id = "asdat-rattle-permissions"
+name = "rattle-permissions"
+ecosystem = "rattle"
+kind = "crate"
+category = "agent-tooling"
+tags = ["delegation", "access-control", "revocation"]
+repo = "https://github.com/asdat/rattle-permissions"
+description = "Scoped permission delegation in which read and write rights expire, have a depth limit and vanish when a grantor loses access."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//permissions:permissions"]
+
+[native]
+foreign_shims = false

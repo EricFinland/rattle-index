@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-trace"
+name = "rattle-trace"
+ecosystem = "both"
+kind = "crate"
+category = "os-and-system"
+tags = ["distributed-tracing", "opentelemetry", "trace-context"]
+repo = "https://github.com/PraxisGrove/rattle-trace"
+description = "Carries W3C trace context between services and exports spans as OpenTelemetry JSON."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_trace"
+targets = ["//:rattle_trace"]
+
+[native]
+foreign_shims = false

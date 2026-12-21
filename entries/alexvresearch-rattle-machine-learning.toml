@@ -1,0 +1,17 @@
+id = "alexvresearch-rattle-machine-learning"
+name = "rattle-machine-learning"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["machine-learning", "classification", "regression", "clustering"]
+repo = "https://github.com/alexvresearch/rattle-machine-learning"
+description = "Classical machine learning with a workflow close to scikit-learn: classifiers, regressors, clustering and evaluation."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_machine_learning"
+targets = ["//holdout:holdout"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,18 @@
+id = "kazurockun-aurelia-rattle"
+name = "Aurelia-Rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["cuda", "ptx", "gpu-rendering", "short-film"]
+repo = "https://github.com/kazurockun/Aurelia-Rattle"
+description = "Short film of a sunset sea and ringed planet, rendered on the GPU by calling CUDA from Rattle. Japanese documentation."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

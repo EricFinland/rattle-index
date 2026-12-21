@@ -150,7 +150,8 @@ def public_contracts(text, path):
                 i = balanced(text, i, ch, "]" if ch == "[" else ")")
                 continue
             i += 1
-        attrs = ATTRS_BEFORE.search(text, 0, m.start())
+        # Attributes sit right above the function; searching from the start of the file is quadratic.
+        attrs = ATTRS_BEFORE.search(text, max(0, m.start() - 4000), m.start())
         partial = bool(attrs and PARTIAL_FN.search(attrs.group(1) or ""))
         out.append((m.group(1), partial, clauses, path))
     return out

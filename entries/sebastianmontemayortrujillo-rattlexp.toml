@@ -1,0 +1,15 @@
+id = "sebastianmontemayortrujillo-rattlexp"
+name = "rattlexp"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["experiments", "contracts", "exploration"]
+repo = "https://github.com/SebastianMontemayorTrujillo/rattlexp"
+description = "Personal experiments exploring what Rattle can prove and how it feels to use."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

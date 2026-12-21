@@ -1,0 +1,16 @@
+id = "cfigueiroa-guizo"
+name = "guizo"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["guizo", "derived-language"]
+repo = "https://github.com/cfigueiroa/guizo"
+description = "Guizo, a systems language for verified software that started from the Rattle code base and goes its own way."
+platforms = []
+upstream_fork = "Independent language derived from upstream"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

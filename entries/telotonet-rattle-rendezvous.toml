@@ -1,0 +1,17 @@
+id = "telotonet-rattle-rendezvous"
+name = "rattle-rendezvous"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["rendezvous-hashing", "load-balancing", "sharding"]
+repo = "https://github.com/telotonet/rattle-rendezvous"
+description = "Rendezvous hashing for assigning keys to nodes, with a proof that adding or removing a node moves as few keys as possible."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_rendezvous"
+targets = ["//:rendezvous"]
+
+[native]
+foreign_shims = false

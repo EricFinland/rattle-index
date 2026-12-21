@@ -1,0 +1,17 @@
+id = "haow85-opengl-in-rattle"
+name = "OpenGL_in_Rattle"
+ecosystem = "rattle"
+kind = "binding"
+category = "interop"
+tags = ["opengl", "glfw", "graphics", "ffi"]
+repo = "https://github.com/haow85/OpenGL_in_Rattle"
+description = "OpenGL 3.3 bindings with safe wrappers around GPU resources, a GLFW window layer and sample programs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "opengl_in_rattle"
+targets = ["//glfw:glfw", "//opengl:opengl"]
+
+[native]
+foreign_shims = false

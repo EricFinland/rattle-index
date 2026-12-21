@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-sql"
+name = "rattle-sql"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["query-builder", "sql", "migrations"]
+repo = "https://github.com/PraxisGrove/rattle-sql"
+description = "Builds parameterized SQL for several database dialects and plans schema migrations."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_sql"
+targets = ["//:rattle_sql"]
+
+[native]
+foreign_shims = false

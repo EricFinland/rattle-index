@@ -1,0 +1,16 @@
+id = "jtrefry-rattle-todo"
+name = "rattle-todo (jtrefry)"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["todo", "cli", "example"]
+repo = "https://github.com/jtrefry/rattle-todo"
+description = "Persistent command-line to-do list used by its author to try Rattle on a small program."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:todo"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "mohamedmastouri-hue-rattle-win"
+name = "rattle-win"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["windows", "elf-loader", "syscalls"]
+repo = "https://github.com/mohamedmastouri-hue/rattle-win"
+description = "Runs the Linux binaries made by Rattle on Windows without WSL, by loading the ELF file and translating system calls."
+platforms = ["windows"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

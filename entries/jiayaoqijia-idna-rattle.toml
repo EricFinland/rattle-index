@@ -1,0 +1,17 @@
+id = "jiayaoqijia-idna-rattle"
+name = "idna-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["punycode", "idna", "rfc3492"]
+repo = "https://github.com/jiayaoqijia/idna-rattle"
+description = "Punycode encoder and decoder from the idna crate, proved against RFC 3492 including all overflow cases. Full domain processing is out of scope."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "idna_rattle"
+targets = ["//idna:idna"]
+
+[native]
+foreign_shims = false

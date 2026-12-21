@@ -1,0 +1,17 @@
+id = "jtrefry-rattle-json"
+name = "rattle-json (jtrefry)"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "parser", "web-api"]
+repo = "https://github.com/jtrefry/rattle-json"
+description = "JSON reading and writing library that supports the author's Rattle Tiny API framework."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_json"
+targets = ["//:json"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,16 @@
+id = "tsigafoos-sccl-ais"
+name = "sccl-ais"
+ecosystem = "rattle"
+kind = "app"
+category = "os-and-system"
+tags = ["shell", "pid-1", "bootable", "claude"]
+repo = "https://github.com/tsigafoos/sccl-ais"
+description = "Bootable USB system that runs nothing but a Rattle shell as PID 1, with a Claude agent available inside."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:rsh"]
+
+[native]
+foreign_shims = false

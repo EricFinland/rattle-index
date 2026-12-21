@@ -1,0 +1,16 @@
+id = "blairbbell-ups-tier-check"
+name = "ups-tier-check"
+ecosystem = "rattle"
+kind = "app"
+category = "os-and-system"
+tags = ["ups", "load-shedding", "homelab", "configuration-audit"]
+repo = "https://github.com/blairbbell/ups-tier-check"
+description = "Read-only audit of which devices a UPS configuration switches off at each battery level."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//:ups_tier_check"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-search"
+name = "rattle-search"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["full-text-search", "bm25", "inverted-index", "fuzzy"]
+repo = "https://github.com/PraxisGrove/rattle-search"
+description = "Full-text index with relevance ranking, phrase search and tolerance for typing errors."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_search"
+targets = ["//:rattle_search"]
+
+[native]
+foreign_shims = false

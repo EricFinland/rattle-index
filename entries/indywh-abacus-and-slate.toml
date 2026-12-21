@@ -1,0 +1,18 @@
+id = "indywh-abacus-and-slate"
+name = "abacus-and-slate"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["calculator", "word-processor", "desktop", "markdown"]
+repo = "https://github.com/IndyWH/abacus-and-slate"
+description = "Two compact Linux desktop programs: a whole-number calculator and a plain word processor that saves Markdown."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "editor_core"
+targets = ["//:editor_core"]
+subdir = "slate/core"
+
+[native]
+foreign_shims = false

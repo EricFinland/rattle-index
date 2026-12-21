@@ -1,0 +1,15 @@
+id = "web3wikis-proofread"
+name = "proofread"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["contract-explainer", "github-action", "pull-requests"]
+repo = "https://github.com/web3wikis/proofread"
+description = "Turns a contract into a plain sentence and warns on pull requests when a promise becomes weaker."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

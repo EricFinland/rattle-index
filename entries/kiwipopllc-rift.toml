@@ -1,0 +1,18 @@
+id = "kiwipopllc-rift"
+name = "rift"
+ecosystem = "rattle"
+kind = "crate"
+category = "testing"
+tags = ["error-handling", "typed-errors", "diagnostics"]
+repo = "https://github.com/KiwiPopLLC/rift"
+description = "Adds typed context to Rattle results so that library errors can be reported in a readable way."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

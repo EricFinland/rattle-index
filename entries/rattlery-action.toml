@@ -1,0 +1,15 @@
+id = "rattlery-action"
+name = "action"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["github-action", "rtly", "publishing"]
+repo = "https://github.com/rattlery/action"
+description = "GitHub Action that installs rtly and publishes packages to Rattlery."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

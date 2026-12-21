@@ -1,0 +1,15 @@
+id = "fakhrul62-rattle-dev"
+name = "rattle-dev (fakhrul62)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["docker", "dev-container", "codespaces"]
+repo = "https://github.com/fakhrul62/rattle-dev"
+description = "Docker image and dev container that pin the toolchain and check whether the host is suitable."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

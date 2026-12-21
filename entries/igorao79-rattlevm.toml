@@ -1,0 +1,15 @@
+id = "igorao79-rattlevm"
+name = "rattlevm"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["debugger", "bytecode", "time-travel", "webassembly"]
+repo = "https://github.com/igorao79/rattlevm"
+description = "Browser and command-line debugger that steps through bytecode of a small Rattle subset and can rewind execution."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,15 @@
+id = "yunusovt983-art-rattle"
+name = "rattle (yunusovt983-art)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["russian", "wiki", "compiler-internals"]
+repo = "https://github.com/yunusovt983-art/rattle"
+description = "Russian-language wiki studying the internals of the compiler and of the AnTT proof assistant."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

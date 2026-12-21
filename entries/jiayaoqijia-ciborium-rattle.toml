@@ -1,0 +1,17 @@
+id = "jiayaoqijia-ciborium-rattle"
+name = "ciborium-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["cbor", "headers", "codec"]
+repo = "https://github.com/jiayaoqijia/ciborium-rattle"
+description = "Low-level CBOR header codec after ciborium-ll. A written header is proved to read back unchanged no matter which payload bytes come after it."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ciborium_ll_rattle"
+targets = ["//ciborium_ll:ciborium_ll"]
+
+[native]
+foreign_shims = false

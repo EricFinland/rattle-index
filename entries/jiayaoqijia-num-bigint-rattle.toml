@@ -1,0 +1,17 @@
+id = "jiayaoqijia-num-bigint-rattle"
+name = "num-bigint-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["bignum", "arbitrary-precision", "integers"]
+repo = "https://github.com/jiayaoqijia/num-bigint-rattle"
+description = "Arbitrary-precision signed and unsigned integers behind the num-bigint API, proved to agree with ordinary mathematics."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "num_bigint_rattle"
+targets = ["//digits:digits", "//num_bigint:num_bigint"]
+
+[native]
+foreign_shims = false

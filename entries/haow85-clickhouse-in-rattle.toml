@@ -1,0 +1,16 @@
+id = "haow85-clickhouse-in-rattle"
+name = "ClickHouse_in_Rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["clickhouse", "columnar", "mergetree"]
+repo = "https://github.com/haow85/ClickHouse_in_Rattle"
+description = "Small Rust-dialect sketch of the core ideas behind ClickHouse's columnar engine, explicitly not a full rewrite."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:clickhouse_rt", "//:clickhouse_rt_bin"]
+
+[native]
+foreign_shims = false

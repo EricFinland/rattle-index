@@ -1,0 +1,18 @@
+id = "sis-factory-rattle-factory"
+name = "rattle-factory"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["jira", "pull-requests", "software-factory", "permissions"]
+repo = "https://github.com/sis-factory/rattle-factory"
+description = "Turns Jira tickets into draft pull requests with AI agents, using a small proved Rattle program for the permission rules."
+platforms = []
+
+[build]
+system = "bazel"
+module = "factory_rattle"
+targets = ["//permissions:permissions"]
+subdir = "rattle"
+
+[native]
+foreign_shims = false

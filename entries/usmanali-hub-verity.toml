@@ -1,0 +1,15 @@
+id = "usmanali-hub-verity"
+name = "verity"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["experiments", "contracts", "examples"]
+repo = "https://github.com/usmanali-hub/verity"
+description = "Collection of verified code experiments with contracts and AnTT proofs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

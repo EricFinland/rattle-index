@@ -1,0 +1,15 @@
+id = "rickbeerendonk-rattle-examples"
+name = "rattle-examples (rickbeerendonk)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["examples", "training", "contracts"]
+repo = "https://github.com/rickbeerendonk/rattle-examples"
+description = "Example programs from the training company Oblicum illustrating contracts and proofs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-sha3"
+name = "rattle-sha3 (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["sha3", "keccak", "shake", "kmac"]
+repo = "https://github.com/PraxisGrove/rattle-sha3"
+description = "The Keccak family in one package: SHA-3, SHAKE, their customizable forms and KMAC."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_sha3"
+targets = ["//:rattle_sha3"]
+
+[native]
+foreign_shims = false

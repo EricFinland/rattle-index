@@ -1,0 +1,17 @@
+id = "jiayaoqijia-serde-json-rattle"
+name = "serde_json-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "raw-value", "scanner", "zero-copy"]
+repo = "https://github.com/jiayaoqijia/serde_json-rattle"
+description = "JSON scanner that validates a single document and returns a borrowed slice of its original text, following the RawValue behaviour of serde_json."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "serde_json_rattle"
+targets = ["//serde_json:serde_json"]
+
+[native]
+foreign_shims = false

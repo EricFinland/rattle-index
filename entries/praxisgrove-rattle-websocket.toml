@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-websocket"
+name = "rattle-websocket"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["websocket", "rfc6455", "sans-io"]
+repo = "https://github.com/PraxisGrove/rattle-websocket"
+description = "WebSocket handshake, framing and connection states for either side of a connection, separated from any actual I/O."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_websocket"
+targets = ["//:rattle_websocket"]
+
+[native]
+foreign_shims = false

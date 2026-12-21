@@ -1,0 +1,17 @@
+id = "davidlbowman-qedact"
+name = "qedact"
+ecosystem = "both"
+kind = "app"
+category = "crypto-and-security"
+tags = ["opentelemetry", "pii-redaction", "proxy", "otlp"]
+repo = "https://github.com/davidlbowman/qedact"
+description = "OpenTelemetry proxy that strips personal and health data from traces, logs and metrics, with the redaction rules proved."
+platforms = []
+
+[build]
+system = "bazel"
+module = "qedact"
+targets = ["//qedact:qedact", "//io/hex:hex"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-openssl-rattle"
+name = "openssl-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["openssl", "sha2", "aes-gcm", "chacha20-poly1305"]
+repo = "https://github.com/jiayaoqijia/openssl-rattle"
+description = "Port of OpenSSL's symmetric side, with hashes, MACs, key derivation and two AEAD ciphers proved against their published standards."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "openssl_rattle"
+targets = ["//crypto/aes:aes", "//crypto/sha:sha", "//crypto/cmac:cmac"]
+
+[native]
+foreign_shims = false

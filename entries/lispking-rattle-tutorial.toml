@@ -1,0 +1,15 @@
+id = "lispking-rattle-tutorial"
+name = "rattle-tutorial (lispking)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["chinese", "tutorial", "website"]
+repo = "https://github.com/lispking/rattle-tutorial"
+description = "Chinese online tutorial on Rattle and program verification for practising developers."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

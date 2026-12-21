@@ -1,0 +1,16 @@
+id = "asdat-rattle-quota-pool"
+name = "rattle-quota-pool"
+ecosystem = "rattle"
+kind = "crate"
+category = "agent-tooling"
+tags = ["quotas", "shared-budget", "rate-limits"]
+repo = "https://github.com/asdat/rattle-quota-pool"
+description = "Private allowances that can draw on a shared pool up to a per-request limit, consumed all at once or not at all."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//quota:quota"]
+
+[native]
+foreign_shims = false

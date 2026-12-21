@@ -1,0 +1,16 @@
+id = "asdat-rattle-agent-runtime"
+name = "rattle-agent-runtime"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["admission-control", "mcp", "rest", "ai-agents"]
+repo = "https://github.com/asdat/rattle-agent-runtime"
+description = "Admission rules for agent tool calls, weighing approvals, budget, payload and destination, offered over REST and MCP."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//audit:audit", "//dedup:dedup", "//quota:quota"]
+
+[native]
+foreign_shims = false

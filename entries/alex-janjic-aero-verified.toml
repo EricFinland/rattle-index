@@ -1,0 +1,17 @@
+id = "alex-janjic-aero-verified"
+name = "aero-verified"
+ecosystem = "both"
+kind = "crate"
+category = "domain-specific"
+tags = ["aviation", "faa", "rule-engine", "duty-limits"]
+repo = "https://github.com/alex-janjic/aero-verified"
+description = "US pilot regulations on currency, duty and rest turned into rule engines that are proved to match their written specification."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "aero_verified"
+targets = ["//cases/p117-fdp/engine:fdp", "//cases/p117-fdp/cli:fdp_cli", "//cases/p135-duty/engine:duty"]
+
+[native]
+foreign_shims = false

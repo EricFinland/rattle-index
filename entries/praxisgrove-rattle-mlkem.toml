@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-mlkem"
+name = "rattle-mlkem (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["ml-kem", "post-quantum", "x25519", "key-exchange"]
+repo = "https://github.com/PraxisGrove/rattle-mlkem"
+description = "Post-quantum key encapsulation at all three ML-KEM levels and the hybrid with X25519."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_mlkem"
+targets = ["//:rattle_mlkem"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "thecoder8890-awesome-rattle"
+name = "awesome-rattle (thecoder8890)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["tutorial", "ledger", "explainer"]
+repo = "https://github.com/thecoder8890/awesome-rattle"
+description = "Long-form introduction built around a self-transfer bug in a bank account."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

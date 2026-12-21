@@ -1,0 +1,18 @@
+id = "rattletools-rattle-code"
+name = "Rattle-Code"
+ecosystem = "rattle"
+kind = "app"
+category = "editor-support"
+tags = ["code-editor", "native", "desktop"]
+repo = "https://github.com/RattleTools/Rattle-Code"
+description = "Native code editor in early development, migrating workbench logic from an existing editor into Rattle piece by piece."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

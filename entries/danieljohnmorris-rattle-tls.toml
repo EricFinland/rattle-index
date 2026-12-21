@@ -1,0 +1,17 @@
+id = "danieljohnmorris-rattle-tls"
+name = "rattle-tls (danieljohnmorris)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["tls13", "x509", "post-quantum", "handshake"]
+repo = "https://github.com/danieljohnmorris/rattle-tls"
+description = "TLS 1.3 for clients and servers, including certificate path checks, a hybrid post-quantum key exchange and a proved handshake state machine."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_tls"
+targets = ["//crates/tls:rattle_tls", "//crates/aes:rattle_tls_aes"]
+
+[native]
+foreign_shims = false

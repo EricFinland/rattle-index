@@ -1,0 +1,15 @@
+id = "marxist-leninist-rattle-training-lab"
+name = "rattle-training-lab"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "math-and-science"
+tags = ["transformer", "training", "cuda", "benchmark"]
+repo = "https://github.com/Marxist-Leninist/rattle-training-lab"
+description = "Trainer for a very small Transformer, used to compare CPU and CUDA kernels under controlled conditions."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

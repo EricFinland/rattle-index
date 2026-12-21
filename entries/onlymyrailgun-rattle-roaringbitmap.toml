@@ -1,0 +1,17 @@
+id = "onlymyrailgun-rattle-roaringbitmap"
+name = "rattle-roaringbitmap"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["roaring-bitmap", "integer-sets", "portable-format"]
+repo = "https://github.com/OnlyMyRailgun/rattle-roaringbitmap"
+description = "Roaring bitmaps for 32-bit integers with proved container conversions, support for the portable format and C and Rust benchmarks."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_roaringbitmap"
+targets = ["//:rattle_roaringbitmap"]
+
+[native]
+foreign_shims = false

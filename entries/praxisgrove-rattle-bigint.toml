@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-bigint"
+name = "rattle-bigint"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["bignum", "u256", "modular-arithmetic"]
+repo = "https://github.com/PraxisGrove/rattle-bigint"
+description = "Wide integers for cryptographic work: fixed 256 and 512-bit types and a growable unsigned integer with modular operations."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_bigint"
+targets = ["//:rattle_bigint"]
+
+[native]
+foreign_shims = false

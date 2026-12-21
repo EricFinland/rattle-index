@@ -1,0 +1,15 @@
+id = "apenugon-rattle-frost"
+name = "rattle-frost (apenugon)"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["capabilities", "seccomp", "sandboxing", "crate-review"]
+repo = "https://github.com/apenugon/rattle-frost"
+description = "Reviews what a Rattle crate is able to do and confines it with seccomp; a port of an earlier tool into Rattle itself."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

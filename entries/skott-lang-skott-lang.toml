@@ -1,0 +1,15 @@
+id = "skott-lang-skott-lang"
+name = "skott-lang"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["transpiler", "typescript-like", "ai-agents"]
+repo = "https://github.com/skott-lang/skott-lang"
+description = "Language with TypeScript-like syntax that is translated into Rattle source, so code written by AI agents ends up proof-checked."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

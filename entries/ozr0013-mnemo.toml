@@ -1,0 +1,17 @@
+id = "ozr0013-mnemo"
+name = "mnemo"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["spaced-repetition", "study", "scheduler", "ai"]
+repo = "https://github.com/ozr0013/mnemo"
+description = "Study assistant that pairs an AI coach with a review scheduler proved correct in Rattle."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "mnemo"
+targets = ["//app:mnemo", "//site:site"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "dagoonline-rattle-for-rustaceans"
+name = "rattle-for-rustaceans"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["rust-developers", "course", "loop-invariants"]
+repo = "https://github.com/dagoonline/rattle-for-rustaceans"
+description = "Ten-module course for Rust programmers that starts from plain Rust and builds up to contracts and loop invariants."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

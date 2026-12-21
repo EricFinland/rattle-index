@@ -1,0 +1,16 @@
+id = "yonidavidson-transit-rattle"
+name = "transit-rattle"
+ecosystem = "both"
+kind = "app"
+category = "math-and-science"
+tags = ["exoplanets", "kepler", "box-least-squares", "webassembly"]
+repo = "https://github.com/yonidavidson/transit-rattle"
+description = "Looks for planets crossing their stars in Kepler light curves, running in the browser as WebAssembly with a validation report."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//engine:transit"]
+
+[native]
+foreign_shims = false

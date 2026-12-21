@@ -1,0 +1,15 @@
+id = "anrgusc-rattlec"
+name = "rattlec (ANRGUSC)"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["fast-builds", "runtime-checks", "development-compiler"]
+repo = "https://github.com/ANRGUSC/rattlec"
+description = "Development compiler that yields quick native previews with contracts checked at run time while the official proof build continues."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

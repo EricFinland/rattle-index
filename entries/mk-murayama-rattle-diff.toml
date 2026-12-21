@@ -1,0 +1,15 @@
+id = "mk-murayama-rattle-diff"
+name = "rattle-diff (mk-murayama)"
+ecosystem = "rattle"
+kind = "tool"
+category = "domain-specific"
+tags = ["solana", "idl-diff", "anchor", "upgrade-safety"]
+repo = "https://github.com/mk-murayama/rattle-diff"
+description = "Compares two versions of a Solana program interface, Anchor or Rattle, and points out changes that would break clients."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

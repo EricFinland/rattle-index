@@ -1,0 +1,17 @@
+id = "jiayaoqijia-shlex-rattle"
+name = "shlex-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["shell", "quoting", "tokenizer", "posix"]
+repo = "https://github.com/jiayaoqijia/shlex-rattle"
+description = "POSIX shell word splitting and quoting. Proofs rule out unquoted special characters and show that quoted words split back into themselves."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "shlex_rattle"
+targets = ["//shlex:shlex"]
+
+[native]
+foreign_shims = false

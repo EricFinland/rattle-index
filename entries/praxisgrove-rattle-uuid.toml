@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-uuid"
+name = "rattle-uuid (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["uuid", "ulid", "snowflake-id"]
+repo = "https://github.com/PraxisGrove/rattle-uuid"
+description = "Generates and parses UUIDs, ULIDs and Snowflake identifiers."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_uuid"
+targets = ["//:rattle_uuid"]
+
+[native]
+foreign_shims = false

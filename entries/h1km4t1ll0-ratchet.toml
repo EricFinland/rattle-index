@@ -1,0 +1,18 @@
+id = "h1km4t1ll0-ratchet"
+name = "ratchet"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["self-hosted-agent", "scheduled-tasks", "self-improvement"]
+repo = "https://github.com/h1km4t1ll0/ratchet"
+description = "Self-hosted AI agent in which newly generated tools and scripts have to pass verification before they may run."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

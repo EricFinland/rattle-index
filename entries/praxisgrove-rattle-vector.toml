@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-vector"
+name = "rattle-vector"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["vector-search", "hnsw", "embeddings", "quantization"]
+repo = "https://github.com/PraxisGrove/rattle-vector"
+description = "Similarity search over embeddings with an HNSW graph, quantized vectors and hashing signatures."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_vector"
+targets = ["//:rattle_vector"]
+
+[native]
+foreign_shims = false

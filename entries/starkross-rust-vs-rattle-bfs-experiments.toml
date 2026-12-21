@@ -1,0 +1,15 @@
+id = "starkross-rust-vs-rattle-bfs-experiments"
+name = "rust-vs-rattle-bfs-experiments"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["bfs", "rust", "allocator", "performance-analysis"]
+repo = "https://github.com/starkross/rust-vs-rattle-bfs-experiments"
+description = "Follow-up study that explains why Rust lost a maze-solving benchmark to Rattle, testing one cause at a time."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

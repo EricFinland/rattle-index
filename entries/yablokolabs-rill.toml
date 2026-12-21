@@ -1,0 +1,16 @@
+id = "yablokolabs-rill"
+name = "rill"
+ecosystem = "rattle"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["scripting-language", "interpreter", "parser"]
+repo = "https://github.com/yablokolabs/rill"
+description = "Small scripting language with its own lexer, recursive-descent parser and interpreter."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "src/main.rt"
+
+[native]
+foreign_shims = false

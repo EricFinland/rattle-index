@@ -1,0 +1,16 @@
+id = "mengyun250-max-rattle-arm64"
+name = "rattle-arm64 (mengyun250-max)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["android", "arm64", "elf", "chinese"]
+repo = "https://github.com/mengyun250-max/rattle-arm64"
+description = "ARM64 port that produces Android executables, offered as ready-made SDK archives with Chinese and English notes."
+platforms = []
+upstream_fork = "ARM64 ELF and Android backend with SDK downloads"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

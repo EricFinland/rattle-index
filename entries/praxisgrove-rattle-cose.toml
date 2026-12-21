@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-cose"
+name = "rattle-cose"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["cose", "cwt", "cbor", "signatures"]
+repo = "https://github.com/PraxisGrove/rattle-cose"
+description = "Signed and encrypted CBOR objects (COSE) and the compact web tokens built on them."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_cose"
+targets = ["//:rattle_cose"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "audreyt-bend2rattle"
+name = "bend2rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["bend", "transpiler", "certificates", "self-hosting"]
+repo = "https://github.com/audreyt/bend2rattle"
+description = "Translates a subset of the Bend 2 language into Rattle and AnTT, issuing certificates for scalar code that can be replayed independently."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

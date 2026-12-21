@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-zip"
+name = "rattle-zip"
+ecosystem = "both"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["zip", "deflate", "zip-slip", "zip-bomb"]
+repo = "https://github.com/PraxisGrove/rattle-zip"
+description = "Creates and opens ZIP archives while refusing path escapes and decompression bombs."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_zip"
+targets = ["//:rattle_zip"]
+
+[native]
+foreign_shims = false

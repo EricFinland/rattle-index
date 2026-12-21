@@ -1,0 +1,15 @@
+id = "fukukei23-rattle-guide"
+name = "rattle-guide (fukukei23)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["japanese", "guide", "non-programmers"]
+repo = "https://github.com/fukukei23/rattle-guide"
+description = "Japanese guide that explains formal verification with Rattle to people who do not program."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

@@ -1,0 +1,15 @@
+id = "unundefined-pare"
+name = "pare"
+ecosystem = "antt"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["rust", "loop-optimization", "x86-64", "proof-replay"]
+repo = "https://github.com/UnUnDefined/pare"
+description = "Research optimizer that recognizes certain Rust loops and swaps in x86-64 routines whose correctness is proved in AnTT."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

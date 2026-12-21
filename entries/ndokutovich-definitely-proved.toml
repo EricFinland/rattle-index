@@ -1,0 +1,18 @@
+id = "ndokutovich-definitely-proved"
+name = "definitely-proved"
+ecosystem = "rattle"
+kind = "proof-lib"
+category = "proof-libraries"
+tags = ["rust-libraries", "external-contracts", "verification"]
+repo = "https://github.com/ndokutovich/definitely-proved"
+description = "Contracts and proofs kept outside existing Rust libraries, in the way DefinitelyTyped keeps types apart from JavaScript packages."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

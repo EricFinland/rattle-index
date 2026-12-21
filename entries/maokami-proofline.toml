@@ -1,0 +1,15 @@
+id = "maokami-proofline"
+name = "proofline"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["neovim", "lsp", "proof-navigation"]
+repo = "https://github.com/Maokami/proofline"
+description = "Neovim companion for jumping between a Rattle contract and the AnTT proof that discharges it."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

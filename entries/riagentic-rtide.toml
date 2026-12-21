@@ -1,0 +1,15 @@
+id = "riagentic-rtide"
+name = "rtide"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["ide", "desktop", "prebuilt-compiler"]
+repo = "https://github.com/riagentic/rtide"
+description = "Unofficial desktop IDE for Rattle that comes with a prebuilt compiler."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

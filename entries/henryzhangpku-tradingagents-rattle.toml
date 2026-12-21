@@ -1,0 +1,16 @@
+id = "henryzhangpku-tradingagents-rattle"
+name = "tradingagents-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["multi-agent", "portfolio-risk", "llm"]
+repo = "https://github.com/henryzhangpku/tradingagents-rattle"
+description = "Port of the TradingAgents research workflow with an offline demo focused on portfolio risk and drawdowns."
+platforms = []
+
+[build]
+system = "rattle-cli"
+entry = "src/main.rt"
+
+[native]
+foreign_shims = false

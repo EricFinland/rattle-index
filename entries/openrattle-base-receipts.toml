@@ -1,0 +1,15 @@
+id = "openrattle-base-receipts"
+name = "receipts"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["smart-contract", "receipts", "base", "registry"]
+repo = "https://github.com/openrattle-base/receipts"
+description = "Smart contract for registering hashes of OpenRattle receipts on the Base chain. Unaudited and not yet deployed."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

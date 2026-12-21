@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-webauthn"
+name = "rattle-webauthn"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["webauthn", "passkeys", "fido2"]
+repo = "https://github.com/PraxisGrove/rattle-webauthn"
+description = "Checks passkey logins on the server side, including authenticator data and signatures."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_webauthn"
+targets = ["//:rattle_webauthn"]
+
+[native]
+foreign_shims = false

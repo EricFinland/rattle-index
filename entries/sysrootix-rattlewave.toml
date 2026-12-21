@@ -1,0 +1,18 @@
+id = "sysrootix-rattlewave"
+name = "rattlewave"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["music-player", "macos", "swift", "playlist"]
+repo = "https://github.com/sysrootix/rattlewave"
+description = "Offline music player for Mac with a separate experimental player for Linux written in Rattle."
+platforms = ["macos", "linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

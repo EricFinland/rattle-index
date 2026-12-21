@@ -1,0 +1,15 @@
+id = "paulhb7-rattle-101"
+name = "rattle-101"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["course", "lessons", "compiler-output"]
+repo = "https://github.com/Paulhb7/rattle-101"
+description = "Practical course of twelve lessons and more than thirty small crates, each shown with what the compiler really prints."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

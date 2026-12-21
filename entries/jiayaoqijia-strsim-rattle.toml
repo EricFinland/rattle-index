@@ -1,0 +1,17 @@
+id = "jiayaoqijia-strsim-rattle"
+name = "strsim-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["edit-distance", "levenshtein", "string-similarity"]
+repo = "https://github.com/jiayaoqijia/strsim-rattle"
+description = "Levenshtein and Damerau-Levenshtein distances, proved to be the true minimum number of edits."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "strsim_rattle"
+targets = ["//strsim:strsim"]
+
+[native]
+foreign_shims = false

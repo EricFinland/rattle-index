@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-ecosystem"
+name = "rattle-ecosystem"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["roadmap", "project-status", "rattle-tools"]
+repo = "https://github.com/rattle-tools/rattle-ecosystem"
+description = "Roadmap and status board for the rattle-tools family."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

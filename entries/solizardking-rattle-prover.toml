@@ -1,0 +1,15 @@
+id = "solizardking-rattle-prover"
+name = "rattle-prover"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["proof-automation", "llm", "proprietary"]
+repo = "https://github.com/Solizardking/rattle-prover"
+description = "Automated prover for open goals in Rattle and AnTT. The source can be read, but the license forbids any use."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

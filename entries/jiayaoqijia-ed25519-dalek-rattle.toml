@@ -1,0 +1,17 @@
+id = "jiayaoqijia-ed25519-dalek-rattle"
+name = "ed25519-dalek-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["ed25519", "signatures", "eddsa"]
+repo = "https://github.com/jiayaoqijia/ed25519-dalek-rattle"
+description = "Ed25519 key handling, signing and verification with proofs based on RFC 8032. Published as research and not meant for production keys."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ed25519_dalek_rattle"
+targets = ["//sha512:sha512", "//ed25519_dalek:ed25519_dalek"]
+
+[native]
+foreign_shims = false

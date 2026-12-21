@@ -1,0 +1,15 @@
+id = "prateekkumbar4546-rattle-experiments"
+name = "rattle-experiments (prateekkumbar4546)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["contracts", "property-tests", "experiments"]
+repo = "https://github.com/prateekkumbar4546/rattle-experiments"
+description = "Contract-first components accompanied by reference versions and property tests; the author has not verified them yet."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

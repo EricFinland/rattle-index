@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-sbe"
+name = "rattle-sbe"
+ecosystem = "both"
+kind = "crate"
+category = "domain-specific"
+tags = ["sbe", "market-data", "low-latency", "finance"]
+repo = "https://github.com/PraxisGrove/rattle-sbe"
+description = "Zero-copy codec for Simple Binary Encoding, the compact format of electronic trading feeds."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_sbe"
+targets = ["//:rattle_sbe"]
+
+[native]
+foreign_shims = false

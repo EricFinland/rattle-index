@@ -1,0 +1,16 @@
+id = "varunchopra261-rattle-markdown"
+name = "rattle-markdown (VarunChopra261)"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["markdown", "html", "xss", "sanitization"]
+repo = "https://github.com/VarunChopra261/rattle-markdown"
+description = "Markdown converter with a proof that no script can be smuggled into its HTML, even from hostile input."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "markdown/src/main.rt"
+
+[native]
+foreign_shims = false

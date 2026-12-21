@@ -1,0 +1,15 @@
+id = "junxzm1990-rattle-smith"
+name = "rattle-smith"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["random-programs", "csmith-like", "compiler-fuzzing"]
+repo = "https://github.com/junxzm1990/rattle-smith"
+description = "Random program generator that hunts for compiler bugs by comparing builds; several findings are included."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

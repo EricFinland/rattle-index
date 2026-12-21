@@ -1,0 +1,16 @@
+id = "z-korp-rattle-montants-prouves"
+name = "rattle-montants-prouves"
+ecosystem = "both"
+kind = "crate"
+category = "domain-specific"
+tags = ["money", "invoicing", "integer-arithmetic"]
+repo = "https://github.com/z-korp/rattle-montants-prouves"
+description = "Four libraries for money amounts in integer cents, each shipped with a deliberately broken twin to show the proofs catch the mistake."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//prorata/rattle:prorata", "//echeances/rattle:echeances", "//transfert/rattle:transfert"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "firstpair-antt-eats-lean"
+name = "antt-eats-lean"
+ecosystem = "antt"
+kind = "learning-resource"
+category = "learning"
+tags = ["book", "lean", "formal-verification"]
+repo = "https://github.com/firstpair/antt-eats-lean"
+description = "Book by Alexy Khrabrov that teaches formal verification through story-led examples in both AnTT and Lean."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

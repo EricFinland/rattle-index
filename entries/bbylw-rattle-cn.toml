@@ -1,0 +1,15 @@
+id = "bbylw-rattle-cn"
+name = "rattle-cn (bbylw)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["chinese", "documentation", "translation"]
+repo = "https://github.com/bbylw/rattle-cn"
+description = "Chinese translation of the project's documentation."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

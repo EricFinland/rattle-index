@@ -1,0 +1,17 @@
+id = "mikeest1972-rattle-numpy"
+name = "rattle-numpy"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["ndarray", "numpy", "matrix-multiplication"]
+repo = "https://github.com/mikeest1972/rattle-numpy"
+description = "N-dimensional integer arrays with NumPy-like names, each function carrying an exact contract for its result."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_numpy"
+targets = ["//ndarray:ndarray"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-postcard-rattle"
+name = "postcard-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["postcard", "serde", "embedded"]
+repo = "https://github.com/jiayaoqijia/postcard-rattle"
+description = "Typed fields in the Postcard wire format: decoding, refusal of bad input and recovery of the remaining bytes are all proved."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "postcard_rattle"
+targets = ["//postcard:postcard"]
+
+[native]
+foreign_shims = false

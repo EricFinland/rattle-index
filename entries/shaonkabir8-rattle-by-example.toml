@@ -1,0 +1,15 @@
+id = "shaonkabir8-rattle-by-example"
+name = "rattle-by-example (shaonkabir8)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["tour", "contracts", "unit-tests"]
+repo = "https://github.com/shaonkabir8/rattle-by-example"
+description = "Five-minute runnable tour of bugs that pass unit tests but are stopped by contracts."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

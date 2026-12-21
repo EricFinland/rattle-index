@@ -1,0 +1,16 @@
+id = "mark1010-zx-rattle"
+name = "zx-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["zx-spectrum", "emulator", "z80", "retro"]
+repo = "https://github.com/mark1010/zx-rattle"
+description = "ZX Spectrum 48K emulator with a memory-safety proof, displayed through a web page while the program runs on Linux."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:zx"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "machatter1-rattle-image"
+name = "rattle-image (MacHatter1)"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["photo-editor", "image-kernels", "dithering"]
+repo = "https://github.com/MacHatter1/rattle-image"
+description = "Offline photo editor named Sunbeam that lets you inspect the exact computation behind any pixel."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_image"
+targets = ["//native:image_pipe", "//kernels:image_kernels"]
+
+[native]
+foreign_shims = false

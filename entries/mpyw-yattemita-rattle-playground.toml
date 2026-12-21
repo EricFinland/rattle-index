@@ -1,0 +1,15 @@
+id = "mpyw-yattemita-rattle-playground"
+name = "rattle-playground (mpyw-yattemita)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["docker", "mise", "japanese", "playground"]
+repo = "https://github.com/mpyw-yattemita/rattle-playground"
+description = "Japanese playground repository that builds and runs Rattle inside a Linux container managed with mise."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

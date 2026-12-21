@@ -1,0 +1,16 @@
+id = "and3rn3t-rattle"
+name = "rattle (and3rn3t)"
+ecosystem = "rattle"
+kind = "fork"
+category = "graphics-and-media"
+tags = ["games", "arcade", "examples"]
+repo = "https://github.com/and3rn3t/rattle"
+description = "Fork that uses the language to build and test a small arcade game."
+platforms = []
+upstream_fork = "Adds a game with tests on top of upstream"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-stdx"
+name = "rattle-stdx"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "toolchains-and-builds"
+tags = ["umbrella", "submodules", "standard-library"]
+repo = "https://github.com/PraxisGrove/rattle-stdx"
+description = "Umbrella workspace that pulls the author's separate Rattle packages together as submodules to act as an extended standard library."
+platforms = []
+
+[build]
+system = "antt"
+mount = "std"
+project_file = "formal/antt-project.json"
+
+[native]
+foreign_shims = false

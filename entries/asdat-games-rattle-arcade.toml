@@ -1,0 +1,18 @@
+id = "asdat-games-rattle-arcade"
+name = "rattle-arcade (asdat-games)"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["generative-art", "svg", "seeded", "rust-dialect"]
+repo = "https://github.com/asdat-games/rattle-arcade"
+description = "Three deterministic SVG art generators controlled by a seed."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

@@ -1,0 +1,18 @@
+id = "notfully-vow"
+name = "vow"
+ecosystem = "rattle"
+kind = "proof-lib"
+category = "verification-and-auditing"
+tags = ["state-machines", "invariants", "idempotency"]
+repo = "https://github.com/NotFully/vow"
+description = "Lifts a proof about one step to all event histories, for guarantees such as refunding an order no more than once."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

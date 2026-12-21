@@ -1,0 +1,15 @@
+id = "vgmakeev-pyrattle"
+name = "pyrattle"
+ecosystem = "antt"
+kind = "tool"
+category = "interop"
+tags = ["python", "contracts", "static-verification"]
+repo = "https://github.com/vgmakeev/pyrattle"
+description = "Brings Rattle-like contracts to Python functions and discharges them through AnTT, reporting problems as JSON."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

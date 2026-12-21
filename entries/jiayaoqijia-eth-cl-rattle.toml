@@ -1,0 +1,17 @@
+id = "jiayaoqijia-eth-cl-rattle"
+name = "eth-cl-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["ethereum", "consensus-client", "beacon-chain"]
+repo = "https://github.com/jiayaoqijia/eth-cl-rattle"
+description = "Core of an Ethereum consensus client whose freedom from panics and undefined behaviour is proved all the way to the compiled binary."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "eth_cl_rattle"
+targets = ["//crates/bls:bls", "//crates/kzg:kzg", "//crates/ssz:ssz"]
+
+[native]
+foreign_shims = false

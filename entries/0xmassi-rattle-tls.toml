@@ -1,0 +1,17 @@
+id = "0xmassi-rattle-tls"
+name = "rattle-tls (0xMassi)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["tls13", "http2", "browser-fingerprint", "client"]
+repo = "https://github.com/0xMassi/rattle-tls"
+description = "From-scratch TLS 1.3 and HTTP/2 client that can imitate Chrome's handshake, built on verified cryptographic primitives."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//kdf:kdf", "//sha256:sha256", "//sha512:sha512"]
+subdir = "proved"
+
+[native]
+foreign_shims = false

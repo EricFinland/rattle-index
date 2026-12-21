@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-mcp"
+name = "rattle-mcp (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "agent-tooling"
+tags = ["mcp", "json-rpc", "sans-io", "server"]
+repo = "https://github.com/PraxisGrove/rattle-mcp"
+description = "Message codec, stream framing and server-side routing for the Model Context Protocol, independent of any transport."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_mcp"
+targets = ["//:rattle_mcp"]
+
+[native]
+foreign_shims = false

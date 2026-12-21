@@ -1,0 +1,16 @@
+id = "nnphuc-test-rattle"
+name = "test-rattle"
+ecosystem = "both"
+kind = "app"
+category = "applications"
+tags = ["falling-blocks", "terminal-game", "docker"]
+repo = "https://github.com/nnphuc/test-rattle"
+description = "Prism, a falling-block puzzle for the terminal, available as a real-time game or as a turn-based build with proofs."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "verification/main.rt"
+
+[native]
+foreign_shims = false

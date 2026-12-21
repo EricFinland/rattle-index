@@ -1,0 +1,15 @@
+id = "burkestar-rattle-docker"
+name = "rattle-docker (burkestar)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["docker", "prebuilt-compiler", "wrapper"]
+repo = "https://github.com/burkestar/rattle-docker"
+description = "Docker image with the compiler already built and a wrapper command for compiling local programs through it."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

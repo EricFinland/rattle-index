@@ -1,0 +1,15 @@
+id = "zazakia-pisay-exam-rules-antt"
+name = "pisay-exam-rules-antt"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "domain-specific"
+tags = ["exam-rules", "philippines", "education"]
+repo = "https://github.com/zazakia/pisay-exam-rules-antt"
+description = "Publicly known structure of a Philippine science school entrance exam, such as section counts and weights, stated and proved in AnTT."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

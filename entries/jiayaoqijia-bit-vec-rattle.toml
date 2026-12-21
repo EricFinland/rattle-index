@@ -1,0 +1,17 @@
+id = "jiayaoqijia-bit-vec-rattle"
+name = "bit-vec-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["bit-vector", "data-structures", "bitset"]
+repo = "https://github.com/jiayaoqijia/bit-vec-rattle"
+description = "Growable bit vector after the bit-vec crate; contracts describe the full bit contents left behind by each method."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "bit_vec_rattle"
+targets = ["//bit_vec:bit_vec"]
+
+[native]
+foreign_shims = false

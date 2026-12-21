@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-grpc"
+name = "rattle-grpc"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["grpc", "grpc-web", "http2"]
+repo = "https://github.com/PraxisGrove/rattle-grpc"
+description = "Message framing, status codes, timeouts and routing for gRPC and its web variant."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_grpc"
+targets = ["//:rattle_grpc"]
+
+[native]
+foreign_shims = false

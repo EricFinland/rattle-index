@@ -1,0 +1,15 @@
+id = "macintog-rattle-ml-audit"
+name = "rattle-ml-audit"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "verification-and-auditing"
+tags = ["machine-learning", "static-audit", "report"]
+repo = "https://github.com/macintog/rattle-ml-audit"
+description = "Published report of an AI-assisted source audit asking how well Rattle suits machine learning workloads."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

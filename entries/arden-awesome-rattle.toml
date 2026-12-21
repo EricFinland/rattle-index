@@ -1,0 +1,15 @@
+id = "arden-awesome-rattle"
+name = "awesome-rattle (arden)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "curated-links"]
+repo = "https://github.com/arden/awesome-rattle"
+description = "Curated list of guides and tools for getting started with Rattle."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

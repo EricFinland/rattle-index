@@ -1,0 +1,15 @@
+id = "lf3551-rattle-antt-benchmark"
+name = "rattle-antt-benchmark"
+ecosystem = "antt"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["line-counts", "proof-checker", "article"]
+repo = "https://github.com/LF3551/rattle-antt-benchmark"
+description = "Scripts behind an explanatory article: line counts of the upstream repository and four probes of the AnTT checker."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

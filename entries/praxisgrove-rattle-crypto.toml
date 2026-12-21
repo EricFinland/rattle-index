@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-crypto"
+name = "rattle-crypto (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["sha256", "x25519", "chacha20-poly1305", "aes-gcm"]
+repo = "https://github.com/PraxisGrove/rattle-crypto"
+description = "Collection of cryptographic primitives with no C dependencies: hashes, key derivation, X25519 and two authenticated ciphers."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_crypto"
+targets = ["//:rattle_crypto"]
+
+[native]
+foreign_shims = false

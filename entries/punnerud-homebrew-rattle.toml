@@ -1,0 +1,15 @@
+id = "punnerud-homebrew-rattle"
+name = "homebrew-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["homebrew", "macos", "apple-silicon"]
+repo = "https://github.com/punnerud/homebrew-rattle"
+description = "Homebrew tap for installing Rattle on Apple Silicon Macs."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

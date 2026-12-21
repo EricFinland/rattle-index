@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-blake3"
+name = "rattle-blake3"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["blake3", "blake2b", "hashing", "mac"]
+repo = "https://github.com/PraxisGrove/rattle-blake3"
+description = "BLAKE3 in its hash, keyed and key-derivation modes, together with BLAKE2b."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_blake3"
+targets = ["//:rattle_blake3"]
+
+[native]
+foreign_shims = false

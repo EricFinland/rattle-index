@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-cbor"
+name = "rattle-cbor"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["cbor", "deterministic-encoding", "rfc8949"]
+repo = "https://github.com/PraxisGrove/rattle-cbor"
+description = "CBOR reader and writer that can also produce the deterministic encoding."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_cbor"
+targets = ["//:rattle_cbor"]
+
+[native]
+foreign_shims = false

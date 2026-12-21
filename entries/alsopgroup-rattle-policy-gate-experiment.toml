@@ -1,0 +1,15 @@
+id = "alsopgroup-rattle-policy-gate-experiment"
+name = "rattle-policy-gate-experiment"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "verification-and-auditing"
+tags = ["trading-agent", "policy-gate", "case-study"]
+repo = "https://github.com/alsopgroup/rattle-policy-gate-experiment"
+description = "Compares ordinary Rust tests with Rattle proofs on the same rule gate for a trading agent, run offline and independently."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

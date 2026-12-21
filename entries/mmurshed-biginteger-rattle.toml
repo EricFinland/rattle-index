@@ -1,0 +1,17 @@
+id = "mmurshed-biginteger-rattle"
+name = "biginteger-rattle"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["bignum", "limbs", "multiplication", "port"]
+repo = "https://github.com/mmurshed/biginteger-rattle"
+description = "Port of the BigMath C++ big-integer library, with multiplication and division proved against one shared specification."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "biginteger_rattle"
+targets = ["//div:div", "//mul:mul", "//pool:pool"]
+
+[native]
+foreign_shims = false

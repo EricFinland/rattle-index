@@ -1,0 +1,16 @@
+id = "0xhayd3n-threert"
+name = "threert"
+ecosystem = "both"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["threejs", "webgpu", "webassembly", "3d-engine"]
+repo = "https://github.com/0xHayd3n/threert"
+description = "Browser graphics engine modelled on Three.js whose geometry, asset parsing and scene maths run as Rattle compiled to WebAssembly."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//crates/core:threers_core", "//crates/math:threers_math", "//crates/verify_math:verify_math"]
+
+[native]
+foreign_shims = false

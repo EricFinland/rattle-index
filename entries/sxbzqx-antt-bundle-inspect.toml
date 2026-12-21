@@ -1,0 +1,15 @@
+id = "sxbzqx-antt-bundle-inspect"
+name = "antt-bundle-inspect"
+ecosystem = "antt"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["bundle-inspector", "binary-format", "rust"]
+repo = "https://github.com/sxbzqx/antt-bundle-inspect"
+description = "Command-line reader for the binary bundles in which AnTT stores checked items."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

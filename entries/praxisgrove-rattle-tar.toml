@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-tar"
+name = "rattle-tar (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["tar", "ustar", "zip-slip", "archive"]
+repo = "https://github.com/PraxisGrove/rattle-tar"
+description = "Builds and reads ustar archives, verifying header checksums and sanitizing paths that would escape the target directory."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_tar"
+targets = ["//:rattle_tar"]
+
+[native]
+foreign_shims = false

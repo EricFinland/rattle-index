@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-stats"
+name = "rattle-stats"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["statistics", "t-digest", "quantiles", "sprt"]
+repo = "https://github.com/PraxisGrove/rattle-stats"
+description = "Streaming statistics in bounded memory, including t-digest quantiles, running moments, divergence measures and sequential testing."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_stats"
+targets = ["//:rattle_stats"]
+
+[native]
+foreign_shims = false

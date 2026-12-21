@@ -1,0 +1,15 @@
+id = "deeppaz-rattle-agent-kit"
+name = "rattle-agent-kit"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["ai-agents", "recipes", "guides"]
+repo = "https://github.com/deeppaz/rattle-agent-kit"
+description = "Guides and recipes for having AI agents write Rattle, published at rattleagents.dev."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

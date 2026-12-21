@@ -1,0 +1,15 @@
+id = "liyangwan-rattle-ffi-check"
+name = "rattle-ffi-check"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["ffi", "c-headers", "abi-check"]
+repo = "https://github.com/LiyangWan/rattle-ffi-check"
+description = "Compares foreign C imports with the actual headers and reports mismatched types before linking."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

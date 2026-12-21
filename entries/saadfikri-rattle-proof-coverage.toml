@@ -1,0 +1,15 @@
+id = "saadfikri-rattle-proof-coverage"
+name = "rattle-proof-coverage"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["coverage", "badges", "shields-io", "contracts"]
+repo = "https://github.com/saadfikri/rattle-proof-coverage"
+description = "Counts how many functions in a project carry verified contracts and produces a README badge from the result."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

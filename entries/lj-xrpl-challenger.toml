@@ -1,0 +1,18 @@
+id = "lj-xrpl-challenger"
+name = "challenger"
+ecosystem = "both"
+kind = "app"
+category = "domain-specific"
+tags = ["xrp-ledger", "validator", "light-client", "rust"]
+repo = "https://github.com/LJ-XRPL/challenger"
+description = "XRP Ledger software stack in Rust, spanning validator and light clients, with a sizeable set of Rattle crates and proofs."
+platforms = []
+
+[build]
+system = "bazel"
+module = "xrpl_rattle_experimental"
+targets = ["//xrpl-ffi-rattle:xrpl_ffi", "//rattle-shamap:xrpl_shamap", "//xrpl-codec-rattle:xrpl_codec"]
+subdir = "experimental/rattle"
+
+[native]
+foreign_shims = false

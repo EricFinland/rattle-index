@@ -1,0 +1,15 @@
+id = "oxura-rattle-lsp"
+name = "rattle-lsp (oxura)"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["language-server", "structural-editing", "ai-agents"]
+repo = "https://github.com/oxura/rattle-lsp"
+description = "Language server written in Rattle itself that relies on the compiler for code intelligence and structural edits."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

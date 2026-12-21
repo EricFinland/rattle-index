@@ -1,0 +1,17 @@
+id = "kotalakishanreddy-signal-rattle"
+name = "signal-rattle"
+ecosystem = "both"
+kind = "proof-lib"
+category = "formal-models"
+tags = ["signal-protocol", "pqxdh", "double-ratchet", "symbolic-security"]
+repo = "https://github.com/KotalaKishanReddy/signal-rattle"
+description = "Symbolic model of the Signal protocol with its post-quantum handshake and ratchets, plus injected bugs that the proofs reject."
+platforms = []
+
+[build]
+system = "antt"
+mount = "std"
+project_file = "verified-antt/antt-project.json"
+
+[native]
+foreign_shims = false

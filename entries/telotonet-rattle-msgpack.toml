@@ -1,0 +1,17 @@
+id = "telotonet-rattle-msgpack"
+name = "rattle-msgpack (telotonet)"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["messagepack", "codec", "round-trip"]
+repo = "https://github.com/telotonet/rattle-msgpack"
+description = "Compact MessagePack codec whose decoder is proved to terminate on any input and to invert the encoder."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_msgpack"
+targets = ["//:msgpack"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "papaonlegs-rattle-tar"
+name = "rattle-tar (papaonlegs)"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["tar", "ustar", "pax", "archive"]
+repo = "https://github.com/papaonlegs/rattle-tar"
+description = "Tar reader proved total and panic-free, coping with pax and GNU long names, split prefixes and the odd signed checksum."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_tar"
+targets = ["//:rattle_tar"]
+
+[native]
+foreign_shims = false

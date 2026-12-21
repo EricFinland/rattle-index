@@ -1,0 +1,15 @@
+id = "hassaan68-rattle-devkit"
+name = "rattle-devkit"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["diagnostics", "setup", "examples", "cli"]
+repo = "https://github.com/Hassaan68/rattle-devkit"
+description = "Helper CLI that inspects a machine for Rattle prerequisites, explains setup per platform and runs local checks."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

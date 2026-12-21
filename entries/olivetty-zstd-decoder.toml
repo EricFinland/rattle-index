@@ -1,0 +1,17 @@
+id = "olivetty-zstd-decoder"
+name = "zstd-decoder"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["zstandard", "decoder", "huffman"]
+repo = "https://github.com/olivetty/zstd-decoder"
+description = "Zstandard decompressor compared with libzstd on millions of inputs; its fast Huffman loop is proved never to abort."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "zstd_decoder"
+targets = ["//:zstd_decoder"]
+
+[native]
+foreign_shims = false

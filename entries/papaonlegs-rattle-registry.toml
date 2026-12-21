@@ -1,0 +1,15 @@
+id = "papaonlegs-rattle-registry"
+name = "rattle-registry (papaonlegs)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["bazel-registry", "package-index", "bzlmod"]
+repo = "https://github.com/papaonlegs/rattle-registry"
+description = "Bazel module registry for Rattle packages that is just static files, served along with a browsable site."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

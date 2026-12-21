@@ -1,0 +1,17 @@
+id = "borisiza-voice-note-storage-budget"
+name = "voice-note-storage-budget"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["audio", "storage-planning", "packing"]
+repo = "https://github.com/borisiza/voice-note-storage-budget"
+description = "Plans which voice notes fit into a storage budget; recording and playback are deliberately left outside the verified crate."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "voice_note_storage_budget"
+targets = ["//:program"]
+
+[native]
+foreign_shims = false

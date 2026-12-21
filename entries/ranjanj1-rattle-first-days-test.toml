@@ -1,0 +1,15 @@
+id = "ranjanj1-rattle-first-days-test"
+name = "rattle-first-days-test"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["bug-reproduction", "github-actions", "issues"]
+repo = "https://github.com/ranjanj1/rattle-first-days-test"
+description = "Re-runs compiler bugs reported during Rattle's first days on free GitHub runners, as background for a video."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

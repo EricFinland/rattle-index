@@ -1,0 +1,15 @@
+id = "saadfikri-rattle-fmt"
+name = "rattle-fmt"
+ecosystem = "rattle"
+kind = "tool"
+category = "editor-support"
+tags = ["formatter", "code-style", "python", "ci"]
+repo = "https://github.com/saadfikri/rattle-fmt"
+description = "Source formatter for .rt files written in plain Python; formatting twice changes nothing, so it can run as a CI check."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,15 @@
+id = "abreto-rattle-prebuilt"
+name = "rattle-prebuilt (Abreto)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["prebuilt-compiler", "reproducible-builds", "chinese"]
+repo = "https://github.com/Abreto/rattle-prebuilt"
+description = "Community compiler builds for Linux that install without root, with build records, checksums and a Chinese introduction."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

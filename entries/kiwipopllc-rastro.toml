@@ -1,0 +1,18 @@
+id = "kiwipopllc-rastro"
+name = "rastro"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["tracing", "structured-logging", "spans"]
+repo = "https://github.com/KiwiPopLLC/rastro"
+description = "Records structured events and nested spans, carrying the current span explicitly instead of relying on a runtime."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

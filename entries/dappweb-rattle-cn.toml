@@ -1,0 +1,15 @@
+id = "dappweb-rattle-cn"
+name = "rattle-cn (dappweb)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["chinese", "community", "exercises"]
+repo = "https://github.com/dappweb/rattle-cn"
+description = "Independent Chinese-language community site with introductory material and interactive proof exercises."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

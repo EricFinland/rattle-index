@@ -1,0 +1,15 @@
+id = "relationalproof-sistrum"
+name = "sistrum"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["porting", "ai-agents", "proof-ledger"]
+repo = "https://github.com/relationalproof/sistrum"
+description = "Referee for AI-driven library ports that rebuilds every step cleanly and records which proofs were really achieved."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

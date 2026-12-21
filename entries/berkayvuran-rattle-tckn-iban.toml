@@ -1,0 +1,16 @@
+id = "berkayvuran-rattle-tckn-iban"
+name = "rattle-tckn-iban"
+ecosystem = "both"
+kind = "crate"
+category = "domain-specific"
+tags = ["turkey", "national-id", "iban", "validation"]
+repo = "https://github.com/berkayvuran/rattle-tckn-iban"
+description = "Validators for Turkish identity numbers and IBANs with checked proofs, still in progress."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//checks:checks", "//validate:validate"]
+
+[native]
+foreign_shims = false

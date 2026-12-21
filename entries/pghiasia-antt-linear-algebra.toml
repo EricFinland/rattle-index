@@ -1,0 +1,18 @@
+id = "pghiasia-antt-linear-algebra"
+name = "antt-linear-algebra"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "proof-libraries"
+tags = ["linear-algebra", "matrices", "specification-quality"]
+repo = "https://github.com/pghiasia/antt-linear-algebra"
+description = "Proofs about 2×2 matrices written by Claude, paired with worthless implementations that still pass, to show what a weak statement misses."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

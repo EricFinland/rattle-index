@@ -1,0 +1,17 @@
+id = "zdgsd-rattle-semver"
+name = "rattle-semver (Zdgsd)"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["semver", "npm", "version-ranges"]
+repo = "https://github.com/Zdgsd/rattle-semver"
+description = "npm's semver library redone natively: version grammar, ordering and caret or tilde ranges, all with checked contracts."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle-semver"
+targets = ["//:semver"]
+
+[native]
+foreign_shims = false

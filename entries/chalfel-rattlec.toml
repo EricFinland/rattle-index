@@ -1,0 +1,15 @@
+id = "chalfel-rattlec"
+name = "rattlec (chalfel)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["docker", "prebuilt-compiler", "ci"]
+repo = "https://github.com/chalfel/rattlec"
+description = "Container image containing a finished compiler build, saving CI jobs the lengthy bootstrap."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

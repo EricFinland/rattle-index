@@ -1,0 +1,15 @@
+id = "sonixz-rattle-lab"
+name = "rattle-lab (sonixz)"
+ecosystem = "antt"
+kind = "learning-resource"
+category = "learning"
+tags = ["learning-path", "glossary", "ai-assisted"]
+repo = "https://github.com/sonixz/rattle-lab"
+description = "Educational lab by Loop0 with a learning path, glossary and development log on verification with AI help."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

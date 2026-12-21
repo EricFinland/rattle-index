@@ -1,0 +1,17 @@
+id = "telotonet-rattle-cron"
+name = "rattle-cron (telotonet)"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["cron", "scheduling", "bitmasks"]
+repo = "https://github.com/telotonet/rattle-cron"
+description = "Cron expressions compiled to bitmasks, with matching and next-run search proved against an easily read specification."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_cron"
+targets = ["//:cron"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,18 @@
+id = "shuaixinhuang-sculta-rattle"
+name = "sculta-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["cad", "parametric-modelling", "mcp", "step"]
+repo = "https://github.com/ShuaixinHuang/sculta-rattle"
+description = "Parametric 3D modelling tool that AI assistants drive over MCP, with gear interference checks and export to STEP and drawings."
+platforms = []
+
+[build]
+system = "rattle-cli"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "built by the repository's own scripts"

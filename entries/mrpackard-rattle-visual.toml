@@ -1,0 +1,15 @@
+id = "mrpackard-rattle-visual"
+name = "Rattle-visual"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["visual-explainer", "interactive", "spanish"]
+repo = "https://github.com/MrPackard/Rattle-visual"
+description = "Interactive page explaining contracts visually, in Spanish and English."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

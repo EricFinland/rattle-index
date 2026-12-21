@@ -1,0 +1,17 @@
+id = "sad988-rattle-postgres"
+name = "rattle_postgres"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["postgresql", "driver", "scram", "md5"]
+repo = "https://github.com/sad988/rattle_postgres"
+description = "PostgreSQL driver speaking protocol v3 over TCP with trust, MD5 and SCRAM logins; documentation is in Vietnamese."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_postgres"
+targets = ["//crates/pg:pg"]
+
+[native]
+foreign_shims = false

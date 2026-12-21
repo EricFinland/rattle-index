@@ -1,0 +1,18 @@
+id = "rattlesolana-rattle-launchpad"
+name = "Rattle-Launchpad"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["solana", "token-launch", "bonding-curve", "spl"]
+repo = "https://github.com/RattleSolana/Rattle-Launchpad"
+description = "On-chain programs plus a Node.js client and an operator command line for launching Solana tokens on a bonding curve."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

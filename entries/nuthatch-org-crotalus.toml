@@ -1,0 +1,15 @@
+id = "nuthatch-org-crotalus"
+name = "crotalus"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-manager", "manifest", "bazel"]
+repo = "https://github.com/nuthatch-org/crotalus"
+description = "Community package manager with Cargo-like manifests that drives Bazel and the proof build."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

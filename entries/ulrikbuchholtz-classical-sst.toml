@@ -1,0 +1,16 @@
+id = "ulrikbuchholtz-classical-sst"
+name = "classical-sst"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "formal-models"
+tags = ["semi-simplicial-types", "homotopy-type-theory", "axiom-of-choice"]
+repo = "https://github.com/UlrikBuchholtz/classical-sst"
+description = "Constructs semi-simplicial types in AnTT from classical assumptions such as the axiom of choice."
+platforms = []
+
+[build]
+system = "antt"
+mount = "std"
+
+[native]
+foreign_shims = false

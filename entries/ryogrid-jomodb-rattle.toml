@@ -1,0 +1,16 @@
+id = "ryogrid-jomodb-rattle"
+name = "JomoDB_rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["key-value-store", "transactions", "embedded-database"]
+repo = "https://github.com/ryogrid/JomoDB_rattle"
+description = "Embedded key-value store with transactions, ported from a C++ project and partly verified."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//crates/jomodb:jomodb", "//crates/jomodb-cli:jomodb_cli"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "apenugon-homebrew-tap"
+name = "homebrew-tap (apenugon)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["homebrew", "maraca", "package-manager"]
+repo = "https://github.com/apenugon/homebrew-tap"
+description = "Homebrew tap for the maraca package manager."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

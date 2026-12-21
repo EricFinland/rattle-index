@@ -1,0 +1,17 @@
+id = "zw471-ml-with-rattle"
+name = "ml-with-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["machine-learning", "autograd", "tensors", "cuda"]
+repo = "https://github.com/ZW471/ml-with-rattle"
+description = "Machine learning library with tensors, automatic differentiation and layers, partly proved and measured against PyTorch on a data-centre GPU."
+platforms = []
+
+[build]
+system = "bazel"
+module = "ml_with_rattle"
+targets = ["//crates/rt_nn:rt_nn", "//crates/rt_data:rt_data", "//crates/rt_plot:rt_plot"]
+
+[native]
+foreign_shims = false

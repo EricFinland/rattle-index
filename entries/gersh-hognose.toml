@@ -1,0 +1,16 @@
+id = "gersh-hognose"
+name = "hognose"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["web-browser", "html", "css", "rendering"]
+repo = "https://github.com/gersh/hognose"
+description = "Web browser being written in Rattle with the aim of proving each component, from parsing to rendering."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//ui:ui", "//cli:cli", "//css:css"]
+
+[native]
+foreign_shims = false

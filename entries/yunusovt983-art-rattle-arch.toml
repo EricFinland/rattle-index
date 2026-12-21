@@ -1,0 +1,15 @@
+id = "yunusovt983-art-rattle-arch"
+name = "rattle_arch"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["russian", "compiler-internals", "website"]
+repo = "https://github.com/yunusovt983-art/rattle_arch"
+description = "Russian website explaining the compiler's architecture, from contracts to the machine model."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

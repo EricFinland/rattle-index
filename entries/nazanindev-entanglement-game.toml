@@ -1,0 +1,15 @@
+id = "nazanindev-entanglement-game"
+name = "entanglement-game"
+ecosystem = "antt"
+kind = "learning-resource"
+category = "formal-models"
+tags = ["chsh", "quantum-entanglement", "simulation"]
+repo = "https://github.com/nazanindev/entanglement-game"
+description = "Interactive CHSH game: a simulation of the quantum advantage and an AnTT proof that classical strategies cannot exceed 75%."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

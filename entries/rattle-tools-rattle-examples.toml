@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-examples"
+name = "rattle-examples (rattle-tools)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["examples", "rejected-proofs", "contracts"]
+repo = "https://github.com/rattle-tools/rattle-examples"
+description = "Tested examples pairing proofs that succeed with ones the compiler turns down."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

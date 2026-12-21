@@ -1,0 +1,17 @@
+id = "jiayaoqijia-unicode-bidi-rattle"
+name = "unicode-bidi-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["unicode", "bidi", "uax9"]
+repo = "https://github.com/jiayaoqijia/unicode-bidi-rattle"
+description = "Unicode bidirectional algorithm for UTF-8 paragraphs: embedding levels and visual reordering of lines, with contracts matching the unicode-bidi crate's API."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "unicode_bidi_rattle"
+targets = ["//unicode_bidi:unicode_bidi"]
+
+[native]
+foreign_shims = false

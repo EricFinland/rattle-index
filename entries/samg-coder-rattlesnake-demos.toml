@@ -1,0 +1,15 @@
+id = "samg-coder-rattlesnake-demos"
+name = "RattleSnake-Demos"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "graphics-and-media"
+tags = ["games", "vulkan", "shaders", "examples"]
+repo = "https://github.com/SamG-Coder/RattleSnake-Demos"
+description = "Two games and a shader playground that demonstrate the RattleSnake engine."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

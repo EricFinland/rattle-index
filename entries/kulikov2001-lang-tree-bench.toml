@@ -1,0 +1,15 @@
+id = "kulikov2001-lang-tree-bench"
+name = "lang-tree-bench"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["binary-search-tree", "comparison", "windows"]
+repo = "https://github.com/Kulikov2001/lang-tree-bench"
+description = "Binary search tree benchmark across nine languages, from assembly to Python, on Windows and Linux."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

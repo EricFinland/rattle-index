@@ -1,0 +1,17 @@
+id = "rattle-stack-core"
+name = "core (rattle-stack)"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["byte-order", "spans", "binary-protocols"]
+repo = "https://github.com/rattle-stack/core"
+description = "Set of small standalone libraries for endian conversion and bounds-checked spans, combined in a sample frame parser."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlestack_core"
+targets = ["//math:stack_math", "//bytes:stack_bytes", "//spans:stack_spans"]
+
+[native]
+foreign_shims = false

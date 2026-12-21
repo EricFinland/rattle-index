@@ -1,0 +1,15 @@
+id = "rattlebell-rattlebell"
+name = "rattlebell"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-manager", "supply-chain", "security"]
+repo = "https://github.com/rattlebell/rattlebell"
+description = "Package manager with an emphasis on supply-chain security, run with the bell command."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

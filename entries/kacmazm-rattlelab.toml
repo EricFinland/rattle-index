@@ -1,0 +1,15 @@
+id = "kacmazm-rattlelab"
+name = "rattlelab (kacmazm)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["pathfinding", "bfs", "rust", "comparison"]
+repo = "https://github.com/kacmazm/rattlelab"
+description = "Side-by-side pathfinding study: a conventional Rust breadth-first search next to its proved counterpart."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

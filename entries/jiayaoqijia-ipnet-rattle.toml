@@ -1,0 +1,17 @@
+id = "jiayaoqijia-ipnet-rattle"
+name = "ipnet-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["ip-networks", "cidr", "subnets", "ipv6"]
+repo = "https://github.com/jiayaoqijia/ipnet-rattle"
+description = "CIDR arithmetic for IPv4 and IPv6: membership, host ranges, subnetting and aggregation of network lists, proved correct behind the ipnet API."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ipnet_rattle"
+targets = ["//ipnet:ipnet"]
+
+[native]
+foreign_shims = false

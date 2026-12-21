@@ -1,0 +1,17 @@
+id = "jiayaoqijia-eth-rattle"
+name = "eth-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["ethereum", "execution-client", "blockchain"]
+repo = "https://github.com/jiayaoqijia/eth-rattle"
+description = "Core of an Ethereum execution client with undefined behaviour ruled out by proof for the final executable."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "eth_rattle"
+targets = ["//crates/evm:evm", "//crates/p2p:p2p", "//crates/rlp:rlp"]
+
+[native]
+foreign_shims = false

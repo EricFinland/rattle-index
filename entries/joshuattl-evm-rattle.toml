@@ -1,0 +1,17 @@
+id = "joshuattl-evm-rattle"
+name = "evm-rattle (joshuaTTL)"
+ecosystem = "rattle"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["evm", "ethereum", "osaka", "interpreter"]
+repo = "https://github.com/joshuaTTL/evm-rattle"
+description = "EVM interpreter for the Osaka fork with no foreign code in its binary; parts of it are proved in AnTT."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "evm_rattle"
+targets = ["//cli:evm_rattle", "//tx:tx"]
+
+[native]
+foreign_shims = false

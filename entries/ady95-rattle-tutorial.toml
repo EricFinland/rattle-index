@@ -1,0 +1,15 @@
+id = "ady95-rattle-tutorial"
+name = "rattle-tutorial (ady95)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["korean", "tutorial", "book-examples"]
+repo = "https://github.com/ady95/rattle-tutorial"
+description = "Example code for a Korean online book that teaches Rattle to people working with AI agents."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

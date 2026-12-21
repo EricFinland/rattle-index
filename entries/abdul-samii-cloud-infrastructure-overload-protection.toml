@@ -1,0 +1,17 @@
+id = "abdul-samii-cloud-infrastructure-overload-protection"
+name = "Cloud-Infrastructure-Overload-Protection"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["admission-control", "load-shedding", "deadlines", "go"]
+repo = "https://github.com/Abdul-Samii/Cloud-Infrastructure-Overload-Protection"
+description = "Overload experiment that turns away requests bound to miss their deadline. A Go service hosts the decision rules, which are proved in Rattle."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//echo:echo", "//wire:wire", "//stream:stream"]
+subdir = "policy"
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-argon2-rattle"
+name = "argon2-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["argon2", "argon2id", "password-hashing", "kdf"]
+repo = "https://github.com/jiayaoqijia/argon2-rattle"
+description = "Argon2id password hashing on a single lane, with byte-exact contracts that follow RFC 9106. Unaudited and intended for research."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "argon2_rattle"
+targets = ["//argon2:argon2", "//blake2:blake2", "//argon2_hash:argon2_hash"]
+
+[native]
+foreign_shims = false

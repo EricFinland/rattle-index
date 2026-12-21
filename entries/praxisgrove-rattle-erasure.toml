@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-erasure"
+name = "rattle-erasure"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["reed-solomon", "erasure-coding", "galois-field"]
+repo = "https://github.com/PraxisGrove/rattle-erasure"
+description = "Splits data into shards with Reed-Solomon parity so that lost shards can be rebuilt."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_erasure"
+targets = ["//:rattle_erasure"]
+
+[native]
+foreign_shims = false

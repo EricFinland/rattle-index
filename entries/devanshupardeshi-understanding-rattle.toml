@@ -1,0 +1,15 @@
+id = "devanshupardeshi-understanding-rattle"
+name = "understanding-rattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["agent-skill", "claude-code", "guide"]
+repo = "https://github.com/Devanshupardeshi/understanding-rattle"
+description = "Agent skill in eleven chapters that walks a coding assistant from an idea to a finished Rattle application."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

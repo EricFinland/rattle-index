@@ -1,0 +1,15 @@
+id = "iam-dev-rattle-fuzz"
+name = "rattle-fuzz"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["fuzzing", "property-testing", "shrinking", "invariants"]
+repo = "https://github.com/iam-dev/rattle-fuzz"
+description = "Property-based and stateful fuzzer for Rattle code in the manner of Foundry's Forge, with shrinking and failure replay."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

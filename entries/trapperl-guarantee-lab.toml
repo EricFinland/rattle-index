@@ -1,0 +1,15 @@
+id = "trapperl-guarantee-lab"
+name = "guarantee-lab"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["weak-specifications", "python", "behaviour-diff"]
+repo = "https://github.com/trapperl/guarantee-lab"
+description = "Compares two revisions of a program, traces altered results to the functions using them and exposes weak specifications."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

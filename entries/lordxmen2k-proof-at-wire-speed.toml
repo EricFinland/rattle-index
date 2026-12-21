@@ -1,0 +1,15 @@
+id = "lordxmen2k-proof-at-wire-speed"
+name = "Proof-at-Wire-Speed"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["book", "web-server", "case-study"]
+repo = "https://github.com/lordxmen2k/Proof-at-Wire-Speed"
+description = "Book telling how the Finito web server was designed, written and verified."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

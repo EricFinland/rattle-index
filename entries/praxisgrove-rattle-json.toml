@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-json"
+name = "rattle-json (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "rfc8259", "canonical-json", "jcs"]
+repo = "https://github.com/PraxisGrove/rattle-json"
+description = "Strict JSON reader and writer that can also emit the canonical form defined by RFC 8785."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_json"
+targets = ["//:rattle_json"]
+
+[native]
+foreign_shims = false

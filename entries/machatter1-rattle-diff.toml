@@ -1,0 +1,15 @@
+id = "machatter1-rattle-diff"
+name = "rattle-diff (MacHatter1)"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["contract-diff", "pull-requests", "review"]
+repo = "https://github.com/MacHatter1/rattle-diff"
+description = "Contract reviewer named Twinspot that shows which new outputs a pull request makes acceptable."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,15 @@
+id = "pavanspoojary-rattle-lite"
+name = "rattle-lite"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["apple-silicon", "lightweight", "compiler-core"]
+repo = "https://github.com/Pavanspoojary/rattle-lite"
+description = "Reduced compiler core derived from upstream for Apple Silicon machines with limited resources, written in Rust with AnTT specifications."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

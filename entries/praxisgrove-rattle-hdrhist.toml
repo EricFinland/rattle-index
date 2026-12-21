@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-hdrhist"
+name = "rattle-hdrhist"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["histogram", "latency", "percentiles"]
+repo = "https://github.com/PraxisGrove/rattle-hdrhist"
+description = "High dynamic range histogram for latency measurements that corrects for coordinated omission."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_hdrhist"
+targets = ["//:rattle_hdrhist"]
+
+[native]
+foreign_shims = false

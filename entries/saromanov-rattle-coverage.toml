@@ -1,0 +1,15 @@
+id = "saromanov-rattle-coverage"
+name = "rattle-coverage"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["verification-coverage", "json-schema", "mutation-testing"]
+repo = "https://github.com/saromanov/rattle-coverage"
+description = "Draft report format and CI samples for tracking which guarantees a pull request gains or loses."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

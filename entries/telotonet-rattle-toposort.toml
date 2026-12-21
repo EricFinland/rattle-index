@@ -1,0 +1,17 @@
+id = "telotonet-rattle-toposort"
+name = "rattle-toposort"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["topological-sort", "cycle-detection", "graphs"]
+repo = "https://github.com/telotonet/rattle-toposort"
+description = "Dependency ordering that returns either a valid order or an actual cycle, each backed by proof."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_toposort"
+targets = ["//:toposort"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "ryuchen-rattle-metal"
+name = "Rattle-Metal"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["metal", "apple-silicon", "gpu-kernels", "arm64"]
+repo = "https://github.com/Ryuchen/Rattle-Metal"
+description = "Generates Metal compute kernels from Rattle operators and compares them with CPU results, next to an ARM64 Mach-O backend."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

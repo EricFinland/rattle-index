@@ -1,0 +1,16 @@
+id = "ever-guild-rattle"
+name = "rattle (ever-guild)"
+ecosystem = "rattle"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["signed-releases", "linux", "ci"]
+repo = "https://github.com/ever-guild/rattle"
+description = "Research fork that publishes signed Linux compiler builds."
+platforms = ["linux"]
+upstream_fork = "Adds release automation and signed compiler builds"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

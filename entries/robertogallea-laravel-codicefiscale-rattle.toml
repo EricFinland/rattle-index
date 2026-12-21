@@ -1,0 +1,16 @@
+id = "robertogallea-laravel-codicefiscale-rattle"
+name = "laravel-codicefiscale-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["codice-fiscale", "italy", "validation"]
+repo = "https://github.com/robertogallea/laravel-codicefiscale-rattle"
+description = "Checks the structure of Italian tax codes, ported from the author's Laravel package. Contracts are compiler-proved; an unmaintained experiment."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:codicefiscale", "//server:server"]
+
+[native]
+foreign_shims = false

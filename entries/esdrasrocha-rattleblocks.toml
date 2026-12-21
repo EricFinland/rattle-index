@@ -1,0 +1,18 @@
+id = "esdrasrocha-rattleblocks"
+name = "rattleblocks"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["data-engineering", "cpf-cnpj", "pyspark", "reconciliation"]
+repo = "https://github.com/esdrasrocha/rattleblocks"
+description = "Thirteen verified data-pipeline rules, from Brazilian tax number checks to join audits, callable from Python and PySpark."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

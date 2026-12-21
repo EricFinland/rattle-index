@@ -1,0 +1,17 @@
+id = "jiayaoqijia-byteorder-rattle"
+name = "byteorder-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["endianness", "integers", "byteorder"]
+repo = "https://github.com/jiayaoqijia/byteorder-rattle"
+description = "Endian-aware reading and writing of numbers in byte slices, proved from the positional definition of each byte order."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "byteorder_rattle"
+targets = ["//byteorder:byteorder"]
+
+[native]
+foreign_shims = false

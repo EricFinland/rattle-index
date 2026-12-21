@@ -1,0 +1,17 @@
+id = "martinshane-rattle-json-library"
+name = "rattle-json-library"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "duplicate-keys", "bounded-parsing"]
+repo = "https://github.com/martinshane/rattle-json-library"
+description = "JSON with explicit size limits, member lookup that refuses duplicate keys and checked integer conversion, built on Coilson."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_json"
+targets = ["//cli:coilson_cli", "//coilson:coilson", "//json_checked:json_checked"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-zmij-rattle"
+name = "zmij-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["float-formatting", "shortest-decimal", "dtoa"]
+repo = "https://github.com/jiayaoqijia/zmij-rattle"
+description = "Prints floating-point numbers with as few digits as possible; minimal length, closeness and exact re-reading are all theorems."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "zmij_rattle"
+targets = ["//zmij:zmij"]
+
+[native]
+foreign_shims = false

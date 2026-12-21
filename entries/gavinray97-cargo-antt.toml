@@ -1,0 +1,15 @@
+id = "gavinray97-cargo-antt"
+name = "cargo-antt"
+ecosystem = "antt"
+kind = "tool"
+category = "interop"
+tags = ["rust", "aeneas", "cargo", "contracts"]
+repo = "https://github.com/GavinRay97/cargo-antt"
+description = "Verifies safe Rust functions through Aeneas and AnTT, with contracts and invariants written in Rust itself."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

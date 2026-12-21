@@ -1,0 +1,17 @@
+id = "olivetty-ecmascript-pure-builtins"
+name = "ecmascript-pure-builtins"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["javascript", "bigint", "json", "date"]
+repo = "https://github.com/olivetty/ecmascript-pure-builtins"
+description = "JavaScript built-ins that need no interpreter, such as BigInt, Math, JSON and Date, checked against Node."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ecmascript_pure_builtins"
+targets = ["//:ecmascript_pure_builtins"]
+
+[native]
+foreign_shims = false

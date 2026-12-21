@@ -1,0 +1,16 @@
+id = "kian-hdr-rattle-macos"
+name = "rattle-macos (Kian-hdr)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["apple-silicon", "arm64", "mach-o", "mir-optimization"]
+repo = "https://github.com/Kian-hdr/rattle-macos"
+description = "Apple Silicon port that concentrates on optimizing the generated ARM64 code and publishes its measurements."
+platforms = ["macos"]
+upstream_fork = "Native ARM64 Mach-O backend with reproducible benchmarks"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS"

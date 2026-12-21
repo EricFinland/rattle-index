@@ -1,0 +1,16 @@
+id = "enter-tainer-libultrahdr-rattle"
+name = "libultrahdr-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["ultra-hdr", "jpeg", "gain-map", "port"]
+repo = "https://github.com/Enter-tainer/libultrahdr-rattle"
+description = "Rewrite of Google's Ultra HDR JPEG library that fixes the specification first and then proves the port against it."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//:uhdr", "//verify:codecshim_verify", "//verify/encrun:encrun_verify"]
+
+[native]
+foreign_shims = false

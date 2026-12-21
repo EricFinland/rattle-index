@@ -1,0 +1,17 @@
+id = "jiayaoqijia-unicode-ident-rattle"
+name = "unicode-ident-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["unicode", "identifiers", "uax31"]
+repo = "https://github.com/jiayaoqijia/unicode-ident-rattle"
+description = "Tells whether a character can start or continue an identifier, with the lookup tables proved for every code point."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "unicode_ident_rattle"
+targets = ["//unicode_ident:unicode_ident"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "benelog-rattle-mark"
+name = "rattle-mark"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["markdown", "html", "commonmark", "sanitization"]
+repo = "https://github.com/benelog/rattle-mark"
+description = "Markdown renderer covering CommonMark and GitHub extensions whose HTML output is safe to embed as it stands."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_mark"
+targets = ["//:rattle_mark"]
+
+[native]
+foreign_shims = false

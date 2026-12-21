@@ -1,0 +1,16 @@
+id = "abdulaziz-1akraa-rattle"
+name = "rattle (abdulaziz-1akraa)"
+ecosystem = "rattle"
+kind = "fork"
+category = "crypto-and-security"
+tags = ["cipher-examples", "auditor", "lsp"]
+repo = "https://github.com/abdulaziz-1akraa/rattle"
+description = "Fork with proved toy ciphers, a security audit command and editor extensions."
+platforms = []
+upstream_fork = "Adds cipher proofs, an audit command line and editor tooling"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

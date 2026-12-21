@@ -1,0 +1,17 @@
+id = "longma7532-hash-manning-mcp"
+name = "manning-mcp"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["mcp", "hydraulics", "manning-equation"]
+repo = "https://github.com/longma7532-hash/manning-mcp"
+description = "MCP server giving Claude open-channel flow calculations by Manning's formula on a verified core; documented in Spanish."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "manning_mcp"
+targets = ["//servidor:servidor", "//hidraulica:hidraulica"]
+
+[native]
+foreign_shims = false

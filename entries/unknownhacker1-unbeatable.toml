@@ -1,0 +1,16 @@
+id = "unknownhacker1-unbeatable"
+name = "unbeatable"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["connect-four", "game", "machine-code-proof"]
+repo = "https://github.com/UnknownHacker1/unbeatable"
+description = "Connect Four opponent with a proof, down to its x86 bytes, that it wins every game."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "game/src/main.rt"
+
+[native]
+foreign_shims = false

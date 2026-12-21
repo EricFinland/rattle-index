@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-arrow"
+name = "rattle-arrow"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["apache-arrow", "columnar", "ipc"]
+repo = "https://github.com/PraxisGrove/rattle-arrow"
+description = "Columnar arrays and record batches in the Apache Arrow layout, with a codec for its file format."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_arrow"
+targets = ["//:rattle_arrow"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-c-kzg-rattle"
+name = "c-kzg-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["kzg", "ethereum", "blobs", "data-availability"]
+repo = "https://github.com/jiayaoqijia/c-kzg-rattle"
+description = "KZG commitments over Ethereum blobs and cells with the c-kzg function set. It cannot panic by proof; protocol results are checked by tests."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "c_kzg_rattle"
+targets = ["//c_kzg:c_kzg", "//hashes:hashes", "//bls12_381:bls12_381"]
+
+[native]
+foreign_shims = false

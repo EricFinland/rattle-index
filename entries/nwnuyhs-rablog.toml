@@ -1,0 +1,18 @@
+id = "nwnuyhs-rablog"
+name = "rablog"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["static-site-generator", "markdown", "rss", "blog"]
+repo = "https://github.com/nwnuyhs/rablog"
+description = "Static blog generator that turns a Markdown folder into a site with a feed, sitemap and llms.txt."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "built by the repository's own scripts"

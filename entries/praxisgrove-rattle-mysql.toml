@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-mysql"
+name = "rattle-mysql"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["mysql", "mariadb", "wire-protocol", "prepared-statements"]
+repo = "https://github.com/PraxisGrove/rattle-mysql"
+description = "MySQL and MariaDB client protocol without sockets, including login and prepared statements."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_mysql"
+targets = ["//:rattle_mysql"]
+
+[native]
+foreign_shims = false

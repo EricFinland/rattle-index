@@ -1,0 +1,16 @@
+id = "tekkenking-rattle-relay"
+name = "rattle-relay"
+ecosystem = "rattle"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["docker", "bootstrap", "memory-limits"]
+repo = "https://github.com/tekkenking/rattle-relay"
+description = "Independent fork that hardens the Docker bootstrap and checks whether a host can carry it out."
+platforms = []
+upstream_fork = "Bootstrap and Docker safety checks"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

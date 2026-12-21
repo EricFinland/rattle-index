@@ -1,0 +1,15 @@
+id = "wenxingyu-rattle-deepresearch"
+name = "rattle-deepresearch"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["chinese", "research-report", "experiments"]
+repo = "https://github.com/wenxingyu/rattle-deepresearch"
+description = "Chinese research report on the language with experiments that can be repeated and logs of the results."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

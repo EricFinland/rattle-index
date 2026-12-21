@@ -1,0 +1,18 @@
+id = "marxist-leninist-rattle-qwen4-inference"
+name = "rattle-qwen4-inference"
+ecosystem = "rattle"
+kind = "app"
+category = "math-and-science"
+tags = ["llm-inference", "qwen", "gguf", "cpu"]
+repo = "https://github.com/Marxist-Leninist/rattle-qwen4-inference"
+description = "Research engine running a heavily quantized Qwen4 GGUF model natively on the CPU."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

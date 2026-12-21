@@ -1,0 +1,18 @@
+id = "saggl-rattle-wasm-runtime"
+name = "rattle-wasm-runtime"
+ecosystem = "rattle"
+kind = "crate"
+category = "compilers-and-vms"
+tags = ["webassembly", "decoder", "binary-format"]
+repo = "https://github.com/saggl/rattle-wasm-runtime"
+description = "WebAssembly 1.0 module decoder covering all standard sections, a first step towards a proved interpreter."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

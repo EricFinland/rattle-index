@@ -1,0 +1,18 @@
+id = "dj3400-rattle-chrome"
+name = "rattle-chrome"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["browser", "electron", "omnibox", "windows"]
+repo = "https://github.com/dj3400/rattle-chrome"
+description = "Windows desktop browser made with Electron to look like Chrome, whose address-bar logic is written in Rattle's Rust dialect."
+platforms = ["windows"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

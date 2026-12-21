@@ -1,0 +1,17 @@
+id = "jiayaoqijia-libp2p-rattle"
+name = "libp2p-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["libp2p", "noise", "yamux", "gossipsub"]
+repo = "https://github.com/jiayaoqijia/libp2p-rattle"
+description = "Noise, yamux and gossipsub, the slice of libp2p used by Ethereum consensus clients, with a proof that no peer can cause a panic or undefined behaviour."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "libp2p_rattle"
+targets = ["//bin/peer:peer", "//crates/mplex:mplex", "//crates/noise:noise"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "bordumb-rattle-kit"
+name = "rattle-kit (bordumb)"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["axiom-audit", "differential-fuzzing", "trusted-base"]
+repo = "https://github.com/bordumb/rattle-kit"
+description = "Assurance kit that audits axioms and the trusted base, fuzzes compiled code against the x86 model and demonstrates an attested runtime boundary."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

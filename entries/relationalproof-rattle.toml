@@ -1,0 +1,16 @@
+id = "relationalproof-rattle"
+name = "rattle (relationalproof)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["windows", "macos", "pe32", "mach-o"]
+repo = "https://github.com/relationalproof/rattle"
+description = "Fork that ports the proof assistant to macOS and Windows and starts a native backend for each."
+platforms = ["macos", "windows"]
+upstream_fork = "Windows and macOS backends"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

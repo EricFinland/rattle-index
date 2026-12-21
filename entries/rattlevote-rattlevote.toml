@@ -1,0 +1,17 @@
+id = "rattlevote-rattlevote"
+name = "rattlevote"
+ecosystem = "both"
+kind = "crate"
+category = "domain-specific"
+tags = ["solana", "consensus", "alpenglow", "voting"]
+repo = "https://github.com/rattlevote/rattlevote"
+description = "Voting core for Solana's Alpenglow consensus with proofs that a validator never casts contradictory votes. Research code."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:votor_core", "//link:link", "//voter:voter"]
+subdir = "core"
+
+[native]
+foreign_shims = false

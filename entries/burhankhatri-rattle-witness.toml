@@ -1,0 +1,15 @@
+id = "burhankhatri-rattle-witness"
+name = "rattle-witness"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["contract-testing", "examples", "calendar"]
+repo = "https://github.com/burhankhatri/rattle-witness"
+description = "Compares contracts with concrete test examples and points at the clause that would let a wrong answer through."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

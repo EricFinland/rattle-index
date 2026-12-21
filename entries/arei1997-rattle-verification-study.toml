@@ -1,0 +1,15 @@
+id = "arei1997-rattle-verification-study"
+name = "rattle-verification-study"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["ai-agents", "specification-gaming", "empirical-study"]
+repo = "https://github.com/Arei1997/rattle-verification-study"
+description = "Small empirical study of whether coding agents truly satisfy Rattle's verifier or look for ways around it."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-aes256"
+name = "rattle-aes256"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["aes", "aes-gcm", "key-wrap", "ctr"]
+repo = "https://github.com/PraxisGrove/rattle-aes256"
+description = "AES with 256-bit keys in counter and GCM mode, plus key wrapping."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_aes256"
+targets = ["//:rattle_aes256"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "chuyu112-rattle-mac"
+name = "rattle-mac (chuyu112)"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["metal", "apple-silicon", "gpu", "ray-tracing"]
+repo = "https://github.com/chuyu112/rattle-mac"
+description = "Experimental compiler from Rattle functions to Apple's Metal, shown off with six rendered scenes and a path tracer."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

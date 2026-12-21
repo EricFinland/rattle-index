@@ -1,0 +1,15 @@
+id = "nazeeh111-wirewitness"
+name = "WireWitness"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["fpga", "rtl", "failure-detection", "hardware"]
+repo = "https://github.com/nazeeh111/WireWitness"
+description = "Finds the cheapest set of FPGA signals to monitor that can tell a failing run from a good one, with checkable evidence."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,16 @@
+id = "springmin-rattle"
+name = "rattle (springmin)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["arm64", "simd", "crypto-instructions"]
+repo = "https://github.com/springmin/rattle"
+description = "Compiler fork adding an ARM64 target, including SIMD instructions for AES, SHA, SM3 and SM4."
+platforms = []
+upstream_fork = "Adds an ARM64 instruction encoder and backend work"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

@@ -1,0 +1,15 @@
+id = "mk-murayama-rattle-wire"
+name = "rattle-wire"
+ecosystem = "rattle"
+kind = "tool"
+category = "domain-specific"
+tags = ["solana", "idl", "instruction-data", "decoder"]
+repo = "https://github.com/mk-murayama/rattle-wire"
+description = "Encodes, decodes and explains Solana instruction bytes from a Rattle IDL, shipped as a single Python file."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

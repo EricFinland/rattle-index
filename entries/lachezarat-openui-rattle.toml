@@ -1,0 +1,16 @@
+id = "lachezarat-openui-rattle"
+name = "openui-rattle (lachezarat)"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["openui", "renderer", "streaming"]
+repo = "https://github.com/lachezarat/openui-rattle"
+description = "Renderer for OpenUI Lang whose incremental handling of streamed input is backed by proofs."
+platforms = []
+
+[build]
+system = "rattle-cli"
+entry = "probe/proof/src/main.rt"
+
+[native]
+foreign_shims = false

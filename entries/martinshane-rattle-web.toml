@@ -1,0 +1,17 @@
+id = "martinshane-rattle-web"
+name = "rattle-web (martinshane)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-server", "html-escaping", "http1", "starter"]
+repo = "https://github.com/martinshane/rattle-web"
+description = "Website starter with proved HTTP request parsing and proved HTML escaping, including a sample site with a form."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_web"
+targets = ["//http:http", "//site:site", "//pages:pages"]
+
+[native]
+foreign_shims = false

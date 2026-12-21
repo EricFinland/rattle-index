@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-docs"
+name = "rattle-docs"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["documentation", "website", "rattle-tools"]
+repo = "https://github.com/rattle-tools/rattle-docs"
+description = "Source of the documentation website for the rattle-tools packages."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

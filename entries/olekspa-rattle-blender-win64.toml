@@ -1,0 +1,16 @@
+id = "olekspa-rattle-blender-win64"
+name = "rattle-blender-win64"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["3d-modelling", "blender", "stl", "windows"]
+repo = "https://github.com/olekspa/rattle-blender-win64"
+description = "Native Windows tool that builds 3D parts from short text scenes and exports meshes, images or Blender files."
+platforms = ["windows"]
+
+[build]
+system = "bazel"
+targets = ["//kernel:kernel"]
+
+[native]
+foreign_shims = false

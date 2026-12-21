@@ -1,0 +1,15 @@
+id = "chinmaybhattt-rattle-guide"
+name = "rattle-guide (ChinmayBhattt)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["beginner-guide", "diagrams", "template"]
+repo = "https://github.com/ChinmayBhattt/rattle-guide"
+description = "Illustrated beginner's guide to Rattle and AnTT with diagrams and a starter project."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

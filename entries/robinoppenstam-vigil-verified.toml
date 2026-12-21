@@ -1,0 +1,15 @@
+id = "robinoppenstam-vigil-verified"
+name = "vigil-verified"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["spending-limit", "timeouts", "ai-agents", "benchmark"]
+repo = "https://github.com/RobinOppenstam/vigil-verified"
+description = "Simulates what happens to a reserved budget when a model call times out, and asks coding agents to prove the limit holds."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

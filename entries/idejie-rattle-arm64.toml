@@ -1,0 +1,15 @@
+id = "idejie-rattle-arm64"
+name = "rattle-arm64 (idejie)"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["apple-silicon", "arm64", "llvm", "mir"]
+repo = "https://github.com/idejie/rattle-arm64"
+description = "Compiles a scalar subset of Rattle's intermediate code to native Apple Silicon binaries through LLVM and lets you replay it."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

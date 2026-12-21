@@ -1,0 +1,15 @@
+id = "sadra-allahyari-rle-compare"
+name = "rle-compare"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["run-length-encoding", "rust", "comparison"]
+repo = "https://github.com/sadra-allahyari/rle-compare"
+description = "One run-length encoder written in both Rust and Rattle to show what proofs contribute beyond ordinary tests."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

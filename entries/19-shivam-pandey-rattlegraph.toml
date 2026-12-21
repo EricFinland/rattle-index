@@ -1,0 +1,18 @@
+id = "19-shivam-pandey-rattlegraph"
+name = "RattleGraph (19-Shivam-Pandey)"
+ecosystem = "rattle"
+kind = "crate"
+category = "agent-tooling"
+tags = ["agent-graph", "multi-agent", "orchestration"]
+repo = "https://github.com/19-Shivam-Pandey/RattleGraph"
+description = "Wires agents into a graph with shared typed state, where returned labels choose the next step and the number of steps is bounded."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

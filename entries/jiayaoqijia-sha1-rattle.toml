@@ -1,0 +1,17 @@
+id = "jiayaoqijia-sha1-rattle"
+name = "sha1-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["sha1", "hashing", "legacy"]
+repo = "https://github.com/jiayaoqijia/sha1-rattle"
+description = "SHA-1 for legacy protocols, proved to compute the FIPS 180-4 function. Not suitable where collision resistance matters."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "sha1_rattle"
+targets = ["//sha1:sha1"]
+
+[native]
+foreign_shims = false

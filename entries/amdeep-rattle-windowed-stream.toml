@@ -1,0 +1,15 @@
+id = "amdeep-rattle-windowed-stream"
+name = "rattle-windowed-stream"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["event-time", "windowing", "watermarks"]
+repo = "https://github.com/AmDeep/rattle-windowed-stream"
+description = "Small worked example of event-time windowing, where contracts tie window starts, offsets and late-arrival limits together."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

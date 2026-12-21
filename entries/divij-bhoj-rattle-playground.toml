@@ -1,0 +1,15 @@
+id = "divij-bhoj-rattle-playground"
+name = "rattle-playground (Divij-Bhoj)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["codespaces", "starter", "browser"]
+repo = "https://github.com/Divij-Bhoj/rattle-playground"
+description = "One-click GitHub Codespace containing a prebuilt compiler and starter proofs for a first Rattle exercise."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

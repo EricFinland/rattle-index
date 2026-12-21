@@ -1,0 +1,15 @@
+id = "fakhrul62-rattle-vscode"
+name = "rattle-vscode (fakhrul62)"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["vscode", "snippets", "language-server"]
+repo = "https://github.com/fakhrul62/rattle-vscode"
+description = "VS Code extension covering both languages with snippets, a language server and AnTT colouring inside contracts."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

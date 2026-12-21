@@ -1,0 +1,17 @@
+id = "telotonet-rattle-bloom"
+name = "rattle-bloom"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["bloom-filter", "probabilistic", "data-structures"]
+repo = "https://github.com/telotonet/rattle-bloom"
+description = "Configurable Bloom filter for byte keys that provably never reports a stored key as missing."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_bloom"
+targets = ["//:bloom"]
+
+[native]
+foreign_shims = false

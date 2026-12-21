@@ -1,0 +1,17 @@
+id = "mk-murayama-rattle-float"
+name = "rattle-float"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["softfloat", "ieee754", "solana", "decimal-floating-point"]
+repo = "https://github.com/mk-murayama/rattle-float"
+description = "Software floating point using only integer instructions, spanning binary and decimal formats and usable from Solana programs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_float"
+targets = ["//:rattle_float"]
+
+[native]
+foreign_shims = false

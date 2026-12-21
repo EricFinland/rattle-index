@@ -1,0 +1,15 @@
+id = "kian-hdr-agentic-coding-language-benchmark"
+name = "agentic-coding-language-benchmark"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["coding-agents", "language-comparison", "codex"]
+repo = "https://github.com/Kian-hdr/agentic-coding-language-benchmark"
+description = "Compares how well an AI coding agent writes the same software in many languages, Rattle among them."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

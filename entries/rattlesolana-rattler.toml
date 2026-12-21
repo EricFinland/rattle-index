@@ -1,0 +1,15 @@
+id = "rattlesolana-rattler"
+name = "Rattler (RattleSolana)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["solana", "smart-contracts", "project-templates", "testing"]
+repo = "https://github.com/RattleSolana/Rattler"
+description = "Toolkit for creating, building and testing Solana programs in Rattle, with templates and a bundled compiler."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

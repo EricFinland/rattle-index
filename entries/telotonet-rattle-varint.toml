@@ -1,0 +1,17 @@
+id = "telotonet-rattle-varint"
+name = "rattle-varint"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["leb128", "zigzag", "varint"]
+repo = "https://github.com/telotonet/rattle-varint"
+description = "Variable-length integers in LEB128 and ZigZag form, as used by Protocol Buffers and WebAssembly, with verified round trips."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_varint"
+targets = ["//:varint"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "relationalproof-certus"
+name = "certus"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["browser-automation", "ai-agents", "web"]
+repo = "https://github.com/relationalproof/certus"
+description = "Research browser runtime through which AI agents read pages and follow links while leaving verifiable evidence of each step."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "certus"
+targets = ["//cli:certus", "//html:html"]
+
+[native]
+foreign_shims = false

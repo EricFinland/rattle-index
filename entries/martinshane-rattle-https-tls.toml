@@ -1,0 +1,17 @@
+id = "martinshane-rattle-https-tls"
+name = "rattle-https-tls"
+ecosystem = "rattle"
+kind = "binding"
+category = "networking"
+tags = ["https", "bearssl", "http-client", "json"]
+repo = "https://github.com/martinshane/rattle-https-tls"
+description = "HTTPS client that leaves TLS to the BearSSL C library and does HTTP/1.1 and JSON handling in Rattle."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_https_tls"
+targets = ["//tls:tls", "//url:url", "//json:json"]
+
+[native]
+foreign_shims = false

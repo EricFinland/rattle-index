@@ -1,0 +1,18 @@
+id = "manish0jha-forgetproof"
+name = "forgetproof"
+ecosystem = "both"
+kind = "proof-lib"
+category = "agent-tooling"
+tags = ["ai-memory", "authorization", "policy", "research"]
+repo = "https://github.com/Manish0Jha/forgetproof"
+description = "Studies which remembered facts an AI agent can drop without changing later authorization decisions, with proofs and counterexamples."
+platforms = []
+
+[build]
+system = "antt"
+mount = "FPWire"
+project_file = "applications/forgetproof/formal/antt-project.json"
+native_extensions = ["nat"]
+
+[native]
+foreign_shims = false

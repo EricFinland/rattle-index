@@ -1,0 +1,17 @@
+id = "machatter1-rattle-parse"
+name = "rattle-parse"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["parser-combinators", "byte-slices", "offsets"]
+repo = "https://github.com/MacHatter1/rattle-parse"
+description = "Parser building blocks named Ribbon that work on byte slices and report the precise position of a failure."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_parse"
+targets = ["//:rattle_parse"]
+
+[native]
+foreign_shims = false

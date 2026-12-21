@@ -1,0 +1,16 @@
+id = "kiwipopllc-rokio"
+name = "rokio"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["async-runtime", "tcp", "executor"]
+repo = "https://github.com/KiwiPopLLC/rokio"
+description = "Async runtime whose first goal is a TCP server that stays responsive when some clients are slow. Not proved yet."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "bootstrap/core/lib.rt"
+
+[native]
+foreign_shims = false

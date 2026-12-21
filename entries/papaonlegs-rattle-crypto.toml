@@ -1,0 +1,17 @@
+id = "papaonlegs-rattle-crypto"
+name = "rattle-crypto (papaonlegs)"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["sha256", "hmac", "base64url", "constant-time"]
+repo = "https://github.com/papaonlegs/rattle-crypto"
+description = "The basics missing from Rattle's standard library: SHA-256, HMAC, base64 in two alphabets and constant-time comparison."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_crypto"
+targets = ["//:rattle_crypto"]
+
+[native]
+foreign_shims = false

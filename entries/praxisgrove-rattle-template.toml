@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-template"
+name = "rattle-template"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["templates", "mustache", "html-escaping"]
+repo = "https://github.com/PraxisGrove/rattle-template"
+description = "Text templating in the style of Mustache: templates compile to a syntax tree and render with HTML escaping on."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_template"
+targets = ["//:rattle_template"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "saadfikri-rattle-mac"
+name = "rattle-mac (saadfikri)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["macos", "apple-silicon", "prebuilt"]
+repo = "https://github.com/saadfikri/rattle-mac"
+description = "Lets Apple Silicon Macs build Rattle programs natively, shipping a precompiled standard library for quick builds."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

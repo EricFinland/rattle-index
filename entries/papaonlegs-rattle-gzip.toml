@@ -1,0 +1,17 @@
+id = "papaonlegs-rattle-gzip"
+name = "rattle-gzip (papaonlegs)"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["gzip", "crc32", "deflate"]
+repo = "https://github.com/papaonlegs/rattle-gzip"
+description = "gzip container layer proved total and panic-free on top of Rattle's own verified DEFLATE decoder."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_gzip"
+targets = ["//:rattle_gzip"]
+
+[native]
+foreign_shims = false

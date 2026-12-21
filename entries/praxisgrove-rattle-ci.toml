@@ -1,0 +1,15 @@
+id = "praxisgrove-rattle-ci"
+name = "rattle-ci"
+ecosystem = "antt"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["github-actions", "ci", "bazel"]
+repo = "https://github.com/PraxisGrove/rattle-ci"
+description = "Reusable GitHub Actions workflows that build and proof-check the author's family of Rattle packages."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

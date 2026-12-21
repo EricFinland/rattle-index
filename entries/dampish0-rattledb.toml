@@ -1,0 +1,17 @@
+id = "dampish0-rattledb"
+name = "rattledb"
+ecosystem = "rattle"
+kind = "app"
+category = "databases"
+tags = ["postgresql-compatible", "sql", "database-server"]
+repo = "https://github.com/Dampish0/rattledb"
+description = "Relational database server speaking PostgreSQL's protocol and SQL, still far from its goal of replacing it."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattledb"
+targets = ["//crates/am:am", "//crates/net:net", "//crates/rdb:rdb"]
+
+[native]
+foreign_shims = false

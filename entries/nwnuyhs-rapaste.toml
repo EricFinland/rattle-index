@@ -1,0 +1,18 @@
+id = "nwnuyhs-rapaste"
+name = "rapaste"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["pastebin", "url-shortener", "self-hosted"]
+repo = "https://github.com/nwnuyhs/rapaste"
+description = "Pastebin and link shortener with expiring and read-once entries, link previews and a curl-friendly API."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "built by the repository's own scripts"

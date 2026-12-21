@@ -1,0 +1,17 @@
+id = "jiayaoqijia-ethereum-ssz-rattle"
+name = "ethereum_ssz-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["ssz", "ethereum", "merkleization"]
+repo = "https://github.com/jiayaoqijia/ethereum_ssz-rattle"
+description = "Simple Serialize for Ethereum's consensus layer, covering encoding, tree hashing and Merkle proofs, each tied to a formal statement of the spec."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ethereum_ssz_rattle"
+targets = ["//ssz:ssz", "//sha256:sha256"]
+
+[native]
+foreign_shims = false

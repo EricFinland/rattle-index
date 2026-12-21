@@ -1,0 +1,16 @@
+id = "zhao0112-qoi-rattle"
+name = "qoi-rattle (zhao0112)"
+ecosystem = "rattle"
+kind = "proof-lib"
+category = "graphics-and-media"
+tags = ["qoi", "image-codec", "specification"]
+repo = "https://github.com/zhao0112/qoi-rattle"
+description = "QOI image codec in Rust with a machine-checked AnTT specification and a draft Rattle version that is not yet verified."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//rattle_crate:qoi_rattle"]
+
+[native]
+foreign_shims = false

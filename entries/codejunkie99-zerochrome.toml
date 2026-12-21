@@ -1,0 +1,16 @@
+id = "codejunkie99-zerochrome"
+name = "zerochrome"
+ecosystem = "both"
+kind = "app"
+category = "graphics-and-media"
+tags = ["video-rendering", "programmatic-video", "remotion-alternative", "cpu-rendering"]
+repo = "https://github.com/codejunkie99/zerochrome"
+description = "Renders programmatic videos natively without a browser, as a fast and tiny alternative to Remotion; hundreds of its lemmas are proved."
+platforms = ["linux", "macos"]
+
+[build]
+system = "bazel"
+targets = ["//crates/remotion_3d:remotion_3d", "//crates/remotion_fx:remotion_fx", "//crates/remotion_cli:remotion_cli"]
+
+[native]
+foreign_shims = false

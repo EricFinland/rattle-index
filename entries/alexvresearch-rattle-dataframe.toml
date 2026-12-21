@@ -1,0 +1,17 @@
+id = "alexvresearch-rattle-dataframe"
+name = "rattle-dataframe"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["dataframe", "parquet", "arrow", "lazy-queries"]
+repo = "https://github.com/alexvresearch/rattle-dataframe"
+description = "DataFrame library with CSV, Arrow and Parquet input, lazy queries, joins and time series; some operations carry proofs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_dataframe"
+targets = ["//:dataframe"]
+
+[native]
+foreign_shims = false

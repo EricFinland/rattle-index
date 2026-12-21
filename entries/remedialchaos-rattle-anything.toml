@@ -1,0 +1,15 @@
+id = "remedialchaos-rattle-anything"
+name = "rattle-anything (remedialchaos)"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["migration", "differential-testing", "rust", "cli"]
+repo = "https://github.com/remedialchaos/rattle-anything"
+description = "Experimental command line for porting software to Rattle in pieces while comparing each piece with the original."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

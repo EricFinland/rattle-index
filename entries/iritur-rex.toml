@@ -1,0 +1,17 @@
+id = "iritur-rex"
+name = "rex"
+ecosystem = "rattle"
+kind = "app"
+category = "os-and-system"
+tags = ["operating-system", "kernel", "bare-metal"]
+repo = "https://github.com/iritur/rex"
+description = "Operating system whose contracts are re-proved on each build down to the generated machine code."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rex"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

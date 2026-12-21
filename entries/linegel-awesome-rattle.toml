@@ -1,0 +1,15 @@
+id = "linegel-awesome-rattle"
+name = "awesome-rattle (linegel)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "papers", "demos"]
+repo = "https://github.com/linegel/awesome-rattle"
+description = "Curated list that covers research papers and demos as well as tools."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

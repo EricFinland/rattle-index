@@ -1,0 +1,17 @@
+id = "layfate-rattlejson"
+name = "RattleJSON"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "json-patch", "streaming", "canonical-json"]
+repo = "https://github.com/Layfate/RattleJSON"
+description = "Dependency-free JSON toolkit usable from code or the shell, with lossless numbers, streaming, pointers and patches, and optional repair of broken input."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlejson"
+targets = ["//:rattlejson"]
+
+[native]
+foreign_shims = false

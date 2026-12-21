@@ -1,0 +1,15 @@
+id = "rattlenative-rattle-wasm"
+name = "rattle-wasm (RattleNative)"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["webassembly", "backend", "cloudflare-workers"]
+repo = "https://github.com/RattleNative/rattle-wasm"
+description = "WebAssembly code generator for a subset of Rattle, packaged as an SDK with sample Cloudflare Workers."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

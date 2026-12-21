@@ -1,0 +1,16 @@
+id = "henryzhangpku-ai-hedge-fund-rattle"
+name = "ai-hedge-fund-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["trading-agents", "backtesting", "llm", "paper-trading"]
+repo = "https://github.com/henryzhangpku/ai-hedge-fund-rattle"
+description = "Port of the AI Hedge Fund demo in which several model-driven analysts trade on paper, with an offline mode."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:aihf"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,18 @@
+id = "rattlery-core"
+name = "core (rattlery)"
+ecosystem = "rattle"
+kind = "crate"
+category = "toolchains-and-builds"
+tags = ["package-manager", "manifest", "signatures", "registry"]
+repo = "https://github.com/rattlery/core"
+description = "Shared logic of the rtly package manager and Rattlery registry: manifests, cache keys and signature trust rules."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattlery_twin"
+targets = ["//:accept", "//cmd:twin"]
+subdir = "twin"
+
+[native]
+foreign_shims = false

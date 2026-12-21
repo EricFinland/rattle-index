@@ -1,0 +1,16 @@
+id = "hipparchus2000-lenaos-rattle"
+name = "LenaOS-Rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "os-and-system"
+tags = ["hurd-like", "userspace-servers", "desktop"]
+repo = "https://github.com/hipparchus2000/LenaOS-Rattle"
+description = "LenaOS as a set of cooperating servers in user space on a Unix host, including a desktop and browser."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//components/fat-read-path:fat", "//components/tlsf-allocator:tlsf", "//userspace/supervisor:supervisor"]
+
+[native]
+foreign_shims = false

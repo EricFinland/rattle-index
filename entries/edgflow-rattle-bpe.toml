@@ -1,0 +1,15 @@
+id = "edgflow-rattle-bpe"
+name = "rattle-bpe (edgflow)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["bpe", "tokenizer", "llm", "course"]
+repo = "https://github.com/edgflow/rattle-bpe"
+description = "Course project building a byte-level BPE tokenizer lesson by lesson, ending with a proved encode and decode round trip."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

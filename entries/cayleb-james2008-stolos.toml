@@ -1,0 +1,18 @@
+id = "cayleb-james2008-stolos"
+name = "stolos"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["ide", "coding-agents", "approval", "local-first"]
+repo = "https://github.com/cayleb-james2008/stolos"
+description = "Local-first coding workspace that asks before an agent edits files and keeps evidence after each turn; its backend is moving to Rattle."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

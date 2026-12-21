@@ -1,0 +1,18 @@
+id = "geoffreymoffett-proven-answers"
+name = "proven-answers"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "testing"
+tags = ["test-cases", "money", "bookings", "oracle"]
+repo = "https://github.com/geoffreymoffett/proven-answers"
+description = "Thirty awkward test cases about splitting bills, discounts and bookings, with expected answers confirmed by proof."
+platforms = []
+
+[build]
+system = "antt"
+mount = "native"
+project_file = "proofs/antt-project.json"
+native_extensions = ["nat"]
+
+[native]
+foreign_shims = false

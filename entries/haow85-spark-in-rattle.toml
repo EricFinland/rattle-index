@@ -1,0 +1,16 @@
+id = "haow85-spark-in-rattle"
+name = "Spark_in_Rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["spark", "dataframes", "distributed-computing", "rust-dialect"]
+repo = "https://github.com/haow85/Spark_in_Rattle"
+description = "Rust-dialect miniature of a few Apache Spark concepts; the README is clear that it is not a full port."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:spark_rt"]
+
+[native]
+foreign_shims = false

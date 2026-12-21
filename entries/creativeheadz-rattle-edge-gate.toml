@@ -1,0 +1,17 @@
+id = "creativeheadz-rattle-edge-gate"
+name = "rattle-edge-gate"
+ecosystem = "both"
+kind = "app"
+category = "crypto-and-security"
+tags = ["reverse-proxy", "rate-limiter", "nginx", "secret-masking"]
+repo = "https://github.com/creativeheadz/rattle-edge-gate"
+description = "Set of small edge services, including a proxy, an nginx access gate and a secret masker, each with its own proved statement."
+platforms = []
+
+[build]
+system = "bazel"
+module = "edge_gate"
+targets = ["//gate:gate", "//mask:mask", "//rule:rule"]
+
+[native]
+foreign_shims = false

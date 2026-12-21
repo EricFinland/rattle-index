@@ -1,0 +1,15 @@
+id = "widefox-rattle-mode"
+name = "rattle-mode"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["emacs", "major-mode"]
+repo = "https://github.com/widefox/rattle-mode"
+description = "Emacs major mode for .rt files."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

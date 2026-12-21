@@ -1,0 +1,17 @@
+id = "kayyo321-amber"
+name = "amber"
+ecosystem = "rattle"
+kind = "app"
+category = "os-and-system"
+tags = ["filesystem", "fuse", "versioning", "history"]
+repo = "https://github.com/Kayyo321/amber"
+description = "Versioning filesystem design for Linux that records selected changes through FUSE and exposes old versions as read-only files."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "amber"
+targets = ["//crates/daemon:amber", "//crates/core:amber_core"]
+
+[native]
+foreign_shims = false

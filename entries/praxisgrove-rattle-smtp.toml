@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-smtp"
+name = "rattle-smtp"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["smtp", "email", "dkim", "mime"]
+repo = "https://github.com/PraxisGrove/rattle-smtp"
+description = "Mail-sending toolkit: an I/O-free SMTP client, a MIME message builder and Ed25519 DKIM signing."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_smtp"
+targets = ["//:rattle_smtp"]
+
+[native]
+foreign_shims = false

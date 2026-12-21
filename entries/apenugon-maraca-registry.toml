@@ -1,0 +1,15 @@
+id = "apenugon-maraca-registry"
+name = "maraca-registry"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-registry", "sandbox", "proof-verification"]
+repo = "https://github.com/apenugon/maraca-registry"
+description = "Server behind maraca.dev that verifies submitted packages in a sandbox before listing them."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

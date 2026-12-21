@@ -1,0 +1,18 @@
+id = "adityaakr-parallel-rattle-evm"
+name = "parallel-rattle-evm"
+ecosystem = "both"
+kind = "crate"
+category = "compilers-and-vms"
+tags = ["evm", "parallel-execution", "eip-7928", "ethereum"]
+repo = "https://github.com/Adityaakr/parallel-rattle-evm"
+description = "Parallel Ethereum block execution based on access lists, with proofs that validated parallel runs match sequential ones."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "parallel_rattle_evm"
+targets = ["//:parallel_rattle_evm"]
+subdir = "rattle"
+
+[native]
+foreign_shims = false

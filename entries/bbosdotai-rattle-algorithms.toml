@@ -1,0 +1,15 @@
+id = "bbosdotai-rattle-algorithms"
+name = "rattle-algorithms"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "math-and-science"
+tags = ["algorithms", "proof-examples"]
+repo = "https://github.com/BBOSdotAI/rattle-algorithms"
+description = "Searching algorithms with specifications and proofs, next to deliberately flawed versions that ought to be rejected."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

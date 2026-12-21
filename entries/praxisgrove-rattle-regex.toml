@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-regex"
+name = "rattle-regex (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["regex", "nfa", "linear-time"]
+repo = "https://github.com/PraxisGrove/rattle-regex"
+description = "Regular expressions simulated as an automaton, so that no pattern can cause exponential time."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_regex"
+targets = ["//:rattle_regex"]
+
+[native]
+foreign_shims = false

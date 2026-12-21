@@ -1,0 +1,17 @@
+id = "robertorosmaninho-lean-like-language"
+name = "lean-like-language"
+ecosystem = "rattle"
+kind = "app"
+category = "verification-and-auditing"
+tags = ["lean4", "proof-checker", "kernel"]
+repo = "https://github.com/Robertorosmaninho/lean-like-language"
+description = "Independent type-checking kernel for Lean 4 proofs, with memory safety of the complete binary proved by Rattle."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "lll"
+targets = ["//:lll"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,18 @@
+id = "rito-w-rattleform"
+name = "rattleform"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["3d-modelling", "glb", "json-scenes", "ai-agents"]
+repo = "https://github.com/Rito-w/rattleform"
+description = "Headless solid modeller for AI agents that reads JSON scenes, answers geometric questions and exports GLB files."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

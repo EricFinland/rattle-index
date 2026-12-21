@@ -1,0 +1,16 @@
+id = "eternapeptix-rattle-ml"
+name = "rattle-ml (EternaPeptix)"
+ecosystem = "rattle"
+kind = "fork"
+category = "math-and-science"
+tags = ["machine-learning", "in-tree-library", "audited"]
+repo = "https://github.com/EternaPeptix/rattle-ml"
+description = "Fork that adds a machine learning library to the source tree and hardens it after audits."
+platforms = []
+upstream_fork = "Adds an in-tree machine learning library"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

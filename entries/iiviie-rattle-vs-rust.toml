@@ -1,0 +1,15 @@
+id = "iiviie-rattle-vs-rust"
+name = "rattle-vs-rust (iiviie)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["rust", "build-time", "comparison"]
+repo = "https://github.com/iiviie/rattle-vs-rust"
+description = "Compares Rattle with Rust on speed, build time and memory use after building the compiler from source."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

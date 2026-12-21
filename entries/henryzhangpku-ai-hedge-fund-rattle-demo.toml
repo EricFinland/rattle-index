@@ -1,0 +1,18 @@
+id = "henryzhangpku-ai-hedge-fund-rattle-demo"
+name = "ai-hedge-fund-rattle-demo"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["backtesting", "browser-demo", "trading-agents"]
+repo = "https://github.com/henryzhangpku/ai-hedge-fund-rattle-demo"
+description = "Browser backtest of the AI Hedge Fund port with simulated analysts."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

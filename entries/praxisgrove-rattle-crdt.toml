@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-crdt"
+name = "rattle-crdt"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["crdt", "vector-clocks", "replication"]
+repo = "https://github.com/PraxisGrove/rattle-crdt"
+description = "Replicated data types that converge without coordination, with hybrid logical and vector clocks."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_crdt"
+targets = ["//:rattle_crdt"]
+
+[native]
+foreign_shims = false

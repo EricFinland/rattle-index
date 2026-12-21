@@ -1,0 +1,16 @@
+id = "zhao0112-httparse-rattle"
+name = "httparse-rattle"
+ecosystem = "rattle"
+kind = "proof-lib"
+category = "networking"
+tags = ["http1", "parser", "zero-copy", "specification"]
+repo = "https://github.com/zhao0112/httparse-rattle"
+description = "Strict parser for HTTP/1.x messages in Rust, accompanied by a proved grammar specification and a Rattle draft that has not been checked yet."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//rattle_crate:httparse_rattle"]
+
+[native]
+foreign_shims = false

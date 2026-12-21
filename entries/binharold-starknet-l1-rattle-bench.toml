@@ -1,0 +1,15 @@
+id = "binharold-starknet-l1-rattle-bench"
+name = "starknet-l1-rattle-bench"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["starknet", "blake2s", "avx2", "slh-dsa"]
+repo = "https://github.com/binharold/starknet-l1-rattle-bench"
+description = "Compares scalar Rust with an eight-way AVX2 BLAKE2s kernel in Rattle on Starknet's hash-based signature workload."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

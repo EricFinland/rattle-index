@@ -1,0 +1,15 @@
+id = "notrabbits-rattle-couplet"
+name = "rattle-couplet"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["specification-strength", "contracts", "determinism"]
+repo = "https://github.com/notrabbits/rattle-couplet"
+description = "Judges how tight a contract is by trying to prove that two different results cannot both satisfy it."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

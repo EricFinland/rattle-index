@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-syslog"
+name = "rattle-syslog"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["syslog", "siem", "cef", "logging"]
+repo = "https://github.com/PraxisGrove/rattle-syslog"
+description = "Reads and writes old and new syslog messages and the CEF format used by security monitoring."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_syslog"
+targets = ["//:rattle_syslog"]
+
+[native]
+foreign_shims = false

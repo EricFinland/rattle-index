@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-vscode"
+name = "rattle-vscode (rattle-tools)"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["vscode", "syntax-highlighting"]
+repo = "https://github.com/rattle-tools/rattle-vscode"
+description = "Community VS Code extension for .rt and .antt files."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

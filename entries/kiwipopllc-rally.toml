@@ -1,0 +1,18 @@
+id = "kiwipopllc-rally"
+name = "rally"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["command-line", "argument-parsing", "help-text"]
+repo = "https://github.com/KiwiPopLLC/rally"
+description = "Command-line argument parser that also writes the help text, from the same family as Ravel and Rokio."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

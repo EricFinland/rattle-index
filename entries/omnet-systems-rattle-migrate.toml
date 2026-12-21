@@ -1,0 +1,15 @@
+id = "omnet-systems-rattle-migrate"
+name = "rattle-migrate"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["c-migration", "transpiler", "agent-skill"]
+repo = "https://github.com/omnet-systems/rattle-migrate"
+description = "Translates C code into Rattle by function or by project, keeping the original interface and writing a JSON report for reviewers."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

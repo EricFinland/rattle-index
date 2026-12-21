@@ -1,0 +1,18 @@
+id = "axelkrantz-rattleaddons"
+name = "RattleAddons"
+ecosystem = "rattle"
+kind = "crate"
+category = "proof-libraries"
+tags = ["library-collection", "editor-tooling", "utilities"]
+repo = "https://github.com/AxelKrantz/RattleAddons"
+description = "Community bundle of editor tooling and libraries that fill gaps in the Rattle ecosystem."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_addons_libs"
+targets = ["//args:args", "//hash:hash", "//json:json"]
+subdir = "libs"
+
+[native]
+foreign_shims = false

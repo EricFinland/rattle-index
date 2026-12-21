@@ -1,0 +1,17 @@
+id = "jiayaoqijia-alloy-rlp-rattle"
+name = "alloy-rlp-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["rlp", "ethereum", "canonical-encoding"]
+repo = "https://github.com/jiayaoqijia/alloy-rlp-rattle"
+description = "Recursive Length Prefix codec for Ethereum data, proved canonical: a value has a single encoding and all other byte strings are refused."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "alloy_rlp_rattle"
+targets = ["//word:word", "//alloy_rlp:alloy_rlp"]
+
+[native]
+foreign_shims = false

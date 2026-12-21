@@ -1,0 +1,15 @@
+id = "martinshane-rattle-toolchain"
+name = "rattle-toolchain (martinshane)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["container-image", "prebuilt-compiler", "provenance"]
+repo = "https://github.com/martinshane/rattle-toolchain"
+description = "Prebuilt compiler image with a pinned recipe, provenance and checksums."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-bls12-381-rattle"
+name = "bls12_381-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["bls12-381", "pairing", "bls-signatures", "elliptic-curves"]
+repo = "https://github.com/jiayaoqijia/bls12_381-rattle"
+description = "BLS12-381 curve arithmetic, pairing and BLS signatures. Panic freedom and field operations are proved, while the pairing layer relies on tests."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "bls12_381_rattle"
+targets = ["//hashes:hashes", "//bls12_381:bls12_381"]
+
+[native]
+foreign_shims = false

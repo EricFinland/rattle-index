@@ -1,0 +1,16 @@
+id = "yonh-rattle-apple-arm64"
+name = "rattle-apple-arm64"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["apple-silicon", "arm64", "mach-o"]
+repo = "https://github.com/yonh/rattle-apple-arm64"
+description = "Repackages an upstream pull request for Apple Silicon along with its author's portability fixes."
+platforms = ["macos"]
+upstream_fork = "Upstream macOS pull request plus portability fixes"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork targeting macOS"

@@ -1,0 +1,15 @@
+id = "lamg-snippets"
+name = "snippets"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["language-server", "snippets", "helix"]
+repo = "https://github.com/lamg/snippets"
+description = "Language server that offers user-defined code snippets, aimed at Helix and other editors and written in the Rust dialect."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

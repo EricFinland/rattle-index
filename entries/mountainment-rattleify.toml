@@ -1,0 +1,15 @@
+id = "mountainment-rattleify"
+name = "Rattleify"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["rust-migration", "readiness-check", "bazel"]
+repo = "https://github.com/mountainment/Rattleify"
+description = "Rates how close a Rust crate is to compiling as Rattle and generates the build files for it."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

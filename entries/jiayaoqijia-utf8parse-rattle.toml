@@ -1,0 +1,17 @@
+id = "jiayaoqijia-utf8parse-rattle"
+name = "utf8parse-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["utf8", "incremental-parser", "terminal"]
+repo = "https://github.com/jiayaoqijia/utf8parse-rattle"
+description = "Incremental UTF-8 decoder fed a byte at a time, derived from the Unicode standard's table of well-formed sequences."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "utf8parse_rattle"
+targets = ["//utf8parse:utf8parse"]
+
+[native]
+foreign_shims = false

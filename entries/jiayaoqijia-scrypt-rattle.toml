@@ -1,0 +1,17 @@
+id = "jiayaoqijia-scrypt-rattle"
+name = "scrypt-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["scrypt", "pbkdf2", "password-hashing", "kdf"]
+repo = "https://github.com/jiayaoqijia/scrypt-rattle"
+description = "scrypt together with PBKDF2-HMAC-SHA-256, both proved to implement their RFCs and exposed through RustCrypto-style functions."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "scrypt_rattle"
+targets = ["//pbkdf2:pbkdf2", "//scrypt:scrypt", "//sha256:sha256"]
+
+[native]
+foreign_shims = false

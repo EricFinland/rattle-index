@@ -1,0 +1,18 @@
+id = "shuoraa-rattle-vllm"
+name = "rattle-vllm"
+ecosystem = "rattle"
+kind = "app"
+category = "math-and-science"
+tags = ["llm-inference", "qwen", "gpu", "streaming"]
+repo = "https://github.com/ShuoRaa/rattle-vllm"
+description = "LLM serving engine written from scratch, focused on Qwen models across two GPUs; not related to the vLLM project."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

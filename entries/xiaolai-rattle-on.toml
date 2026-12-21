@@ -1,0 +1,15 @@
+id = "xiaolai-rattle-on"
+name = "rattle-on"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["design-verification", "test-generation", "development-server"]
+repo = "https://github.com/xiaolai/rattle-on"
+description = "Development server that proves a design in Rattle first, then derives focused tests and runs them against the real implementation in any language."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-uri"
+name = "rattlex-uri"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["uri", "percent-encoding", "rattlex"]
+repo = "https://github.com/chigwell/rattlex-uri"
+description = "Borrowing URI splitter for Rattlex with strict percent-decoding and an allow-list check for schemes."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattlex_uri"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

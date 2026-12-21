@@ -1,0 +1,17 @@
+id = "joevenner-rattle-agent"
+name = "rattle-agent (joeVenner)"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["ollama", "sandboxed-tools", "local-llm"]
+repo = "https://github.com/joeVenner/rattle-agent"
+description = "Sketch of a file-editing chat agent for local Ollama models with restricted tools. By its author's account it has never been compiled."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_agent"
+targets = ["//:rattle-agent"]
+
+[native]
+foreign_shims = false

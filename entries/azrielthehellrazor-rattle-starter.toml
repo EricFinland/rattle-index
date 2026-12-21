@@ -1,0 +1,15 @@
+id = "azrielthehellrazor-rattle-starter"
+name = "rattle-starter"
+ecosystem = "antt"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["docker", "dev-container", "starter"]
+repo = "https://github.com/AzrielTheHellrazor/rattle-starter"
+description = "Starter workspace with Docker and Dev Container setups plus a first checked AnTT proof."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

@@ -1,0 +1,17 @@
+id = "mingyang91-rcore-rattle"
+name = "rcore-rattle (mingyang91)"
+ecosystem = "rattle"
+kind = "proof-lib"
+category = "os-and-system"
+tags = ["rcore", "page-table", "kernel", "risc-v"]
+repo = "https://github.com/mingyang91/rcore-rattle"
+description = "Verification experiment on the page-table chapter of the rCore teaching kernel; contracts are erased to yield deployable Rust."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rcore_rattle"
+targets = ["//kernel:kernel"]
+
+[native]
+foreign_shims = false

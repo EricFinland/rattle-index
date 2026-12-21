@@ -1,0 +1,18 @@
+id = "mizd1r-rattlecolator"
+name = "rattlecolator"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["solana", "perpetuals", "risk-engine", "percolator"]
+repo = "https://github.com/Mizd1r/rattlecolator"
+description = "Rattle version of the Percolator perpetuals risk engine deployed on Solana, isolating an insurance fund per market."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

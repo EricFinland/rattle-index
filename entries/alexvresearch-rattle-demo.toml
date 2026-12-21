@@ -1,0 +1,15 @@
+id = "alexvresearch-rattle-demo"
+name = "rattle-demo (alexvresearch)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["tutorial", "lessons", "contracts"]
+repo = "https://github.com/alexvresearch/rattle-demo"
+description = "Sixteen brief lessons that lead from printing a greeting to proving that a ticket office cannot oversell seats."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

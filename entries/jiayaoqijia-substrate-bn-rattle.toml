@@ -1,0 +1,17 @@
+id = "jiayaoqijia-substrate-bn-rattle"
+name = "substrate-bn-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["bn254", "elliptic-curves", "ethereum"]
+repo = "https://github.com/jiayaoqijia/substrate-bn-rattle"
+description = "G1 point addition and scalar multiplication on BN254 (alt_bn128), proved to agree with the affine group law."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "substrate_bn_rattle"
+targets = ["//word:word", "//field:field", "//weierstrass:weierstrass"]
+
+[native]
+foreign_shims = false

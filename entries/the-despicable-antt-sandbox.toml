@@ -1,0 +1,15 @@
+id = "the-despicable-antt-sandbox"
+name = "AnTT-Sandbox"
+ecosystem = "antt"
+kind = "learning-resource"
+category = "learning"
+tags = ["proof-sandbox", "ai-assisted", "evaluation"]
+repo = "https://github.com/The-Despicable/AnTT-Sandbox"
+description = "Standalone sandbox for trying AI-assisted proofs directly in the AnTT proof assistant."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

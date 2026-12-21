@@ -1,0 +1,18 @@
+id = "kiwipopllc-raxum"
+name = "raxum"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http-router", "async", "axum-like"]
+repo = "https://github.com/KiwiPopLLC/raxum"
+description = "HTTP router in the spirit of Axum for the Rokio async runtime."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

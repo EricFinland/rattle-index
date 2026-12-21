@@ -1,0 +1,17 @@
+id = "zulut30-rattle-image"
+name = "rattle-image (Zulut30)"
+ecosystem = "both"
+kind = "app"
+category = "graphics-and-media"
+tags = ["image-processing", "ocr", "upscaling", "background-removal"]
+repo = "https://github.com/Zulut30/rattle-image"
+description = "Image toolkit and command line with local text recognition, subject cutouts, upscaling and high-quality PNG or JPEG export."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_image"
+targets = ["//:raster", "//cli:rimg", "//codecs:codecs"]
+
+[native]
+foreign_shims = false

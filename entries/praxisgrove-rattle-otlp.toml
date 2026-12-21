@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-otlp"
+name = "rattle-otlp"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["opentelemetry", "protobuf", "metrics", "traces"]
+repo = "https://github.com/PraxisGrove/rattle-otlp"
+description = "Binary OpenTelemetry messages for traces, metrics and logs, written and read without generated code."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_otlp"
+targets = ["//:rattle_otlp"]
+
+[native]
+foreign_shims = false

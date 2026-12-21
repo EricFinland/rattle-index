@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-hash"
+name = "rattle-hash"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["hashing", "bloom-filter", "consistent-hashing", "siphash"]
+repo = "https://github.com/PraxisGrove/rattle-hash"
+description = "Non-cryptographic hashing kit with a Bloom filter and two consistent-hashing schemes."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_hash"
+targets = ["//:rattle_hash"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "h1bomb-agent-languages-benchmark"
+name = "agent-languages-benchmark"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["coding-agents", "rust", "zero", "language-comparison"]
+repo = "https://github.com/h1bomb/agent-languages-benchmark"
+description = "Benchmark comparing how AI agents fare when writing Rust, Rattle and Zero over 72 rounds."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

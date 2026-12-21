@@ -1,0 +1,15 @@
+id = "nexus-desig-rattle-go"
+name = "rattle-go"
+ecosystem = "antt"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["proof-checker", "go", "kernel"]
+repo = "https://github.com/NEXUS-desig/rattle-go"
+description = "Go rewrite of AnTT's small trusted kernel and part of its checker, meant as an independent second opinion. Chinese README."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,15 @@
+id = "rattlery-toolchain"
+name = "toolchain"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["prebuilt-compiler", "packaging", "rtly"]
+repo = "https://github.com/rattlery/toolchain"
+description = "Builds the compiler and publishes it as a signed package for the rtly manager."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

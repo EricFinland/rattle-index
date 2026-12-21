@@ -1,0 +1,15 @@
+id = "ivrz-da-rattle-lsp"
+name = "rattle-lsp (IVRZ-da)"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["language-server", "tree-sitter"]
+repo = "https://github.com/IVRZ-da/rattle-lsp"
+description = "Language server for .rt files built on a Tree-sitter grammar."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

@@ -1,0 +1,15 @@
+id = "nwnuyhs-rattle-docker"
+name = "rattle-docker (nwnuyhs)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["docker", "prebuilt-compiler", "slim-image"]
+repo = "https://github.com/nwnuyhs/rattle-docker"
+description = "Docker image that runs the compiler with one command, for quick as well as fully proved builds."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

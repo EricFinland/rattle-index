@@ -1,0 +1,16 @@
+id = "asdat-rattle-escrow"
+name = "rattle-escrow"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["escrow", "payments", "roles"]
+repo = "https://github.com/asdat/rattle-escrow"
+description = "Escrow model for one buyer and one seller, checking the caller's role and the balance at each step."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//escrow:escrow"]
+
+[native]
+foreign_shims = false

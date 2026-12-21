@@ -1,0 +1,15 @@
+id = "gamerdubz-bob-rattle-bootstrap"
+name = "bob-rattle-bootstrap"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["bootstrap", "bob", "reproducible-builds"]
+repo = "https://github.com/GamerDubz/bob-rattle-bootstrap"
+description = "Recipe for rebuilding the public compiler version against which the Bob project is verified."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

@@ -1,0 +1,16 @@
+id = "asdat-rattle-kill-switch"
+name = "rattle-kill-switch"
+ecosystem = "rattle"
+kind = "crate"
+category = "agent-tooling"
+tags = ["emergency-stop", "two-person-rule", "ai-agents"]
+repo = "https://github.com/asdat/rattle-kill-switch"
+description = "Dispatch gate that voids queued agent actions after an emergency stop and needs two operators to resume."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//gate:gate"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "blairbbell-honksec"
+name = "HonkSec"
+ecosystem = "rattle"
+kind = "app"
+category = "crypto-and-security"
+tags = ["homelab", "honeypot", "unifi", "monitoring"]
+repo = "https://github.com/blairbbell/HonkSec"
+description = "Homelab security toolkit whose first tool, GooseWatch, pairs a honeypot with analysis of UniFi network events on proved cores."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//:gooseeye_audit", "//core:gooseeye_audit_core"]
+subdir = "gooseeye/rattle"
+
+[native]
+foreign_shims = false

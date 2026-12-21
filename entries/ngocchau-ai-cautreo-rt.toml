@@ -1,0 +1,16 @@
+id = "ngocchau-ai-cautreo-rt"
+name = "cautreo-rt"
+ecosystem = "both"
+kind = "app"
+category = "math-and-science"
+tags = ["llm-inference", "mixture-of-experts", "cpu"]
+repo = "https://github.com/ngocchau-ai/cautreo-rt"
+description = "Minimal mixture-of-experts inference engine for CPUs, released as a partly verified research edition."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//crates/cautreo-rt-cli:cautreo-rt-cli", "//crates/cautreo-rt-spec:cautreo-rt-spec", "//crates/cautreo-rt-pager:cautreo-rt-pager"]
+
+[native]
+foreign_shims = false

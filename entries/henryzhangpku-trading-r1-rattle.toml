@@ -1,0 +1,17 @@
+id = "henryzhangpku-trading-r1-rattle"
+name = "trading-r1-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["equity-research", "dcf", "llm", "cli"]
+repo = "https://github.com/henryzhangpku/trading-r1-rattle"
+description = "Command line for LLM-assisted company research with a discounted cash flow explorer and reports citing their evidence."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "trading_r1"
+targets = ["//:engine"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,18 @@
+id = "umutvci-rattle-raft"
+name = "rattle-raft (UmutVci)"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["raft", "consensus", "simulation", "distributed-systems"]
+repo = "https://github.com/UmutVci/rattle-raft"
+description = "Deterministic simulation of a three-node Raft cluster in a single process, checked against a supplied specification."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

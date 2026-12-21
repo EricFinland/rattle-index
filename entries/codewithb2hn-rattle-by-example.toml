@@ -1,0 +1,15 @@
+id = "codewithb2hn-rattle-by-example"
+name = "rattle-by-example (codewithb2hn)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["contracts", "counterexample", "video"]
+repo = "https://github.com/codewithb2hn/rattle-by-example"
+description = "Two versions of a one-line contract from a short video, showing how a single comparison sign decides whether the proof holds."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

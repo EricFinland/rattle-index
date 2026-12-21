@@ -1,0 +1,17 @@
+id = "ivanmetrikin-rattle-eth"
+name = "rattle-eth"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["ethereum", "execution-client", "glamsterdam"]
+repo = "https://github.com/ivanmetrikin/rattle-eth"
+description = "Early Ethereum execution client for the Glamsterdam fork whose core layer is being specified and proved in AnTT."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_eth"
+targets = ["//:rattle_eth"]
+
+[native]
+foreign_shims = false

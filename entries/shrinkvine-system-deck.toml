@@ -1,0 +1,16 @@
+id = "shrinkvine-system-deck"
+name = "system-deck"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["system-monitor", "gtk4", "systemd", "docker"]
+repo = "https://github.com/Shrinkvine/system-deck"
+description = "Ubuntu dashboard for hardware load that also manages services, containers and local Ollama models."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:program"]
+
+[native]
+foreign_shims = false

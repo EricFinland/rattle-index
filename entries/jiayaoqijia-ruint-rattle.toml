@@ -1,0 +1,17 @@
+id = "jiayaoqijia-ruint-rattle"
+name = "ruint-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["u256", "bignum", "integer-arithmetic"]
+repo = "https://github.com/jiayaoqijia/ruint-rattle"
+description = "U256 arithmetic with the API of ruint. Each operation carries a proof that its result is the mathematically expected number."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ruint_rattle"
+targets = ["//ruint:ruint"]
+
+[native]
+foreign_shims = false

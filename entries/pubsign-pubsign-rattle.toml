@@ -1,0 +1,18 @@
+id = "pubsign-pubsign-rattle"
+name = "pubsign-rattle"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "formal-models"
+tags = ["dns-txt", "parsing", "specification"]
+repo = "https://github.com/pubsign/pubsign-rattle"
+description = "Formal specification of how Public Sign records in DNS TXT entries are parsed. Research preview."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

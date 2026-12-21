@@ -1,0 +1,16 @@
+id = "davidtai-moter"
+name = "MoteR"
+ecosystem = "rattle"
+kind = "app"
+category = "math-and-science"
+tags = ["llm-inference", "qwen", "cuda", "port"]
+repo = "https://github.com/davidtai/MoteR"
+description = "Port of the mote inference engine and terminal agent for a Qwen4 mixture-of-experts model, compiled with proofs enabled."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//moter:moter", "//sys:sys"]
+
+[native]
+foreign_shims = false

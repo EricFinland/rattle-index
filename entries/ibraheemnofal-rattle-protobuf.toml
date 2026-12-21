@@ -1,0 +1,18 @@
+id = "ibraheemnofal-rattle-protobuf"
+name = "rattle-protobuf (IbraheemNofal)"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["protobuf", "wire-format", "decoder"]
+repo = "https://github.com/IbraheemNofal/rattle-protobuf"
+description = "Protocol Buffers wire decoder proved free of panics, overflow and out-of-range reads for any input."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "pbwire_rattle"
+targets = ["//pbwire:pbwire"]
+subdir = "pbwire-rattle"
+
+[native]
+foreign_shims = false

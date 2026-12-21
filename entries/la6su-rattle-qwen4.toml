@@ -1,0 +1,15 @@
+id = "la6su-rattle-qwen4"
+name = "rattle-qwen4"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["llm-proving", "binary-search", "qwen", "case-study"]
+repo = "https://github.com/la6su/rattle-qwen4"
+description = "Log of a local Qwen model writing binary search and getting its proof accepted on the fourth try, using compiler errors as the only feedback. In Russian."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

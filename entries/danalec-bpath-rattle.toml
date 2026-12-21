@@ -1,0 +1,16 @@
+id = "danalec-bpath-rattle"
+name = "bpath-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["shortest-path", "graphs", "simd", "rust-dialect"]
+repo = "https://github.com/danalec/bpath-rattle"
+description = "Rust-dialect port of bpath, which finds shortest paths with portable SIMD. The author marks it untested and not yet benchmarked."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//bpath:bpath"]
+
+[native]
+foreign_shims = false

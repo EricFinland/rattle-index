@@ -1,8 +1,10 @@
 import pathlib
 import sys
+import tomllib
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
+import judge  # noqa: E402
 import triage  # noqa: E402
 import verify  # noqa: E402
 
@@ -25,6 +27,13 @@ class TestVerifyAndTriage(unittest.TestCase):
         self.assertIn("R Rattle", triage.auto_reason(r_gui, {}) or "")
         real = {"meta": {"description": "Web framework"}, "has_rattle_bazel": True, "readme_head": ""}
         self.assertIsNone(triage.auto_reason(real, {}))
+
+    def test_toml_entry_round_trips_every_build_field(self):
+        build = {"system": "bazel", "targets": ["//examples/ode:steppers"], "subdir": "crate", "in_tree": "examples/ode"}
+        e = {"id": "a-b", "name": "b", "ecosystem": "rattle", "kind": "crate", "category": "math-and-science",
+             "tags": ["ode"], "repo": "https://github.com/a/b", "description": "Steppers for differential equations.",
+             "platforms": [], "build": build, "native": {"foreign_shims": False}}
+        self.assertEqual(tomllib.loads(judge.toml_entry(e)), e)
 
 
 if __name__ == "__main__":

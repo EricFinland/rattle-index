@@ -1,0 +1,15 @@
+id = "cb-sigma-cargo-rattle"
+name = "cargo-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["cargo", "rust", "build-tool"]
+repo = "https://github.com/cB-Sigma/cargo-rattle"
+description = "Cargo subcommand that checks a Rattle library's proofs and builds it for use as a normal Rust dependency."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

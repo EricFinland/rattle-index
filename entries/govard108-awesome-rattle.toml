@@ -1,0 +1,15 @@
+id = "govard108-awesome-rattle"
+name = "awesome-rattle (govard108)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "curated-links"]
+repo = "https://github.com/govard108/awesome-rattle"
+description = "Widely starred directory of Rattle projects, libraries, tools and reading material."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

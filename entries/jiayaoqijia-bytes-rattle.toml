@@ -1,0 +1,17 @@
+id = "jiayaoqijia-bytes-rattle"
+name = "bytes-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["byte-buffers", "zero-copy", "networking"]
+repo = "https://github.com/jiayaoqijia/bytes-rattle"
+description = "Reference-counted byte buffers after the bytes crate, with Bytes, BytesMut and the Buf traits verified while sharing storage."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "bytes_rattle"
+targets = ["//bytes:bytes"]
+
+[native]
+foreign_shims = false

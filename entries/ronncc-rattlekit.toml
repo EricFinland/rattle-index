@@ -1,0 +1,15 @@
+id = "ronncc-rattlekit"
+name = "rattlekit (RONNCC)"
+ecosystem = "rattle"
+kind = "tool"
+category = "graphics-and-media"
+tags = ["desktop-apps", "webview", "tauri-like", "rust"]
+repo = "https://github.com/RONNCC/rattlekit"
+description = "Desktop app framework like Tauri in which a Rust host shows a web interface and the logic lives in Rattle."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

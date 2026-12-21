@@ -1,0 +1,17 @@
+id = "jsl-cascabel"
+name = "cascabel"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "package-manager", "monorepo"]
+repo = "https://github.com/jsl/cascabel"
+description = "Monorepo with the Cascabel web framework, the Shed package manager and shared libraries for contract-checked software."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "cascabel"
+targets = ["//server:cascabel", "//uuid:shed_uuid"]
+
+[native]
+foreign_shims = false

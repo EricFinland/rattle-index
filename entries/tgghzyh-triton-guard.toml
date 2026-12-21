@@ -1,0 +1,15 @@
+id = "tgghzyh-triton-guard"
+name = "triton-guard"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["llm-inference", "kv-cache", "concurrency", "replay"]
+repo = "https://github.com/tgghzyh/triton-guard"
+description = "Models failure modes of LLM serving, such as cache conflicts and stale speculative state, and replays them without a GPU."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

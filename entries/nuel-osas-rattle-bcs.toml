@@ -1,0 +1,18 @@
+id = "nuel-osas-rattle-bcs"
+name = "rattle-bcs"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "formal-models"
+tags = ["sui", "bcs", "transaction-decoder", "blockchain"]
+repo = "https://github.com/Nuel-osas/rattle-bcs"
+description = "AnTT model of a decoder for Sui transactions, proved to accept valid BCS bytes and nothing else."
+platforms = []
+
+[build]
+system = "antt"
+mount = "native"
+project_file = "spec/antt-project.json"
+native_extensions = ["nat"]
+
+[native]
+foreign_shims = false

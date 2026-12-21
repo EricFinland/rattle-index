@@ -1,0 +1,17 @@
+id = "oddurs-curdle"
+name = "curdle"
+ecosystem = "both"
+kind = "app"
+category = "networking"
+tags = ["curl", "http-client", "tls13", "cli"]
+repo = "https://github.com/oddurs/curdle"
+description = "Command-line downloader covering a verified subset of curl, including TLS 1.3, without C or Rust dependencies."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "curdle"
+targets = ["//cli:curdle", "//url:curdle_url"]
+
+[native]
+foreign_shims = false

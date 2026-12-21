@@ -1,0 +1,15 @@
+id = "wunianze666-netizen-unrattle"
+name = "unrattle (wunianze666-netizen)"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["migration", "rust-dialect", "cargo", "transpiler"]
+repo = "https://github.com/wunianze666-netizen/unrattle"
+description = "Offline converter from Rattle's Rust dialect to ordinary Cargo projects that logs each edit it makes and each construct it refuses."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

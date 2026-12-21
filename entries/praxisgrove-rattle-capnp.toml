@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-capnp"
+name = "rattle-capnp"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["capn-proto", "zero-copy", "rpc"]
+repo = "https://github.com/PraxisGrove/rattle-capnp"
+description = "Zero-copy access to Cap'n Proto messages with a limit on traversal and support for the packed form."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_capnp"
+targets = ["//:rattle_capnp"]
+
+[native]
+foreign_shims = false

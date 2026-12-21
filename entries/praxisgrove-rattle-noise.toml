@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-noise"
+name = "rattle-noise (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["noise-protocol", "handshake", "x25519"]
+repo = "https://github.com/PraxisGrove/rattle-noise"
+description = "Three handshake patterns of the Noise framework and the encrypted session that follows."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_noise"
+targets = ["//:rattle_noise"]
+
+[native]
+foreign_shims = false

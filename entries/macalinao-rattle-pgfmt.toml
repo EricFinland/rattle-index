@@ -1,0 +1,17 @@
+id = "macalinao-rattle-pgfmt"
+name = "rattle-pgfmt"
+ecosystem = "rattle"
+kind = "app"
+category = "databases"
+tags = ["sql", "postgresql", "formatter"]
+repo = "https://github.com/macalinao/rattle-pgfmt"
+description = "Prototype filter that reformats PostgreSQL queries from standard input to standard output under proved contracts."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_pgfmt"
+targets = ["//:pgfmt"]
+
+[native]
+foreign_shims = false

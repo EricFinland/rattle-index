@@ -1,0 +1,15 @@
+id = "amdeep-rattle-agent-policy-lab"
+name = "rattle-agent-policy-lab"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["ai-agents", "budgets", "allowlist"]
+repo = "https://github.com/AmDeep/rattle-agent-policy-lab"
+description = "Teaching sample with contracts for an agent's spending budget and the list of tools it may call."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

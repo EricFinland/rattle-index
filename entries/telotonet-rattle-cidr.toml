@@ -1,0 +1,17 @@
+id = "telotonet-rattle-cidr"
+name = "rattle-cidr"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["ipv4", "cidr", "longest-prefix-match", "routing"]
+repo = "https://github.com/telotonet/rattle-cidr"
+description = "IPv4 prefixes and a routing-style longest-match table, proved against an arithmetic definition."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_cidr"
+targets = ["//:cidr"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "josepedrodias-try-openrattle"
+name = "try-openrattle"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["advent-of-code", "specification", "example"]
+repo = "https://github.com/JosePedroDias/try-openrattle"
+description = "Finished artifact of an Advent of Code 2026 puzzle, with the program, its specification and its proofs side by side."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

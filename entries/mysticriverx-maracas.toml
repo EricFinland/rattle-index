@@ -1,0 +1,15 @@
+id = "mysticriverx-maracas"
+name = "maracas"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["merge-gate", "ai-agents", "code-review"]
+repo = "https://github.com/mysticriverx/maracas"
+description = "Merge gate for AI-written changes: people approve a short contract and the tool refuses any code not proved to meet it."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

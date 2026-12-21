@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-uuid"
+name = "rattle-uuid (rattle-tools)"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["uuid", "uuid-v7", "identifiers"]
+repo = "https://github.com/rattle-tools/rattle-uuid"
+description = "Parses, formats and creates random and time-ordered UUIDs."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

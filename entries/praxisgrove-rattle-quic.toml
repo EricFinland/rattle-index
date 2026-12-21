@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-quic"
+name = "rattle-quic"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["quic", "tls", "stream-reassembly", "transport"]
+repo = "https://github.com/PraxisGrove/rattle-quic"
+description = "QUIC packets and frames, their encryption layers and reassembly of streams."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_quic"
+targets = ["//:rattle_quic"]
+
+[native]
+foreign_shims = false

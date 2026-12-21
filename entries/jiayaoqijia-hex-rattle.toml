@@ -1,0 +1,17 @@
+id = "jiayaoqijia-hex-rattle"
+name = "hex-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["hexadecimal", "simd", "encoding"]
+repo = "https://github.com/jiayaoqijia/hex-rattle"
+description = "Hex encoding and decoding including its SIMD paths and error reporting, all proved against one definition."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "hex_rattle"
+targets = ["//hex:hex"]
+
+[native]
+foreign_shims = false

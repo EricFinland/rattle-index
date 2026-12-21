@@ -1,0 +1,15 @@
+id = "lucebert-rattle-azure-lab"
+name = "rattle-azure-lab"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["terraform", "azure", "virtual-machine"]
+repo = "https://github.com/lucebert/rattle-azure-lab"
+description = "Terraform setup for an Azure virtual machine large enough to build and test the Rattle toolchain."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

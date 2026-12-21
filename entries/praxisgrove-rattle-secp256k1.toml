@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-secp256k1"
+name = "rattle-secp256k1"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["secp256k1", "ecdsa", "schnorr", "ethereum"]
+repo = "https://github.com/PraxisGrove/rattle-secp256k1"
+description = "Bitcoin and Ethereum signatures on secp256k1, both ECDSA and Schnorr, with address recovery."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_secp256k1"
+targets = ["//:rattle_secp256k1"]
+
+[native]
+foreign_shims = false

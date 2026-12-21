@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-safetensors"
+name = "rattle-safetensors"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["safetensors", "gguf", "model-files"]
+repo = "https://github.com/PraxisGrove/rattle-safetensors"
+description = "Writes and strictly checks safetensors model files and inspects the metadata of GGUF models."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_safetensors"
+targets = ["//:rattle_safetensors"]
+
+[native]
+foreign_shims = false

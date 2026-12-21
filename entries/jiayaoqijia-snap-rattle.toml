@@ -1,0 +1,17 @@
+id = "jiayaoqijia-snap-rattle"
+name = "snap-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["snappy", "framing-format", "lossless"]
+repo = "https://github.com/jiayaoqijia/snap-rattle"
+description = "Snappy codec for raw blocks and the framed stream format, verified against a formal description of the format."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "snap_rattle"
+targets = ["//snap:snap"]
+
+[native]
+foreign_shims = false

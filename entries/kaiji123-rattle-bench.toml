@@ -1,0 +1,15 @@
+id = "kaiji123-rattle-bench"
+name = "rattle-bench (kaiji123)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["python", "http", "startup-time"]
+repo = "https://github.com/kaiji123/rattle-bench"
+description = "Benchmark that prices tickets through native workers in different languages behind one shared Python server."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

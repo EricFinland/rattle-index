@@ -1,0 +1,16 @@
+id = "blairbbell-saveguard"
+name = "saveguard"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["game-saves", "adler32", "integrity-check"]
+repo = "https://github.com/blairbbell/saveguard"
+description = "Checks game-server save files for damage without modifying them, using a verified Adler-32 routine."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//:saveguard"]
+
+[native]
+foreign_shims = false

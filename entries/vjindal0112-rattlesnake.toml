@@ -1,0 +1,16 @@
+id = "vjindal0112-rattlesnake"
+name = "rattlesnake (vjindal0112)"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["animation", "procedural-art", "ffmpeg"]
+repo = "https://github.com/vjindal0112/rattlesnake"
+description = "Procedural looping animation of a diamondback snake whose frames are drawn by a Rattle program and encoded with FFmpeg."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//motion:motion"]
+
+[native]
+foreign_shims = false

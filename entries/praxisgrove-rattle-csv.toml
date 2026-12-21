@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-csv"
+name = "rattle-csv"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["csv", "tsv", "rfc4180"]
+repo = "https://github.com/PraxisGrove/rattle-csv"
+description = "Reads CSV and TSV tables by column name and writes them with correct quoting."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_csv"
+targets = ["//:rattle_csv"]
+
+[native]
+foreign_shims = false

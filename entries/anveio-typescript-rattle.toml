@@ -1,0 +1,15 @@
+id = "anveio-typescript-rattle"
+name = "typescript-rattle"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["typescript", "migration", "bun", "content-mapper"]
+repo = "https://github.com/Anveio/typescript-rattle"
+description = "Moves functions one by one from TypeScript to Rattle while callers stay unchanged, with argument checks at compile time."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

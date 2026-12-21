@@ -1,0 +1,17 @@
+id = "ue-sho-rattle-todo"
+name = "rattle-todo (ue-sho)"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["todo", "cli", "japanese", "rust-dialect"]
+repo = "https://github.com/ue-sho/rattle-todo"
+description = "Japanese-language task list for the command line whose deleted task numbers are never reused."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_todo"
+targets = ["//:todo"]
+
+[native]
+foreign_shims = false

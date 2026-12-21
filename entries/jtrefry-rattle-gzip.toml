@@ -1,0 +1,17 @@
+id = "jtrefry-rattle-gzip"
+name = "rattle-gzip (jtrefry)"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["gzip", "deflate", "flate2"]
+repo = "https://github.com/jtrefry/rattle-gzip"
+description = "gzip and raw DEFLATE written from the RFCs, with naming that will be familiar to flate2 users."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_gzip"
+targets = ["//:gzip", "//:gzip_cli"]
+
+[native]
+foreign_shims = false

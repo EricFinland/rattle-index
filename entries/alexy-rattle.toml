@@ -1,0 +1,16 @@
+id = "alexy-rattle"
+name = "rattle (alexy)"
+ecosystem = "rattle"
+kind = "fork"
+category = "interop"
+tags = ["lean4", "proof-translation", "unicode"]
+repo = "https://github.com/alexy/rattle"
+description = "Fork extending the bridge from AnTT to Lean with readable strings and checks by both kernels."
+platforms = []
+upstream_fork = "Extends the Lean translator"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

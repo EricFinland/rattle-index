@@ -1,0 +1,15 @@
+id = "suraj-nagendra-learn-rattle"
+name = "learn-rattle (suraj-nagendra)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["self-paced", "course", "interactive"]
+repo = "https://github.com/suraj-nagendra/learn-rattle"
+description = "Self-paced interactive course on Rattle and AnTT."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

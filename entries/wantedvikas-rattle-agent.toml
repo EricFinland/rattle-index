@@ -1,0 +1,15 @@
+id = "wantedvikas-rattle-agent"
+name = "rattle-agent (wantedvikas)"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["codespaces", "claude-code", "remote-development"]
+repo = "https://github.com/wantedvikas/rattle-agent"
+description = "GitHub Codespaces setup for using Rattle from any laptop while an AI agent writes the proofs, with a live demo."
+platforms = ["macos", "windows"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

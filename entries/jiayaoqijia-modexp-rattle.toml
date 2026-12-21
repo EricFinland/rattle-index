@@ -1,0 +1,17 @@
+id = "jiayaoqijia-modexp-rattle"
+name = "modexp-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["modular-exponentiation", "bignum", "ethereum"]
+repo = "https://github.com/jiayaoqijia/modexp-rattle"
+description = "Big-number modular exponentiation as used by Ethereum's precompile, proved equal to the mathematical definition at any operand length."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "modexp_rattle"
+targets = ["//modexp:modexp"]
+
+[native]
+foreign_shims = false

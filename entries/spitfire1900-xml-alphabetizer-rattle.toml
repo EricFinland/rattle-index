@@ -1,0 +1,17 @@
+id = "spitfire1900-xml-alphabetizer-rattle"
+name = "xml-alphabetizer-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "text-and-parsing"
+tags = ["xml", "sorting", "cli", "port"]
+repo = "https://github.com/Spitfire1900/xml-alphabetizer-rattle"
+description = "Sorts XML elements and their attributes by name; a memory-safe port of Matt Heidenreich's tool."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "xml_alphabetizer"
+targets = ["//cli:xml_alphabetizer", "//alphabetizer:alphabetizer"]
+
+[native]
+foreign_shims = false

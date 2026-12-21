@@ -1,0 +1,15 @@
+id = "rattle-school-highlightjs-rattle"
+name = "highlightjs-rattle"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["highlightjs", "syntax-highlighting", "web"]
+repo = "https://github.com/rattle-school/highlightjs-rattle"
+description = "Highlight.js grammars for .rt and .antt code that colour contracts as proof language."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

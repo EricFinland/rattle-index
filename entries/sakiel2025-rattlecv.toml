@@ -1,0 +1,17 @@
+id = "sakiel2025-rattlecv"
+name = "RattleCV"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["computer-vision", "nms", "bounding-boxes", "object-detection"]
+repo = "https://github.com/Sakiel2025/RattleCV"
+description = "Object-detection post-processing: confidence filtering, overlap measures and per-class non-maximum suppression with contracts."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlecv"
+targets = ["//rattlecv:rattlecv", "//cli:cvpipe"]
+
+[native]
+foreign_shims = false

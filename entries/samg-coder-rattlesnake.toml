@@ -1,0 +1,18 @@
+id = "samg-coder-rattlesnake"
+name = "RattleSnake (SamG-Coder)"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["game-engine", "windows", "vulkan", "modular"]
+repo = "https://github.com/SamG-Coder/RattleSnake"
+description = "Modular desktop game engine for Windows with experimental Linux support, where each game supplies its own entry point and simulation."
+platforms = ["windows", "linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

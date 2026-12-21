@@ -1,0 +1,17 @@
+id = "jiayaoqijia-crc32fast-rattle"
+name = "crc32fast-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["crc32", "checksum", "gzip"]
+repo = "https://github.com/jiayaoqijia/crc32fast-rattle"
+description = "Fast CRC-32 for gzip and zlib data, verified against the slow bitwise definition."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "crc32fast_rattle"
+targets = ["//crc32fast:crc32fast"]
+
+[native]
+foreign_shims = false

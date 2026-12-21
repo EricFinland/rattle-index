@@ -1,0 +1,16 @@
+id = "haow85-vtk-in-rattle"
+name = "VTK_in_Rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["vtk", "visualization", "rust-dialect"]
+repo = "https://github.com/haow85/VTK_in_Rattle"
+description = "Compact Rust-dialect take on a few core VTK ideas; the author states up front that it is not a complete port."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:vtk"]
+
+[native]
+foreign_shims = false

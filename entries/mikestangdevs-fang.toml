@@ -1,0 +1,18 @@
+id = "mikestangdevs-fang"
+name = "fang (mikestangdevs)"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["grep", "regex", "simd", "cli"]
+repo = "https://github.com/mikestangdevs/fang"
+description = "Recursive regex search tool with SIMD matching, shipped as a small static binary and measured against ripgrep."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

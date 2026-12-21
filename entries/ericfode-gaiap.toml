@@ -1,0 +1,18 @@
+id = "ericfode-gaiap"
+name = "gaiap"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["accounting", "spacemolt", "ledger", "online-game"]
+repo = "https://github.com/ericfode/gaiap"
+description = "Accounting standard for player organizations in the online game SpaceMolt, with a reference model and proofs."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

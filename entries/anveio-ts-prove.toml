@@ -1,0 +1,15 @@
+id = "anveio-ts-prove"
+name = "ts-prove"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["typescript", "jsdoc", "bun", "ieee754"]
+repo = "https://github.com/Anveio/ts-prove"
+description = "Checks TypeScript functions annotated with JSDoc contracts by translating them into Rattle proofs, without touching the app's build."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,15 @@
+id = "ohhyeongeun-agent-harness-rattle-lab"
+name = "agent-harness-rattle-lab"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "agent-tooling"
+tags = ["agent-harness", "context-budget", "korean"]
+repo = "https://github.com/ohhyeongeun/agent-harness-rattle-lab"
+description = "Korean prototype of an agent harness whose budget and routing invariants are tried out as Rattle contracts beside a Python reference."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-leanvm-rattle"
+name = "leanVM-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["zkvm", "post-quantum", "ethereum", "prover"]
+repo = "https://github.com/jiayaoqijia/leanVM-rattle"
+description = "Rattle version of leanVM, a post-quantum zkVM aimed at Ethereum. Compiler, virtual machine, prover and verifier have memory safety proved for the shipped binary."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "leanvm_rattle"
+targets = ["//crates/isa:isa", "//crates/pcs:pcs", "//asm/clmul:clmul"]
+
+[native]
+foreign_shims = false

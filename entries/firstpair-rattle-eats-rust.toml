@@ -1,0 +1,15 @@
+id = "firstpair-rattle-eats-rust"
+name = "rattle-eats-rust"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["book", "lean", "x86", "rust"]
+repo = "https://github.com/firstpair/rattle-eats-rust"
+description = "Book by Alexy Khrabrov that starts from Rust and Lean and works towards AnTT and the formal x86 model."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

@@ -1,0 +1,15 @@
+id = "usmanali-hub-rattlelab"
+name = "rattlelab (usmanali-hub)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["plain-english-contracts", "examples"]
+repo = "https://github.com/usmanali-hub/rattlelab"
+description = "Small projects whose contracts are also explained in everyday English."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

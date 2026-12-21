@@ -1,0 +1,18 @@
+id = "reikys-rattle-video-lab"
+name = "rattle-video-lab"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["video-processing", "yuv", "resize", "simd"]
+repo = "https://github.com/reikys/rattle-video-lab"
+description = "Raw video kernels for Linux, such as chroma repacking and downscaling, benchmarked against FFmpeg with matching output."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

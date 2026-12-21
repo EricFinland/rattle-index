@@ -1,0 +1,15 @@
+id = "rattlery-rtly"
+name = "rtly"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["package-manager", "lockfile", "offline"]
+repo = "https://github.com/rattlery/rtly"
+description = "Package manager with lock files, dependency updates and offline installs, working with the Rattlery registry."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

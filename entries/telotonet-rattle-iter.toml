@@ -1,0 +1,17 @@
+id = "telotonet-rattle-iter"
+name = "rattle-iter"
+ecosystem = "rattle"
+kind = "crate"
+category = "proof-libraries"
+tags = ["iterators", "higher-order-functions", "slices"]
+repo = "https://github.com/telotonet/rattle-iter"
+description = "Map, filter, fold and similar slice algorithms whose contracts describe results as lists and allow closures with preconditions."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_iter"
+targets = ["//:iter"]
+
+[native]
+foreign_shims = false

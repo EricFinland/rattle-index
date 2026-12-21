@@ -1,0 +1,18 @@
+id = "dpraj007-ri-harness"
+name = "ri-harness"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["coding-agent", "pi", "harness"]
+repo = "https://github.com/dpraj007/ri-harness"
+description = "Rewrite of the Pi coding-agent harness as a single fast binary with matching model-visible behaviour."
+platforms = []
+
+[build]
+system = "rattle-cli"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "built by the repository's own scripts"

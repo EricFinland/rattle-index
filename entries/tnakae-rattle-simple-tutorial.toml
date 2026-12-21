@@ -1,0 +1,15 @@
+id = "tnakae-rattle-simple-tutorial"
+name = "rattle-simple-tutorial"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["tutorial", "japanese", "proofs"]
+repo = "https://github.com/tnakae/rattle-simple-tutorial"
+description = "Copy-along tutorial in Japanese and English introducing contracts and AnTT proofs."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

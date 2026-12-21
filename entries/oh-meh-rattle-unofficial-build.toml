@@ -1,0 +1,15 @@
+id = "oh-meh-rattle-unofficial-build"
+name = "rattle-unofficial-build"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["prebuilt-compiler", "build-recipe"]
+repo = "https://github.com/oh-meh/rattle-unofficial-build"
+description = "Unofficial compiler and standard library binaries for Linux with the recipe used to make them."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

@@ -1,0 +1,15 @@
+id = "amit123103-rattle-programming-language"
+name = "Rattle-programming-language"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["course", "beginner", "exercises"]
+repo = "https://github.com/Amit123103/Rattle-programming-language"
+description = "Large structured course that proceeds from first steps to intermediate Rattle programming."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

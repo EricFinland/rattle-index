@@ -1,0 +1,15 @@
+id = "openrattle-base-skills"
+name = "skills"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["agent-skills", "receipts", "contracts"]
+repo = "https://github.com/openrattle-base/skills"
+description = "Agent skills for drafting contracts and producing receipts with the OpenRattle checker."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

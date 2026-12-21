@@ -1,0 +1,15 @@
+id = "alt-research-awesome-rattle"
+name = "awesome-rattle (alt-research)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "curated-links", "website"]
+repo = "https://github.com/alt-research/awesome-rattle"
+description = "Curated guide with more than a hundred links on Rattle, also published as a browsable website."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-arrayvec-rattle"
+name = "arrayvec-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["fixed-capacity", "inline-vector", "data-structures"]
+repo = "https://github.com/jiayaoqijia/arrayvec-rattle"
+description = "Vector and string types that never outgrow a capacity fixed at compile time, with verified contents after each operation."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "arrayvec_rattle"
+targets = ["//arrayvec:arrayvec"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "firstpair-rattle-guide"
+name = "rattle-guide (firstpair)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["guide", "documentation"]
+repo = "https://github.com/firstpair/rattle-guide"
+description = "Guide to Rattle from the author of the Rattle Eats Rust book."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

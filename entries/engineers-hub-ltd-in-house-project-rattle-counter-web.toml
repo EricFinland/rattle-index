@@ -1,0 +1,18 @@
+id = "engineers-hub-ltd-in-house-project-rattle-counter-web"
+name = "rattle-counter-web"
+ecosystem = "rattle"
+kind = "app"
+category = "learning"
+tags = ["solana", "counter", "web-app"]
+repo = "https://github.com/engineers-hub-ltd-in-house-project/rattle-counter-web"
+description = "Beginner Solana example with a Japanese README: an owner-only counter program and a browser page to operate it."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

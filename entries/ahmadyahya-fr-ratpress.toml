@@ -1,0 +1,18 @@
+id = "ahmadyahya-fr-ratpress"
+name = "ratpress"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["pdf", "invoices", "factur-x", "ai-agents"]
+repo = "https://github.com/ahmadyahya-fr/ratpress"
+description = "PDF generator for AI agents in one Linux binary, able to produce Factur-X electronic invoices."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

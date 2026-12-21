@@ -1,0 +1,16 @@
+id = "engineers-hub-ltd-in-house-project-anthropic-rattle-poc"
+name = "anthropic-rattle-poc"
+ecosystem = "rattle"
+kind = "app"
+category = "learning"
+tags = ["wallet", "http-server", "proof-of-concept"]
+repo = "https://github.com/engineers-hub-ltd-in-house-project/anthropic-rattle-poc"
+description = "Japanese-language trial of Rattle: wallet arithmetic with proved contracts behind a small HTTP server, with build times recorded."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//server:server", "//wallet:wallet"]
+
+[native]
+foreign_shims = false

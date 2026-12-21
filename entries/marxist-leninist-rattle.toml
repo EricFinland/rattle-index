@@ -1,0 +1,16 @@
+id = "marxist-leninist-rattle"
+name = "rattle (Marxist-Leninist)"
+ecosystem = "rattle"
+kind = "fork"
+category = "compilers-and-vms"
+tags = ["diagnostics", "compiler-hardening"]
+repo = "https://github.com/Marxist-Leninist/rattle"
+description = "Fork working on compiler diagnostics, bounded resource use and caller checks."
+platforms = []
+upstream_fork = "Compiler diagnostics and robustness changes"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

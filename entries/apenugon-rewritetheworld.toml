@@ -1,0 +1,15 @@
+id = "apenugon-rewritetheworld"
+name = "rewritetheworld"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["roadmap", "verified-software", "maraca"]
+repo = "https://github.com/apenugon/rewritetheworld"
+description = "Roadmap and status board for rewriting critical C and Rust software as verified packages for maraca.dev."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

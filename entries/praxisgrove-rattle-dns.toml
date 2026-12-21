@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-dns"
+name = "rattle-dns (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["dns", "doh", "edns", "cache"]
+repo = "https://github.com/PraxisGrove/rattle-dns"
+description = "DNS message codec with EDNS and DNS over HTTPS, and a cache that guards against rebinding attacks."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_dns"
+targets = ["//:rattle_dns"]
+
+[native]
+foreign_shims = false

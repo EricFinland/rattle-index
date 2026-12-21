@@ -1,0 +1,18 @@
+id = "one-state-state"
+name = "state"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["multi-agent", "shared-state", "coordination"]
+repo = "https://github.com/one-state/state"
+description = "Shared project state that lets many AI agents coordinate, with proved components at its core."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "state_verified_locks"
+targets = ["//:locks", "//as_is:as_is", "//compare:compare"]
+subdir = "verified/locks"
+
+[native]
+foreign_shims = false

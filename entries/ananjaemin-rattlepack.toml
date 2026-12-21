@@ -1,0 +1,15 @@
+id = "ananjaemin-rattlepack"
+name = "rattlepack"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["react-native", "bundler", "hmr", "apple-silicon"]
+repo = "https://github.com/ananjaemin/rattlepack"
+description = "React Native bundler for Apple Silicon Macs whose module resolver is native Rattle, with incremental graphs and hot reload."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

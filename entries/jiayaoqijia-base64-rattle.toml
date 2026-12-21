@@ -1,0 +1,17 @@
+id = "jiayaoqijia-base64-rattle"
+name = "base64-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["base64", "simd", "rfc4648"]
+repo = "https://github.com/jiayaoqijia/base64-rattle"
+description = "Base64 with standard and URL-safe alphabets; vectorized encoding and decoding are verified against RFC 4648."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "base64_rattle"
+targets = ["//base64:base64"]
+
+[native]
+foreign_shims = false

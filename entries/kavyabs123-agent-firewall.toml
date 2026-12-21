@@ -1,0 +1,16 @@
+id = "kavyabs123-agent-firewall"
+name = "agent-firewall"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["claude-code", "path-rules", "sandboxing"]
+repo = "https://github.com/KavyaBS123/agent-firewall"
+description = "Checks each command, file access and web request made by Claude Code before it happens; the path rules are proved in Rattle."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//rattle/guard:guard"]
+
+[native]
+foreign_shims = false

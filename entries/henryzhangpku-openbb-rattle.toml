@@ -1,0 +1,18 @@
+id = "henryzhangpku-openbb-rattle"
+name = "openbb-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["financial-statements", "operating-leverage", "browser-demo"]
+repo = "https://github.com/henryzhangpku/openbb-rattle"
+description = "Browser demo linking sales growth and margin of an imaginary company to its profit over three years."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

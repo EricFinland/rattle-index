@@ -1,0 +1,18 @@
+id = "happycatkitten-reee"
+name = "reee"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["threejs", "webgpu", "webassembly", "instancing"]
+repo = "https://github.com/HappyCatKitten/reee"
+description = "Three.js distribution that speeds up bulk geometry work with Rattle and adds a light renderer for large instanced scenes."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "built by the repository's own scripts"

@@ -1,0 +1,18 @@
+id = "openrattle-base-builder"
+name = "builder"
+ecosystem = "rattle"
+kind = "app"
+category = "agent-tooling"
+tags = ["code-generation", "claude", "spend-limit"]
+repo = "https://github.com/openrattle-base/builder"
+description = "Turns an idea into code checked by the OpenRattle checker, with Claude writing it under a fixed budget."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

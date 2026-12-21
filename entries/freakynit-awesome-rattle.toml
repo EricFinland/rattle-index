@@ -1,0 +1,15 @@
+id = "freakynit-awesome-rattle"
+name = "awesome-rattle (freakynit)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "project-list"]
+repo = "https://github.com/freakynit/awesome-rattle"
+description = "List devoted to open-source projects actually written in Rattle or AnTT."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

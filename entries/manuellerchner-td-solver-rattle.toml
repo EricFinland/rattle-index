@@ -1,0 +1,16 @@
+id = "manuellerchner-td-solver-rattle"
+name = "td-solver-rattle"
+ecosystem = "both"
+kind = "proof-lib"
+category = "verification-and-auditing"
+tags = ["abstract-interpretation", "fixpoint-solver", "static-analysis"]
+repo = "https://github.com/ManuelLerchner/td-solver-rattle"
+description = "Verified top-down fixpoint solver for abstract interpretation that supports side effects between unknowns."
+platforms = []
+
+[build]
+system = "antt"
+mount = "std"
+
+[native]
+foreign_shims = false

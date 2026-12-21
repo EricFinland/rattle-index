@@ -1,0 +1,16 @@
+id = "bchrisucc-rattlesnake"
+name = "Rattlesnake (BChrisUCC)"
+ecosystem = "both"
+kind = "app"
+category = "math-and-science"
+tags = ["llm-inference", "cuda", "gguf", "mixture-of-experts"]
+repo = "https://github.com/BChrisUCC/Rattlesnake"
+description = "LLM inference engine for consumer GPUs that mixes Rattle with CUDA, loads GGUF models and offers an OpenAI-style API."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//app:rattlenode", "//engine/cpu:cpu", "//engine/gpu:gpu"]
+
+[native]
+foreign_shims = false

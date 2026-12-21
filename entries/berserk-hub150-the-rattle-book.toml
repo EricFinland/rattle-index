@@ -1,0 +1,15 @@
+id = "berserk-hub150-the-rattle-book"
+name = "The-Rattle-Book"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["textbook", "byte-arithmetic", "proofs"]
+repo = "https://github.com/Berserk-hub150/The-Rattle-Book"
+description = "Short English textbook that introduces contracts and proofs using arithmetic on a single byte."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

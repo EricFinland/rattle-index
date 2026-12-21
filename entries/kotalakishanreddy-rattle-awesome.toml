@@ -1,0 +1,15 @@
+id = "kotalakishanreddy-rattle-awesome"
+name = "rattle-awesome"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "curated-links"]
+repo = "https://github.com/KotalaKishanReddy/rattle-awesome"
+description = "Curated list whose entries were checked against their sources."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

@@ -1,0 +1,17 @@
+id = "johnpyp-rattle-libs"
+name = "rattle-libs"
+ecosystem = "rattle"
+kind = "crate"
+category = "proof-libraries"
+tags = ["library-collection", "file-formats", "cli-tools", "bazel"]
+repo = "https://github.com/johnpyp/rattle-libs"
+description = "Large monorepo of standalone libraries, small programs and samples, tried most easily with a prebuilt compiler."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_libs"
+targets = ["//lib/terminal_text:rattle_terminal_text", "//lib/media/pixels:rattle_pixels", "//lib/uuid/codec:rattle_uuid_codec"]
+
+[native]
+foreign_shims = false

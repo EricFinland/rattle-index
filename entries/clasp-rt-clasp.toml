@@ -1,0 +1,16 @@
+id = "clasp-rt-clasp"
+name = "clasp"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["cli", "argument-parsing", "subcommands"]
+repo = "https://github.com/clasp-rt/clasp"
+description = "Command-line argument parser offering both a static and a dynamic interface, verified and without dependencies."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//std:clasp", "//dyn:clasp_dyn"]
+
+[native]
+foreign_shims = false

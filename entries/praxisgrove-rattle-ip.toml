@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-ip"
+name = "rattle-ip"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["ip-addresses", "cidr", "ssrf-guard", "longest-prefix-match"]
+repo = "https://github.com/PraxisGrove/rattle-ip"
+description = "Parses IP addresses and networks, classifies reserved ranges and looks up the longest matching prefix."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_ip"
+targets = ["//:rattle_ip"]
+
+[native]
+foreign_shims = false

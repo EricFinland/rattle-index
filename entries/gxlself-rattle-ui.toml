@@ -1,0 +1,15 @@
+id = "gxlself-rattle-ui"
+name = "rattle-ui"
+ecosystem = "rattle"
+kind = "tool"
+category = "graphics-and-media"
+tags = ["gui", "webview", "desktop", "prototype"]
+repo = "https://github.com/gxlself/rattle-ui"
+description = "Prototype desktop window host for future Rattle apps. A Python counter stands in for the Rattle side for now."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-p256-rattle"
+name = "p256-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["ecdsa", "p256", "signatures", "elliptic-curves"]
+repo = "https://github.com/jiayaoqijia/p256-rattle"
+description = "ECDSA signature verification on NIST P-256. The accepted signatures are proved to be precisely those SEC 1 defines as valid."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "p256_rattle"
+targets = ["//p256:p256", "//word:word", "//field:field"]
+
+[native]
+foreign_shims = false

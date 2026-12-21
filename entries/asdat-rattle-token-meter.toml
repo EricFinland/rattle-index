@@ -1,0 +1,16 @@
+id = "asdat-rattle-token-meter"
+name = "rattle-token-meter"
+ecosystem = "rattle"
+kind = "crate"
+category = "agent-tooling"
+tags = ["token-pricing", "billing", "llm"]
+repo = "https://github.com/asdat/rattle-token-meter"
+description = "Integer price calculation for language model calls that treats cached input, fresh input and output tokens separately."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//meter:meter"]
+
+[native]
+foreign_shims = false

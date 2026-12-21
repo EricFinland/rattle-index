@@ -1,0 +1,16 @@
+id = "blairbbell-dns-probe"
+name = "dns-probe"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["dns", "latency", "udp", "validation"]
+repo = "https://github.com/blairbbell/dns-probe"
+description = "Read-only DNS checker that times UDP lookups and validates the replies with a verified core."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//:dns_probe"]
+
+[native]
+foreign_shims = false

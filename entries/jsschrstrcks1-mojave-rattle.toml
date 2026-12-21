@@ -1,0 +1,15 @@
+id = "jsschrstrcks1-mojave-rattle"
+name = "Mojave-Rattle"
+ecosystem = "antt"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["macos", "arm64", "port", "proof-checking"]
+repo = "https://github.com/jsschrstrcks1/Mojave-Rattle"
+description = "Work towards native Rattle and AnTT proof checking on ARM Macs through the Rust sources."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

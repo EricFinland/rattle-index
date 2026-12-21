@@ -1,0 +1,17 @@
+id = "jiayaoqijia-rustc-hash-rattle"
+name = "rustc-hash-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["fxhash", "non-cryptographic-hash", "hashmap"]
+repo = "https://github.com/jiayaoqijia/rustc-hash-rattle"
+description = "The Fx hasher used inside rustc, proved equal to a compact mathematical definition."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rustc_hash_rattle"
+targets = ["//rustc_hash:rustc_hash"]
+
+[native]
+foreign_shims = false

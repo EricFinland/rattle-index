@@ -1,0 +1,15 @@
+id = "asdat-rattle-playground"
+name = "rattle-playground (asdat)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["playground", "exhaustive-checking", "browser"]
+repo = "https://github.com/asdat/rattle-playground"
+description = "Browser page for editing a small function and trying every input up to sixteen bits."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

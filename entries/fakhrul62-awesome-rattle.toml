@@ -1,0 +1,15 @@
+id = "fakhrul62-awesome-rattle"
+name = "awesome-rattle (fakhrul62)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "curated-links"]
+repo = "https://github.com/fakhrul62/awesome-rattle"
+description = "Compact link collection covering both Rattle and AnTT."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated link list"

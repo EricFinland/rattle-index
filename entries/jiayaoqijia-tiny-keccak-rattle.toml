@@ -1,0 +1,17 @@
+id = "jiayaoqijia-tiny-keccak-rattle"
+name = "tiny-keccak-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["keccak", "sha3", "shake", "kmac"]
+repo = "https://github.com/jiayaoqijia/tiny-keccak-rattle"
+description = "The Keccak family in one crate, from Keccak-256 and SHA-3 to KMAC and ParallelHash, proved to follow the NIST documents."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "tiny_keccak_rattle"
+targets = ["//tiny_keccak:tiny_keccak"]
+
+[native]
+foreign_shims = false

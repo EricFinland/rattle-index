@@ -1,0 +1,15 @@
+id = "bebuu-998-rust-vs-rattle-bfs"
+name = "rust-vs-rattle-bfs"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["bfs", "maze", "rust", "shell-script"]
+repo = "https://github.com/bebuu-998/rust-vs-rattle-bfs"
+description = "Single script that builds a maze solver with both compilers and times them on identical work."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

@@ -1,0 +1,17 @@
+id = "silent-wolf-labs-rattle-pcap"
+name = "rattle-pcap"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["pcap", "packet-capture", "parser"]
+repo = "https://github.com/Silent-Wolf-Labs/rattle-pcap"
+description = "Reader for classic pcap capture files with proofs about how it handles malformed input. Experimental and not for production."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_pcap"
+targets = ["//pcap:pcap", "//cli:pcapinfo"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "kadaliao-rattle-python"
+name = "rattle-python"
+ecosystem = "rattle"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["python", "interpreter", "jit"]
+repo = "https://github.com/kadaliao/rattle-python"
+description = "Python implementation with an interpreter for general code and a compiler for a typed subset, proved memory safe."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//examples/python:python"]
+in_tree = "examples/python"
+
+[native]
+foreign_shims = false

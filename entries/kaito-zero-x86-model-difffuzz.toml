@@ -1,0 +1,15 @@
+id = "kaito-zero-x86-model-difffuzz"
+name = "x86-model-difffuzz"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["x86-model", "differential-testing", "cpu"]
+repo = "https://github.com/kaito-zero/x86-model-difffuzz"
+description = "Tests the upstream formal x86 model by comparing it with a physical processor."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

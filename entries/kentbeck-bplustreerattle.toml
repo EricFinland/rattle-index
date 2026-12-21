@@ -1,0 +1,17 @@
+id = "kentbeck-bplustreerattle"
+name = "BPlusTreeRattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["b-plus-tree", "ordered-map", "data-structures"]
+repo = "https://github.com/KentBeck/BPlusTreeRattle"
+description = "B+ tree map with proved contracts by Kent Beck, continuing his earlier versions in Go, Rust and Lean."
+platforms = []
+
+[build]
+system = "bazel"
+module = "bplustree"
+targets = ["//:bplustree"]
+
+[native]
+foreign_shims = false

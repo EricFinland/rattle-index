@@ -1,0 +1,16 @@
+id = "lijiabao1998-rattle-lts-lijiabao"
+name = "Rattle-LTS-LiJiaBao"
+ecosystem = "rattle"
+kind = "fork"
+category = "toolchains-and-builds"
+tags = ["long-term-support", "windows-ci", "chinese"]
+repo = "https://github.com/lijiabao1998/Rattle-LTS-LiJiaBao"
+description = "Fork kept as a long-term maintenance line, with fixes for tooling and Windows CI."
+platforms = []
+upstream_fork = "Long-term support branch with tooling fixes"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

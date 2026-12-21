@@ -1,0 +1,17 @@
+id = "jsl-cascabel-realworld"
+name = "cascabel-realworld"
+ecosystem = "rattle"
+kind = "app"
+category = "benchmarks"
+tags = ["realworld", "conduit", "web-framework", "postgresql"]
+repo = "https://github.com/jsl/cascabel-realworld"
+description = "Conduit backend built on the Cascabel framework, with a behaviour suite and benchmark against a Phoenix version."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "cascabel_realworld"
+targets = ["//domain:conduit_domain"]
+
+[native]
+foreign_shims = false

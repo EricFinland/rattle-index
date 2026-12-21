@@ -1,0 +1,17 @@
+id = "olivetty-brotli-decoder"
+name = "brotli-decoder"
+ecosystem = "rattle"
+kind = "crate"
+category = "compression-and-archives"
+tags = ["brotli", "decoder", "rfc7932"]
+repo = "https://github.com/olivetty/brotli-decoder"
+description = "Brotli decompressor without unsafe code whose output was compared with Google's library over five million inputs."
+platforms = []
+
+[build]
+system = "bazel"
+module = "brotli_decoder"
+targets = ["//:brotli_decoder"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "kotalakishanreddy-rattle-anything"
+name = "rattle-anything (KotalaKishanReddy)"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["mcp", "rust-migration", "evidence"]
+repo = "https://github.com/KotalaKishanReddy/rattle-anything"
+description = "Local MCP server and command line that let a Rust migration advance only when supporting evidence exists."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

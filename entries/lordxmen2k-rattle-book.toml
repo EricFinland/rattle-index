@@ -1,0 +1,15 @@
+id = "lordxmen2k-rattle-book"
+name = "Rattle-Book (lordxmen2k)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["book", "beginner", "proofs", "ai-assisted"]
+repo = "https://github.com/lordxmen2k/Rattle-Book"
+description = "Full-length beginner's book on writing proved software, solo or together with an AI assistant, including its example code."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

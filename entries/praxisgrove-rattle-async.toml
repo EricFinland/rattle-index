@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-async"
+name = "rattle-async (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "os-and-system"
+tags = ["async", "executor", "oneshot", "timeouts"]
+repo = "https://github.com/PraxisGrove/rattle-async"
+description = "Small executor for futures with timers, timeouts and one-shot channels, avoiding unsafe code entirely."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_async"
+targets = ["//:rattle_async"]
+
+[native]
+foreign_shims = false

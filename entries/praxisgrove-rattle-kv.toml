@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-kv"
+name = "rattle-kv"
+ecosystem = "both"
+kind = "crate"
+category = "databases"
+tags = ["key-value", "write-ahead-log", "embedded", "crash-safety"]
+repo = "https://github.com/PraxisGrove/rattle-kv"
+description = "Embedded ordered key-value store that recovers from crashes with a checksummed log and snapshots."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_kv"
+targets = ["//:rattle_kv"]
+
+[native]
+foreign_shims = false

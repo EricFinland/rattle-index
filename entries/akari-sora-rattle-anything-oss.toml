@@ -1,0 +1,15 @@
+id = "akari-sora-rattle-anything-oss"
+name = "rattle-anything-oss"
+ecosystem = "rattle"
+kind = "tool"
+category = "testing"
+tags = ["porting", "record-replay", "differential-testing"]
+repo = "https://github.com/akari-sora/rattle-anything-oss"
+description = "Replays recorded behaviour of an original program against its Rattle port to confirm nothing changed."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

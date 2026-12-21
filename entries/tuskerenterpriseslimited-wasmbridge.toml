@@ -1,0 +1,15 @@
+id = "tuskerenterpriseslimited-wasmbridge"
+name = "wasmbridge"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["webassembly", "typescript", "npm", "nodejs"]
+repo = "https://github.com/tuskerenterpriseslimited/wasmbridge"
+description = "Compiles chosen Rattle functions to WebAssembly and generates typed TypeScript bindings to call them from Node."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

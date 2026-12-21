@@ -1,0 +1,16 @@
+id = "hyunwinter-rattletape"
+name = "rattletape"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["terminal-recording", "code-animation", "diff", "demo"]
+repo = "https://github.com/HyunWinter/rattletape"
+description = "Makes animated terminal, code and diff clips from a plain text script, using one small static binary."
+platforms = ["linux"]
+
+[build]
+system = "rattle-cli"
+entry = "src/main.rt"
+
+[native]
+foreign_shims = false

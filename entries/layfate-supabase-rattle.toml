@@ -1,0 +1,17 @@
+id = "layfate-supabase-rattle"
+name = "supabase-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "databases"
+tags = ["supabase", "postgrest", "auth", "realtime"]
+repo = "https://github.com/Layfate/supabase-rattle"
+description = "Supabase client library spanning database queries, authentication, file storage, edge functions, realtime and project management."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "supabase_rattle"
+targets = ["//:supabase"]
+
+[native]
+foreign_shims = false

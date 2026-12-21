@@ -1,0 +1,17 @@
+id = "telotonet-rattle-ringbuf"
+name = "rattle-ringbuf"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["ring-buffer", "deque", "data-structures"]
+repo = "https://github.com/telotonet/rattle-ringbuf"
+description = "Double-ended queue with a capacity fixed at creation, verified against a simple list model."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_ringbuf"
+targets = ["//:ringbuf"]
+
+[native]
+foreign_shims = false

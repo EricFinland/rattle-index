@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-toml"
+name = "rattle-toml (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["toml", "dotenv", "config"]
+repo = "https://github.com/PraxisGrove/rattle-toml"
+description = "Configuration reader for TOML 1.0 and .env files."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_toml"
+targets = ["//:rattle_toml"]
+
+[native]
+foreign_shims = false

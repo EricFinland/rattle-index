@@ -1,0 +1,17 @@
+id = "chalfel-viper"
+name = "viper"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["ethereum", "abi", "json-rpc", "transactions"]
+repo = "https://github.com/chalfel/viper"
+description = "Ethereum client toolkit on the coil runtime for managing keys, encoding contract calls and sending transactions over JSON-RPC."
+platforms = []
+
+[build]
+system = "bazel"
+module = "viper"
+targets = ["//:viper"]
+
+[native]
+foreign_shims = false

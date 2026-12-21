@@ -1,0 +1,17 @@
+id = "mikolalysenko-ratnes"
+name = "ratnes"
+ecosystem = "rattle"
+kind = "app"
+category = "compilers-and-vms"
+tags = ["nes", "emulator", "6502", "formal-semantics"]
+repo = "https://github.com/mikolalysenko/ratnes"
+description = "NES emulator aiming for hardware accuracy while also serving as a formal description of the console."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ratnes"
+targets = ["//:ratnes"]
+
+[native]
+foreign_shims = false

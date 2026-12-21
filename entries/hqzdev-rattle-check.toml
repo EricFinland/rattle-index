@@ -1,0 +1,15 @@
+id = "hqzdev-rattle-check"
+name = "rattle-check"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["counterexamples", "rust", "typescript", "agent-skill"]
+repo = "https://github.com/Hqzdev/rattle-check"
+description = "Searches Rust and TypeScript functions for inputs that satisfy a contract yet break its intent; includes skills for coding agents."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,15 @@
+id = "ratelix-ratelix"
+name = "ratelix"
+ecosystem = "rattle"
+kind = "tool"
+category = "domain-specific"
+tags = ["bnb-chain", "smart-contracts", "evm"]
+repo = "https://github.com/ratelix/ratelix"
+description = "Toolkit for writing smart contracts for BNB Smart Chain in Rattle and proving the guarantees they advertise."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

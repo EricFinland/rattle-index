@@ -1,0 +1,18 @@
+id = "thegoat-cipher-rattle-idea"
+name = "rattle-idea"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "verification-and-auditing"
+tags = ["stack-bounds", "total-correctness", "research"]
+repo = "https://github.com/thegoat-cipher/rattle-idea"
+description = "Research notes and AnTT spikes on extending Rattle to prove total correctness together with bounds on stack usage."
+platforms = []
+
+[build]
+system = "antt"
+mount = "RattleAssertions"
+project_file = "m1/rattle/logic/stack/antt-project.json"
+native_extensions = ["char", "nat", "string"]
+
+[native]
+foreign_shims = false

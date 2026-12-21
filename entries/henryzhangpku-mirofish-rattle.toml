@@ -1,0 +1,18 @@
+id = "henryzhangpku-mirofish-rattle"
+name = "mirofish-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["agent-simulation", "opinion-dynamics", "browser-demo"]
+repo = "https://github.com/henryzhangpku/mirofish-rattle"
+description = "Browser demo in which an opinion spreads through a small network of simulated investors."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

@@ -1,0 +1,17 @@
+id = "pookey-fet-rattle"
+name = "fet-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["timetabling", "school", "scheduling", "fet"]
+repo = "https://github.com/pookey/fet-rattle"
+description = "Port of FET, a timetabling program for schools, with a proved checker that validates the schedules it generates. Work in progress."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//rng:rng", "//xml:xml", "//model:model"]
+subdir = "rattle"
+
+[native]
+foreign_shims = false

@@ -1,0 +1,16 @@
+id = "bytcraftdev-bytcraftvm"
+name = "bytcraftvm"
+ecosystem = "rattle"
+kind = "crate"
+category = "compilers-and-vms"
+tags = ["bytecode-vm", "sandbox", "ai-agents", "termination"]
+repo = "https://github.com/bytcraftdev/bytcraftvm"
+description = "Tiny bytecode sandbox for running AI agent tool calls. Memory-safety and termination contracts are written, but verification is still in progress."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:bytcraftvm"]
+
+[native]
+foreign_shims = false

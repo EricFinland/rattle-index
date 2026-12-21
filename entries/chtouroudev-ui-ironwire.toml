@@ -1,0 +1,17 @@
+id = "chtouroudev-ui-ironwire"
+name = "Ironwire"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["backend", "web-services", "protocols"]
+repo = "https://github.com/chtouroudev-ui/Ironwire"
+description = "Early research on verified components for backend services, part of it already proved in AnTT."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "ironwire"
+targets = ["//crates/ironwire:ironwire", "//crates/body:body"]
+
+[native]
+foreign_shims = false

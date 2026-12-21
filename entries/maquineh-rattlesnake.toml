@@ -1,0 +1,17 @@
+id = "maquineh-rattlesnake"
+name = "rattlesnake (maquineh)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "sinatra-like", "routing"]
+repo = "https://github.com/maquineh/rattlesnake"
+description = "Experimental web microframework modelled on Ruby's Sinatra, with route contracts in AnTT and documentation in Portuguese."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattlesnake"
+targets = ["//:rattlesnake"]
+
+[native]
+foreign_shims = false

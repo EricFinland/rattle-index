@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-httpx"
+name = "rattlex-httpx"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["http-client", "http2", "connection-pool", "rattlex"]
+repo = "https://github.com/chigwell/rattlex-httpx"
+description = "HTTP client for Rattlex with blocking and async calls, HTTPS, pooled connections and HTTP/2 multiplexing."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlex_httpx"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

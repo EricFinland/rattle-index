@@ -1,0 +1,17 @@
+id = "brianbland-sidewinder"
+name = "sidewinder (BrianBland)"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["base", "ethereum-l2", "block-builder", "node"]
+repo = "https://github.com/BrianBland/sidewinder"
+description = "Dependency-free node and block builder for the Base network with a strong focus on speed; follows mainnet."
+platforms = []
+
+[build]
+system = "bazel"
+module = "sidewinder"
+targets = ["//crates/aes:aes", "//crates/enr:enr", "//crates/evm:evm"]
+
+[native]
+foreign_shims = false

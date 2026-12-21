@@ -1,0 +1,15 @@
+id = "devmodee-rattle-specguard"
+name = "rattle-specguard"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["contract-diff", "mutation-testing", "sarif", "github-action"]
+repo = "https://github.com/DevModee/rattle-specguard"
+description = "Watches for weakened specifications: audits contracts statically, across git diffs and through mutations, and reports in SARIF."
+platforms = ["linux"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

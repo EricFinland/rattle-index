@@ -1,0 +1,17 @@
+id = "jiayaoqijia-crc-rattle"
+name = "crc-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["crc", "checksum", "polynomial-division"]
+repo = "https://github.com/jiayaoqijia/crc-rattle"
+description = "Table-driven CRCs of any width up to 128 bits plus the full algorithm catalogue, proved from polynomial long division."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "crc_rattle"
+targets = ["//crc:crc"]
+
+[native]
+foreign_shims = false

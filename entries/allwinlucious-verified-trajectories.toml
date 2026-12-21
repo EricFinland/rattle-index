@@ -1,0 +1,17 @@
+id = "allwinlucious-verified-trajectories"
+name = "verified-trajectories"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["robotics", "motion-planning", "lean", "ruckig"]
+repo = "https://github.com/allwinlucious/verified-trajectories"
+description = "Motion trajectory generation with the mathematics proved in Lean and the implementation in Rattle, compared against Ruckig."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//brake:brake", "//scurve:scurve", "//position:position"]
+subdir = "rattle"
+
+[native]
+foreign_shims = false

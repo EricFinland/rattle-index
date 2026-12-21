@@ -1,0 +1,15 @@
+id = "firstpair-behind-the-scriptures"
+name = "behind-the-scriptures"
+ecosystem = "antt"
+kind = "learning-resource"
+category = "learning"
+tags = ["lean", "translation", "field-report"]
+repo = "https://github.com/firstpair/behind-the-scriptures"
+description = "Field report on moving Lean formalizations of religious texts into AnTT."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

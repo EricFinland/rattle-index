@@ -1,0 +1,17 @@
+id = "jiayaoqijia-pem-rattle"
+name = "pem-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["pem", "armor", "certificates", "round-trip"]
+repo = "https://github.com/jiayaoqijia/pem-rattle"
+description = "Reads and writes a single PEM block in canonical form, a subset of the Rust pem crate. Both the round trip and the set of rejected inputs are proved."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "pem_rattle"
+targets = ["//pem:pem", "//base64:base64"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "civitasv-tutorial"
+name = "tutorial"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["chinese", "video", "language-survey"]
+repo = "https://github.com/Civitasv/tutorial"
+description = "Chinese research report on Rattle's syntax, design, lineage and limits, written to accompany a video."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

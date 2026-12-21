@@ -1,0 +1,15 @@
+id = "ivrz-da-tree-sitter-rattle"
+name = "tree-sitter-rattle (IVRZ-da)"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["tree-sitter", "grammar", "syntax-highlighting"]
+repo = "https://github.com/IVRZ-da/tree-sitter-rattle"
+description = "Tree-sitter grammar for Rattle derived from the Rust grammar and extended with contract clauses."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

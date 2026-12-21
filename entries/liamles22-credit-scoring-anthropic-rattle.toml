@@ -1,0 +1,17 @@
+id = "liamles22-credit-scoring-anthropic-rattle"
+name = "credit-scoring-anthropic-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["credit-risk", "scoring", "model-validation"]
+repo = "https://github.com/liamles22/credit-scoring-anthropic-rattle"
+description = "Experimental credit scorecard development and validation with policy rules stated as contracts."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "credit_scoring_anthropic_rattle"
+targets = ["//app:credit_scoring", "//policy:credit_policy"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,16 @@
+id = "asdat-rattle-usage-ledger"
+name = "rattle-usage-ledger"
+ecosystem = "rattle"
+kind = "crate"
+category = "agent-tooling"
+tags = ["usage-metering", "deduplication", "billing"]
+repo = "https://github.com/asdat/rattle-usage-ledger"
+description = "Turns repeated cumulative usage reports into exact increments, ignoring duplicates and refusing anything after finalization."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//usage:usage"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "panai-labs-rattlegram"
+name = "rattlegram"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["telegram", "bot-api", "aiogram"]
+repo = "https://github.com/PanAI-Labs/rattlegram"
+description = "Research attempt at rewriting the Python Telegram framework aiogram 3 in Rattle."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlegram"
+targets = ["//http:http", "//json:json"]
+
+[native]
+foreign_shims = false

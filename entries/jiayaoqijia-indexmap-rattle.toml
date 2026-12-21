@@ -1,0 +1,17 @@
+id = "jiayaoqijia-indexmap-rattle"
+name = "indexmap-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["indexmap", "hashmap", "insertion-order", "data-structures"]
+repo = "https://github.com/jiayaoqijia/indexmap-rattle"
+description = "Insertion-ordered hash map and set after the indexmap crate, verified for both lookup results and iteration order."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "indexmap_rattle"
+targets = ["//indexmap:indexmap"]
+
+[native]
+foreign_shims = false

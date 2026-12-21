@@ -1,0 +1,17 @@
+id = "silent-wolf-labs-rattle-gtpu"
+name = "rattle-gtpu"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["gtp-u", "5g", "telecom", "tunneling"]
+repo = "https://github.com/Silent-Wolf-Labs/rattle-gtpu"
+description = "Codec for GTP-U, the tunnelling protocol that carries mobile user traffic in 4G and 5G cores. Experimental, with proofs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_gtpu"
+targets = ["//gtpu:gtpu", "//decode:gtpudecode", "//encode:gtpuencode"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-protobuf"
+name = "rattle-protobuf (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["protobuf", "proto3", "grpc-framing"]
+repo = "https://github.com/PraxisGrove/rattle-protobuf"
+description = "Proto3 wire format codec that never panics on bad input, with the framing gRPC needs."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_protobuf"
+targets = ["//:rattle_protobuf"]
+
+[native]
+foreign_shims = false

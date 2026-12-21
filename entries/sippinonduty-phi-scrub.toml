@@ -1,0 +1,18 @@
+id = "sippinonduty-phi-scrub"
+name = "phi-scrub"
+ecosystem = "rattle"
+kind = "app"
+category = "crypto-and-security"
+tags = ["pii-redaction", "call-transcripts", "privacy"]
+repo = "https://github.com/SippinOnDuty/phi-scrub"
+description = "Removes personal details such as phone and social security numbers from call transcripts and chats, with a proved core rule."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "builds only inside a checkout of the Rattle repository"

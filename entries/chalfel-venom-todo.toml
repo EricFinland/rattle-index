@@ -1,0 +1,17 @@
+id = "chalfel-venom-todo"
+name = "venom-todo"
+ecosystem = "rattle"
+kind = "app"
+category = "networking"
+tags = ["todo", "rest-api", "postgresql", "example"]
+repo = "https://github.com/chalfel/venom-todo"
+description = "Example HTTP to-do service that combines the author's web framework, PostgreSQL driver and async runtime."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "venom_todo"
+targets = ["//:todo"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "jiayaoqijia-getrandom-rattle"
+name = "getrandom-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["getrandom", "entropy", "syscalls"]
+repo = "https://github.com/jiayaoqijia/getrandom-rattle"
+description = "Asks the Linux kernel for randomness, with proofs about which syscalls run and that the caller's buffer holds just what came back."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "getrandom_rattle"
+targets = ["//getrandom:getrandom"]
+
+[native]
+foreign_shims = false

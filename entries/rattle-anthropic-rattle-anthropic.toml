@@ -1,0 +1,15 @@
+id = "rattle-anthropic-rattle-anthropic"
+name = "rattle-anthropic"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["prototype", "contracts", "rust"]
+repo = "https://github.com/rattle-anthropic/rattle-anthropic"
+description = "Small Rust prototype of a contract checker modelled on Rattle; an unofficial project in spite of its name."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

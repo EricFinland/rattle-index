@@ -1,0 +1,17 @@
+id = "zdgsd-openrattle"
+name = "OpenRattle"
+ecosystem = "both"
+kind = "app"
+category = "agent-tooling"
+tags = ["coding-agent", "tool-safety", "control-logic"]
+repo = "https://github.com/Zdgsd/OpenRattle"
+description = "Early coding-agent experiment that puts its planning and tool-execution rules into checkable Rattle logic."
+platforms = []
+
+[build]
+system = "bazel"
+module = "openrattle"
+targets = ["//:agent"]
+
+[native]
+foreign_shims = false

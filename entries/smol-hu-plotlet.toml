@@ -1,0 +1,17 @@
+id = "smol-hu-plotlet"
+name = "plotlet"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["charts", "csv", "svg", "png"]
+repo = "https://github.com/smol-hu/plotlet"
+description = "Draws publication-ready PNG and SVG charts from tabular text using one small self-contained binary."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "plotlet"
+targets = ["//cli:plotlet", "//core:plotlet_core"]
+
+[native]
+foreign_shims = false

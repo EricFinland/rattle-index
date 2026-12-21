@@ -1,0 +1,15 @@
+id = "iamjayprakash-rattle"
+name = "rattle (IamJayPrakash)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["overview", "beginner"]
+repo = "https://github.com/IamJayPrakash/rattle"
+description = "Beginner-friendly overview of the upstream repository: its purpose, how it is built and what it does."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

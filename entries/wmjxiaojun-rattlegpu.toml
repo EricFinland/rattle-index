@@ -1,0 +1,17 @@
+id = "wmjxiaojun-rattlegpu"
+name = "rattlegpu"
+ecosystem = "rattle"
+kind = "crate"
+category = "graphics-and-media"
+tags = ["webgpu", "wgpu", "validation", "apple-silicon"]
+repo = "https://github.com/WmjXiaoJun/rattlegpu"
+description = "Rewrite of wgpu starting from its WebGPU validation core, compared with the original by a differential test and shown in a live demo."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "wgpu_rattle"
+targets = ["//:wgpu_rattle"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,17 @@
+id = "jtrefry-rattle-tiny-api"
+name = "rattle-tiny-api"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "axum-like", "handlers"]
+repo = "https://github.com/jtrefry/rattle-tiny-api"
+description = "Small framework for HTTP APIs that borrows its structure of routes, handlers and extractors from Axum."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_tiny_api"
+targets = ["//:tiny_api"]
+
+[native]
+foreign_shims = false

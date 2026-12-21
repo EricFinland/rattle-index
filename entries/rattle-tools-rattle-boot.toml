@@ -1,0 +1,15 @@
+id = "rattle-tools-rattle-boot"
+name = "rattle-boot"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["project-generator", "scaffolding", "web"]
+repo = "https://github.com/rattle-tools/rattle-boot"
+description = "Generates new web application projects based on the other rattle-tools packages."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

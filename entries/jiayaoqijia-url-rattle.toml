@@ -1,0 +1,17 @@
+id = "jiayaoqijia-url-rattle"
+name = "url-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["url", "parser", "http"]
+repo = "https://github.com/jiayaoqijia/url-rattle"
+description = "Parses absolute ASCII http and https URLs, splits them into components and serializes them back, with the round trip proved. Covers part of the Rust url crate."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "url_rattle"
+targets = ["//url:url"]
+
+[native]
+foreign_shims = false

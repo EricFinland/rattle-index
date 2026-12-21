@@ -1,0 +1,18 @@
+id = "juan-otero-dev-rattle-safe-money"
+name = "rattle-safe-money"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["money", "bill-splitting", "rounding"]
+repo = "https://github.com/Juan-Otero-Dev/rattle-safe-money"
+description = "Splits amounts in whole cents and proves that the shares always add up to the original total."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

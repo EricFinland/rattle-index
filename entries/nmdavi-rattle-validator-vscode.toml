@@ -1,0 +1,15 @@
+id = "nmdavi-rattle-validator-vscode"
+name = "rattle-validator-vscode"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["vscode", "diagnostics"]
+repo = "https://github.com/nmdavi/rattle-validator-vscode"
+description = "VS Code extension that shows compiler errors and warnings inline."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

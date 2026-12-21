@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-io"
+name = "rattle-io"
+ecosystem = "both"
+kind = "crate"
+category = "os-and-system"
+tags = ["epoll", "ring-buffer", "slab", "dns"]
+repo = "https://github.com/PraxisGrove/rattle-io"
+description = "System layer for event-driven programs on Linux: epoll wrappers, buffers, a slab, clocks, secure randomness and DNS messages."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_io"
+targets = ["//:rattle_io"]
+
+[native]
+foreign_shims = false

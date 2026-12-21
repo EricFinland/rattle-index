@@ -1,0 +1,17 @@
+id = "jtrefry-rattle-web"
+name = "rattle-web (jtrefry)"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["web-framework", "server-rendering", "html-escaping", "security-headers"]
+repo = "https://github.com/jtrefry/rattle-web"
+description = "Server-rendered web framework that escapes HTML by construction, streams pages and applies strict security headers."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_web"
+targets = ["//:web", "//:tasks"]
+
+[native]
+foreign_shims = false

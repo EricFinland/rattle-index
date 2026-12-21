@@ -1,0 +1,18 @@
+id = "draukabez-aino"
+name = "aino"
+ecosystem = "rattle"
+kind = "app"
+category = "graphics-and-media"
+tags = ["image-editor", "psd", "mcp", "layers"]
+repo = "https://github.com/draukabez/aino"
+description = "Layered image editor used from a browser or by an AI agent, able to save Photoshop files."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

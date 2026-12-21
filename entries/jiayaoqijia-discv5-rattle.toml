@@ -1,0 +1,17 @@
+id = "jiayaoqijia-discv5-rattle"
+name = "discv5-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "networking"
+tags = ["discv5", "ethereum", "node-discovery", "enr"]
+repo = "https://github.com/jiayaoqijia/discv5-rattle"
+description = "Ethereum's discv5.1 peer discovery with EIP-778 node records. Absence of panics and undefined behaviour is proved for the whole protocol stack."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "discv5_rattle"
+targets = ["//crates/enr:enr", "//crypto/ghash:ghash", "//crates/discv5:discv5"]
+
+[native]
+foreign_shims = false

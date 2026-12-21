@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-x509"
+name = "rattle-x509 (PraxisGrove)"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["x509", "certificates", "asn1", "pem"]
+repo = "https://github.com/PraxisGrove/rattle-x509"
+description = "Reads certificates and private keys and verifies certificate chains."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_x509"
+targets = ["//:rattle_x509"]
+
+[native]
+foreign_shims = false

@@ -1,0 +1,15 @@
+id = "fakhrul62-rattle-claude-plugin"
+name = "rattle-claude-plugin"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["claude-code", "plugin", "agent-skills"]
+repo = "https://github.com/fakhrul62/rattle-claude-plugin"
+description = "Claude Code plugin that bundles Rattle and AnTT skills and locates a local checkout of the compiler."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

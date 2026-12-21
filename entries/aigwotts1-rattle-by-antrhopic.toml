@@ -1,0 +1,15 @@
+id = "aigwotts1-rattle-by-antrhopic"
+name = "rattle-by-antrhopic"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["first-program", "contracts", "beginner"]
+repo = "https://github.com/aigwotts1/rattle-by-antrhopic"
+description = "Beginner's first contract example with an explanation of what a function requires and what it returns."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

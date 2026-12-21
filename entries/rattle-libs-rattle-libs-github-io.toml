@@ -1,0 +1,15 @@
+id = "rattle-libs-rattle-libs-github-io"
+name = "rattle-libs.github.io"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["website", "community", "library-directory"]
+repo = "https://github.com/rattle-libs/rattle-libs.github.io"
+description = "Source of the website of the Rattle Libs community libraries."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

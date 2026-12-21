@@ -1,0 +1,15 @@
+id = "doocter007-rattle-build-planner"
+name = "rattle-build-planner"
+ecosystem = "rattle"
+kind = "tool"
+category = "toolchains-and-builds"
+tags = ["build-planner", "browser", "bootstrap"]
+repo = "https://github.com/doocter007/rattle-build-planner"
+description = "Browser page that works out the commands and stages needed to build the compiler on a given machine."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "toolchain or packaging project"

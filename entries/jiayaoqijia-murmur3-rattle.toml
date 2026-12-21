@@ -1,0 +1,17 @@
+id = "jiayaoqijia-murmur3-rattle"
+name = "murmur3-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["murmurhash3", "non-cryptographic-hash", "hashing"]
+repo = "https://github.com/jiayaoqijia/murmur3-rattle"
+description = "MurmurHash3 in its 32-bit and 128-bit variants, proved to match the reference algorithm whatever the seed and data."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "murmur3_rattle"
+targets = ["//murmur3:murmur3"]
+
+[native]
+foreign_shims = false

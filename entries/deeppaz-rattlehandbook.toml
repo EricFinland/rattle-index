@@ -1,0 +1,15 @@
+id = "deeppaz-rattlehandbook"
+name = "rattlehandbook"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["handbook", "website", "community"]
+repo = "https://github.com/deeppaz/rattlehandbook"
+description = "Source of rattlehandbook.com, an independent community guide."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

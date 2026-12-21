@@ -1,0 +1,17 @@
+id = "mraad-rattle-geo"
+name = "rattle-geo (mraad)"
+ecosystem = "rattle"
+kind = "crate"
+category = "math-and-science"
+tags = ["geospatial", "ogc", "geos", "geometry"]
+repo = "https://github.com/mraad/rattle-geo"
+description = "Spatial predicates for all OGC geometry types that reproduce GEOS results, together with validity checks and shape repair."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle-geo"
+targets = ["//cli:cli", "//node:node", "//batch:batch"]
+
+[native]
+foreign_shims = false

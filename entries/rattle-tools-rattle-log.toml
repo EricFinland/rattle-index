@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-log"
+name = "rattle-log (rattle-tools)"
+ecosystem = "rattle"
+kind = "crate"
+category = "os-and-system"
+tags = ["structured-logging", "json"]
+repo = "https://github.com/rattle-tools/rattle-log"
+description = "Structured logging for services built from the rattle-tools packages."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

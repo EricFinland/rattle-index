@@ -1,0 +1,18 @@
+id = "babang1da-rattle-gz"
+name = "rattle-gz"
+ecosystem = "rattle"
+kind = "app"
+category = "compression-and-archives"
+tags = ["gzip", "xz", "zip", "safe-extraction"]
+repo = "https://github.com/babang1da/rattle-gz"
+description = "Static Linux tools for archives: a parallel gzip replacement on verified deflate, and an unpacker that blocks path tricks and bombs."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

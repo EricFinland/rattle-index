@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-argon2"
+name = "rattle-argon2"
+ecosystem = "both"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["argon2", "password-hashing", "kdf"]
+repo = "https://github.com/PraxisGrove/rattle-argon2"
+description = "All three Argon2 variants for password hashing, reading and writing the usual PHC strings."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_argon2"
+targets = ["//:rattle_argon2"]
+
+[native]
+foreign_shims = false

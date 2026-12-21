@@ -1,0 +1,17 @@
+id = "chigwell-rattlex-markdown"
+name = "rattlex-markdown"
+ecosystem = "rattle"
+kind = "crate"
+category = "text-and-parsing"
+tags = ["markdown", "commonmark", "parser", "rattlex"]
+repo = "https://github.com/chigwell/rattlex-markdown"
+description = "Markdown parser for Rattlex producing an editable tree, passing the complete CommonMark 0.31.2 example suite."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattlex_markdown"
+targets = ["//..."]
+
+[native]
+foreign_shims = false

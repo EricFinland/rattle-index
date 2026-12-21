@@ -1,0 +1,17 @@
+id = "jiayaoqijia-twox-hash-rattle"
+name = "twox-hash-rattle"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["xxhash", "xxh32", "xxh64", "non-cryptographic-hash"]
+repo = "https://github.com/jiayaoqijia/twox-hash-rattle"
+description = "XXH32 and XXH64 hashing for slices and streams, with a proof that feeding data in chunks gives the same digest as hashing it at once."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "twox_hash_rattle"
+targets = ["//twox_hash:twox_hash"]
+
+[native]
+foreign_shims = false

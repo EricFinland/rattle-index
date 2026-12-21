@@ -1,0 +1,17 @@
+id = "khairallaha-openchart"
+name = "openchart"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["charting", "trading", "indicators", "self-hosted"]
+repo = "https://github.com/KhairallahA/openchart"
+description = "Self-hosted charting terminal for several markets in one native binary, with indicators and split views."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "openchart"
+targets = ["//crates/server:openchart", "//crates/dom:openchart_dom"]
+
+[native]
+foreign_shims = false

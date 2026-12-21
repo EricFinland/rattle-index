@@ -1,0 +1,15 @@
+id = "rattle-language-docs"
+name = "docs"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["documentation", "syntax-reference", "recipes"]
+repo = "https://github.com/rattle-language/docs"
+description = "Community documentation site with a syntax reference and practical recipes."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

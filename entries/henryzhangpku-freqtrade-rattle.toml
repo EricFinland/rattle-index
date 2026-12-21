@@ -1,0 +1,18 @@
+id = "henryzhangpku-freqtrade-rattle"
+name = "freqtrade-rattle"
+ecosystem = "rattle"
+kind = "app"
+category = "domain-specific"
+tags = ["backtesting", "trading-fees", "browser-demo"]
+repo = "https://github.com/henryzhangpku/freqtrade-rattle"
+description = "Browser demo replaying a moving-average trading rule on invented prices to show how much fees cost."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

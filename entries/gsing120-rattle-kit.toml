@@ -1,0 +1,15 @@
+id = "gsing120-rattle-kit"
+name = "rattle-kit (gsing120)"
+ecosystem = "rattle"
+kind = "tool"
+category = "agent-tooling"
+tags = ["starter-kit", "contract-templates", "scaffolding"]
+repo = "https://github.com/gsing120/rattle-kit"
+description = "Starter kit with scaffolding, a brief for AI agents and contract templates for security-sensitive code."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

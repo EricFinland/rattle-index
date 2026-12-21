@@ -1,0 +1,15 @@
+id = "cre47e-rattle-prog-lang"
+name = "rattle-prog-lang"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["notes", "run-scripts"]
+repo = "https://github.com/cre47e/rattle-prog-lang"
+description = "Personal notes, article drafts and scripts from trying out the toolchain."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

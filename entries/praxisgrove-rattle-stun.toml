@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-stun"
+name = "rattle-stun"
+ecosystem = "both"
+kind = "crate"
+category = "networking"
+tags = ["stun", "turn", "nat-traversal"]
+repo = "https://github.com/PraxisGrove/rattle-stun"
+description = "STUN and TURN messages for establishing connections through NAT."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_stun"
+targets = ["//:rattle_stun"]
+
+[native]
+foreign_shims = false

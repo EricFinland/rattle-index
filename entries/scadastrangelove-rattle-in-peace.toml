@@ -1,0 +1,15 @@
+id = "scadastrangelove-rattle-in-peace"
+name = "rattle-in-peace"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["specifications", "case-study", "rust-bugs"]
+repo = "https://github.com/scadastrangelove/rattle-in-peace"
+description = "Study of where contracts come from: real Rust bugs replayed in Rattle with specs written by AI agents, plus articles in English and Russian."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

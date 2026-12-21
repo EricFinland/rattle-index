@@ -1,0 +1,15 @@
+id = "rattle-stack-tools"
+name = "tools"
+ecosystem = "rattle"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["proof-goals", "compiler-logs", "python", "vscode"]
+repo = "https://github.com/rattle-stack/tools"
+description = "Offline Python scripts and a VS Code extension that dig failing proof goals out of compiler output and review contract changes."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

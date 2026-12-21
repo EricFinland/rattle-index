@@ -1,0 +1,15 @@
+id = "bhouston-rattlescript"
+name = "rattlescript"
+ecosystem = "rattle"
+kind = "tool"
+category = "interop"
+tags = ["javascript", "typescript", "z3", "contracts"]
+repo = "https://github.com/bhouston/rattlescript"
+description = "Checks contracts in JavaScript, TypeScript and its own RattleScript dialect statically with Z3."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

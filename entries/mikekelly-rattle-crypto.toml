@@ -1,0 +1,15 @@
+id = "mikekelly-rattle-crypto"
+name = "rattle-crypto (mikekelly)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "crypto-and-security"
+tags = ["post-quantum", "hybrid-key-exchange", "ml-dsa", "index"]
+repo = "https://github.com/mikekelly/rattle-crypto"
+description = "Guide to the author's verified crates for hybrid post-quantum key exchange and composite signatures."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

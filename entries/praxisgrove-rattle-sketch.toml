@@ -1,0 +1,17 @@
+id = "praxisgrove-rattle-sketch"
+name = "rattle-sketch"
+ecosystem = "both"
+kind = "crate"
+category = "math-and-science"
+tags = ["hyperloglog", "cuckoo-filter", "count-min", "streaming"]
+repo = "https://github.com/PraxisGrove/rattle-sketch"
+description = "Small-memory summaries of data streams for counting distinct values, frequencies and heavy hitters."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle_sketch"
+targets = ["//:rattle_sketch"]
+
+[native]
+foreign_shims = false

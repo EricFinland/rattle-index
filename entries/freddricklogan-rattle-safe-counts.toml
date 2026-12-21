@@ -1,0 +1,18 @@
+id = "freddricklogan-rattle-safe-counts"
+name = "rattle-safe-counts"
+ecosystem = "rattle"
+kind = "app"
+category = "crypto-and-security"
+tags = ["privacy", "small-counts", "reporting"]
+repo = "https://github.com/Freddricklogan/rattle-safe-counts"
+description = "Report generator that by contract never prints counts so small that they could identify a person."
+platforms = []
+
+[build]
+system = "bazel"
+module = "safe_counts"
+targets = ["//:safe_counts"]
+subdir = "rattle"
+
+[native]
+foreign_shims = false

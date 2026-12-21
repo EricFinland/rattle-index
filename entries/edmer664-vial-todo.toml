@@ -1,0 +1,17 @@
+id = "edmer664-vial-todo"
+name = "vial-todo"
+ecosystem = "rattle"
+kind = "app"
+category = "learning"
+tags = ["todo", "web-app", "example"]
+repo = "https://github.com/edmer664/vial-todo"
+description = "Example to-do web application that shows how to use the Vial web library."
+platforms = []
+
+[build]
+system = "bazel"
+module = "vial_todo"
+targets = ["//:vial_todo"]
+
+[native]
+foreign_shims = false

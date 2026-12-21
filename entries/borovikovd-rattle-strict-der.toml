@@ -1,0 +1,16 @@
+id = "borovikovd-rattle-strict-der"
+name = "rattle-strict-der"
+ecosystem = "both"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["asn1", "der", "ecdsa", "bip66"]
+repo = "https://github.com/borovikovd/rattle-strict-der"
+description = "Strict DER codec that leaves no room for malleable encodings, extended to ECDSA signatures and Bitcoin's BIP-66 rules."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+targets = ["//:strict_der"]
+
+[native]
+foreign_shims = false

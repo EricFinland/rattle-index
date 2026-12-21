@@ -1,0 +1,17 @@
+id = "jupitersghost-chaos-quartz"
+name = "Chaos-Quartz"
+ecosystem = "rattle"
+kind = "app"
+category = "crypto-and-security"
+tags = ["entropy", "rng", "nist-800-90b", "risc-v"]
+repo = "https://github.com/JupitersGhost/Chaos-Quartz"
+description = "Collects randomness from a machine and its surroundings and runs NIST health tests, mixing Rattle with Nim, Julia and embedded Rust."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//:quartz_health"]
+subdir = "rattle/validator"
+
+[native]
+foreign_shims = false

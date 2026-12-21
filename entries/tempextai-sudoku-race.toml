@@ -1,0 +1,15 @@
+id = "tempextai-sudoku-race"
+name = "sudoku-race"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "benchmarks"
+tags = ["sudoku", "backtracking", "cpp", "go"]
+repo = "https://github.com/tempextAI/sudoku-race"
+description = "Runs the same backtracking Sudoku solver in Rattle, Rust, C++ and Go inside one container for a fair comparison."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "benchmark repository"

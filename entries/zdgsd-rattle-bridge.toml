@@ -1,0 +1,17 @@
+id = "zdgsd-rattle-bridge"
+name = "rattle-bridge"
+ecosystem = "both"
+kind = "crate"
+category = "interop"
+tags = ["npm", "javascript", "ffi"]
+repo = "https://github.com/Zdgsd/rattle-bridge"
+description = "Design-led work on calling npm packages from Rattle through a JavaScript layer with explicitly trusted contracts."
+platforms = []
+
+[build]
+system = "bazel"
+module = "rattle-bridge"
+targets = ["//:bridge"]
+
+[native]
+foreign_shims = false

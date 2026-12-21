@@ -1,0 +1,15 @@
+id = "saadfikri-rattle-vscode"
+name = "rattle-vscode (saadfikri)"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["vscode", "diagnostics", "snippets", "macos"]
+repo = "https://github.com/saadfikri/rattle-vscode"
+description = "VS Code extension with diagnostics, snippets and build commands geared towards macOS."
+platforms = ["macos"]
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

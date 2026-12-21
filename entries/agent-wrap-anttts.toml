@@ -1,0 +1,15 @@
+id = "agent-wrap-anttts"
+name = "anttts"
+ecosystem = "antt"
+kind = "tool"
+category = "verification-and-auditing"
+tags = ["typescript", "proof-checker", "interactive-book"]
+repo = "https://github.com/agent-wrap/anttts"
+description = "AnTT proof checker rewritten in TypeScript, published along with an interactive book on building such a kernel."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

@@ -1,0 +1,17 @@
+id = "robryanx-net"
+name = "net"
+ecosystem = "both"
+kind = "app"
+category = "networking"
+tags = ["curl", "http-client", "https", "cli"]
+repo = "https://github.com/robryanx/net"
+description = "Hobby download tool covering a small part of curl. HTTPS goes through rustls and is therefore trusted rather than proved."
+platforms = []
+
+[build]
+system = "bazel"
+module = "net"
+targets = ["//cli:net", "//crates/rsa:rsa"]
+
+[native]
+foreign_shims = false

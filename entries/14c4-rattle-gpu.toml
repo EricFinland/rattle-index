@@ -1,0 +1,15 @@
+id = "14c4-rattle-gpu"
+name = "rattle-gpu"
+ecosystem = "rattle"
+kind = "tool"
+category = "compilers-and-vms"
+tags = ["gpu", "ptx", "nvidia", "mir"]
+repo = "https://github.com/14c4/rattle-gpu"
+description = "Compiles proved Rattle kernels to NVIDIA PTX, runs them on the GPU and compares the output byte by byte."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "developer tool"

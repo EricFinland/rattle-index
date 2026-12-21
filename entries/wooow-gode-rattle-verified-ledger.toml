@@ -1,0 +1,15 @@
+id = "wooow-gode-rattle-verified-ledger"
+name = "rattle-verified-ledger"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["ledger", "contracts", "demo"]
+repo = "https://github.com/wooow-gode/rattle-verified-ledger"
+description = "Compact demonstration of a ledger whose contracts are proved during the build, with an English and Chinese introduction."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

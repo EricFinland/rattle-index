@@ -1,0 +1,17 @@
+id = "raspizdiys-rattle-bracket-service"
+name = "rattle-bracket-service"
+ecosystem = "rattle"
+kind = "app"
+category = "applications"
+tags = ["tournament", "brackets", "http-api"]
+repo = "https://github.com/RaspizDIYs/rattle-bracket-service"
+description = "Generates single-elimination tournament brackets and serves them through a small HTTP API."
+platforms = ["linux"]
+
+[build]
+system = "bazel"
+module = "rattle_bracket_service"
+targets = ["//:bracket"]
+
+[native]
+foreign_shims = false

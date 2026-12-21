@@ -1,0 +1,16 @@
+id = "bayrameker-witnessplan"
+name = "witnessplan"
+ecosystem = "antt"
+kind = "proof-lib"
+category = "agent-tooling"
+tags = ["observability", "policy", "crash-recovery"]
+repo = "https://github.com/bayrameker/witnessplan"
+description = "Policy language that works out what an agent has to observe to act safely, or proves that no observation would be enough."
+platforms = []
+
+[build]
+system = "antt"
+project_file = "proof/antt-project.json"
+
+[native]
+foreign_shims = false

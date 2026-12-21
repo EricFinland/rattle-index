@@ -1,0 +1,16 @@
+id = "pinecone-dot-website-rattle"
+name = "rattle (pinecone-dot-website)"
+ecosystem = "rattle"
+kind = "fork"
+category = "learning"
+tags = ["proof-labs", "audit", "examples"]
+repo = "https://github.com/pinecone-dot-website/rattle"
+description = "Fork named Fable that adds proof labs and the notes of an AI-assisted audit."
+platforms = []
+upstream_fork = "Adds proof labs and audit notes"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "compiler fork"

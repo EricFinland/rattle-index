@@ -1,0 +1,15 @@
+id = "ptmt-rattle-intellij-plugin"
+name = "rattle-intellij-plugin"
+ecosystem = "rattle"
+kind = "editor"
+category = "editor-support"
+tags = ["intellij", "jetbrains", "navigation"]
+repo = "https://github.com/ptmt/rattle-intellij-plugin"
+description = "IntelliJ plugin geared towards reading and navigating .rt and .antt sources comfortably."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "editor plugin"

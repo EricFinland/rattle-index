@@ -1,0 +1,18 @@
+id = "ganjathang-perpup-protocol"
+name = "perpup-protocol"
+ecosystem = "antt"
+kind = "app"
+category = "domain-specific"
+tags = ["solana", "perpetuals", "bonding-curve", "defi"]
+repo = "https://github.com/ganjathang/perpup-protocol"
+description = "Exchange for perpetual futures on Solana Devnet, with parts of the risk logic modelled in AnTT."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

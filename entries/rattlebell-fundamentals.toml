@@ -1,0 +1,18 @@
+id = "rattlebell-fundamentals"
+name = "fundamentals"
+ecosystem = "rattle"
+kind = "crate"
+category = "encoding-and-serialization"
+tags = ["json", "zlib", "base64", "package-collection"]
+repo = "https://github.com/rattlebell/fundamentals"
+description = "Set of everyday packages that Rattle's standard library lacks, such as JSON, zlib and base64, published through rattlebell.com."
+platforms = ["linux"]
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

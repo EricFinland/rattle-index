@@ -1,0 +1,15 @@
+id = "mk-murayama-rattle-kit"
+name = "rattle-kit (mk-murayama)"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["solana", "token-split", "offline-examples"]
+repo = "https://github.com/mk-murayama/rattle-kit"
+description = "Offline example set for Solana programs in Rattle, covering token splits, instruction traces and upgrade checks."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "learning material"

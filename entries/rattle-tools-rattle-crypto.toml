@@ -1,0 +1,18 @@
+id = "rattle-tools-rattle-crypto"
+name = "rattle-crypto (rattle-tools)"
+ecosystem = "rattle"
+kind = "crate"
+category = "crypto-and-security"
+tags = ["sha256", "hmac", "hashing"]
+repo = "https://github.com/rattle-tools/rattle-crypto"
+description = "SHA-256 and HMAC used by the other rattle-tools packages. Experimental and unaudited."
+platforms = []
+
+[build]
+system = "none"
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "no build rules in the repository"

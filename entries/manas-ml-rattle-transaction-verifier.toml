@@ -1,0 +1,16 @@
+id = "manas-ml-rattle-transaction-verifier"
+name = "rattle-transaction-verifier"
+ecosystem = "rattle"
+kind = "crate"
+category = "domain-specific"
+tags = ["ledger", "transfers", "accounts"]
+repo = "https://github.com/manas-ml/rattle-transaction-verifier"
+description = "In-memory ledger of three accounts whose deposits, withdrawals and transfers are covered by contracts."
+platforms = []
+
+[build]
+system = "bazel"
+targets = ["//ledger:ledger"]
+
+[native]
+foreign_shims = false
