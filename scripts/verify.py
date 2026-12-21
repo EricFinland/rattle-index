@@ -30,7 +30,7 @@ FIELDS = """
 """
 
 RATTLE_STRONG = [re.compile(p, re.M) for p in (
-    r"\b(requires|ensures)\s*\{",
+    r"\b(requires|ensures)\b(?:\s+[A-Za-z_]\w*)?\s*\{",
     r"#!\[dialect\s*\(\s*Rust\s*\)\]",
     r"#\[(total|partial)\]",
     r"\bghost\s*\{",

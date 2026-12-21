@@ -2,27 +2,40 @@
 
     python scripts/audit.py [--only id,id] [--force]
 
-Inspects each repository's file tree, MODULE.bazel, BUILD.bazel, antt-project.json and a sample
-of .rt/.rs/.antt files via the GitHub API without running the compiler.
+Downloads each repository's source archive at the same ref the compat runner builds and the site's
+snippet pins (latest tag, else default branch) and scans every MODULE.bazel, BUILD.bazel,
+antt-project.json, .rt, .rs and .antt file in it, without running the compiler.
 """
 
 import argparse
-import base64
 import concurrent.futures as cf
 import datetime
+import hashlib
+import io
 import json
+import os
 import pathlib
 import re
+import subprocess
 import sys
+import tarfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import ghapi  # noqa: E402
 from entries import ROOT, load_entries, load_meta  # noqa: E402
 
 GITHUB = re.compile(r"^https://github\.com/([^/]+/[^/]+)$")
 OUT = ROOT / "data" / "audit.json"
 
-RATTLE_RULE = re.compile(r"\b(rattle_library|rattle_binary|rattle_test)\s*\((.*?)\)", re.S)
+# Bump when the scan or the tier rules change: every entry is audited again on the next run.
+ALGORITHM = 2
+MAX_ARCHIVE_BYTES = 1024 * 1024 * 1024
+MAX_FILE_BYTES = 2 * 1024 * 1024
+
+RATTLE_RULE_START = re.compile(r"\b(rattle_library|rattle_binary|rattle_test)\s*\(")
 RULE_NAME = re.compile(r'\bname\s*=\s*"([^"]+)"')
 PROVED_FALSE = re.compile(r"\bproved\s*=\s*False\b")
 UNPROVED_LIST = re.compile(r"\bunproved\s*=\s*\[([^\]]*)\]", re.S)
@@ -30,29 +43,74 @@ SHIMS_ATTR = re.compile(r"\b(shims\s*=|compile_shims\s*\()")
 MODULE_NAME = re.compile(r'\bmodule\s*\([^)]*?\bname\s*=\s*"([^"]+)"', re.S)
 QUOTED_STR = re.compile(r'"([^"]+)"')
 
-CONTRACT_CLAUSE = re.compile(r"\b(requires|ensures|invariant|decreases)\s*\{")
+# Contract clauses may be named: `ensures len { ... }` as well as `ensures { ... }`.
+CONTRACT_CLAUSE = re.compile(r"\b(requires|ensures|invariant|decreases)\b(?:\s+[A-Za-z_]\w*)?\s*\{")
+PARTIAL_FN = re.compile(r"#\[\s*partial\s*\]")
+PARTIAL_CRATE = re.compile(r"#!\[\s*partial\s*\]")
 RUST_DIALECT = re.compile(r"#!\[dialect\s*\(\s*Rust\s*\)\]")
 ANTT_AXIOM = re.compile(r"^\s*axiom\s+([^\s:]+)", re.M)
 ANTT_HOLE = re.compile(r"(?<!\S)\?(?!\S)")
 
+# Direct compiler invocations in scripts and CI, for projects built without Bazel.
+CLI_PROVED = [re.compile(r"\brattle-run\b[^\n]*--proved\b"), re.compile(r"\brattle\s+build\b(?![^\n]*--unproved)")]
+CLI_UNPROVED = [re.compile(r"\brattle-run\b(?![^\n]*--proved)"), re.compile(r"\brattle\s+build\b[^\n]*--unproved")]
 
-def raw_file(full, path, ref):
-    res = ghapi.rest(f"repos/{full}/contents/{path}", {"ref": ref})
-    if not res or isinstance(res, list) or res.get("encoding") != "base64":
-        return None
-    return base64.b64decode(res["content"]).decode("utf-8", "replace")
+SOURCE_EXT = (".rt", ".rs", ".antt")
+SCRIPT_EXT = (".sh", ".bash", ".mk")
+CONFIG_NAMES = ("BUILD.bazel", "BUILD", "MODULE.bazel", "antt-project.json", "Makefile", "justfile", "Justfile")
+
+
+def is_script(path):
+    return path.endswith(SCRIPT_EXT) or (path.startswith(".github/workflows/") and path.endswith((".yml", ".yaml")))
+
+
+def cli_build(scripts):
+    """'proved' if some script builds Rattle code with proofs, 'unproved' if only without, else None."""
+    text = "\n".join(scripts)
+    if any(p.search(text) for p in CLI_PROVED):
+        return "proved"
+    if any(p.search(text) for p in CLI_UNPROVED):
+        return "unproved"
+    return None
+
+
+def call_body(text, open_idx):
+    """Return the text between the parenthesis at open_idx and its matching close, skipping strings."""
+    depth, i, n = 0, open_idx, len(text)
+    while i < n:
+        c = text[i]
+        if c in "\"'":
+            q = text[i:i + 3] if text[i:i + 3] in ('"""', "'''") else c
+            j = text.find(q, i + len(q))
+            while j != -1 and len(q) == 1 and text[j - 1] == "\\":
+                j = text.find(q, j + 1)
+            i = (j + len(q)) if j != -1 else n
+            continue
+        if c == "#":
+            j = text.find("\n", i)
+            i = j if j != -1 else n
+            continue
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            depth -= 1
+            if depth == 0:
+                return text[open_idx + 1:i]
+        i += 1
+    return text[open_idx + 1:]
 
 
 def parse_build_bazel(text):
     """Extract rattle targets, proved=False targets, unproved module names and foreign shims."""
     targets, proved_false, unproved = [], [], []
     has_shims = bool(SHIMS_ATTR.search(text))
-    for m in RATTLE_RULE.finditer(text):
-        rule_kind, body = m.group(1), m.group(2)
-        nm = RULE_NAME.search(body)
-        name = nm.group(1) if nm else rule_kind
+    for m in RATTLE_RULE_START.finditer(text):
+        rule_kind = m.group(1)
+        body = call_body(text, m.end() - 1)
         if rule_kind == "rattle_test":
             continue
+        nm = RULE_NAME.search(body)
+        name = nm.group(1) if nm else rule_kind
         targets.append(name)
         if PROVED_FALSE.search(body):
             proved_false.append(name)
@@ -72,9 +130,18 @@ def parse_antt_project(text):
         doc = json.loads(text)
     except ValueError:
         return [], [], []
-    mounts = sorted((doc.get("mounts") or {}).keys())
-    axioms = [str(a) for a in (doc.get("axioms") or [])]
-    exts = [str(x) for x in (doc.get("native-extensions") or [])]
+    if not isinstance(doc, dict):
+        return [], [], []
+    mounts = sorted((doc.get("mounts") or {}).keys()) if isinstance(doc.get("mounts"), dict) else []
+    raw_axioms = doc.get("axioms")
+    if isinstance(raw_axioms, list):
+        axioms = [str(a) for a in raw_axioms]
+    elif raw_axioms:
+        axioms = ["(enabled in antt-project.json)"]
+    else:
+        axioms = []
+    exts = doc.get("native-extensions") or []
+    exts = [str(x) for x in exts] if isinstance(exts, list) else []
     return mounts, axioms, exts
 
 
@@ -90,31 +157,35 @@ def classify_tier(entry, info):
     if entry["kind"] in ("tool", "editor", "fork", "learning-resource") and not info["rattle_targets"] and not has_antt:
         return "not-applicable"
 
+    def antt_tier():
+        return "antt-with-axioms" if info["axioms"] else "antt-proved"
+
     if has_rattle:
         targets = info["rattle_targets"]
         pfalse = info["proved_false_targets"]
         unproved = info["unproved_modules"]
         if targets and len(pfalse) >= len(targets):
             return "unproved"
-        if not targets and (entry.get("build") or {}).get("system") == "rattle-cli":
-            return "unproved"
+        if not targets and info.get("cli_build") != "proved":
+            # Rattle code with no Bazel target and no script building it with proofs: nothing shows it is
+            # verified. A mixed project is then judged by its AnTT side.
+            return antt_tier() if has_antt else "unproved"
         if pfalse or unproved:
             return "partial"
         if info["has_foreign_shims"] or (entry.get("native") or {}).get("foreign_shims") or info["axioms"]:
             return "with-axioms"
-        if info["has_rust_dialect"] and info["contract_clauses"] == 0 and not info["has_specs"] and not info["has_proofs"]:
-            return "memory-safe"
-        if targets or info["has_specs"] or info["has_proofs"] or info["contract_clauses"] > 0:
+        if info["contract_clauses"] > 0 or info["has_specs"] or info["has_proofs"]:
             return "end-to-end"
-        return "unproved"
+        # Built through the verifier but states no functional property: memory and type safety only.
+        return "memory-safe"
 
     if has_antt:
-        return "antt-with-axioms" if info["axioms"] else "antt-proved"
+        return antt_tier()
 
     return "not-applicable"
 
 
-def empty_audit(stamp=None):
+def empty_audit(source=None, ref=None):
     return {
         "tier": "not-applicable",
         "rt_files": 0,
@@ -127,6 +198,7 @@ def empty_audit(stamp=None):
         "has_antt_project": False,
         "has_module_bazel": False,
         "module_name": None,
+        "module_roots": [],
         "rattle_targets": [],
         "proved_false_targets": [],
         "unproved_modules": [],
@@ -136,102 +208,204 @@ def empty_audit(stamp=None):
         "native_extensions": [],
         "mounts": [],
         "contract_clauses": 0,
+        "partial_fns": 0,
         "holes": 0,
-        "head_sha": stamp,
+        "cli_build": None,
+        "label_style": None,
+        "ref": ref,
+        "source": source,
     }
 
 
-def audit_repo(entry, meta):
-    repo_url = (meta or {}).get("canonical_repo") or entry.get("repo") or ""
-    m = GITHUB.match(repo_url)
-    if not m or not (meta or {}).get("exists", False):
-        return None
-    stamp = meta.get("last_commit") or None
-
-    # Compiler forks and non-buildable editor/doc repos do not carry standalone crate verdicts.
-    if entry["kind"] in ("fork", "editor"):
-        return empty_audit(stamp)
-    if entry["kind"] in ("tool", "learning-resource") and not entry.get("build"):
-        return empty_audit(stamp)
-
-    full = m.group(1)
+def audit_ref(meta, entry=None):
+    """The ref the compat runner builds and the snippet pins, and a key that changes when it moves."""
+    tag = meta.get("latest_tag")
+    if tag:
+        return tag, source_key("tag", tag, meta.get("latest_tag_commit"), entry)
     branch = meta.get("default_branch") or "main"
-    tree = ghapi.rest(f"repos/{full}/git/trees/{branch}", {"recursive": "1"}) or {}
-    paths = [t["path"] for t in tree.get("tree", []) if t["type"] == "blob"]
+    return branch, source_key("branch", branch, meta.get("last_commit"), entry)
 
-    rt_paths = [p for p in paths if p.endswith(".rt")]
-    rs_paths = [p for p in paths if p.endswith(".rs")]
-    antt_paths = [p for p in paths if p.endswith(".antt")]
-    build_paths = [p for p in paths if p.rsplit("/", 1)[-1] in ("BUILD.bazel", "BUILD")]
-    module_paths = [p for p in paths if p.rsplit("/", 1)[-1] == "MODULE.bazel"]
-    antt_proj_paths = [p for p in paths if p.rsplit("/", 1)[-1] == "antt-project.json"]
 
+def source_key(kind, ref, stamp, entry=None):
+    # The algorithm version is part of the key, so changing the scan re-audits each entry once; so is a
+    # digest of the entry's [build] table, since target labels are read relative to build.subdir.
+    build = json.dumps((entry or {}).get("build") or {}, sort_keys=True)
+    digest = hashlib.sha256(build.encode()).hexdigest()[:8]
+    return f"a{ALGORITHM}:{kind}:{ref}@{stamp or ''}#{digest}"
+
+
+_TOKEN = None
+
+
+def gh_token():
+    global _TOKEN
+    if _TOKEN is None:
+        _TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+        if not _TOKEN:
+            try:
+                p = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=20)
+                _TOKEN = p.stdout.strip() if p.returncode == 0 else ""
+            except (OSError, subprocess.TimeoutExpired):
+                _TOKEN = ""
+    return _TOKEN
+
+
+class _Capped(io.RawIOBase):
+    """A read-only stream that fails once more than limit bytes have been read."""
+
+    def __init__(self, raw, limit):
+        self.raw, self.left = raw, limit
+
+    def readable(self):
+        return True
+
+    def readinto(self, b):
+        n = self.raw.readinto(b)
+        self.left -= n or 0
+        if self.left < 0:
+            raise RuntimeError(f"archive larger than {MAX_ARCHIVE_BYTES >> 20} MiB")
+        return n
+
+
+def read_archive_stream(stream):
+    """Return (all file paths, {path: text} for the files the audit reads), paths relative to the repo root."""
+    paths, texts = [], {}
+    with tarfile.open(fileobj=stream, mode="r|gz") as tf:
+        for ti in tf:
+            if not ti.isfile():
+                continue
+            parts = ti.name.split("/", 1)
+            if len(parts) < 2 or not parts[1]:
+                continue
+            path = parts[1]
+            paths.append(path)
+            base = path.rsplit("/", 1)[-1]
+            if (base in CONFIG_NAMES or path.endswith(SOURCE_EXT) or is_script(path)) and ti.size <= MAX_FILE_BYTES:
+                f = tf.extractfile(ti)
+                if f:
+                    texts[path] = f.read().decode("utf-8", "replace")
+    return paths, texts
+
+
+def read_archive(data):
+    return read_archive_stream(io.BytesIO(data))
+
+
+def fetch_tree(full, ref):
+    """Stream a repository tarball at ref into (paths, texts). Returns None when the ref does not exist."""
+    url = f"https://codeload.github.com/{full}/tar.gz/{urllib.parse.quote(ref, safe='')}"
+    headers = {"User-Agent": "rattle-index-audit"}
+    tok = gh_token()
+    if tok:
+        headers["Authorization"] = f"token {tok}"
+    last = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as r:
+                return read_archive_stream(io.BufferedReader(_Capped(r, MAX_ARCHIVE_BYTES), 1 << 20))
+        except urllib.error.HTTPError as ex:
+            if ex.code == 404:
+                return None
+            last = ex
+        except (urllib.error.URLError, TimeoutError, ConnectionError, tarfile.ReadError, EOFError) as ex:
+            last = ex
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"download failed: {last}")
+
+
+def dirname(p):
+    return p.rsplit("/", 1)[0] if "/" in p else ""
+
+
+def scan(entry, paths, texts):
+    """Compute the audit fields from a repository's files."""
     def has_folder(name):
-        prefix = f"{name}/"
-        mid = f"/{name}/"
-        return any(p.startswith(prefix) or mid in p for p in paths)
+        return any(p.startswith(f"{name}/") or f"/{name}/" in p for p in paths)
+
+    def depth_order(ps):
+        return sorted(ps, key=lambda p: (p.count("/"), len(p), p))
+
+    by_base = {}
+    for p in paths:
+        by_base.setdefault(p.rsplit("/", 1)[-1], []).append(p)
+
+    module_paths = depth_order(by_base.get("MODULE.bazel", []))
+    module_roots = [dirname(p) for p in module_paths]
+    subdir = ((entry.get("build") or {}).get("subdir") or "").strip("/")
+    root = subdir if subdir in module_roots else (module_roots[0] if module_roots else subdir)
 
     module_name = None
-    if module_paths:
-        mp = sorted(module_paths, key=lambda p: (p.count("/"), len(p)))[0]
-        body = raw_file(full, mp, branch) or ""
-        module_name = parse_module_bazel(body)
+    root_module = f"{root}/MODULE.bazel" if root else "MODULE.bazel"
+    if root_module in texts:
+        module_name = parse_module_bazel(texts[root_module])
+    elif module_paths and module_paths[0] in texts:
+        module_name = parse_module_bazel(texts[module_paths[0]])
+
+    def label(pkg):
+        if root and (pkg == root or pkg.startswith(root + "/")):
+            rel = pkg[len(root):].lstrip("/")
+        elif not root:
+            rel = pkg
+        else:
+            rel = "/" + pkg  # outside the module root: keep the repository path, marked by a leading /
+        return f"//{rel}:"
 
     rattle_targets, proved_false, unproved_mods = [], [], []
     rattle_bazel_count = 0
+    styles = set()
     has_shims = bool((entry.get("native") or {}).get("foreign_shims"))
-
-    for bp in sorted(build_paths, key=lambda p: (p.count("/"), len(p)))[:4]:
-        body = raw_file(full, bp, branch) or ""
+    for bp in depth_order(by_base.get("BUILD.bazel", []) + by_base.get("BUILD", [])):
+        body = texts.get(bp) or ""
         if "rattle_" not in body and "@rattle//" not in body:
             continue
         rattle_bazel_count += 1
-        pkg = bp.rsplit("/", 1)[0] if "/" in bp else ""
-        prefix = f"//{pkg}:" if pkg else "//:"
+        if "@rattle//" in body:
+            styles.add("external")
+        if re.search(r'load\(\s*"//bazel:rules\.bzl"', body) or '"//library/std"' in body:
+            styles.add("in-tree")
+        prefix = label(dirname(bp))
         ts, pf, um, sh = parse_build_bazel(body)
         rattle_targets.extend(prefix + t for t in ts)
         proved_false.extend(prefix + t for t in pf)
         unproved_mods.extend(um)
         has_shims = has_shims or sh
 
-    mounts, axioms, native_exts = [], [], []
-    for ap in sorted(antt_proj_paths, key=lambda p: (p.count("/"), len(p)))[:2]:
-        body = raw_file(full, ap, branch) or ""
-        ms, axs, exts = parse_antt_project(body)
-        for x in ms:
-            if x not in mounts:
-                mounts.append(x)
-        for x in axs:
-            if x not in axioms:
-                axioms.append(x)
-        for x in exts:
-            if x not in native_exts:
-                native_exts.append(x)
+    mounts, axioms, native_exts = set(), [], set()
+    for ap in depth_order(by_base.get("antt-project.json", [])):
+        ms, axs, exts = parse_antt_project(texts.get(ap) or "")
+        mounts.update(ms)
+        native_exts.update(exts)
+        axioms.extend(a for a in axs if a not in axioms)
 
-    contract_clauses = 0
+    rt_paths = [p for p in paths if p.endswith(".rt")]
+    rs_paths = [p for p in paths if p.endswith(".rs")]
+    antt_paths = [p for p in paths if p.endswith(".antt")]
+
+    contract_clauses = partial_fns = holes = rs_dialect_files = 0
     has_rust_dialect = False
-    rs_dialect_files = 0
-    holes = 0
-
-    for p in sorted(rt_paths, key=lambda p: (p.count("/"), len(p)))[:4]:
-        body = raw_file(full, p, branch) or ""
-        clean = strip_line_comments(body, "//")
+    for p in rt_paths:
+        clean = strip_line_comments(texts.get(p) or "", "//")
         contract_clauses += len(CONTRACT_CLAUSE.findall(clean))
+        partial_fns += len(PARTIAL_FN.findall(clean)) + len(PARTIAL_CRATE.findall(clean))
         if RUST_DIALECT.search(clean):
             has_rust_dialect = True
 
-    if (rattle_bazel_count > 0 or entry["ecosystem"] in ("rattle", "both")) and rs_paths:
-        for p in sorted(rs_paths, key=lambda p: (p.count("/"), len(p)))[:3]:
-            body = raw_file(full, p, branch) or ""
-            clean = strip_line_comments(body, "//")
-            if RUST_DIALECT.search(clean) or (rattle_bazel_count > 0 and p.startswith("src/")):
+    rattle_dirs = {dirname(bp) for bp in by_base.get("BUILD.bazel", []) + by_base.get("BUILD", [])
+                   if "rattle_" in (texts.get(bp) or "")}
+    if rattle_bazel_count > 0 or entry["ecosystem"] in ("rattle", "both"):
+        for p in rs_paths:
+            clean = strip_line_comments(texts.get(p) or "", "//")
+            # A .rs file under <crate>/src/ where <crate> has a Rattle BUILD file is Rust-dialect Rattle.
+            crate_dir = "" if p.startswith("src/") else (p.split("/src/", 1)[0] if "/src/" in p else None)
+            in_rattle_crate = crate_dir is not None and crate_dir in rattle_dirs
+            if RUST_DIALECT.search(clean) or in_rattle_crate:
                 rs_dialect_files += 1
                 has_rust_dialect = True
-            contract_clauses += len(CONTRACT_CLAUSE.findall(clean))
+                contract_clauses += len(CONTRACT_CLAUSE.findall(clean))
+                partial_fns += len(PARTIAL_FN.findall(clean))
 
-    for p in sorted(antt_paths, key=lambda p: (p.count("/"), len(p)))[:4]:
-        body = raw_file(full, p, branch) or ""
-        clean = strip_line_comments(body, "--")
+    for p in antt_paths:
+        clean = strip_line_comments(texts.get(p) or "", "--")
         for ax in ANTT_AXIOM.findall(clean):
             if ax not in axioms:
                 axioms.append(ax)
@@ -245,28 +419,57 @@ def audit_repo(entry, meta):
         "has_specs": has_folder("specs"),
         "has_proofs": has_folder("proofs"),
         "has_lemmas": has_folder("lemmas"),
-        "has_antt_project": bool(antt_proj_paths),
+        "has_antt_project": bool(by_base.get("antt-project.json")),
         "has_module_bazel": bool(module_paths),
         "module_name": module_name,
+        "module_roots": module_roots,
         "rattle_targets": sorted(set(rattle_targets)),
         "proved_false_targets": sorted(set(proved_false)),
         "unproved_modules": sorted(set(unproved_mods)),
         "has_foreign_shims": has_shims,
         "has_rust_dialect": has_rust_dialect,
         "axioms": sorted(set(axioms)),
-        "native_extensions": sorted(set(native_exts)),
-        "mounts": sorted(set(mounts)),
+        "native_extensions": sorted(native_exts),
+        "mounts": sorted(mounts),
         "contract_clauses": contract_clauses,
+        "partial_fns": partial_fns,
         "holes": holes,
-        "head_sha": stamp,
+        "label_style": "external" if styles == {"external"} else ("in-tree" if "in-tree" in styles else None),
+        "cli_build": cli_build(t for pth, t in texts.items() if is_script(pth) or pth.rsplit("/", 1)[-1] in ("Makefile", "justfile", "Justfile")),
     }
     info["tier"] = classify_tier(entry, info)
     return info
 
 
+def audit_repo(entry, meta):
+    repo_url = (meta or {}).get("canonical_repo") or entry.get("repo") or ""
+    m = GITHUB.match(repo_url)
+    if not m or not (meta or {}).get("exists", False):
+        return None
+    ref, source = audit_ref(meta, entry)
+
+    # Compiler forks and non-buildable editor/doc repos do not carry standalone crate verdicts.
+    if entry["kind"] in ("fork", "editor"):
+        return empty_audit(source, ref)
+    if entry["kind"] in ("tool", "learning-resource") and not entry.get("build"):
+        return empty_audit(source, ref)
+
+    tree = fetch_tree(m.group(1), ref)
+    if tree is None and ref != meta.get("default_branch"):
+        ref = meta.get("default_branch") or "main"
+        source = source_key("branch", ref, meta.get("last_commit"), entry)
+        tree = fetch_tree(m.group(1), ref)
+    if tree is None:
+        raise RuntimeError(f"no archive for ref {ref}")
+    info = scan(entry, *tree)
+    info["ref"] = ref
+    info["source"] = source
+    return info
+
+
 def save_audit(out):
     now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    doc = {"version": 1, "audited_at": now_iso, "entries": dict(sorted(out.items()))}
+    doc = {"version": 1, "algorithm": ALGORITHM, "audited_at": now_iso, "entries": dict(sorted(out.items()))}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -274,7 +477,7 @@ def save_audit(out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", default="", help="entry ids to audit, comma-separated")
-    ap.add_argument("--force", action="store_true", help="re-audit even when last_commit has not changed")
+    ap.add_argument("--force", action="store_true", help="re-audit even when the audited ref has not moved")
     a = ap.parse_args()
     only = {i.strip() for i in a.only.split(",") if i.strip()}
 
@@ -282,6 +485,7 @@ def main():
     meta = load_meta()
     old_doc = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"entries": {}}
     old = old_doc.get("entries", {})
+    current = f"a{ALGORITHM}:"
     out = {id_: old[id_] for id_ in entries if id_ in old}
 
     todo = []
@@ -292,7 +496,7 @@ def main():
         if not m or not m.get("exists"):
             continue
         prev = old.get(id_)
-        if not a.force and prev and prev.get("head_sha") and prev.get("head_sha") == m.get("last_commit"):
+        if not a.force and prev and prev.get("source") == audit_ref(m, e)[1]:
             continue
         todo.append((id_, e, m))
 
@@ -304,13 +508,18 @@ def main():
             return id_, None, str(ex)
 
     print(f"auditing {len(todo)} of {len(entries)} entries...", flush=True)
-    with cf.ThreadPoolExecutor(4) as ex:
+    failed = 0
+    with cf.ThreadPoolExecutor(6) as ex:
         for i, (id_, res, err) in enumerate(ex.map(work, todo), 1):
             if res is not None:
                 out[id_] = res
             elif err:
+                failed += 1
+                # Drop a result from an older algorithm rather than keep a verdict it would no longer give.
+                if not str((out.get(id_) or {}).get("source") or "").startswith(current):
+                    out.pop(id_, None)
                 print(f"  audit failed for {id_}: {err}", file=sys.stderr)
-            if i % 15 == 0 or i == len(todo):
+            if i % 20 == 0 or i == len(todo):
                 save_audit(out)
                 print(f"  audited {i}/{len(todo)}", flush=True)
 
@@ -319,7 +528,7 @@ def main():
     for v in out.values():
         t = v.get("tier", "unknown")
         tiers[t] = tiers.get(t, 0) + 1
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(out)} entries, tiers={tiers}")
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(out)} entries, {failed} failed, tiers={tiers}")
 
 
 if __name__ == "__main__":
