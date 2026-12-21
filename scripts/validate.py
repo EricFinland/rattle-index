@@ -16,7 +16,7 @@ import tomllib
 import jsonschema
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from entries import ROOT, load_entries  # noqa: E402
+from entries import ROOT, load_audit, load_entries  # noqa: E402
 
 RUN = 6
 
@@ -25,6 +25,53 @@ def shingles(text, n=RUN):
     """Return all n-word lowercase shingles from text for copy detection."""
     words = re.findall(r"[a-z0-9]+", (text or "").lower())
     return {" ".join(words[i:i + n]) for i in range(len(words) - n + 1)}
+
+
+def build_mismatches(e, a):
+    """Compare an entry's [build] table with what the audit found in the repository at the audited ref."""
+    b = e.get("build") or {}
+    if b.get("system") != "bazel" or not a or a.get("source") is None:
+        return []
+    out = []
+    roots = a.get("module_roots") or []
+    subdir = (b.get("subdir") or "").strip("/")
+    in_tree = (b.get("in_tree") or "").strip("/")
+    at = f" (at {a['ref']})" if a.get("ref") else ""
+    style = a.get("label_style")
+    if in_tree:
+        if subdir in roots:
+            out.append(f"build.in_tree is set but {subdir or 'the repository root'} has its own MODULE.bazel{at}")
+    elif roots and subdir not in roots:
+        where = f"build.subdir {subdir!r}" if subdir else "the repository root"
+        shown = ", ".join(repr(r) if r else "'' (root)" for r in roots[:4])
+        out.append(f"no MODULE.bazel in {where}{at}; it is in: {shown}")
+    elif not roots and style != "external":
+        out.append(f"build.system is bazel but the repository has no MODULE.bazel{at}; if it builds inside an "
+                   "anthropics/rattle checkout, set build.in_tree to where it goes there")
+    if b.get("module") and a.get("module_name") and b["module"] != a["module_name"]:
+        out.append(f"build.module {b['module']!r} but MODULE.bazel names {a['module_name']!r}{at}")
+
+    found = set(a.get("rattle_targets") or [])
+    if not found or (roots and not in_tree and subdir not in roots):
+        return out
+    missing = []
+    for t in b.get("targets") or []:
+        if t.endswith(("/...", ":all")):
+            continue
+        rel = t
+        if in_tree:
+            if not (t.startswith(f"//{in_tree}:") or t.startswith(f"//{in_tree}/")):
+                missing.append(t)
+                continue
+            rel = "//" + t[len(in_tree) + 2:].lstrip("/")
+        if rel not in found:
+            missing.append(t)
+    if missing:
+        shown = sorted(found, key=lambda t: (t.startswith("///"), len(t)))[:4]
+        if in_tree:
+            shown = [f"//{in_tree}" + ("/" + t[2:] if not t.startswith("//:") else t[2:]) for t in shown]
+        out.append(f"build.targets {missing} not found{at}; the repository has e.g. {shown}")
+    return out
 
 
 def main():
@@ -74,6 +121,7 @@ def main():
             errors.append(f"data/audit.json: {'/'.join(map(str, err.absolute_path))}: {err.message}")
 
     entries = load_entries()
+    audit = load_audit()
     repos = {}
     for stem, (path, e) in entries.items():
         rel = path.relative_to(ROOT).as_posix()
@@ -89,8 +137,13 @@ def main():
         if build.get("system") == "antt" and not build.get("mount"):
             warnings.append(f"{rel}: build.system is antt but build.mount is not set")
 
+        for msg in build_mismatches(e, audit.get(stem)):
+            fetched_problem((stem,), f"{rel}: {msg}")
+
         m = meta.get(stem)
         moved = (m or {}).get("canonical_repo")
+        if moved and moved.lower() == (e.get("repo") or "").lower():
+            moved = None  # the entry already follows the move; data/meta.json catches up on the next fetch
         for repo, fetched in (((e.get("repo") or "").lower(), False), ((moved or "").lower(), True)):
             if not repo:
                 continue

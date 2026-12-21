@@ -21,7 +21,9 @@ Each object in `entries[]` combines:
 2. Repository facts from `data/meta.json` (`available`, `archived`, `latest_tag`, `tag_count`,
    `default_branch`, `last_commit`, `created`, `stars`, `license`, `license_source`).
 3. Static verification audit from `data/audit.json` (`audit`: tier, file counts, contract clauses,
-   `proved_false_targets`, `unproved_modules`, `axioms`, `has_foreign_shims`, `has_rust_dialect`).
+   `partial_fns`, `proved_false_targets`, `unproved_modules`, `axioms`, `has_foreign_shims`,
+   `has_rust_dialect`, and `audited_ref`, the tag or branch that was scanned). The tier comes from
+   reading the source, not from running the prover; use `compat` for what the compiler accepted.
 4. Automated build and proof-checking results from `data/compat.json` (`compat.linux`, with status
    in `proved`, `axioms`, `code`, `fail`, `timeout`, `skip`).
 

@@ -40,6 +40,13 @@ mount = "perc"
 native_extensions = ["nat"]
 ```
 
+If the crate has no `MODULE.bazel` of its own and is built by copying it into an anthropics/rattle
+checkout, add `in_tree` with the directory it goes to there and write `targets` as labels in that
+workspace; see [schema/README.md](schema/README.md#builds-inside-an-anthropicsrattle-checkout).
+
+`scripts/validate.py` checks `subdir`, `module` and `targets` against the repository itself and
+names the labels it found when they do not match.
+
 Every field is described in [schema/README.md](schema/README.md). Do not write tags, stars, dates,
 license or verification audit counts in the entry file: bots fetch them into `data/meta.json` and
 `data/audit.json`. Do not edit `README.md` or `index.json` either; `scripts/build.py` generates them.

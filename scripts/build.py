@@ -106,7 +106,7 @@ def ago(iso, ref_time):
     return f"{days // 365}y ago"
 
 
-def build_snippet(e, m):
+def build_snippet(e, m, a=None):
     """Generate a copyable Bazel MODULE.bazel or AnTT antt-project.json snippet."""
     b = e.get("build")
     if not b:
@@ -115,6 +115,29 @@ def build_snippet(e, m):
     repo = (m or {}).get("canonical_repo") or e.get("repo")
     ref = (m or {}).get("latest_tag") or (m or {}).get("default_branch") or "main"
     commit = (m or {}).get("latest_tag_commit")
+    subdir = (b.get("subdir") or "").strip("/")
+    targets = b.get("targets") or []
+
+    if sys_kind == "bazel" and repo and b.get("in_tree"):
+        # No module of its own: it is a package of the anthropics/rattle workspace.
+        src = f"/tmp/{e['name']}/{subdir}/." if subdir else f"/tmp/{e['name']}/."
+        lines = [
+            "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.",
+            f"git clone --depth 1 --branch {ref} {repo}.git /tmp/{e['name']}",
+            f"mkdir -p {b['in_tree']} && cp -r {src} {b['in_tree']}/",
+        ]
+        if targets:
+            lines.append(f"bazel build {' '.join(targets[:2])}")
+        return "\n".join(lines)
+
+    if sys_kind == "bazel" and repo and a and a.get("source") and not a.get("module_roots"):
+        # BUILD files naming @rattle but no MODULE.bazel: there is no module to depend on.
+        return "\n".join([
+            "# The repository has no MODULE.bazel, so it cannot be a bazel_dep.",
+            f"# Copy {subdir + '/' if subdir else 'its BUILD.bazel and sources'} into a module of yours "
+            "that has bazel_dep(name = \"rattle\").",
+            f"git clone --depth 1 --branch {ref} {repo}.git",
+        ])
 
     if sys_kind == "bazel" and repo:
         mod = b.get("module") or re.sub(r"[^a-z0-9_]+", "_", e["name"].lower()).strip("_")
@@ -125,9 +148,10 @@ def build_snippet(e, m):
             f'    module_name = "{mod}",',
             f'    remote = "{repo}.git",',
             f"    {pin},",
-            ")",
         ]
-        targets = b.get("targets") or []
+        if subdir:
+            lines.append(f'    strip_prefix = "{subdir}",')
+        lines.append(")")
         if targets:
             dep = f"@{mod}{targets[0]}" if targets[0].startswith("//") else f"@{mod}//{targets[0]}"
             lines.append(f'# In BUILD.bazel deps: "{dep}"')
@@ -178,7 +202,8 @@ def model(e, m, audit_rec, compat_rec):
             "ref": ref,
             "pinned": pinned,
             "commit": (m or {}).get("latest_tag_commit"),
-            "snippet": build_snippet(e, m) if available else None,
+            "in_tree": b_raw.get("in_tree"),
+            "snippet": build_snippet(e, m, audit_rec) if available else None,
         }
 
     audit_obj = None
@@ -198,7 +223,9 @@ def model(e, m, audit_rec, compat_rec):
             "unproved_modules": audit_rec.get("unproved_modules") or [],
             "axioms": audit_rec.get("axioms") or [],
             "contract_clauses": audit_rec.get("contract_clauses", 0),
+            "partial_fns": audit_rec.get("partial_fns", 0),
             "holes": audit_rec.get("holes", 0),
+            "audited_ref": audit_rec.get("ref"),
         }
 
     compat_obj = None
@@ -336,7 +363,8 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
     n_total = len(entries)
     n_rattle = sum(1 for x in entries if x["ecosystem"] in ("rattle", "both"))
     n_antt = sum(1 for x in entries if x["ecosystem"] in ("antt", "both"))
-    n_proved = sum(1 for x in entries if tier_of(x) in ("end-to-end", "antt-proved"))
+    n_clean = sum(1 for x in entries if tier_of(x) in ("end-to-end", "antt-proved"))
+    n_ci = sum(1 for x in entries if ci_of(x) in ("proved", "axioms"))
     kind_counts = {k: sum(1 for x in entries if x["kind"] == k) for k in KINDS}
     shown_kinds = [k for k in KINDS if kind_counts[k]]
     tc = (compat_doc or {}).get("toolchain")
@@ -355,7 +383,8 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         f'  <a href="{SOURCE}/actions/workflows/update.yml"><img alt="update" src="{SOURCE}/actions/workflows/update.yml/badge.svg"></a>',
         f'  <a href="{SOURCE}/actions/workflows/compat.yml"><img alt="compat" src="{SOURCE}/actions/workflows/compat.yml/badge.svg"></a>',
         f'  <a href="#contents"><img alt="{n_total} entries" src="https://img.shields.io/badge/entries-{n_total}-1e2124?style=flat-square"></a>',
-        f'  <a href="{SITE}/verification/"><img alt="{n_proved} proved" src="https://img.shields.io/badge/proved%20(static)-{n_proved}-1d7347?style=flat-square"></a>',
+        f'  <a href="{SITE}/verification/"><img alt="{n_clean} pass the static scan" src="https://img.shields.io/badge/static%20scan%20clean-{n_clean}-0d6a82?style=flat-square"></a>',
+        f'  <a href="{SITE}/compat/"><img alt="{n_ci} proof-checked in CI" src="https://img.shields.io/badge/proof--checked%20in%20CI-{n_ci}-{"1d7347" if n_ci else "6a7079"}?style=flat-square"></a>',
         '  <a href="#licence"><img alt="Licence: MIT and CC0" src="https://img.shields.io/badge/licence-MIT%20%2B%20CC0-d14d2b?style=flat-square"></a>',
         "</p>",
         "",
@@ -370,8 +399,10 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         "",
         f"Crates, AnTT formal models and proof libraries, toolchains, editor support and programs for "
         f"[Rattle](https://github.com/anthropics/rattle) and its proof assistant AnTT: **{n_total}** projects "
-        f"({n_rattle} Rattle, {n_antt} AnTT), each described in our own words and statically audited for what it "
-        f"actually proves. **{n_proved}** are proved with no axioms, `proved = False` targets or `unproved` modules.",
+        f"({n_rattle} Rattle, {n_antt} AnTT), each described in our own words. A static scan of each repository's "
+        f"source finds **{n_clean}** with specifications or contracts and no axioms, foreign shims, `proved = False` "
+        f"targets or `unproved` modules. The scan reads code and does not run the prover: "
+        f"**{n_ci}** {'has' if n_ci == 1 else 'have'} had {'its' if n_ci == 1 else 'their'} proofs checked by the compiler in CI so far.",
         "",
         "> [!NOTE]",
         "> **An index, not a registry.** Every entry links to its author's own repository. Nothing is hosted, "
@@ -386,9 +417,9 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         "| Mark | Meaning |",
         "|---|---|",
         f'| {ri("rattle", "Rattle")} {ri("antt", "AnTT")} {ri("rattle-antt", "Rattle + AnTT")} | ecosystem: Rattle code, AnTT proofs, or both |',
-        f'| {ri("end-to-end", "end-to-end")} {ri("antt-proved", "AnTT proved")} | statically proved: no `proved = False`, `unproved` modules, foreign shims or AnTT axioms found |',
-        f'| {ri("with-axioms", "with axioms")} | proved, but resting on axioms or foreign (FFI) code |',
-        f'| {ri("memory-safe", "memory-safe")} {ri("partial", "partial")} {ri("unproved", "unproved")} | memory-safe without contracts; partly proved; no proofs |',
+        f'| {ri("end-to-end", "end-to-end")} {ri("antt-proved", "AnTT proved")} | static scan: specs or contracts, and no `proved = False`, `unproved` modules, foreign shims or AnTT axioms found. Not a proof check |',
+        f'| {ri("with-axioms", "with axioms")} | static scan: rests on axioms or foreign (FFI) code |',
+        f'| {ri("memory-safe", "memory-safe")} {ri("partial", "partial")} {ri("unproved", "unproved")} | static scan: built through the verifier but states no contracts; some targets or modules unproved; no proofs |',
         f'| {ri("pass", "proved in CI")} {ri("axioms", "axioms in CI")} {ri("code", "code only")} {ri("fail", "fails")} {ri("timeout", "timeout")} | '
         f'CI on Linux x86-64{f" with Rattle {md_escape(tc)}" if tc else ""}: proved, proved with axioms, builds without running proofs, fails, timed out |',
         f'| {ri("star", "stars")} {ri("tag", "tag")} | stars on the source repository; latest tag (untagged entries pin a branch, which moves) |',
@@ -595,7 +626,8 @@ def row_html(x, root, ref_time, compact=False):
 
 def home_page(cats, entries, ref_time, authors):
     n_total = len(entries)
-    n_proved = sum(1 for x in entries if tier_of(x) in ("end-to-end", "antt-proved"))
+    n_clean = sum(1 for x in entries if tier_of(x) in ("end-to-end", "antt-proved"))
+    n_ci = sum(1 for x in entries if ci_of(x) in ("proved", "axioms"))
 
     eco_counts = {k: sum(1 for x in entries if x["ecosystem"] == k) for k in ECOS}
     tier_counts = {}
@@ -650,7 +682,8 @@ def home_page(cats, entries, ref_time, authors):
       <div class="chips">
         <div class="chip">{icon("package", "")}<strong>{n_total}</strong> projects</div>
         <div class="chip">{icon("users", "")}<strong>{len(authors)}</strong> authors</div>
-        <div class="chip">{icon("end-to-end", "")}<strong>{n_proved}</strong> proved</div>
+        <div class="chip" title="Static scan of the source: specs or contracts and no escape hatches found">{icon("shield", "")}<strong>{n_clean}</strong> clean in static scan</div>
+        <div class="chip" title="Proofs accepted by the compiler in the compatibility run">{icon("end-to-end", "")}<strong>{n_ci}</strong> proof-checked in CI</div>
         <div class="chip">{icon("clock", "")}Updated daily</div>
       </div>
     </div>
@@ -759,13 +792,20 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
             flags.append("<li><strong>Foreign FFI shims:</strong> links external C or Rust code (treated as an axiom by Rattle).</li>")
         if audit.get("has_rust_dialect"):
             flags.append("<li><strong>Rust dialect:</strong> uses <code>#![dialect(Rust)]</code> or <code>.rs</code> files.</li>")
+        if audit.get("partial_fns"):
+            flags.append(f"<li><strong>Partial functions:</strong> {audit['partial_fns']} marked <code>#[partial]</code>: "
+                         "their contracts hold only if they terminate.</li>")
         if audit.get("holes"):
-            flags.append(f"<li><strong>Open holes (?):</strong> {audit['holes']} detected in sampled <code>.antt</code> files.</li>")
+            flags.append(f"<li><strong>Open holes (?):</strong> {audit['holes']} detected in <code>.antt</code> files.</li>")
         if not flags and tier != "not-applicable":
-            flags.append("<li>No <code>proved = False</code>, <code>unproved</code> lists, foreign shims or AnTT axioms detected statically.</li>")
+            flags.append("<li>No <code>proved = False</code>, <code>unproved</code> lists, foreign shims or AnTT axioms found by the static scan.</li>")
+        if tier != "not-applicable":
+            flags.append("<li>This is a static scan of the source, not a proof check: see <em>Build &amp; proof check</em> "
+                         "for what the compiler accepted in CI.</li>")
 
         folders = [name for name, key in (("specs/", "has_specs"), ("proofs/", "has_proofs"), ("lemmas/", "has_lemmas")) if audit.get(key)]
-        passport_html = panel("Verification passport &middot; static audit", "shield", R, f"""<div class="badges">
+        ref_note = f" &middot; at <code>{h(audit['audited_ref'])}</code>" if audit.get("audited_ref") else ""
+        passport_html = panel(f"Verification passport &middot; static audit{ref_note}", "shield", R, f"""<div class="badges">
     {tier_badge(tier, R)}
     {"".join(f'<span class="badge">{icon("formal-models", R)}{f}</span>' for f in folders)}
   </div>
@@ -774,7 +814,8 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
     <div class="pstat"><strong>{audit.get('rs_dialect_files', 0)}</strong><span>Rust-dialect .rs</span></div>
     <div class="pstat"><strong>{audit.get('antt_files', 0)}</strong><span>.antt files</span></div>
     <div class="pstat"><strong>{audit.get('bazel_files', 0)}</strong><span>BUILD files</span></div>
-    <div class="pstat"><strong>{audit.get('contract_clauses', 0)}</strong><span>Sampled clauses</span></div>
+    <div class="pstat"><strong>{audit.get('contract_clauses', 0)}</strong><span>Contract clauses</span></div>
+    <div class="pstat"><strong>{audit.get('partial_fns', 0)}</strong><span>Partial fns</span></div>
   </div>
   <h3>Trust assumptions &amp; notes</h3>
   <ul>{"".join(flags)}</ul>""")
@@ -909,6 +950,8 @@ def verification_page(entries):
             assumptions.append("foreign shims")
         if a.get("has_rust_dialect"):
             assumptions.append("Rust dialect")
+        if a.get("partial_fns"):
+            assumptions.append(f"#[partial] ({a['partial_fns']})")
         text = f"{x['name']} {x['id']} {x['description']} {' '.join(x['tags'])} {tier}"
         tb = tier_badge(tier, R) or f'<span class="badge">{icon("unproved", R)}N/A</span>'
         rows.append(
@@ -1072,7 +1115,7 @@ def about_page(entries):
   <div>
     {panel("Principles", "verification-and-auditing", R, f'''<ul>
         <li><strong>Links only:</strong> the index never mirrors, hosts or vendors third-party code.</li>
-        <li><strong>Verification transparency:</strong> every repository is statically audited for <code>proved = False</code>, <code>unproved</code> module lists, foreign FFI shims and AnTT axioms.</li>
+        <li><strong>Verification transparency:</strong> every repository's full source, at the ref the snippet pins, is scanned for <code>proved = False</code>, <code>unproved</code> module lists, foreign FFI shims, AnTT axioms, <code>#[partial]</code> functions and contract clauses. The scan does not run the prover; the compatibility page shows what the compiler itself accepted.</li>
         <li><strong>Original descriptions:</strong> every description is written in our own words and verified against GitHub descriptions.</li>
         <li><strong>Machine readable:</strong> all {len(entries)} entries are exported as <a href="{R}index.json">index.json</a>, <a href="{R}llms.txt">llms.txt</a> and Atom feeds.</li>
       </ul>''')}
