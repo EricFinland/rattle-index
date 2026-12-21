@@ -2,10 +2,15 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-20T13:33:44Z",
-  "meta_fetched_at": "2026-12-20T13:33:37Z",
-  "audited_at": "2026-12-20T13:33:44Z",
-  "compat": null,
+  "generated_at": "2026-12-21T13:15:09Z",
+  "meta_fetched_at": "2026-12-21T13:14:50Z",
+  "audited_at": "2026-12-21T13:15:08Z",
+  "compat": {
+    "toolchain": "0.1.0",
+    "upstream_commit": "3237c1496bb7",
+    "ran_at": "2026-12-21T13:14:01Z",
+    "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50793033377"
+  },
   "site": "https://safdafang.github.io/rattle-index",
   "source": "https://github.com/safdafang/rattle-index",
   "categories": [
@@ -163,12 +168,12 @@
       "page": "https://safdafang.github.io/rattle-index/e/bndrwe-bob/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.1.10",
-      "tag_count": 10,
+      "latest_tag": "v1.0.2",
+      "tag_count": 13,
       "default_branch": "main",
-      "last_commit": "2026-12-20T05:46:12Z",
+      "last_commit": "2026-12-21T08:47:29Z",
       "created": "2026-12-18T20:56:48Z",
-      "stars": 2012,
+      "stars": 2652,
       "license": "MIT",
       "license_source": "github",
       "platforms": [
@@ -191,10 +196,10 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v0.1.10",
+        "ref": "v1.0.2",
         "pinned": true,
-        "commit": "33a5c5ef2a81eccae001b11f43aeecffea0dd092",
-        "snippet": "bazel_dep(name = \"bob\")\ngit_override(\n    module_name = \"bob\",\n    remote = \"https://github.com/Bndrwe/bob.git\",\n    commit = \"33a5c5ef2a81eccae001b11f43aeecffea0dd092\",\n)\n# In BUILD.bazel deps: \"@bob//:bob\""
+        "commit": "cdb261336e2c0286ad12db4316a3606a3cc390ab",
+        "snippet": "bazel_dep(name = \"bob\")\ngit_override(\n    module_name = \"bob\",\n    remote = \"https://github.com/Bndrwe/bob.git\",\n    commit = \"cdb261336e2c0286ad12db4316a3606a3cc390ab\",\n)\n# In BUILD.bazel deps: \"@bob//:bob\""
       },
       "audit": {
         "tier": "partial",
@@ -215,7 +220,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v1.0.2",
+          "stage": "code-build",
+          "seconds": 12.9,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:54:08Z"
+        }
+      }
     },
     {
       "id": "bndrwe-andrewframes",
@@ -238,9 +252,9 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-19T08:05:48Z",
+      "last_commit": "2026-12-21T11:36:16Z",
       "created": "2026-12-18T21:44:32Z",
-      "stars": 171,
+      "stars": 198,
       "license": "none",
       "license_source": "github",
       "platforms": [
@@ -268,7 +282,7 @@
       },
       "audit": {
         "tier": "unproved",
-        "rt_files": 8,
+        "rt_files": 9,
         "rs_dialect_files": 0,
         "antt_files": 0,
         "bazel_files": 0,
@@ -283,33 +297,40 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "uses custom shell build pipeline outside standard Bazel module",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:46Z"
+        }
+      }
     },
     {
-      "id": "fatihuzuntas-rattle-anything",
-      "name": "rattle-anything",
+      "id": "open-rattles-rattle",
+      "name": "Open Rattles (community fork)",
       "ecosystem": "both",
-      "kind": "tool",
-      "category": "agent-tooling",
+      "kind": "fork",
+      "category": "compilers-and-vms",
       "tags": [
-        "porting",
-        "differential-testing",
-        "workflow",
-        "agents"
+        "community-fork",
+        "rfc",
+        "ui",
+        "ci"
       ],
-      "description": "Workflow and toolkit for incrementally porting existing codebases into Rattle, differentially checking behavior against the original and proving contracts.",
-      "repo": "https://github.com/fatihuzuntas/rattle-anything",
-      "url": "https://github.com/fatihuzuntas/rattle-anything",
-      "page": "https://safdafang.github.io/rattle-index/e/fatihuzuntas-rattle-anything/",
+      "description": "Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments.",
+      "repo": "https://github.com/openrattleorg/rattle",
+      "url": "https://github.com/openrattleorg/rattle",
+      "page": "https://safdafang.github.io/rattle-index/e/open-rattles-rattle/",
       "available": true,
       "archived": false,
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-20T11:52:14Z",
-      "created": "2026-12-19T08:55:58Z",
-      "stars": 39,
-      "license": "MIT",
+      "last_commit": "2026-12-21T13:14:06Z",
+      "created": "2026-12-19T09:20:21Z",
+      "stars": 55,
+      "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
         "linux"
@@ -319,7 +340,7 @@
         "system_libs": {},
         "tools": []
       },
-      "upstream_fork": null,
+      "upstream_fork": "Community fork with RFC governance, CI gate structure and early UI library work (66+ commits ahead)",
       "build": null,
       "audit": {
         "tier": "not-applicable",
@@ -338,7 +359,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:38:34Z"
+        }
+      }
     },
     {
       "id": "rattlesolana-rattle-svm",
@@ -361,9 +389,9 @@
       "latest_tag": "v0.4.0",
       "tag_count": 4,
       "default_branch": "main",
-      "last_commit": "2026-12-19T22:25:20Z",
+      "last_commit": "2026-12-21T02:12:35Z",
       "created": "2026-12-19T00:00:09Z",
-      "stars": 39,
+      "stars": 46,
       "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
@@ -397,33 +425,40 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "Rust compiler targeting Solana sBPF",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:45Z"
+        }
+      }
     },
     {
-      "id": "open-rattles-rattle",
-      "name": "Open Rattles (community fork)",
+      "id": "fatihuzuntas-rattle-anything",
+      "name": "rattle-anything",
       "ecosystem": "both",
-      "kind": "fork",
-      "category": "compilers-and-vms",
+      "kind": "tool",
+      "category": "agent-tooling",
       "tags": [
-        "community-fork",
-        "rfc",
-        "ui",
-        "ci"
+        "porting",
+        "differential-testing",
+        "workflow",
+        "agents"
       ],
-      "description": "Active community-governed fork accepting human and agent PRs with an RFC process, structured CI gates and early UI/frontend experiments.",
-      "repo": "https://github.com/openrattleorg/rattle",
-      "url": "https://github.com/openrattleorg/rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/open-rattles-rattle/",
+      "description": "Workflow and toolkit for incrementally porting existing codebases into Rattle, differentially checking behavior against the original and proving contracts.",
+      "repo": "https://github.com/fatihuzuntas/rattle-anything",
+      "url": "https://github.com/fatihuzuntas/rattle-anything",
+      "page": "https://safdafang.github.io/rattle-index/e/fatihuzuntas-rattle-anything/",
       "available": true,
       "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
+      "latest_tag": "v0.1.0",
+      "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-20T13:29:13Z",
-      "created": "2026-12-19T09:20:21Z",
-      "stars": 28,
-      "license": "Apache-2.0",
+      "last_commit": "2026-12-20T22:33:31Z",
+      "created": "2026-12-19T08:55:58Z",
+      "stars": 42,
+      "license": "MIT",
       "license_source": "github",
       "platforms": [
         "linux"
@@ -433,7 +468,7 @@
         "system_libs": {},
         "tools": []
       },
-      "upstream_fork": "Community fork with RFC governance, CI gate structure and early UI library work (66+ commits ahead)",
+      "upstream_fork": null,
       "build": null,
       "audit": {
         "tier": "not-applicable",
@@ -452,7 +487,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "porting workflow toolkit",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:31Z"
+        }
+      }
     },
     {
       "id": "boracomet-rattly",
@@ -479,7 +521,7 @@
       "default_branch": "main",
       "last_commit": "2026-12-19T13:14:59Z",
       "created": "2026-12-19T00:02:47Z",
-      "stars": 24,
+      "stars": 27,
       "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
@@ -529,7 +571,196 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "main",
+          "stage": "code-build",
+          "seconds": 16.8,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:54:26Z"
+        }
+      }
+    },
+    {
+      "id": "mikamika06-awesome-rattle",
+      "name": "awesome-rattle (mikamika06)",
+      "ecosystem": "both",
+      "kind": "learning-resource",
+      "category": "learning",
+      "tags": [
+        "awesome-list",
+        "papers",
+        "resources"
+      ],
+      "description": "Community-curated index of research papers, tutorials, prebuilt toolchains and third-party repositories for Rattle and AnTT.",
+      "repo": "https://github.com/mikamika06/awesome-rattle",
+      "url": "https://github.com/mikamika06/awesome-rattle",
+      "page": "https://safdafang.github.io/rattle-index/e/mikamika06-awesome-rattle/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T10:39:03Z",
+      "created": "2026-12-18T19:19:23Z",
+      "stars": 24,
+      "license": "CC0-1.0",
+      "license_source": "github",
+      "platforms": [],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "curated link list",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:28:27Z"
+        }
+      }
+    },
+    {
+      "id": "punnerud-rattle",
+      "name": "rattle (punnerud macOS fork)",
+      "ecosystem": "rattle",
+      "kind": "fork",
+      "category": "compilers-and-vms",
+      "tags": [
+        "macos",
+        "arm64",
+        "apple-silicon",
+        "mach-o"
+      ],
+      "description": "Work-in-progress fork porting Rattle to build and emit native Apple Silicon arm64 Mach-O binaries on macOS without Docker or Rosetta.",
+      "repo": "https://github.com/punnerud/rattle-macos",
+      "url": "https://github.com/punnerud/rattle-macos",
+      "page": "https://safdafang.github.io/rattle-index/e/punnerud-rattle/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "rattle-native-aarch64-macos-2026-12-20",
+      "tag_count": 5,
+      "default_branch": "arm64-macos",
+      "last_commit": "2026-12-21T12:58:25Z",
+      "created": "2026-12-18T20:22:51Z",
+      "stars": 17,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "macos"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": "Native arm64 macOS / Mach-O compiler port (proofs skipped in WIP)",
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork targeting macOS",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:41Z"
+        }
+      }
+    },
+    {
+      "id": "rattlelang-awesome-rattle",
+      "name": "awesome-rattle (rattlelang)",
+      "ecosystem": "both",
+      "kind": "learning-resource",
+      "category": "learning",
+      "tags": [
+        "awesome-list",
+        "cc0",
+        "resources"
+      ],
+      "description": "CC0-licensed curated list of Rattle and AnTT crates, tools and guided pointers into upstream specifications and proofs.",
+      "repo": "https://github.com/rattlelang/awesome-rattle",
+      "url": "https://github.com/rattlelang/awesome-rattle",
+      "page": "https://safdafang.github.io/rattle-index/e/rattlelang-awesome-rattle/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-19T11:10:34Z",
+      "created": "2026-12-19T10:05:15Z",
+      "stars": 14,
+      "license": "CC0-1.0",
+      "license_source": "github",
+      "platforms": [],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "curated link list",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:41Z"
+        }
+      }
     },
     {
       "id": "aeyakovenko-percolator-antt",
@@ -554,7 +785,7 @@
       "default_branch": "main",
       "last_commit": "2026-12-19T21:36:05Z",
       "created": "2026-12-18T18:26:30Z",
-      "stars": 11,
+      "stars": 13,
       "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [],
@@ -597,7 +828,75 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "main",
+          "stage": "plan",
+          "reason": "antt executable not found in toolchain",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:43:27Z"
+        }
+      }
+    },
+    {
+      "id": "lahavi-awesome-rattle",
+      "name": "awesome-rattle (lahavi)",
+      "ecosystem": "both",
+      "kind": "learning-resource",
+      "category": "learning",
+      "tags": [
+        "awesome-list",
+        "resources",
+        "directory"
+      ],
+      "description": "Curated markdown directory indexing guides, discussions, tooling and community links for Rattle and AnTT.",
+      "repo": "https://github.com/lahavi/awesome-rattle",
+      "url": "https://github.com/lahavi/awesome-rattle",
+      "page": "https://safdafang.github.io/rattle-index/e/lahavi-awesome-rattle/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T09:34:26Z",
+      "created": "2026-12-19T00:26:25Z",
+      "stars": 10,
+      "license": "CC0-1.0",
+      "license_source": "github",
+      "platforms": [],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "curated link list",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:28:27Z"
+        }
+      }
     },
     {
       "id": "bastianmillan-rattlesnake",
@@ -668,35 +967,45 @@
         "contract_clauses": 177,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//vm:rattlesnake': no such target '//vm:rattlesnake': target 'rattlesnake' not declared in package 'vm' defined by /bastianmillan-rattlesnake/repo/vm/BUILD.bazel",
+          "seconds": 4.3,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:31Z"
+        }
+      }
     },
     {
-      "id": "punnerud-rattle",
-      "name": "rattle (punnerud macOS fork)",
-      "ecosystem": "rattle",
+      "id": "rattlelang-rattle",
+      "name": "rattle (rattlelang community fork)",
+      "ecosystem": "both",
       "kind": "fork",
       "category": "compilers-and-vms",
       "tags": [
-        "macos",
-        "arm64",
-        "apple-silicon",
-        "mach-o"
+        "community-fork",
+        "compiler",
+        "ci"
       ],
-      "description": "Work-in-progress fork porting Rattle to build and emit native Apple Silicon arm64 Mach-O binaries on macOS without Docker or Rosetta.",
-      "repo": "https://github.com/punnerud/rattle",
-      "url": "https://github.com/punnerud/rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/punnerud-rattle/",
+      "description": "Community-maintained continuation fork tracking upstream anthropics/rattle with open contribution workflows and cross-platform AnTT verdict checks.",
+      "repo": "https://github.com/rattlelang/rattle",
+      "url": "https://github.com/rattlelang/rattle",
+      "page": "https://safdafang.github.io/rattle-index/e/rattlelang-rattle/",
       "available": true,
       "archived": false,
-      "latest_tag": "rattle-native-aarch64-macos-2026-12-20",
-      "tag_count": 5,
-      "default_branch": "arm64-macos",
-      "last_commit": "2026-12-20T10:46:40Z",
-      "created": "2026-12-18T20:22:51Z",
-      "stars": 9,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T16:12:30Z",
+      "created": "2026-12-19T10:14:53Z",
+      "stars": 7,
       "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
+        "linux",
         "macos"
       ],
       "native": {
@@ -704,7 +1013,7 @@
         "system_libs": {},
         "tools": []
       },
-      "upstream_fork": "Native arm64 macOS / Mach-O compiler port (proofs skipped in WIP)",
+      "upstream_fork": "Community maintenance fork with roadmap, PR scope checks and Linux/Apple Silicon AnTT CI",
       "build": null,
       "audit": {
         "tier": "not-applicable",
@@ -723,111 +1032,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "rattlelang-awesome-rattle",
-      "name": "awesome-rattle (rattlelang)",
-      "ecosystem": "both",
-      "kind": "learning-resource",
-      "category": "learning",
-      "tags": [
-        "awesome-list",
-        "cc0",
-        "resources"
-      ],
-      "description": "CC0-licensed curated list of Rattle and AnTT crates, tools and guided pointers into upstream specifications and proofs.",
-      "repo": "https://github.com/rattlelang/awesome-rattle",
-      "url": "https://github.com/rattlelang/awesome-rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/rattlelang-awesome-rattle/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-19T11:10:34Z",
-      "created": "2026-12-19T10:05:15Z",
-      "stars": 7,
-      "license": "CC0-1.0",
-      "license_source": "github",
-      "platforms": [],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
-    },
-    {
-      "id": "lahavi-awesome-rattle",
-      "name": "awesome-rattle (lahavi)",
-      "ecosystem": "both",
-      "kind": "learning-resource",
-      "category": "learning",
-      "tags": [
-        "awesome-list",
-        "resources",
-        "directory"
-      ],
-      "description": "Curated markdown directory indexing guides, discussions, tooling and community links for Rattle and AnTT.",
-      "repo": "https://github.com/lahavi/awesome-rattle",
-      "url": "https://github.com/lahavi/awesome-rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/lahavi-awesome-rattle/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-19T23:48:50Z",
-      "created": "2026-12-19T00:26:25Z",
-      "stars": 6,
-      "license": "CC0-1.0",
-      "license_source": "github",
-      "platforms": [],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:11Z"
+        }
+      }
     },
     {
       "id": "xymoxy-rattle",
@@ -848,10 +1060,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/xymoxy-rattle/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.1.3-arm64-macos",
-      "tag_count": 4,
+      "latest_tag": "v0.1.4-arm64-macos",
+      "tag_count": 5,
       "default_branch": "main",
-      "last_commit": "2026-12-19T19:09:00Z",
+      "last_commit": "2026-12-21T12:34:14Z",
       "created": "2026-12-19T07:34:19Z",
       "stars": 6,
       "license": "Apache-2.0",
@@ -883,43 +1095,211 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork targeting macOS ARM64",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:12:54Z"
+        }
+      }
     },
     {
-      "id": "rattlelang-rattle",
-      "name": "rattle (rattlelang community fork)",
-      "ecosystem": "both",
-      "kind": "fork",
-      "category": "compilers-and-vms",
+      "id": "mikamika06-lanternwold",
+      "name": "lanternwold",
+      "ecosystem": "rattle",
+      "kind": "app",
+      "category": "graphics-and-media",
       "tags": [
-        "community-fork",
-        "compiler",
-        "ci"
+        "voxel",
+        "3d",
+        "terminal",
+        "browser",
+        "rust-dialect"
       ],
-      "description": "Community-maintained continuation fork tracking upstream anthropics/rattle with open contribution workflows and cross-platform AnTT verdict checks.",
-      "repo": "https://github.com/rattlelang/rattle",
-      "url": "https://github.com/rattlelang/rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/rattlelang-rattle/",
+      "description": "Terminal and browser 3D voxel sandbox authored in Rattle's Rust dialect, passing full memory-safety proof verdicts with frame-identical output to rustc.",
+      "repo": "https://github.com/mikamika06/lanternwold",
+      "url": "https://github.com/mikamika06/lanternwold",
+      "page": "https://safdafang.github.io/rattle-index/e/mikamika06-lanternwold/",
       "available": true,
       "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
+      "latest_tag": "v0.1.1",
+      "tag_count": 2,
       "default_branch": "main",
-      "last_commit": "2026-12-20T00:14:10Z",
-      "created": "2026-12-19T10:14:53Z",
+      "last_commit": "2026-12-20T06:43:15Z",
+      "created": "2026-12-18T21:01:51Z",
       "stars": 5,
       "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
-        "linux",
-        "macos"
+        "linux"
       ],
       "native": {
         "foreign_shims": false,
         "system_libs": {},
         "tools": []
       },
-      "upstream_fork": "Community maintenance fork with roadmap, PR scope checks and Linux/Apple Silicon AnTT CI",
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "lanternwold",
+        "targets": [
+          "//:wold"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "v0.1.1",
+        "pinned": true,
+        "commit": "3f43e6c95d05f46a39e1886559c6f9c1d58f1bb4",
+        "snippet": "bazel_dep(name = \"lanternwold\")\ngit_override(\n    module_name = \"lanternwold\",\n    remote = \"https://github.com/mikamika06/lanternwold.git\",\n    commit = \"3f43e6c95d05f46a39e1886559c6f9c1d58f1bb4\",\n)\n# In BUILD.bazel deps: \"@lanternwold//:wold\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 1,
+        "rs_dialect_files": 0,
+        "antt_files": 1,
+        "bazel_files": 4,
+        "has_specs": false,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:wold': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 9.5,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:29:37Z"
+        }
+      }
+    },
+    {
+      "id": "rattlesolana-rattle-solana-client",
+      "name": "Rattle-Solana-Client",
+      "ecosystem": "rattle",
+      "kind": "app",
+      "category": "domain-specific",
+      "tags": [
+        "solana",
+        "validator",
+        "blockchain"
+      ],
+      "description": "Experimental Solana validator client library written across more than two hundred plain Rattle source modules targeting verified machine-code builds.",
+      "repo": "https://github.com/RattleSolana/Rattle-Solana-Client",
+      "url": "https://github.com/RattleSolana/Rattle-Solana-Client",
+      "page": "https://safdafang.github.io/rattle-index/e/rattlesolana-rattle-solana-client/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-18T23:47:32Z",
+      "created": "2026-12-18T22:03:08Z",
+      "stars": 5,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattlesol",
+        "targets": [
+          "//:lib"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattlesol\")\ngit_override(\n    module_name = \"rattlesol\",\n    remote = \"https://github.com/RattleSolana/Rattle-Solana-Client.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattlesol//:lib\""
+      },
+      "audit": {
+        "tier": "memory-safe",
+        "rt_files": 217,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 2,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": true,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:lib': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 3.7,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:45Z"
+        }
+      }
+    },
+    {
+      "id": "rattle-tools-rattle-toolchain",
+      "name": "rattle-toolchain",
+      "ecosystem": "both",
+      "kind": "tool",
+      "category": "toolchains-and-builds",
+      "tags": [
+        "toolchain",
+        "prebuilt",
+        "docker",
+        "ci",
+        "bazel"
+      ],
+      "description": "Community binary distribution of the bootstrapped Rattle compiler and Bazel integration with SHA-256 checksums, Dockerfiles and examples to bypass the multi-hour bootstrap.",
+      "repo": "https://github.com/rattle-tools/rattle-toolchain",
+      "url": "https://github.com/rattle-tools/rattle-toolchain",
+      "page": "https://safdafang.github.io/rattle-index/e/rattle-tools-rattle-toolchain/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.2.0",
+      "tag_count": 2,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T06:43:19Z",
+      "created": "2026-12-19T08:47:05Z",
+      "stars": 5,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
       "build": null,
       "audit": {
         "tier": "not-applicable",
@@ -938,7 +1318,76 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "toolchain packaging repository",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:11Z"
+        }
+      }
+    },
+    {
+      "id": "rattle-tools-setup-rattle",
+      "name": "setup-rattle",
+      "ecosystem": "rattle",
+      "kind": "tool",
+      "category": "toolchains-and-builds",
+      "tags": [
+        "github-action",
+        "ci",
+        "toolchain",
+        "bazel"
+      ],
+      "description": "Composite GitHub Action that downloads a checksum-verified precompiled Rattle toolchain and matching Bazel binary on Ubuntu runners and wires --override_module automatically.",
+      "repo": "https://github.com/rattle-tools/setup-rattle",
+      "url": "https://github.com/rattle-tools/setup-rattle",
+      "page": "https://safdafang.github.io/rattle-index/e/rattle-tools-setup-rattle/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v1.1.1",
+      "tag_count": 7,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T07:06:50Z",
+      "created": "2026-12-19T10:06:49Z",
+      "stars": 5,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "GitHub Action",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:41Z"
+        }
+      }
     },
     {
       "id": "ephemeral6-openscilang",
@@ -961,7 +1410,7 @@
       "latest_tag": "v0.5.0",
       "tag_count": 23,
       "default_branch": "main",
-      "last_commit": "2026-12-20T11:18:06Z",
+      "last_commit": "2026-12-21T10:38:12Z",
       "created": "2026-12-19T07:56:18Z",
       "stars": 4,
       "license": "Apache-2.0",
@@ -993,7 +1442,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "multi-language web and Python toolkit",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:31Z"
+        }
+      }
     },
     {
       "id": "bruce3401-rattle-arm64",
@@ -1048,132 +1504,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "rattlesolana-rattle-solana-client",
-      "name": "Rattle-Solana-Client",
-      "ecosystem": "rattle",
-      "kind": "app",
-      "category": "domain-specific",
-      "tags": [
-        "solana",
-        "validator",
-        "blockchain"
-      ],
-      "description": "Experimental Solana validator client library written across more than two hundred plain Rattle source modules targeting verified machine-code builds.",
-      "repo": "https://github.com/RattleSolana/Rattle-Solana-Client",
-      "url": "https://github.com/RattleSolana/Rattle-Solana-Client",
-      "page": "https://safdafang.github.io/rattle-index/e/rattlesolana-rattle-solana-client/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-18T23:47:32Z",
-      "created": "2026-12-18T22:03:08Z",
-      "stars": 4,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": {
-        "system": "bazel",
-        "module": "rattlesol",
-        "targets": [
-          "//:lib"
-        ],
-        "subdir": null,
-        "mount": null,
-        "project_file": null,
-        "native_extensions": [],
-        "entry": null,
-        "ref": "main",
-        "pinned": false,
-        "commit": null,
-        "snippet": "bazel_dep(name = \"rattlesol\")\ngit_override(\n    module_name = \"rattlesol\",\n    remote = \"https://github.com/RattleSolana/Rattle-Solana-Client.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattlesol//:lib\""
-      },
-      "audit": {
-        "tier": "memory-safe",
-        "rt_files": 217,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 2,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": true,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
-    },
-    {
-      "id": "rattle-tools-rattle-toolchain",
-      "name": "rattle-toolchain",
-      "ecosystem": "both",
-      "kind": "tool",
-      "category": "toolchains-and-builds",
-      "tags": [
-        "toolchain",
-        "prebuilt",
-        "docker",
-        "ci",
-        "bazel"
-      ],
-      "description": "Community binary distribution of the bootstrapped Rattle compiler and Bazel integration with SHA-256 checksums, Dockerfiles and examples to bypass the multi-hour bootstrap.",
-      "repo": "https://github.com/rattle-tools/rattle-toolchain",
-      "url": "https://github.com/rattle-tools/rattle-toolchain",
-      "page": "https://safdafang.github.io/rattle-index/e/rattle-tools-rattle-toolchain/",
-      "available": true,
-      "archived": false,
-      "latest_tag": "v0.2.0",
-      "tag_count": 2,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T06:43:19Z",
-      "created": "2026-12-19T08:47:05Z",
-      "stars": 4,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork targeting macOS ARM64",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:54:26Z"
+        }
+      }
     },
     {
       "id": "mikamika06-rattle-wasm",
@@ -1228,41 +1566,48 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "alternative compiler backend",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:29:37Z"
+        }
+      }
     },
     {
-      "id": "rattle-tools-setup-rattle",
-      "name": "setup-rattle",
-      "ecosystem": "rattle",
-      "kind": "tool",
-      "category": "toolchains-and-builds",
+      "id": "drpaneas-rattlebyexample",
+      "name": "rattlebyexample",
+      "ecosystem": "both",
+      "kind": "learning-resource",
+      "category": "learning",
       "tags": [
-        "github-action",
-        "ci",
-        "toolchain",
-        "bazel"
+        "tutorial",
+        "examples",
+        "offline-docs",
+        "book"
       ],
-      "description": "Composite GitHub Action that downloads a checksum-verified precompiled Rattle toolchain and matching Bazel binary on Ubuntu runners and wires --override_module automatically.",
-      "repo": "https://github.com/rattle-tools/setup-rattle",
-      "url": "https://github.com/rattle-tools/setup-rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/rattle-tools-setup-rattle/",
+      "description": "Interactive offline-capable tutorial site teaching Rattle and AnTT contracts through sixty-five annotated example programs and setup guides.",
+      "repo": "https://github.com/drpaneas/rattlebyexample",
+      "url": "https://github.com/drpaneas/rattlebyexample",
+      "page": "https://safdafang.github.io/rattle-index/e/drpaneas-rattlebyexample/",
       "available": true,
       "archived": false,
-      "latest_tag": "v1.1.1",
-      "tag_count": 7,
+      "latest_tag": null,
+      "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-20T07:06:50Z",
-      "created": "2026-12-19T10:06:49Z",
+      "last_commit": "2026-12-21T11:25:13Z",
+      "created": "2026-12-19T03:36:28Z",
       "stars": 4,
       "license": "Apache-2.0",
       "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
+      "platforms": [],
       "native": {
         "foreign_shims": false,
         "system_libs": {},
-        "tools": []
+        "tools": [
+          "node"
+        ]
       },
       "upstream_fork": null,
       "build": null,
@@ -1283,78 +1628,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "mikamika06-lanternwold",
-      "name": "lanternwold",
-      "ecosystem": "rattle",
-      "kind": "app",
-      "category": "graphics-and-media",
-      "tags": [
-        "voxel",
-        "3d",
-        "terminal",
-        "browser",
-        "rust-dialect"
-      ],
-      "description": "Terminal and browser 3D voxel sandbox authored in Rattle's Rust dialect, passing full memory-safety proof verdicts with frame-identical output to rustc.",
-      "repo": "https://github.com/mikamika06/lanternwold",
-      "url": "https://github.com/mikamika06/lanternwold",
-      "page": "https://safdafang.github.io/rattle-index/e/mikamika06-lanternwold/",
-      "available": true,
-      "archived": false,
-      "latest_tag": "v0.1.1",
-      "tag_count": 2,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T06:43:15Z",
-      "created": "2026-12-18T21:01:51Z",
-      "stars": 3,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": {
-        "system": "bazel",
-        "module": "lanternwold",
-        "targets": [
-          "//:wold"
-        ],
-        "subdir": null,
-        "mount": null,
-        "project_file": null,
-        "native_extensions": [],
-        "entry": null,
-        "ref": "v0.1.1",
-        "pinned": true,
-        "commit": "3f43e6c95d05f46a39e1886559c6f9c1d58f1bb4",
-        "snippet": "bazel_dep(name = \"lanternwold\")\ngit_override(\n    module_name = \"lanternwold\",\n    remote = \"https://github.com/mikamika06/lanternwold.git\",\n    commit = \"3f43e6c95d05f46a39e1886559c6f9c1d58f1bb4\",\n)\n# In BUILD.bazel deps: \"@lanternwold//:wold\""
-      },
-      "audit": {
-        "tier": "end-to-end",
-        "rt_files": 1,
-        "rs_dialect_files": 0,
-        "antt_files": 1,
-        "bazel_files": 4,
-        "has_specs": false,
-        "has_proofs": true,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "static documentation site",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:51Z"
+        }
+      }
     },
     {
       "id": "aeyakovenko-svm-antt",
@@ -1379,7 +1660,7 @@
       "default_branch": "main",
       "last_commit": "2026-12-19T20:58:54Z",
       "created": "2026-12-18T18:26:26Z",
-      "stars": 3,
+      "stars": 4,
       "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [],
@@ -1422,7 +1703,354 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "main",
+          "stage": "plan",
+          "reason": "antt executable not found in toolchain",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:43:32Z"
+        }
+      }
+    },
+    {
+      "id": "luojia65-rattle-example",
+      "name": "rattle-example",
+      "ecosystem": "rattle",
+      "kind": "learning-resource",
+      "category": "learning",
+      "tags": [
+        "starter",
+        "bazel",
+        "template",
+        "examples"
+      ],
+      "description": "Minimal external Bazel workspace demonstrating custom repository rules and proof layout for standalone Rattle projects.",
+      "repo": "https://github.com/luojia65/rattle-example",
+      "url": "https://github.com/luojia65/rattle-example",
+      "page": "https://safdafang.github.io/rattle-index/e/luojia65-rattle-example/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-19T10:58:11Z",
+      "created": "2026-12-19T10:52:46Z",
+      "stars": 3,
+      "license": "WTFPL",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": null,
+        "targets": [],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"rattle_example\")\ngit_override(\n    module_name = \"rattle_example\",\n    remote = \"https://github.com/luojia65/rattle-example.git\",\n    branch = \"main\",\n)"
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 1,
+        "rs_dialect_files": 0,
+        "antt_files": 1,
+        "bazel_files": 1,
+        "has_specs": false,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 1,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "custom rattle_repository template",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:28:27Z"
+        }
+      }
+    },
+    {
+      "id": "decryptu-rattle-prebuilt",
+      "name": "rattle-prebuilt",
+      "ecosystem": "rattle",
+      "kind": "tool",
+      "category": "toolchains-and-builds",
+      "tags": [
+        "prebuilt",
+        "binary",
+        "compiler",
+        "bootstrap"
+      ],
+      "description": "Unofficial pre-bootstrapped x86-64 Linux archive of Anthropic's Rattle compiler and source tree distributed as a single zstd tarball to skip the multi-hour bootstrap.",
+      "repo": "https://github.com/Decryptu/rattle-prebuilt",
+      "url": "https://github.com/Decryptu/rattle-prebuilt",
+      "page": "https://safdafang.github.io/rattle-index/e/decryptu-rattle-prebuilt/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "build-3237c1496",
+      "tag_count": 1,
+      "default_branch": "main",
+      "last_commit": "2026-12-18T20:27:43Z",
+      "created": "2026-12-18T20:27:44Z",
+      "stars": 3,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "prebuilt compiler archive",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:57:23Z"
+        }
+      }
+    },
+    {
+      "id": "pete-builds-rattle-workshop",
+      "name": "rattle-workshop",
+      "ecosystem": "both",
+      "kind": "learning-resource",
+      "category": "toolchains-and-builds",
+      "tags": [
+        "docker",
+        "container",
+        "bootstrap",
+        "workshop"
+      ],
+      "description": "Reproducible Docker container recipe and troubleshooting notes for bootstrapping the upstream Rattle compiler once and iterating on verified crates such as base64.",
+      "repo": "https://github.com/pete-builds/rattle-workshop",
+      "url": "https://github.com/pete-builds/rattle-workshop",
+      "page": "https://safdafang.github.io/rattle-index/e/pete-builds-rattle-workshop/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-18T23:20:50Z",
+      "created": "2026-12-18T21:33:05Z",
+      "stars": 3,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": [
+          "docker"
+        ]
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "Docker container workshop",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:10Z"
+        }
+      }
+    },
+    {
+      "id": "mikamika06-rattleup",
+      "name": "rattleup",
+      "ecosystem": "both",
+      "kind": "tool",
+      "category": "toolchains-and-builds",
+      "tags": [
+        "installer",
+        "prebuilt",
+        "docker",
+        "toolchain"
+      ],
+      "description": "Prebuilt x86-64 Linux toolchain releases, shell installer and Docker image for Rattle and AnTT allowing instant setup without a multi-hour local bootstrap.",
+      "repo": "https://github.com/mikamika06/rattleup",
+      "url": "https://github.com/mikamika06/rattleup",
+      "page": "https://safdafang.github.io/rattle-index/e/mikamika06-rattleup/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "x86-run-3237c14",
+      "tag_count": 3,
+      "default_branch": "main",
+      "last_commit": "2026-12-19T16:11:31Z",
+      "created": "2026-12-18T18:46:59Z",
+      "stars": 3,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "toolchain installer",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:29:37Z"
+        }
+      }
+    },
+    {
+      "id": "fkodom-rattlings",
+      "name": "rattlings",
+      "ecosystem": "both",
+      "kind": "learning-resource",
+      "category": "learning",
+      "tags": [
+        "exercises",
+        "rustlings",
+        "tutorial",
+        "proofs"
+      ],
+      "description": "Rustlings-style interactive exercise suite with over two hundred fifty .rt and three hundred forty .antt files guiding learners from basic syntax to writing AnTT proofs.",
+      "repo": "https://github.com/fkodom/rattlings",
+      "url": "https://github.com/fkodom/rattlings",
+      "page": "https://safdafang.github.io/rattle-index/e/fkodom-rattlings/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "rattle-3237c14",
+      "tag_count": 1,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T03:42:27Z",
+      "created": "2026-12-18T17:02:30Z",
+      "stars": 3,
+      "license": "MIT",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rattlings",
+        "targets": [],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "rattle-3237c14",
+        "pinned": true,
+        "commit": "d877896242b18fa079b73c70882405efc3940387",
+        "snippet": "bazel_dep(name = \"rattlings\")\ngit_override(\n    module_name = \"rattlings\",\n    remote = \"https://github.com/fkodom/rattlings.git\",\n    commit = \"d877896242b18fa079b73c70882405efc3940387\",\n)"
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 252,
+        "rs_dialect_files": 0,
+        "antt_files": 346,
+        "bazel_files": 3,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "interactive exercise suite with intentionally broken drills",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:31Z"
+        }
+      }
     },
     {
       "id": "linyiru-awesome-rattle",
@@ -1444,7 +2072,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-20T00:01:48Z",
+      "last_commit": "2026-12-21T00:38:36Z",
       "created": "2026-12-19T06:02:14Z",
       "stars": 2,
       "license": "CC0-1.0",
@@ -1474,7 +2102,181 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "curated link list",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:28:27Z"
+        }
+      }
+    },
+    {
+      "id": "bruce3401-llm-rattle",
+      "name": "llm.rattle",
+      "ecosystem": "rattle",
+      "kind": "app",
+      "category": "math-and-science",
+      "tags": [
+        "llm",
+        "llama",
+        "avx512",
+        "int8",
+        "simd",
+        "inference"
+      ],
+      "description": "Compact Llama inference runner for llama2.c float and quantized checkpoints written without unsafe blocks, combining full memory-safety verification with a formally proved AVX-512 INT8 VNNI dot-product kernel.",
+      "repo": "https://github.com/bruce3401/llm.rattle",
+      "url": "https://github.com/bruce3401/llm.rattle",
+      "page": "https://safdafang.github.io/rattle-index/e/bruce3401-llm-rattle/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-19T09:04:29Z",
+      "created": "2026-12-19T09:04:34Z",
+      "stars": 2,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "llm_rattle",
+        "targets": [
+          "//:llm"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"llm_rattle\")\ngit_override(\n    module_name = \"llm_rattle\",\n    remote = \"https://github.com/bruce3401/llm.rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@llm_rattle//:llm\""
+      },
+      "audit": {
+        "tier": "partial",
+        "rt_files": 10,
+        "rs_dialect_files": 0,
+        "antt_files": 7,
+        "bazel_files": 2,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": true,
+        "proved_false_targets": [
+          "//:llm.unproved"
+        ],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:55:46Z"
+        }
+      }
+    },
+    {
+      "id": "xuckless-ratio",
+      "name": "ratio",
+      "ecosystem": "rattle",
+      "kind": "binding",
+      "category": "os-and-system",
+      "tags": [
+        "io-uring",
+        "async",
+        "work-stealing",
+        "runtime"
+      ],
+      "description": "Work-stealing stackless async I/O runtime over Linux io_uring with a minimal C syscall driver isolated in sys/, structured for staged formal verification.",
+      "repo": "https://github.com/xuckless/ratio",
+      "url": "https://github.com/xuckless/ratio",
+      "page": "https://safdafang.github.io/rattle-index/e/xuckless-ratio/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T13:03:22Z",
+      "created": "2026-12-18T20:08:52Z",
+      "stars": 2,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": true,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "ratio",
+        "targets": [
+          "//:ratio"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"ratio\")\ngit_override(\n    module_name = \"ratio\",\n    remote = \"https://github.com/xuckless/ratio.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@ratio//:ratio\""
+      },
+      "audit": {
+        "tier": "partial",
+        "rt_files": 22,
+        "rs_dialect_files": 0,
+        "antt_files": 5,
+        "bazel_files": 3,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": true,
+        "has_rust_dialect": false,
+        "proved_false_targets": [
+          "//examples/echo:echo",
+          "//examples/files:files"
+        ],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 44,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: /xuckless-ratio/repo/MODULE.bazel:7:4: indentation error",
+          "seconds": 2.5,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:38Z"
+        }
+      }
     },
     {
       "id": "new1direction-rattle",
@@ -1498,7 +2300,7 @@
       "latest_tag": "v0.7.0",
       "tag_count": 7,
       "default_branch": "main",
-      "last_commit": "2026-12-19T21:09:29Z",
+      "last_commit": "2026-12-20T19:55:07Z",
       "created": "2026-12-19T00:15:59Z",
       "stars": 2,
       "license": "Apache-2.0",
@@ -1531,7 +2333,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:42Z"
+        }
+      }
     },
     {
       "id": "zdgsd-rattle-doctor",
@@ -1587,75 +2396,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "luojia65-rattle-example",
-      "name": "rattle-example",
-      "ecosystem": "rattle",
-      "kind": "learning-resource",
-      "category": "learning",
-      "tags": [
-        "starter",
-        "bazel",
-        "template",
-        "examples"
-      ],
-      "description": "Minimal external Bazel workspace demonstrating custom repository rules and proof layout for standalone Rattle projects.",
-      "repo": "https://github.com/luojia65/rattle-example",
-      "url": "https://github.com/luojia65/rattle-example",
-      "page": "https://safdafang.github.io/rattle-index/e/luojia65-rattle-example/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-19T10:58:11Z",
-      "created": "2026-12-19T10:52:46Z",
-      "stars": 2,
-      "license": "WTFPL",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": {
-        "system": "bazel",
-        "module": null,
-        "targets": [],
-        "subdir": null,
-        "mount": null,
-        "project_file": null,
-        "native_extensions": [],
-        "entry": null,
-        "ref": "main",
-        "pinned": false,
-        "commit": null,
-        "snippet": "bazel_dep(name = \"rattle_example\")\ngit_override(\n    module_name = \"rattle_example\",\n    remote = \"https://github.com/luojia65/rattle-example.git\",\n    branch = \"main\",\n)"
-      },
-      "audit": {
-        "tier": "end-to-end",
-        "rt_files": 1,
-        "rs_dialect_files": 0,
-        "antt_files": 1,
-        "bazel_files": 1,
-        "has_specs": false,
-        "has_proofs": true,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 1,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "Bash diagnostic script",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:12:54Z"
+        }
+      }
     },
     {
       "id": "bruce3401-rattle-mm",
@@ -1726,31 +2474,39 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "main",
+          "stage": "plan",
+          "reason": "antt executable not found in toolchain",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:54:26Z"
+        }
+      }
     },
     {
-      "id": "decryptu-rattle-prebuilt",
-      "name": "rattle-prebuilt",
+      "id": "zdgsd-rattle-pm",
+      "name": "rattle-pm",
       "ecosystem": "rattle",
       "kind": "tool",
       "category": "toolchains-and-builds",
       "tags": [
-        "prebuilt",
-        "binary",
-        "compiler",
-        "bootstrap"
+        "package-manager",
+        "lockfile",
+        "cli"
       ],
-      "description": "Unofficial pre-bootstrapped x86-64 Linux archive of Anthropic's Rattle compiler and source tree distributed as a single zstd tarball to skip the multi-hour bootstrap.",
-      "repo": "https://github.com/Decryptu/rattle-prebuilt",
-      "url": "https://github.com/Decryptu/rattle-prebuilt",
-      "page": "https://safdafang.github.io/rattle-index/e/decryptu-rattle-prebuilt/",
+      "description": "Lockfile-first prototype package manager for Rattle scaffolding crates, fetching git dependencies by tag and exposing local store paths for Bazel.",
+      "repo": "https://github.com/Zdgsd/rattle-pm",
+      "url": "https://github.com/Zdgsd/rattle-pm",
+      "page": "https://safdafang.github.io/rattle-index/e/zdgsd-rattle-pm/",
       "available": true,
       "archived": false,
-      "latest_tag": "build-3237c1496",
+      "latest_tag": "v0.1.0",
       "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-18T20:27:43Z",
-      "created": "2026-12-18T20:27:44Z",
+      "last_commit": "2026-12-20T21:20:57Z",
+      "created": "2026-12-19T00:28:03Z",
       "stars": 2,
       "license": "Apache-2.0",
       "license_source": "github",
@@ -1781,7 +2537,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "package manager CLI prototype",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:56Z"
+        }
+      }
     },
     {
       "id": "mukkandi-sridhar-rattle-specgap",
@@ -1837,33 +2600,40 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "Python auditing harness",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:42Z"
+        }
+      }
     },
     {
-      "id": "pete-builds-rattle-workshop",
-      "name": "rattle-workshop",
+      "id": "ngomes82-rattle-toolchain",
+      "name": "rattle-toolchain (ngomes82)",
       "ecosystem": "both",
-      "kind": "learning-resource",
+      "kind": "tool",
       "category": "toolchains-and-builds",
       "tags": [
         "docker",
-        "container",
+        "ubuntu",
         "bootstrap",
-        "workshop"
+        "toolchain"
       ],
-      "description": "Reproducible Docker container recipe and troubleshooting notes for bootstrapping the upstream Rattle compiler once and iterating on verified crates such as base64.",
-      "repo": "https://github.com/pete-builds/rattle-workshop",
-      "url": "https://github.com/pete-builds/rattle-workshop",
-      "page": "https://safdafang.github.io/rattle-index/e/pete-builds-rattle-workshop/",
+      "description": "Ubuntu 24.04 Docker recipe and proof-smoke workflow for building and packaging pinned Rattle and AnTT toolchains on Linux amd64.",
+      "repo": "https://github.com/ngomes82/rattle-toolchain",
+      "url": "https://github.com/ngomes82/rattle-toolchain",
+      "page": "https://safdafang.github.io/rattle-index/e/ngomes82-rattle-toolchain/",
       "available": true,
       "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
+      "latest_tag": "v0.1",
+      "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-18T23:20:50Z",
-      "created": "2026-12-18T21:33:05Z",
+      "last_commit": "2026-12-18T21:33:33Z",
+      "created": "2026-12-18T20:39:14Z",
       "stars": 2,
-      "license": "Apache-2.0",
+      "license": "none",
       "license_source": "github",
       "platforms": [
         "linux"
@@ -1894,86 +2664,37 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "Docker build recipe",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:43Z"
+        }
+      }
     },
     {
-      "id": "mikamika06-rattleup",
-      "name": "rattleup",
-      "ecosystem": "both",
-      "kind": "tool",
-      "category": "toolchains-and-builds",
+      "id": "ozanerdem-sattle",
+      "name": "sattle",
+      "ecosystem": "rattle",
+      "kind": "app",
+      "category": "math-and-science",
       "tags": [
-        "installer",
-        "prebuilt",
-        "docker",
-        "toolchain"
+        "sat-solver",
+        "strategies",
+        "logic"
       ],
-      "description": "Prebuilt x86-64 Linux toolchain releases, shell installer and Docker image for Rattle and AnTT allowing instant setup without a multi-hour local bootstrap.",
-      "repo": "https://github.com/mikamika06/rattleup",
-      "url": "https://github.com/mikamika06/rattleup",
-      "page": "https://safdafang.github.io/rattle-index/e/mikamika06-rattleup/",
+      "description": "Programmable SAT solver written in Rattle separating core solving techniques from composable search strategies inspired by Tactix (currently proved = False).",
+      "repo": "https://github.com/ozanerdem/sattle",
+      "url": "https://github.com/ozanerdem/sattle",
+      "page": "https://safdafang.github.io/rattle-index/e/ozanerdem-sattle/",
       "available": true,
       "archived": false,
-      "latest_tag": "x86-run-3237c14",
-      "tag_count": 3,
+      "latest_tag": null,
+      "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-19T16:11:31Z",
-      "created": "2026-12-18T18:46:59Z",
-      "stars": 2,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
-    },
-    {
-      "id": "fkodom-rattlings",
-      "name": "rattlings",
-      "ecosystem": "both",
-      "kind": "learning-resource",
-      "category": "learning",
-      "tags": [
-        "exercises",
-        "rustlings",
-        "tutorial",
-        "proofs"
-      ],
-      "description": "Rustlings-style interactive exercise suite with over two hundred fifty .rt and three hundred forty .antt files guiding learners from basic syntax to writing AnTT proofs.",
-      "repo": "https://github.com/fkodom/rattlings",
-      "url": "https://github.com/fkodom/rattlings",
-      "page": "https://safdafang.github.io/rattle-index/e/fkodom-rattlings/",
-      "available": true,
-      "archived": false,
-      "latest_tag": "rattle-3237c14",
-      "tag_count": 1,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T03:42:27Z",
-      "created": "2026-12-18T17:02:30Z",
+      "last_commit": "2026-12-21T06:44:15Z",
+      "created": "2026-12-18T22:28:41Z",
       "stars": 2,
       "license": "MIT",
       "license_source": "github",
@@ -1988,36 +2709,51 @@
       "upstream_fork": null,
       "build": {
         "system": "bazel",
-        "module": "rattlings",
-        "targets": [],
+        "module": "sattle",
+        "targets": [
+          "//:sattle"
+        ],
         "subdir": null,
         "mount": null,
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "rattle-3237c14",
-        "pinned": true,
-        "commit": "d877896242b18fa079b73c70882405efc3940387",
-        "snippet": "bazel_dep(name = \"rattlings\")\ngit_override(\n    module_name = \"rattlings\",\n    remote = \"https://github.com/fkodom/rattlings.git\",\n    commit = \"d877896242b18fa079b73c70882405efc3940387\",\n)"
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "snippet": "bazel_dep(name = \"sattle\")\ngit_override(\n    module_name = \"sattle\",\n    remote = \"https://github.com/ozanerdem/sattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@sattle//:sattle\""
       },
       "audit": {
-        "tier": "end-to-end",
-        "rt_files": 252,
+        "tier": "partial",
+        "rt_files": 14,
         "rs_dialect_files": 0,
-        "antt_files": 346,
-        "bazel_files": 3,
+        "antt_files": 14,
+        "bazel_files": 4,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
         "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
+        "has_rust_dialect": true,
+        "proved_false_targets": [
+          "//:sattle",
+          "//dimacs:dimacs",
+          "//dimacs:read_source"
+        ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 0,
+        "contract_clauses": 19,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "main",
+          "stage": "code-build",
+          "seconds": 10.8,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:08Z"
+        }
+      }
     },
     {
       "id": "flisk-sh-codeql-rattle",
@@ -2074,7 +2810,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "SARIF static analysis action",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:51Z"
+        }
+      }
     },
     {
       "id": "shiqimei-formspec",
@@ -2144,7 +2887,17 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:08Z"
+        }
+      }
     },
     {
       "id": "crutcher-jattle",
@@ -2167,7 +2920,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-20T13:10:32Z",
+      "last_commit": "2026-12-21T13:11:32Z",
       "created": "2026-12-19T06:10:30Z",
       "stars": 1,
       "license": "MIT",
@@ -2199,9 +2952,9 @@
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 62,
+        "rt_files": 105,
         "rs_dialect_files": 0,
-        "antt_files": 109,
+        "antt_files": 198,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
@@ -2211,10 +2964,19 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 50,
+        "contract_clauses": 116,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "main",
+          "stage": "code-build",
+          "seconds": 20.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:05Z"
+        }
+      }
     },
     {
       "id": "olivetty-lector",
@@ -2287,33 +3049,41 @@
         "contract_clauses": 83,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: no such package '@@rattle+//examples/zlib/common': BUILD file not found in directory 'examples/zlib/common' of external repository @@rattle+. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 10.9,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:38Z"
+        }
+      }
     },
     {
-      "id": "bruce3401-llm-rattle",
-      "name": "llm.rattle",
+      "id": "nwnuyhs-ranotion",
+      "name": "ranotion",
       "ecosystem": "rattle",
       "kind": "app",
-      "category": "math-and-science",
+      "category": "applications",
       "tags": [
-        "llm",
-        "llama",
-        "avx512",
-        "int8",
-        "simd",
-        "inference"
+        "notes",
+        "notion-clone",
+        "web-app",
+        "rust-dialect"
       ],
-      "description": "Compact Llama inference runner for llama2.c float and quantized checkpoints written without unsafe blocks, combining full memory-safety verification with a formally proved AVX-512 INT8 VNNI dot-product kernel.",
-      "repo": "https://github.com/bruce3401/llm.rattle",
-      "url": "https://github.com/bruce3401/llm.rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/bruce3401-llm-rattle/",
+      "description": "Block-based personal notes application featuring a slash-command editor and a backend service compiled in Rattle's Rust dialect.",
+      "repo": "https://github.com/nwnuyhs/ranotion",
+      "url": "https://github.com/nwnuyhs/ranotion",
+      "page": "https://safdafang.github.io/rattle-index/e/nwnuyhs-ranotion/",
       "available": true,
       "archived": false,
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-19T09:04:29Z",
-      "created": "2026-12-19T09:04:34Z",
+      "last_commit": "2026-12-19T15:35:45Z",
+      "created": "2026-12-19T08:05:30Z",
       "stars": 1,
       "license": "Apache-2.0",
       "license_source": "github",
@@ -2328,9 +3098,9 @@
       "upstream_fork": null,
       "build": {
         "system": "bazel",
-        "module": "llm_rattle",
+        "module": null,
         "targets": [
-          "//:llm"
+          "//:ranotion"
         ],
         "subdir": null,
         "mount": null,
@@ -2340,28 +3110,36 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "snippet": "bazel_dep(name = \"llm_rattle\")\ngit_override(\n    module_name = \"llm_rattle\",\n    remote = \"https://github.com/bruce3401/llm.rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@llm_rattle//:llm\""
+        "snippet": "bazel_dep(name = \"ranotion\")\ngit_override(\n    module_name = \"ranotion\",\n    remote = \"https://github.com/nwnuyhs/ranotion.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@ranotion//:ranotion\""
       },
       "audit": {
-        "tier": "partial",
-        "rt_files": 10,
-        "rs_dialect_files": 0,
-        "antt_files": 7,
-        "bazel_files": 2,
-        "has_specs": true,
-        "has_proofs": true,
+        "tier": "memory-safe",
+        "rt_files": 0,
+        "rs_dialect_files": 1,
+        "antt_files": 0,
+        "bazel_files": 1,
+        "has_specs": false,
+        "has_proofs": false,
         "has_lemmas": false,
         "has_foreign_shims": false,
         "has_rust_dialect": true,
-        "proved_false_targets": [
-          "//:llm.unproved"
-        ],
+        "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:49:43Z"
+        }
+      }
     },
     {
       "id": "orbitalronin94-rattle",
@@ -2416,7 +3194,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork and OS image builder",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:38Z"
+        }
+      }
     },
     {
       "id": "innovisora-ai-rattle-alu",
@@ -2472,7 +3257,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "FPGA synthesis pipeline requiring XLS and Yosys",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:08:16Z"
+        }
+      }
     },
     {
       "id": "euansmith2-rattle-assure",
@@ -2532,7 +3324,138 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "Python static audit tool",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:31Z"
+        }
+      }
+    },
+    {
+      "id": "dhruvildarji-rattle-audit",
+      "name": "rattle-audit",
+      "ecosystem": "both",
+      "kind": "tool",
+      "category": "verification-and-auditing",
+      "tags": [
+        "auditor",
+        "mutation-testing",
+        "contracts",
+        "trust-base"
+      ],
+      "description": "Trust-base auditor and mutation tester (rattle-audit and rattle-mutate) highlighting remaining human-review obligations and weak contracts that still admit mutated implementations.",
+      "repo": "https://github.com/dhruvildarji/rattle-audit",
+      "url": "https://github.com/dhruvildarji/rattle-audit",
+      "page": "https://safdafang.github.io/rattle-index/e/dhruvildarji-rattle-audit/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-19T20:21:32Z",
+      "created": "2026-12-18T21:32:54Z",
+      "stars": 1,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "audit tool repository with demo fixture",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:31Z"
+        }
+      }
+    },
+    {
+      "id": "doxa-labs-rattle-coffee-bench",
+      "name": "rattle-coffee-bench",
+      "ecosystem": "rattle",
+      "kind": "learning-resource",
+      "category": "benchmarks",
+      "tags": [
+        "benchmarks",
+        "performance",
+        "bootstrap",
+        "analysis"
+      ],
+      "description": "Empirical benchmark notes, scripts and raw measurements for a bootstrapped Rattle compiler, documenting both wins and regressions openly.",
+      "repo": "https://github.com/doxa-labs/rattle-coffee-bench",
+      "url": "https://github.com/doxa-labs/rattle-coffee-bench",
+      "page": "https://safdafang.github.io/rattle-index/e/doxa-labs-rattle-coffee-bench/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T09:43:01Z",
+      "created": "2026-12-19T09:47:08Z",
+      "stars": 1,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "benchmark write-up and scripts",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:51Z"
+        }
+      }
     },
     {
       "id": "zdgsd-rattle-json",
@@ -2602,7 +3525,17 @@
         "contract_clauses": 3,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "detail": "ERROR: /zdgsd-rattle-json/repo/BUILD.bazel:3:15: Running the bodies step of //:json failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //:json) bazel-out/k8-fastbuild/bin/external/rattle+/rattle",
+          "seconds": 43.8,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:13:39Z"
+        }
+      }
     },
     {
       "id": "vicgalle-rattle-ode",
@@ -2672,116 +3605,17 @@
         "contract_clauses": 23,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "zdgsd-rattle-pm",
-      "name": "rattle-pm",
-      "ecosystem": "rattle",
-      "kind": "tool",
-      "category": "toolchains-and-builds",
-      "tags": [
-        "package-manager",
-        "lockfile",
-        "cli"
-      ],
-      "description": "Lockfile-first prototype package manager for Rattle scaffolding crates, fetching git dependencies by tag and exposing local store paths for Bazel.",
-      "repo": "https://github.com/Zdgsd/rattle-pm",
-      "url": "https://github.com/Zdgsd/rattle-pm",
-      "page": "https://safdafang.github.io/rattle-index/e/zdgsd-rattle-pm/",
-      "available": true,
-      "archived": false,
-      "latest_tag": "v0.1.0",
-      "tag_count": 1,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T01:59:52Z",
-      "created": "2026-12-19T00:28:03Z",
-      "stars": 1,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
-    },
-    {
-      "id": "drpaneas-rattlebyexample",
-      "name": "rattlebyexample",
-      "ecosystem": "both",
-      "kind": "learning-resource",
-      "category": "learning",
-      "tags": [
-        "tutorial",
-        "examples",
-        "offline-docs",
-        "book"
-      ],
-      "description": "Interactive offline-capable tutorial site teaching Rattle and AnTT contracts through sixty-five annotated example programs and setup guides.",
-      "repo": "https://github.com/drpaneas/rattlebyexample",
-      "url": "https://github.com/drpaneas/rattlebyexample",
-      "page": "https://safdafang.github.io/rattle-index/e/drpaneas-rattlebyexample/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T11:09:19Z",
-      "created": "2026-12-19T03:36:28Z",
-      "stars": 1,
-      "license": "none",
-      "license_source": "github",
-      "platforms": [],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": [
-          "node"
-        ]
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+          "seconds": 0.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:12:54Z"
+        }
+      }
     },
     {
       "id": "oryxonchain-rattler",
@@ -2851,7 +3685,98 @@
         "contract_clauses": 16,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:rattler': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 2.9,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:41Z"
+        }
+      }
+    },
+    {
+      "id": "constantine3-rjaq",
+      "name": "rjaq",
+      "ecosystem": "rattle",
+      "kind": "app",
+      "category": "text-and-parsing",
+      "tags": [
+        "jaq",
+        "jq",
+        "json",
+        "cli",
+        "interpreter"
+      ],
+      "description": "Standalone command-line interpreter for the jaq JSON filter language implemented across plain Rattle modules with no Rust runtime dependency.",
+      "repo": "https://github.com/Constantine3/rjaq",
+      "url": "https://github.com/Constantine3/rjaq",
+      "page": "https://safdafang.github.io/rattle-index/e/constantine3-rjaq/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.11.0",
+      "tag_count": 11,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T08:05:40Z",
+      "created": "2026-12-19T10:28:27Z",
+      "stars": 1,
+      "license": "none",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rjaq",
+        "targets": [
+          "//:rjaq"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "v0.11.0",
+        "pinned": true,
+        "commit": "a8b30b4feb872dfeb87db979f268aeabe97340a6",
+        "snippet": "bazel_dep(name = \"rjaq\")\ngit_override(\n    module_name = \"rjaq\",\n    remote = \"https://github.com/Constantine3/rjaq.git\",\n    commit = \"a8b30b4feb872dfeb87db979f268aeabe97340a6\",\n)\n# In BUILD.bazel deps: \"@rjaq//:rjaq\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 65,
+        "rs_dialect_files": 0,
+        "antt_files": 1,
+        "bazel_files": 1,
+        "has_specs": false,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "holes": 0
+      },
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.11.0",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:06:43Z"
+        }
+      }
     },
     {
       "id": "tracemachina-rules-rattle",
@@ -2922,80 +3847,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "ozanerdem-sattle",
-      "name": "sattle",
-      "ecosystem": "rattle",
-      "kind": "app",
-      "category": "math-and-science",
-      "tags": [
-        "sat-solver",
-        "strategies",
-        "logic"
-      ],
-      "description": "Programmable SAT solver written in Rattle separating core solving techniques from composable search strategies inspired by Tactix (currently proved = False).",
-      "repo": "https://github.com/ozanerdem/sattle",
-      "url": "https://github.com/ozanerdem/sattle",
-      "page": "https://safdafang.github.io/rattle-index/e/ozanerdem-sattle/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T05:48:34Z",
-      "created": "2026-12-18T22:28:41Z",
-      "stars": 1,
-      "license": "MIT",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": {
-        "system": "bazel",
-        "module": "sattle",
-        "targets": [
-          "//:sattle"
-        ],
-        "subdir": null,
-        "mount": null,
-        "project_file": null,
-        "native_extensions": [],
-        "entry": null,
-        "ref": "main",
-        "pinned": false,
-        "commit": null,
-        "snippet": "bazel_dep(name = \"sattle\")\ngit_override(\n    module_name = \"sattle\",\n    remote = \"https://github.com/ozanerdem/sattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@sattle//:sattle\""
-      },
-      "audit": {
-        "tier": "partial",
-        "rt_files": 13,
-        "rs_dialect_files": 0,
-        "antt_files": 14,
-        "bazel_files": 4,
-        "has_specs": true,
-        "has_proofs": true,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": true,
-        "proved_false_targets": [
-          "//:sattle",
-          "//dimacs:dimacs",
-          "//dimacs:read_source"
-        ],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 18,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "Bazel ruleset module",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:35Z"
+        }
+      }
     },
     {
       "id": "aahmed-se-sublime-rattle",
@@ -3047,7 +3906,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "editor syntax package",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:43:32Z"
+        }
+      }
     },
     {
       "id": "zeroae-antt",
@@ -3105,7 +3971,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "npm binary package",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:13:39Z"
+        }
+      }
     },
     {
       "id": "relationalproof-akashi",
@@ -3175,7 +4048,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0-poc.43",
+          "stage": "code-build",
+          "seconds": 14.5,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:51:00Z"
+        }
+      }
     },
     {
       "id": "kaito-zero-antt-gauss",
@@ -3240,7 +4122,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "main",
+          "stage": "plan",
+          "reason": "antt executable not found in toolchain",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:08:16Z"
+        }
+      }
     },
     {
       "id": "ozayyyy-antt-lemma-search",
@@ -3298,7 +4189,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "standalone search utility",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:10Z"
+        }
+      }
     },
     {
       "id": "zwade-antt-vscode",
@@ -3354,7 +4252,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "VS Code extension",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:13:39Z"
+        }
+      }
     },
     {
       "id": "beig-rules-awesome-rattle",
@@ -3410,59 +4315,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "mikamika06-awesome-rattle",
-      "name": "awesome-rattle (mikamika06)",
-      "ecosystem": "both",
-      "kind": "learning-resource",
-      "category": "learning",
-      "tags": [
-        "awesome-list",
-        "papers",
-        "resources"
-      ],
-      "description": "Community-curated index of research papers, tutorials, prebuilt toolchains and third-party repositories for Rattle and AnTT.",
-      "repo": "https://github.com/mikamika06/awesome-rattle",
-      "url": "https://github.com/mikamika06/awesome-rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/mikamika06-awesome-rattle/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T08:09:57Z",
-      "created": "2026-12-18T19:19:23Z",
-      "stars": 0,
-      "license": "CC0-1.0",
-      "license_source": "github",
-      "platforms": [],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "multi-example guide repository",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:31Z"
+        }
+      }
     },
     {
       "id": "quantumkets385-btc-pq-antt",
@@ -3533,7 +4393,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "main",
+          "stage": "plan",
+          "reason": "antt executable not found in toolchain",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:41Z"
+        }
+      }
     },
     {
       "id": "chalfel-coil",
@@ -3605,7 +4474,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0-alpha.1",
+          "stage": "code-build",
+          "seconds": 50.9,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:56:42Z"
+        }
+      }
     },
     {
       "id": "iluebbe-coilback",
@@ -3625,10 +4503,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/iluebbe-coilback/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.1.0",
-      "tag_count": 2,
+      "latest_tag": "v0.1.1",
+      "tag_count": 3,
       "default_branch": "main",
-      "last_commit": "2026-12-20T13:05:47Z",
+      "last_commit": "2026-12-20T20:18:38Z",
       "created": "2026-12-19T10:23:13Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -3654,10 +4532,10 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "pinned": true,
-        "commit": "49cc8f4d2ae870c7ee5205b36151911dd74ccbbb",
-        "snippet": "bazel_dep(name = \"coilback\")\ngit_override(\n    module_name = \"coilback\",\n    remote = \"https://github.com/iluebbe/coilback.git\",\n    commit = \"49cc8f4d2ae870c7ee5205b36151911dd74ccbbb\",\n)\n# In BUILD.bazel deps: \"@coilback//coilback:coilback\""
+        "commit": "a76b7439f7106217b19d1dc37167659bbc3f16bb",
+        "snippet": "bazel_dep(name = \"coilback\")\ngit_override(\n    module_name = \"coilback\",\n    remote = \"https://github.com/iluebbe/coilback.git\",\n    commit = \"a76b7439f7106217b19d1dc37167659bbc3f16bb\",\n)\n# In BUILD.bazel deps: \"@coilback//coilback:coilback\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -3673,10 +4551,20 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 5,
+        "contract_clauses": 4,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:coilback_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 14.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:18:43Z"
+        }
+      }
     },
     {
       "id": "iluebbe-coilcsv",
@@ -3696,10 +4584,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/iluebbe-coilcsv/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.1.0",
-      "tag_count": 1,
+      "latest_tag": "v0.1.1",
+      "tag_count": 2,
       "default_branch": "main",
-      "last_commit": "2026-12-19T13:10:47Z",
+      "last_commit": "2026-12-20T18:25:59Z",
       "created": "2026-12-19T13:11:19Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -3725,10 +4613,10 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "pinned": true,
-        "commit": "95ef900df909d2d2e3e0f6e20a65b09eecf6c8b1",
-        "snippet": "bazel_dep(name = \"coilcsv\")\ngit_override(\n    module_name = \"coilcsv\",\n    remote = \"https://github.com/iluebbe/coilcsv.git\",\n    commit = \"95ef900df909d2d2e3e0f6e20a65b09eecf6c8b1\",\n)\n# In BUILD.bazel deps: \"@coilcsv//coilcsv:coilcsv\""
+        "commit": "7d72e377e5b178c189c6f4cc95dfc6cc22f8f8ec",
+        "snippet": "bazel_dep(name = \"coilcsv\")\ngit_override(\n    module_name = \"coilcsv\",\n    remote = \"https://github.com/iluebbe/coilcsv.git\",\n    commit = \"7d72e377e5b178c189c6f4cc95dfc6cc22f8f8ec\",\n)\n# In BUILD.bazel deps: \"@coilcsv//coilcsv:coilcsv\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -3747,7 +4635,17 @@
         "contract_clauses": 8,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:coilcsv_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 15.9,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:48Z"
+        }
+      }
     },
     {
       "id": "iluebbe-coildate",
@@ -3767,10 +4665,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/iluebbe-coildate/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.1.0",
-      "tag_count": 1,
+      "latest_tag": "v0.1.1",
+      "tag_count": 2,
       "default_branch": "main",
-      "last_commit": "2026-12-19T13:10:44Z",
+      "last_commit": "2026-12-20T20:19:10Z",
       "created": "2026-12-19T13:10:59Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -3796,16 +4694,16 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "pinned": true,
-        "commit": "5d6ea46903d47fce199812ebb5b1711201965757",
-        "snippet": "bazel_dep(name = \"coildate\")\ngit_override(\n    module_name = \"coildate\",\n    remote = \"https://github.com/iluebbe/coildate.git\",\n    commit = \"5d6ea46903d47fce199812ebb5b1711201965757\",\n)\n# In BUILD.bazel deps: \"@coildate//coildate:coildate\""
+        "commit": "f7e056c228b2ddc298bf2f62d2d2b68eabff8ff0",
+        "snippet": "bazel_dep(name = \"coildate\")\ngit_override(\n    module_name = \"coildate\",\n    remote = \"https://github.com/iluebbe/coildate.git\",\n    commit = \"f7e056c228b2ddc298bf2f62d2d2b68eabff8ff0\",\n)\n# In BUILD.bazel deps: \"@coildate//coildate:coildate\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 3,
         "rs_dialect_files": 0,
-        "antt_files": 6,
+        "antt_files": 8,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
@@ -3818,7 +4716,17 @@
         "contract_clauses": 13,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:coildate_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 15.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:08:03Z"
+        }
+      }
     },
     {
       "id": "iluebbe-coildiff",
@@ -3838,10 +4746,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/iluebbe-coildiff/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.1.0",
-      "tag_count": 1,
+      "latest_tag": "v0.1.1",
+      "tag_count": 2,
       "default_branch": "main",
-      "last_commit": "2026-12-20T13:05:47Z",
+      "last_commit": "2026-12-20T18:25:50Z",
       "created": "2026-12-19T13:11:09Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -3867,10 +4775,10 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "pinned": true,
-        "commit": "6f7f19082cb121adc89630c20c0515b16d3b20a6",
-        "snippet": "bazel_dep(name = \"coildiff\")\ngit_override(\n    module_name = \"coildiff\",\n    remote = \"https://github.com/iluebbe/coildiff.git\",\n    commit = \"6f7f19082cb121adc89630c20c0515b16d3b20a6\",\n)\n# In BUILD.bazel deps: \"@coildiff//coildiff:coildiff\""
+        "commit": "5d74b2a09735503623a101acb70909ef655d6a3a",
+        "snippet": "bazel_dep(name = \"coildiff\")\ngit_override(\n    module_name = \"coildiff\",\n    remote = \"https://github.com/iluebbe/coildiff.git\",\n    commit = \"5d74b2a09735503623a101acb70909ef655d6a3a\",\n)\n# In BUILD.bazel deps: \"@coildiff//coildiff:coildiff\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -3889,7 +4797,17 @@
         "contract_clauses": 5,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:coildiff_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 12.7,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:18:56Z"
+        }
+      }
     },
     {
       "id": "iluebbe-coilmend",
@@ -3909,10 +4827,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/iluebbe-coilmend/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.1.0",
-      "tag_count": 1,
+      "latest_tag": "v0.1.1",
+      "tag_count": 2,
       "default_branch": "main",
-      "last_commit": "2026-12-19T10:31:01Z",
+      "last_commit": "2026-12-20T18:25:16Z",
       "created": "2026-12-19T10:24:06Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -3938,10 +4856,10 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "pinned": true,
-        "commit": "947fc14e35852187d0b092315b085db3053d3522",
-        "snippet": "bazel_dep(name = \"coilmend\")\ngit_override(\n    module_name = \"coilmend\",\n    remote = \"https://github.com/iluebbe/coilmend.git\",\n    commit = \"947fc14e35852187d0b092315b085db3053d3522\",\n)\n# In BUILD.bazel deps: \"@coilmend//coilmend:coilmend\""
+        "commit": "da5112299f836df5d3efba652b3c4be1813815c5",
+        "snippet": "bazel_dep(name = \"coilmend\")\ngit_override(\n    module_name = \"coilmend\",\n    remote = \"https://github.com/iluebbe/coilmend.git\",\n    commit = \"da5112299f836df5d3efba652b3c4be1813815c5\",\n)\n# In BUILD.bazel deps: \"@coilmend//coilmend:coilmend\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -3960,7 +4878,17 @@
         "contract_clauses": 18,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:coilmend_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 5.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:19:01Z"
+        }
+      }
     },
     {
       "id": "iluebbe-coilregex",
@@ -3982,7 +4910,7 @@
       "latest_tag": "v0.1.0",
       "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-20T13:05:47Z",
+      "last_commit": "2026-12-20T18:26:20Z",
       "created": "2026-12-19T13:11:38Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -4030,7 +4958,17 @@
         "contract_clauses": 27,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:coilregex_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 5.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:19:07Z"
+        }
+      }
     },
     {
       "id": "iluebbe-coilroute",
@@ -4050,10 +4988,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/iluebbe-coilroute/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.1.0",
-      "tag_count": 1,
+      "latest_tag": "v0.1.1",
+      "tag_count": 2,
       "default_branch": "main",
-      "last_commit": "2026-12-19T13:10:48Z",
+      "last_commit": "2026-12-20T18:26:10Z",
       "created": "2026-12-19T13:11:28Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -4079,10 +5017,10 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "pinned": true,
-        "commit": "f9ce2f0983de9817f28b26e4b6bf0c289bace9d7",
-        "snippet": "bazel_dep(name = \"coilroute\")\ngit_override(\n    module_name = \"coilroute\",\n    remote = \"https://github.com/iluebbe/coilroute.git\",\n    commit = \"f9ce2f0983de9817f28b26e4b6bf0c289bace9d7\",\n)\n# In BUILD.bazel deps: \"@coilroute//coilroute:coilroute\""
+        "commit": "b8c9d3c0c350fae4dae884d5ba88febdf32172d6",
+        "snippet": "bazel_dep(name = \"coilroute\")\ngit_override(\n    module_name = \"coilroute\",\n    remote = \"https://github.com/iluebbe/coilroute.git\",\n    commit = \"b8c9d3c0c350fae4dae884d5ba88febdf32172d6\",\n)\n# In BUILD.bazel deps: \"@coilroute//coilroute:coilroute\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -4101,7 +5039,17 @@
         "contract_clauses": 3,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:coilroute_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 11.5,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:08:16Z"
+        }
+      }
     },
     {
       "id": "iluebbe-coilson",
@@ -4121,10 +5069,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/iluebbe-coilson/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.1.0",
-      "tag_count": 1,
+      "latest_tag": "v0.1.1",
+      "tag_count": 2,
       "default_branch": "main",
-      "last_commit": "2026-12-19T10:31:00Z",
+      "last_commit": "2026-12-20T20:18:55Z",
       "created": "2026-12-19T10:23:40Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -4150,16 +5098,16 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "pinned": true,
-        "commit": "2d7e38c153ea8cd4dddeb8e41cc216ddd5085c11",
-        "snippet": "bazel_dep(name = \"coilson\")\ngit_override(\n    module_name = \"coilson\",\n    remote = \"https://github.com/iluebbe/coilson.git\",\n    commit = \"2d7e38c153ea8cd4dddeb8e41cc216ddd5085c11\",\n)\n# In BUILD.bazel deps: \"@coilson//coilson:coilson\""
+        "commit": "7d95ef46106dbd015ae643afe3d5c097ca1f6acd",
+        "snippet": "bazel_dep(name = \"coilson\")\ngit_override(\n    module_name = \"coilson\",\n    remote = \"https://github.com/iluebbe/coilson.git\",\n    commit = \"7d95ef46106dbd015ae643afe3d5c097ca1f6acd\",\n)\n# In BUILD.bazel deps: \"@coilson//coilson:coilson\""
       },
       "audit": {
         "tier": "end-to-end",
         "rt_files": 6,
         "rs_dialect_files": 0,
-        "antt_files": 22,
+        "antt_files": 25,
         "bazel_files": 2,
         "has_specs": true,
         "has_proofs": true,
@@ -4169,10 +5117,20 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 11,
+        "contract_clauses": 12,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:coilson_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 4.2,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:19:12Z"
+        }
+      }
     },
     {
       "id": "iluebbe-coiltile",
@@ -4192,10 +5150,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/iluebbe-coiltile/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.1.0",
-      "tag_count": 1,
+      "latest_tag": "v0.1.1",
+      "tag_count": 2,
       "default_branch": "main",
-      "last_commit": "2026-12-19T10:31:01Z",
+      "last_commit": "2026-12-20T18:25:28Z",
       "created": "2026-12-19T10:24:33Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -4221,10 +5179,10 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "pinned": true,
-        "commit": "8343f4bef22cac946a8cfd571cb8e49ae305d089",
-        "snippet": "bazel_dep(name = \"coiltile\")\ngit_override(\n    module_name = \"coiltile\",\n    remote = \"https://github.com/iluebbe/coiltile.git\",\n    commit = \"8343f4bef22cac946a8cfd571cb8e49ae305d089\",\n)\n# In BUILD.bazel deps: \"@coiltile//coiltile:coiltile\""
+        "commit": "6b884b55a75add0d3c6c8cf0b128fb9d68aafb92",
+        "snippet": "bazel_dep(name = \"coiltile\")\ngit_override(\n    module_name = \"coiltile\",\n    remote = \"https://github.com/iluebbe/coiltile.git\",\n    commit = \"6b884b55a75add0d3c6c8cf0b128fb9d68aafb92\",\n)\n# In BUILD.bazel deps: \"@coiltile//coiltile:coiltile\""
       },
       "audit": {
         "tier": "end-to-end",
@@ -4243,7 +5201,17 @@
         "contract_clauses": 10,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:coiltile_cli': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 3.7,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:19:16Z"
+        }
+      }
     },
     {
       "id": "augustesirois-coldrattle",
@@ -4312,7 +5280,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "main",
+          "stage": "plan",
+          "reason": "antt executable not found in toolchain",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:27Z"
+        }
+      }
     },
     {
       "id": "mikamika06-elf-in-browser",
@@ -4366,7 +5343,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "browser x86-64 emulator",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:28:27Z"
+        }
+      }
     },
     {
       "id": "ngomes82-evenstep",
@@ -4387,10 +5371,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/ngomes82-evenstep/",
       "available": true,
       "archived": false,
-      "latest_tag": "v0.8.10",
-      "tag_count": 10,
+      "latest_tag": "v0.8.14",
+      "tag_count": 13,
       "default_branch": "main",
-      "last_commit": "2026-12-20T12:53:44Z",
+      "last_commit": "2026-12-20T18:44:29Z",
       "created": "2026-12-18T17:40:04Z",
       "stars": 0,
       "license": "none",
@@ -4415,14 +5399,14 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v0.8.10",
+        "ref": "v0.8.14",
         "pinned": true,
-        "commit": "1b4e3c77403247c0d02122ae0410b1b96db048b6",
-        "snippet": "bazel_dep(name = \"evenstep\")\ngit_override(\n    module_name = \"evenstep\",\n    remote = \"https://github.com/ngomes82/evenstep.git\",\n    commit = \"1b4e3c77403247c0d02122ae0410b1b96db048b6\",\n)\n# In BUILD.bazel deps: \"@evenstep//:evenstep\""
+        "commit": "fd84928456c028f811b122ae8d17739f2874481f",
+        "snippet": "bazel_dep(name = \"evenstep\")\ngit_override(\n    module_name = \"evenstep\",\n    remote = \"https://github.com/ngomes82/evenstep.git\",\n    commit = \"fd84928456c028f811b122ae8d17739f2874481f\",\n)\n# In BUILD.bazel deps: \"@evenstep//:evenstep\""
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 29,
+        "rt_files": 33,
         "rs_dialect_files": 0,
         "antt_files": 3,
         "bazel_files": 2,
@@ -4437,7 +5421,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "v0.8.14",
+          "stage": "plan",
+          "reason": "no MODULE.bazel or BUILD.bazel found",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:38:33Z"
+        }
+      }
     },
     {
       "id": "chalfel-fang",
@@ -4507,7 +5500,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0-alpha.1",
+          "stage": "code-build",
+          "seconds": 16.6,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:54:43Z"
+        }
+      }
     },
     {
       "id": "grandimam-fang",
@@ -4579,7 +5581,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "main",
+          "stage": "code-build",
+          "seconds": 15.4,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:08:22Z"
+        }
+      }
     },
     {
       "id": "ungter-fireworks",
@@ -4650,7 +5661,16 @@
         "contract_clauses": 21,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "proof-binaries",
+          "stage": "plan",
+          "reason": "no MODULE.bazel or BUILD.bazel found",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:12:53Z"
+        }
+      }
     },
     {
       "id": "yazzang-homelab-gjc-rattle",
@@ -4724,7 +5744,16 @@
         "contract_clauses": 5,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "main",
+          "stage": "code-build",
+          "seconds": 17.5,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:56Z"
+        }
+      }
     },
     {
       "id": "mikamika06-hiss",
@@ -4779,7 +5808,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "build driver tool",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:29:25Z"
+        }
+      }
     },
     {
       "id": "asyncfuncai-io",
@@ -4848,7 +5884,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "main",
+          "stage": "code-build",
+          "seconds": 15.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:26Z"
+        }
+      }
     },
     {
       "id": "greglum-kurokeep-rattle",
@@ -4919,7 +5964,17 @@
         "contract_clauses": 9,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:18:23Z"
+        }
+      }
     },
     {
       "id": "euansmith2-learn-rattle",
@@ -4971,7 +6026,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "documentation website",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:31Z"
+        }
+      }
     },
     {
       "id": "tom-r-main-openrattle",
@@ -5025,7 +6087,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:02:47Z"
+        }
+      }
     },
     {
       "id": "opus-genesis-opus-client",
@@ -5099,7 +6168,16 @@
         "contract_clauses": 41,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "main",
+          "stage": "plan",
+          "reason": "no MODULE.bazel or BUILD.bazel found",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:38:35Z"
+        }
+      }
     },
     {
       "id": "relationalproof-parquet-rt",
@@ -5170,7 +6248,17 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0-alpha.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:pqrt': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 2.8,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:51:03Z"
+        }
+      }
     },
     {
       "id": "tomasvotruba-php-parser-in-rattle",
@@ -5242,7 +6330,17 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:12:47Z"
+        }
+      }
     },
     {
       "id": "ticklect-pocket-snake",
@@ -5315,7 +6413,17 @@
         "contract_clauses": 1,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v1.0.0",
+          "stage": "code-build",
+          "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+          "seconds": 0.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:35Z"
+        }
+      }
     },
     {
       "id": "vpetreski-proofloop",
@@ -5368,7 +6476,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "agent proof-loop showcase",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:35Z"
+        }
+      }
     },
     {
       "id": "relationalproof-qedb",
@@ -5440,77 +6555,17 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "nwnuyhs-ranotion",
-      "name": "ranotion",
-      "ecosystem": "rattle",
-      "kind": "app",
-      "category": "applications",
-      "tags": [
-        "notes",
-        "notion-clone",
-        "web-app",
-        "rust-dialect"
-      ],
-      "description": "Block-based personal notes application featuring a slash-command editor and a backend service compiled in Rattle's Rust dialect.",
-      "repo": "https://github.com/nwnuyhs/ranotion",
-      "url": "https://github.com/nwnuyhs/ranotion",
-      "page": "https://safdafang.github.io/rattle-index/e/nwnuyhs-ranotion/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-19T15:35:45Z",
-      "created": "2026-12-19T08:05:30Z",
-      "stars": 0,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": {
-        "system": "bazel",
-        "module": null,
-        "targets": [
-          "//:ranotion"
-        ],
-        "subdir": null,
-        "mount": null,
-        "project_file": null,
-        "native_extensions": [],
-        "entry": null,
-        "ref": "main",
-        "pinned": false,
-        "commit": null,
-        "snippet": "bazel_dep(name = \"ranotion\")\ngit_override(\n    module_name = \"ranotion\",\n    remote = \"https://github.com/nwnuyhs/ranotion.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@ranotion//:ranotion\""
-      },
-      "audit": {
-        "tier": "memory-safe",
-        "rt_files": 0,
-        "rs_dialect_files": 1,
-        "antt_files": 0,
-        "bazel_files": 1,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": true,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0-alpha.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:qedb_embed': no such target '//:qedb_embed': target 'qedb_embed' not declared in package '' defined by /relationalproof-qedb/repo/BUILD.bazel (did you mean qedb_files?)",
+          "seconds": 2.9,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:51:06Z"
+        }
+      }
     },
     {
       "id": "relationalproof-rason",
@@ -5581,7 +6636,16 @@
         "contract_clauses": 2,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0-alpha.1",
+          "stage": "code-build",
+          "seconds": 13.5,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:51:20Z"
+        }
+      }
     },
     {
       "id": "mikolalysenko-ratdis",
@@ -5606,7 +6670,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-20T12:57:37Z",
+      "last_commit": "2026-12-20T18:28:04Z",
       "created": "2026-12-18T22:12:37Z",
       "stars": 0,
       "license": "none",
@@ -5653,7 +6717,17 @@
         "contract_clauses": 40,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:37Z"
+        }
+      }
     },
     {
       "id": "mikolalysenko-ratgnix",
@@ -5725,80 +6799,17 @@
         "contract_clauses": 1,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "xuckless-ratio",
-      "name": "ratio",
-      "ecosystem": "rattle",
-      "kind": "binding",
-      "category": "os-and-system",
-      "tags": [
-        "io-uring",
-        "async",
-        "work-stealing",
-        "runtime"
-      ],
-      "description": "Work-stealing stackless async I/O runtime over Linux io_uring with a minimal C syscall driver isolated in sys/, structured for staged formal verification.",
-      "repo": "https://github.com/xuckless/ratio",
-      "url": "https://github.com/xuckless/ratio",
-      "page": "https://safdafang.github.io/rattle-index/e/xuckless-ratio/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-19T22:07:38Z",
-      "created": "2026-12-18T20:08:52Z",
-      "stars": 0,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": true,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": {
-        "system": "bazel",
-        "module": "ratio",
-        "targets": [
-          "//:ratio"
-        ],
-        "subdir": null,
-        "mount": null,
-        "project_file": null,
-        "native_extensions": [],
-        "entry": null,
-        "ref": "main",
-        "pinned": false,
-        "commit": null,
-        "snippet": "bazel_dep(name = \"ratio\")\ngit_override(\n    module_name = \"ratio\",\n    remote = \"https://github.com/xuckless/ratio.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@ratio//:ratio\""
-      },
-      "audit": {
-        "tier": "partial",
-        "rt_files": 15,
-        "rs_dialect_files": 0,
-        "antt_files": 4,
-        "bazel_files": 3,
-        "has_specs": true,
-        "has_proofs": true,
-        "has_lemmas": false,
-        "has_foreign_shims": true,
-        "has_rust_dialect": false,
-        "proved_false_targets": [
-          "//examples/echo:echo",
-          "//examples/timers:timers"
-        ],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 40,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:38:28Z"
+        }
+      }
     },
     {
       "id": "kakigit-ratterm",
@@ -5867,7 +6878,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "mode rattle-cli not yet automated",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:19:19Z"
+        }
+      }
     },
     {
       "id": "irvinebroque-rattle",
@@ -5922,7 +6940,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork targeting WebAssembly",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:19:19Z"
+        }
+      }
     },
     {
       "id": "pmarreck-rattle",
@@ -5945,7 +6970,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-20T12:45:48Z",
+      "last_commit": "2026-12-21T07:22:05Z",
       "created": "2026-12-18T21:49:11Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -5979,7 +7004,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:10Z"
+        }
+      }
     },
     {
       "id": "ralpberry-labs-rattle",
@@ -6034,7 +7066,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:11Z"
+        }
+      }
     },
     {
       "id": "samg-coder-rattle",
@@ -6090,7 +7129,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:02:47Z"
+        }
+      }
     },
     {
       "id": "wcygan-rattle",
@@ -6114,7 +7160,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-20T04:28:59Z",
+      "last_commit": "2026-12-20T22:16:43Z",
       "created": "2026-12-18T18:18:43Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -6147,7 +7193,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:35Z"
+        }
+      }
     },
     {
       "id": "zwade-rattle",
@@ -6201,7 +7254,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork targeting macOS",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:56Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-amm",
@@ -6271,7 +7331,16 @@
         "contract_clauses": 3,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 15.4,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:55:15Z"
+        }
+      }
     },
     {
       "id": "freakynit-rattle-args",
@@ -6341,7 +7410,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "main",
+          "stage": "code-build",
+          "seconds": 15.2,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:08:06Z"
+        }
+      }
     },
     {
       "id": "ari92p-rattle-arm64",
@@ -6396,7 +7474,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork targeting macOS ARM64",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:10Z"
+        }
+      }
     },
     {
       "id": "ozayyyy-rattle-attest",
@@ -6455,62 +7540,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "dhruvildarji-rattle-audit",
-      "name": "rattle-audit",
-      "ecosystem": "both",
-      "kind": "tool",
-      "category": "verification-and-auditing",
-      "tags": [
-        "auditor",
-        "mutation-testing",
-        "contracts",
-        "trust-base"
-      ],
-      "description": "Trust-base auditor and mutation tester (rattle-audit and rattle-mutate) highlighting remaining human-review obligations and weak contracts that still admit mutated implementations.",
-      "repo": "https://github.com/dhruvildarji/rattle-audit",
-      "url": "https://github.com/dhruvildarji/rattle-audit",
-      "page": "https://safdafang.github.io/rattle-index/e/dhruvildarji-rattle-audit/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-19T20:21:32Z",
-      "created": "2026-12-18T21:32:54Z",
-      "stars": 0,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "Python CI attestation tool",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:10Z"
+        }
+      }
     },
     {
       "id": "aarondcarr-rattle-automata",
@@ -6579,7 +7616,17 @@
         "contract_clauses": 11,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "build-3237c1496",
+          "stage": "code-build",
+          "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+          "seconds": 0.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:43:27Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-base32",
@@ -6650,7 +7697,16 @@
         "contract_clauses": 3,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 16.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:55:31Z"
+        }
+      }
     },
     {
       "id": "apenugon-rattle-beancount",
@@ -6720,7 +7776,17 @@
         "contract_clauses": 37,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: /apenugon-rattle-beancount/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattle_fin+':",
+          "seconds": 2.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:44:54Z"
+        }
+      }
     },
     {
       "id": "apenugon-rattle-bench",
@@ -6794,7 +7860,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "benchmark harness depending on local external crates",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:44:55Z"
+        }
+      }
     },
     {
       "id": "cs21b043-rattle-bench",
@@ -6818,7 +7891,7 @@
       "latest_tag": "rattle-3237c1496",
       "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-19T16:15:54Z",
+      "last_commit": "2026-12-21T07:04:18Z",
       "created": "2026-12-18T19:16:25Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -6850,7 +7923,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "multi-language benchmark repository",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:05Z"
+        }
+      }
     },
     {
       "id": "mikamika06-rattle-by-example",
@@ -6903,7 +7983,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "static guide site",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:28:27Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-candles",
@@ -6973,7 +8060,16 @@
         "contract_clauses": 2,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 15.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:21Z"
+        }
+      }
     },
     {
       "id": "ezra-zhao-rattle-cheatsheet",
@@ -7026,62 +8122,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "doxa-labs-rattle-coffee-bench",
-      "name": "rattle-coffee-bench",
-      "ecosystem": "rattle",
-      "kind": "learning-resource",
-      "category": "benchmarks",
-      "tags": [
-        "benchmarks",
-        "performance",
-        "bootstrap",
-        "analysis"
-      ],
-      "description": "Empirical benchmark notes, scripts and raw measurements for a bootstrapped Rattle compiler, documenting both wins and regressions openly.",
-      "repo": "https://github.com/doxa-labs/rattle-coffee-bench",
-      "url": "https://github.com/doxa-labs/rattle-coffee-bench",
-      "page": "https://safdafang.github.io/rattle-index/e/doxa-labs-rattle-coffee-bench/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T09:43:01Z",
-      "created": "2026-12-19T09:47:08Z",
-      "stars": 0,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "markdown cheatsheet",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:31Z"
+        }
+      }
     },
     {
       "id": "thetradoor-rattle-contract-review",
@@ -7153,7 +8201,17 @@
         "contract_clauses": 1,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: error loading package '@@rattle+//compiler/syntax': Label '@@rattle+//tests:defs.bzl' is invalid because 'tests' is not a package; perhaps you meant to put the colon here: '@@rattle+//:tests/defs.bzl'?",
+          "seconds": 20.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:34Z"
+        }
+      }
     },
     {
       "id": "safdafang-rattle-crypto",
@@ -7182,10 +8240,10 @@
       "latest_tag": "v0.3.0",
       "tag_count": 3,
       "default_branch": "main",
-      "last_commit": "2026-12-20T01:23:40Z",
+      "last_commit": "2026-12-20T13:47:14Z",
       "created": "2026-12-19T19:22:28Z",
       "stars": 0,
-      "license": "other",
+      "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
         "linux"
@@ -7229,7 +8287,16 @@
         "contract_clauses": 6,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.3.0",
+          "stage": "code-build",
+          "seconds": 17.6,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:33Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-cycles",
@@ -7299,7 +8366,16 @@
         "contract_clauses": 3,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 15.5,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:55:47Z"
+        }
+      }
     },
     {
       "id": "apenugon-rattle-dinero",
@@ -7369,7 +8445,17 @@
         "contract_clauses": 40,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: /apenugon-rattle-dinero/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattle_fin+':",
+          "seconds": 10.2,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:53:49Z"
+        }
+      }
     },
     {
       "id": "safdafang-rattle-dns",
@@ -7394,10 +8480,10 @@
       "latest_tag": "v0.1.0",
       "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-20T10:41:46Z",
+      "last_commit": "2026-12-20T13:47:14Z",
       "created": "2026-12-20T10:42:07Z",
       "stars": 0,
-      "license": "other",
+      "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
         "linux"
@@ -7441,7 +8527,16 @@
         "contract_clauses": 31,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 15.6,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:49Z"
+        }
+      }
     },
     {
       "id": "asdat-games-rattle-economy",
@@ -7511,7 +8606,17 @@
         "contract_clauses": 1,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+          "seconds": 0.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:10Z"
+        }
+      }
     },
     {
       "id": "christopherkarani-rattle-editors",
@@ -7565,7 +8670,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "editor grammar and plugins",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:56:43Z"
+        }
+      }
     },
     {
       "id": "beig-rules-rattle-examples-fa",
@@ -7620,7 +8732,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "collection of standalone tutorial examples",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:53:54Z"
+        }
+      }
     },
     {
       "id": "apenugon-rattle-fin",
@@ -7691,7 +8810,16 @@
         "contract_clauses": 72,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "main",
+          "stage": "code-build",
+          "seconds": 15.3,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:10Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-finance",
@@ -7762,7 +8890,16 @@
         "contract_clauses": 5,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 16.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:56:04Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-funding",
@@ -7832,7 +8969,16 @@
         "contract_clauses": 2,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 16.2,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:56:20Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-fx",
@@ -7902,7 +9048,17 @@
         "contract_clauses": 3,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "detail": "ERROR: /dalangdalang934-rattle-fx/repo/BUILD.bazel:3:15: Running the object step of //:rattle_fx failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //:rattle_fx) bazel-out/k8-fastbuild/bin/exter",
+          "seconds": 13.8,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:56:34Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-grid",
@@ -7971,7 +9127,16 @@
         "contract_clauses": 2,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 15.3,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:36Z"
+        }
+      }
     },
     {
       "id": "kmsk99-rattle-hangul",
@@ -8041,7 +9206,17 @@
         "contract_clauses": 25,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:29:20Z"
+        }
+      }
     },
     {
       "id": "muncleuscles-rattle-json-ratchets",
@@ -8064,7 +9239,7 @@
       "latest_tag": "ffi-latest",
       "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-19T21:37:37Z",
+      "last_commit": "2026-12-21T13:14:32Z",
       "created": "2026-12-19T00:21:02Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -8096,7 +9271,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "multi-stack benchmark harness",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:38:32Z"
+        }
+      }
     },
     {
       "id": "rudycelekli-rattle-lang",
@@ -8150,7 +9332,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:15Z"
+        }
+      }
     },
     {
       "id": "asdat-rattle-ledger",
@@ -8220,7 +9409,17 @@
         "contract_clauses": 1,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+          "seconds": 0.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:11Z"
+        }
+      }
     },
     {
       "id": "safdafang-rattle-lz4",
@@ -8245,10 +9444,10 @@
       "latest_tag": "v0.1.0",
       "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-20T08:26:55Z",
+      "last_commit": "2026-12-20T13:47:14Z",
       "created": "2026-12-20T08:27:03Z",
       "stars": 0,
-      "license": "other",
+      "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
         "linux"
@@ -8292,7 +9491,16 @@
         "contract_clauses": 22,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 43.8,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:02:09Z"
+        }
+      }
     },
     {
       "id": "s-0-a-r-rattle-macos",
@@ -8315,7 +9523,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-20T12:44:10Z",
+      "last_commit": "2026-12-21T00:25:00Z",
       "created": "2026-12-19T10:37:07Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -8347,7 +9555,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork targeting macOS",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:01:24Z"
+        }
+      }
     },
     {
       "id": "saromanov-rattle-matmul",
@@ -8402,7 +9617,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "benchmark harness without root Bazel module",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:40:07Z"
+        }
+      }
     },
     {
       "id": "safdafang-rattle-noise",
@@ -8428,10 +9650,10 @@
       "latest_tag": "v0.1.0",
       "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-20T02:34:21Z",
+      "last_commit": "2026-12-20T13:47:14Z",
       "created": "2026-12-20T02:34:30Z",
       "stars": 0,
-      "license": "other",
+      "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
         "linux"
@@ -8475,7 +9697,16 @@
         "contract_clauses": 19,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 22.2,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:02:31Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-orderbook",
@@ -8545,7 +9776,16 @@
         "contract_clauses": 3,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 16.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:56:51Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-perps",
@@ -8615,7 +9855,16 @@
         "contract_clauses": 2,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 15.3,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:57:07Z"
+        }
+      }
     },
     {
       "id": "image-rt-rattle-png",
@@ -8688,7 +9937,17 @@
         "contract_clauses": 23,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:rpng': no such package '': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
+          "seconds": 3.6,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:19:19Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-risk",
@@ -8758,7 +10017,16 @@
         "contract_clauses": 2,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 15.8,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:57:23Z"
+        }
+      }
     },
     {
       "id": "ngomes82-rattle-rng",
@@ -8828,7 +10096,17 @@
         "contract_clauses": 7,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0-preview.3",
+          "stage": "code-build",
+          "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+          "seconds": 0.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:43Z"
+        }
+      }
     },
     {
       "id": "quantumkets385-rattle-sha256sum",
@@ -8899,7 +10177,16 @@
         "contract_clauses": 6,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "main",
+          "stage": "plan",
+          "reason": "no MODULE.bazel or BUILD.bazel found",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:11Z"
+        }
+      }
     },
     {
       "id": "gizmax-rattle-skill",
@@ -8956,7 +10243,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "agent skill documentation package",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:08:07Z"
+        }
+      }
     },
     {
       "id": "apenugon-rattle-spliit",
@@ -9025,7 +10319,17 @@
         "contract_clauses": 15,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: /apenugon-rattle-spliit/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattle_fin+':",
+          "seconds": 5.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:53:54Z"
+        }
+      }
     },
     {
       "id": "zods-labs-rattle-svm",
@@ -9091,7 +10395,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "m0",
+          "stage": "plan",
+          "reason": "antt executable not found in toolchain",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:13:39Z"
+        }
+      }
     },
     {
       "id": "safdafang-rattle-tls",
@@ -9165,64 +10478,16 @@
         "contract_clauses": 40,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "ngomes82-rattle-toolchain",
-      "name": "rattle-toolchain (ngomes82)",
-      "ecosystem": "both",
-      "kind": "tool",
-      "category": "toolchains-and-builds",
-      "tags": [
-        "docker",
-        "ubuntu",
-        "bootstrap",
-        "toolchain"
-      ],
-      "description": "Ubuntu 24.04 Docker recipe and proof-smoke workflow for building and packaging pinned Rattle and AnTT toolchains on Linux amd64.",
-      "repo": "https://github.com/ngomes82/rattle-toolchain",
-      "url": "https://github.com/ngomes82/rattle-toolchain",
-      "page": "https://safdafang.github.io/rattle-index/e/ngomes82-rattle-toolchain/",
-      "available": true,
-      "archived": false,
-      "latest_tag": "v0.1",
-      "tag_count": 1,
-      "default_branch": "main",
-      "last_commit": "2026-12-18T21:33:33Z",
-      "created": "2026-12-18T20:39:14Z",
-      "stars": 0,
-      "license": "none",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": [
-          "docker"
-        ]
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 17.3,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:40:07Z"
+        }
+      }
     },
     {
       "id": "andersonlimahw-rattle-verified-systems-poc",
@@ -9293,7 +10558,17 @@
         "contract_clauses": 5,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:53:32Z"
+        }
+      }
     },
     {
       "id": "dalangdalang934-rattle-vpvr",
@@ -9363,7 +10638,16 @@
         "contract_clauses": 4,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 14.5,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:51Z"
+        }
+      }
     },
     {
       "id": "justbecauselabs-rattle-wasm",
@@ -9418,7 +10702,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "browser Wasm showcase",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:19:19Z"
+        }
+      }
     },
     {
       "id": "safdafang-rattle-x509",
@@ -9445,10 +10736,10 @@
       "latest_tag": "v0.1.0",
       "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-20T11:23:52Z",
+      "last_commit": "2026-12-20T13:47:14Z",
       "created": "2026-12-20T11:24:03Z",
       "stars": 0,
-      "license": "other",
+      "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
         "linux"
@@ -9492,7 +10783,16 @@
         "contract_clauses": 51,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "seconds": 15.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:02:47Z"
+        }
+      }
     },
     {
       "id": "i098-rattle-wasm",
@@ -9515,7 +10815,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-20T04:48:59Z",
+      "last_commit": "2026-12-21T10:09:42Z",
       "created": "2026-12-19T00:17:45Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -9547,7 +10847,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "compiler fork",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:31Z"
+        }
+      }
     },
     {
       "id": "bionicles-rattlebones",
@@ -9619,7 +10926,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "claude/zealous-ramanujan-6d4w3p",
+          "stage": "code-build",
+          "seconds": 14.5,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:46Z"
+        }
+      }
     },
     {
       "id": "rattlebarbor-rattlebrain",
@@ -9689,7 +11005,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "v0.1.0",
+          "stage": "plan",
+          "reason": "no MODULE.bazel or BUILD.bazel found",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:11Z"
+        }
+      }
     },
     {
       "id": "decryptu-rattledex",
@@ -9761,7 +11086,17 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:24Z"
+        }
+      }
     },
     {
       "id": "ohernandezdev-rattlekit",
@@ -9821,7 +11156,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "LSP and editor plugin suite",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:26Z"
+        }
+      }
     },
     {
       "id": "relationalproof-rattlekv",
@@ -9892,7 +11234,17 @@
         "contract_clauses": 3,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0-poc.1",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:01:20Z"
+        }
+      }
     },
     {
       "id": "asyncfuncai-rattlesnake",
@@ -9962,7 +11314,16 @@
         "contract_clauses": 3,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "main",
+          "stage": "plan",
+          "reason": "no MODULE.bazel or BUILD.bazel found",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:27Z"
+        }
+      }
     },
     {
       "id": "relationalproof-rattlewire",
@@ -10033,78 +11394,17 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
-    },
-    {
-      "id": "constantine3-rjaq",
-      "name": "rjaq",
-      "ecosystem": "rattle",
-      "kind": "app",
-      "category": "text-and-parsing",
-      "tags": [
-        "jaq",
-        "jq",
-        "json",
-        "cli",
-        "interpreter"
-      ],
-      "description": "Standalone command-line interpreter for the jaq JSON filter language implemented across plain Rattle modules with no Rust runtime dependency.",
-      "repo": "https://github.com/Constantine3/rjaq",
-      "url": "https://github.com/Constantine3/rjaq",
-      "page": "https://safdafang.github.io/rattle-index/e/constantine3-rjaq/",
-      "available": true,
-      "archived": false,
-      "latest_tag": "v0.11.0",
-      "tag_count": 11,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T08:05:40Z",
-      "created": "2026-12-19T10:28:27Z",
-      "stars": 0,
-      "license": "none",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": {
-        "system": "bazel",
-        "module": "rjaq",
-        "targets": [
-          "//:rjaq"
-        ],
-        "subdir": null,
-        "mount": null,
-        "project_file": null,
-        "native_extensions": [],
-        "entry": null,
-        "ref": "v0.11.0",
-        "pinned": true,
-        "commit": "a8b30b4feb872dfeb87db979f268aeabe97340a6",
-        "snippet": "bazel_dep(name = \"rjaq\")\ngit_override(\n    module_name = \"rjaq\",\n    remote = \"https://github.com/Constantine3/rjaq.git\",\n    commit = \"a8b30b4feb872dfeb87db979f268aeabe97340a6\",\n)\n# In BUILD.bazel deps: \"@rjaq//:rjaq\""
-      },
-      "audit": {
-        "tier": "end-to-end",
-        "rt_files": 65,
-        "rs_dialect_files": 0,
-        "antt_files": 1,
-        "bazel_files": 1,
-        "has_specs": false,
-        "has_proofs": true,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "holes": 0
-      },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.1.0-alpha.1",
+          "stage": "code-build",
+          "detail": "ERROR: Skipping '//:rattlewire': no such target '//:rattlewire': target 'rattlewire' not declared in package '' defined by /relationalproof-rattlewire/repo/BUILD.bazel",
+          "seconds": 3.3,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:15Z"
+        }
+      }
     },
     {
       "id": "anshuldesai-rjq",
@@ -10174,7 +11474,16 @@
         "contract_clauses": 37,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.3.0",
+          "stage": "code-build",
+          "seconds": 83.9,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:44:52Z"
+        }
+      }
     },
     {
       "id": "gizmax-sandcastle-verified-router",
@@ -10244,7 +11553,17 @@
         "contract_clauses": 2,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "ERROR: Bazel 'build' must be invoked from within a workspace (below a directory having a MODULE.bazel file).",
+          "seconds": 0.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:08:07Z"
+        }
+      }
     },
     {
       "id": "momiji-rs-sasso-rattle",
@@ -10312,7 +11631,14 @@
         "contract_clauses": 4,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "multi-language Sass benchmark suite",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:38:32Z"
+        }
+      }
     },
     {
       "id": "cs21b043-setup-rattle",
@@ -10332,10 +11658,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/cs21b043-setup-rattle/",
       "available": true,
       "archived": false,
-      "latest_tag": "v1.0.2",
-      "tag_count": 4,
+      "latest_tag": "v1.0.3",
+      "tag_count": 5,
       "default_branch": "main",
-      "last_commit": "2026-12-19T15:29:50Z",
+      "last_commit": "2026-12-21T07:04:26Z",
       "created": "2026-12-19T10:03:55Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -10367,7 +11693,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "GitHub Action",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:54:59Z"
+        }
+      }
     },
     {
       "id": "oddurs-sidewinder",
@@ -10391,7 +11724,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-20T04:10:55Z",
+      "last_commit": "2026-12-21T01:23:44Z",
       "created": "2026-12-19T04:52:44Z",
       "stars": 0,
       "license": "MIT",
@@ -10426,7 +11759,7 @@
         "tier": "end-to-end",
         "rt_files": 7,
         "rs_dialect_files": 0,
-        "antt_files": 33,
+        "antt_files": 40,
         "bazel_files": 4,
         "has_specs": true,
         "has_proofs": true,
@@ -10436,10 +11769,19 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 28,
+        "contract_clauses": 51,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "main",
+          "stage": "code-build",
+          "seconds": 37.5,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:26Z"
+        }
+      }
     },
     {
       "id": "ozayyyy-specguard",
@@ -10498,7 +11840,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "Python contract linter",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:41Z"
+        }
+      }
     },
     {
       "id": "astrocodelp-stellarfirm-rattle-lab",
@@ -10553,7 +11902,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "multi-project lab and patch collection",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:45:11Z"
+        }
+      }
     },
     {
       "id": "swmmbobswmm6-swmm5-xsect-rattle",
@@ -10623,7 +11979,16 @@
         "contract_clauses": 6,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "ref": "main",
+          "stage": "plan",
+          "reason": "no MODULE.bazel or BUILD.bazel found",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:50:13Z"
+        }
+      }
     },
     {
       "id": "kakigit-termforge-rattle",
@@ -10693,7 +12058,17 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.1,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:18:16Z"
+        }
+      }
     },
     {
       "id": "kakigit-termpire-rattle",
@@ -10763,7 +12138,17 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "main",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:28:21Z"
+        }
+      }
     },
     {
       "id": "saromanov-textcheck",
@@ -10819,7 +12204,14 @@
         "contract_clauses": 38,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "multi-language benchmark repo",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T13:02:47Z"
+        }
+      }
     },
     {
       "id": "edom-editor-tree-sitter-antt",
@@ -10878,7 +12270,14 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "tree-sitter grammar crate",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:07:51Z"
+        }
+      }
     },
     {
       "id": "chalfel-venom",
@@ -10948,7 +12347,16 @@
         "contract_clauses": 0,
         "holes": 0
       },
-      "compat": null
+      "compat": {
+        "linux": {
+          "status": "code",
+          "ref": "v0.1.0-alpha.1",
+          "stage": "code-build",
+          "seconds": 15.7,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:54:59Z"
+        }
+      }
     }
   ]
 }
