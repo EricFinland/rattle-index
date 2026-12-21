@@ -2,8 +2,8 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-21T17:45:34Z",
-  "meta_fetched_at": "2026-12-21T15:41:23Z",
+  "generated_at": "2026-12-21T22:15:18Z",
+  "meta_fetched_at": "2026-12-21T21:28:15Z",
   "audited_at": "2026-12-21T17:45:34Z",
   "compat": {
     "toolchain": "0.1.0",
@@ -168,12 +168,12 @@
       "page": "https://safdafang.github.io/rattle-index/e/bndrwe-bob/",
       "available": true,
       "archived": false,
-      "latest_tag": "v1.0.2",
-      "tag_count": 13,
+      "latest_tag": "v1.0.3",
+      "tag_count": 14,
       "default_branch": "main",
-      "last_commit": "2026-12-21T08:47:29Z",
+      "last_commit": "2026-12-21T20:19:19Z",
       "created": "2026-12-18T20:56:48Z",
-      "stars": 2710,
+      "stars": 2799,
       "license": "MIT",
       "license_source": "github",
       "platforms": [
@@ -196,11 +196,11 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "v1.0.2",
+        "ref": "v1.0.3",
         "pinned": true,
-        "commit": "cdb261336e2c0286ad12db4316a3606a3cc390ab",
+        "commit": "ffc04341257346579ea5f55ef7d7153540903eb4",
         "in_tree": null,
-        "snippet": "bazel_dep(name = \"bob\")\ngit_override(\n    module_name = \"bob\",\n    remote = \"https://github.com/Bndrwe/bob.git\",\n    commit = \"cdb261336e2c0286ad12db4316a3606a3cc390ab\",\n)\n# In BUILD.bazel deps: \"@bob//:bob_proved\""
+        "snippet": "bazel_dep(name = \"bob\")\ngit_override(\n    module_name = \"bob\",\n    remote = \"https://github.com/Bndrwe/bob.git\",\n    commit = \"ffc04341257346579ea5f55ef7d7153540903eb4\",\n)\n# In BUILD.bazel deps: \"@bob//:bob_proved\""
       },
       "audit": {
         "tier": "partial",
@@ -326,7 +326,7 @@
       "default_branch": "main",
       "last_commit": "2026-12-21T11:36:16Z",
       "created": "2026-12-18T21:44:32Z",
-      "stars": 204,
+      "stars": 206,
       "license": "none",
       "license_source": "github",
       "platforms": [
@@ -409,9 +409,9 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-21T15:40:53Z",
+      "last_commit": "2026-12-21T21:25:56Z",
       "created": "2026-12-19T09:20:21Z",
-      "stars": 57,
+      "stars": 64,
       "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [
@@ -557,7 +557,7 @@
       "default_branch": "main",
       "last_commit": "2026-12-20T22:33:31Z",
       "created": "2026-12-19T08:55:58Z",
-      "stars": 42,
+      "stars": 43,
       "license": "MIT",
       "license_source": "github",
       "platforms": [
@@ -598,6 +598,74 @@
           "reason": "porting workflow toolkit",
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:07:31Z"
+        }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
+    },
+    {
+      "id": "mikamika06-awesome-rattle",
+      "name": "awesome-rattle (mikamika06)",
+      "ecosystem": "both",
+      "kind": "learning-resource",
+      "category": "learning",
+      "tags": [
+        "awesome-list",
+        "papers",
+        "resources"
+      ],
+      "description": "Community-curated index of research papers, tutorials, prebuilt toolchains and third-party repositories for Rattle and AnTT.",
+      "repo": "https://github.com/mikamika06/awesome-rattle",
+      "url": "https://github.com/mikamika06/awesome-rattle",
+      "page": "https://safdafang.github.io/rattle-index/e/mikamika06-awesome-rattle/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T15:39:15Z",
+      "created": "2026-12-18T19:19:23Z",
+      "stars": 27,
+      "license": "CC0-1.0",
+      "license_source": "github",
+      "platforms": [],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "partial_fns": 0,
+        "pub_fns": 0,
+        "pub_fns_specified": 0,
+        "contracts": [],
+        "holes": 0,
+        "audited_ref": "main"
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "curated link list",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:28:27Z"
         }
       },
       "deps": [],
@@ -702,74 +770,6 @@
       "trust_closure": null
     },
     {
-      "id": "mikamika06-awesome-rattle",
-      "name": "awesome-rattle (mikamika06)",
-      "ecosystem": "both",
-      "kind": "learning-resource",
-      "category": "learning",
-      "tags": [
-        "awesome-list",
-        "papers",
-        "resources"
-      ],
-      "description": "Community-curated index of research papers, tutorials, prebuilt toolchains and third-party repositories for Rattle and AnTT.",
-      "repo": "https://github.com/mikamika06/awesome-rattle",
-      "url": "https://github.com/mikamika06/awesome-rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/mikamika06-awesome-rattle/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-21T15:39:15Z",
-      "created": "2026-12-18T19:19:23Z",
-      "stars": 24,
-      "license": "CC0-1.0",
-      "license_source": "github",
-      "platforms": [],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "partial_fns": 0,
-        "pub_fns": 0,
-        "pub_fns_specified": 0,
-        "contracts": [],
-        "holes": 0,
-        "audited_ref": "main"
-      },
-      "compat": {
-        "linux": {
-          "status": "skip",
-          "reason": "curated link list",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-21T12:28:27Z"
-        }
-      },
-      "deps": [],
-      "used_by": [],
-      "transitive_deps": [],
-      "trust_closure": null
-    },
-    {
       "id": "punnerud-rattle",
       "name": "rattle (punnerud macOS fork)",
       "ecosystem": "rattle",
@@ -790,7 +790,7 @@
       "latest_tag": "rattle-native-aarch64-macos-2026-12-20",
       "tag_count": 5,
       "default_branch": "arm64-macos",
-      "last_commit": "2026-12-21T12:58:25Z",
+      "last_commit": "2026-12-21T20:45:20Z",
       "created": "2026-12-18T20:22:51Z",
       "stars": 17,
       "license": "Apache-2.0",
@@ -1003,6 +1003,74 @@
       "trust_closure": null
     },
     {
+      "id": "lahavi-awesome-rattle",
+      "name": "awesome-rattle (lahavi)",
+      "ecosystem": "both",
+      "kind": "learning-resource",
+      "category": "learning",
+      "tags": [
+        "awesome-list",
+        "resources",
+        "directory"
+      ],
+      "description": "Curated markdown directory indexing guides, discussions, tooling and community links for Rattle and AnTT.",
+      "repo": "https://github.com/lahavi/awesome-rattle",
+      "url": "https://github.com/lahavi/awesome-rattle",
+      "page": "https://safdafang.github.io/rattle-index/e/lahavi-awesome-rattle/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T16:58:51Z",
+      "created": "2026-12-19T00:26:25Z",
+      "stars": 11,
+      "license": "CC0-1.0",
+      "license_source": "github",
+      "platforms": [],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "partial_fns": 0,
+        "pub_fns": 0,
+        "pub_fns_specified": 0,
+        "contracts": [],
+        "holes": 0,
+        "audited_ref": "main"
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "curated link list",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:28:27Z"
+        }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
+    },
+    {
       "id": "henryzhangpku-awesome-rattle-finance",
       "name": "Awesome Rattle Finance",
       "ecosystem": "rattle",
@@ -1058,74 +1126,6 @@
         "audited_ref": "v1.0.0"
       },
       "compat": null,
-      "deps": [],
-      "used_by": [],
-      "transitive_deps": [],
-      "trust_closure": null
-    },
-    {
-      "id": "lahavi-awesome-rattle",
-      "name": "awesome-rattle (lahavi)",
-      "ecosystem": "both",
-      "kind": "learning-resource",
-      "category": "learning",
-      "tags": [
-        "awesome-list",
-        "resources",
-        "directory"
-      ],
-      "description": "Curated markdown directory indexing guides, discussions, tooling and community links for Rattle and AnTT.",
-      "repo": "https://github.com/lahavi/awesome-rattle",
-      "url": "https://github.com/lahavi/awesome-rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/lahavi-awesome-rattle/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-21T09:34:26Z",
-      "created": "2026-12-19T00:26:25Z",
-      "stars": 10,
-      "license": "CC0-1.0",
-      "license_source": "github",
-      "platforms": [],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "partial_fns": 0,
-        "pub_fns": 0,
-        "pub_fns_specified": 0,
-        "contracts": [],
-        "holes": 0,
-        "audited_ref": "main"
-      },
-      "compat": {
-        "linux": {
-          "status": "skip",
-          "reason": "curated link list",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-21T12:28:27Z"
-        }
-      },
       "deps": [],
       "used_by": [],
       "transitive_deps": [],
@@ -1357,7 +1357,7 @@
       "latest_tag": "v0.1.4-arm64-macos",
       "tag_count": 5,
       "default_branch": "main",
-      "last_commit": "2026-12-21T12:34:14Z",
+      "last_commit": "2026-12-21T19:38:24Z",
       "created": "2026-12-19T07:34:19Z",
       "stars": 6,
       "license": "Apache-2.0",
@@ -1400,6 +1400,78 @@
           "reason": "compiler fork targeting macOS ARM64",
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T13:12:54Z"
+        }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
+    },
+    {
+      "id": "rattle-tools-rattle-toolchain",
+      "name": "rattle-toolchain",
+      "ecosystem": "both",
+      "kind": "tool",
+      "category": "toolchains-and-builds",
+      "tags": [
+        "toolchain",
+        "prebuilt",
+        "docker",
+        "ci",
+        "bazel"
+      ],
+      "description": "Community binary distribution of the bootstrapped Rattle compiler and Bazel integration with SHA-256 checksums, Dockerfiles and examples to bypass the multi-hour bootstrap.",
+      "repo": "https://github.com/rattle-tools/rattle-toolchain",
+      "url": "https://github.com/rattle-tools/rattle-toolchain",
+      "page": "https://safdafang.github.io/rattle-index/e/rattle-tools-rattle-toolchain/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.2.0",
+      "tag_count": 2,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T06:43:19Z",
+      "created": "2026-12-19T08:47:05Z",
+      "stars": 6,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "partial_fns": 0,
+        "pub_fns": 0,
+        "pub_fns_specified": 0,
+        "contracts": [],
+        "holes": 0,
+        "audited_ref": "v0.2.0"
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "toolchain packaging repository",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:39:11Z"
         }
       },
       "deps": [],
@@ -1598,78 +1670,6 @@
           "seconds": 3.7,
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:45Z"
-        }
-      },
-      "deps": [],
-      "used_by": [],
-      "transitive_deps": [],
-      "trust_closure": null
-    },
-    {
-      "id": "rattle-tools-rattle-toolchain",
-      "name": "rattle-toolchain",
-      "ecosystem": "both",
-      "kind": "tool",
-      "category": "toolchains-and-builds",
-      "tags": [
-        "toolchain",
-        "prebuilt",
-        "docker",
-        "ci",
-        "bazel"
-      ],
-      "description": "Community binary distribution of the bootstrapped Rattle compiler and Bazel integration with SHA-256 checksums, Dockerfiles and examples to bypass the multi-hour bootstrap.",
-      "repo": "https://github.com/rattle-tools/rattle-toolchain",
-      "url": "https://github.com/rattle-tools/rattle-toolchain",
-      "page": "https://safdafang.github.io/rattle-index/e/rattle-tools-rattle-toolchain/",
-      "available": true,
-      "archived": false,
-      "latest_tag": "v0.2.0",
-      "tag_count": 2,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T06:43:19Z",
-      "created": "2026-12-19T08:47:05Z",
-      "stars": 5,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "partial_fns": 0,
-        "pub_fns": 0,
-        "pub_fns_specified": 0,
-        "contracts": [],
-        "holes": 0,
-        "audited_ref": "v0.2.0"
-      },
-      "compat": {
-        "linux": {
-          "status": "skip",
-          "reason": "toolchain packaging repository",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-21T12:39:11Z"
         }
       },
       "deps": [],
@@ -2200,77 +2200,6 @@
           "reason": "custom rattle_repository template",
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:28:27Z"
-        }
-      },
-      "deps": [],
-      "used_by": [],
-      "transitive_deps": [],
-      "trust_closure": null
-    },
-    {
-      "id": "decryptu-rattle-prebuilt",
-      "name": "rattle-prebuilt",
-      "ecosystem": "rattle",
-      "kind": "tool",
-      "category": "toolchains-and-builds",
-      "tags": [
-        "prebuilt",
-        "binary",
-        "compiler",
-        "bootstrap"
-      ],
-      "description": "Unofficial pre-bootstrapped x86-64 Linux archive of Anthropic's Rattle compiler and source tree distributed as a single zstd tarball to skip the multi-hour bootstrap.",
-      "repo": "https://github.com/Decryptu/rattle-prebuilt",
-      "url": "https://github.com/Decryptu/rattle-prebuilt",
-      "page": "https://safdafang.github.io/rattle-index/e/decryptu-rattle-prebuilt/",
-      "available": true,
-      "archived": false,
-      "latest_tag": "build-3237c1496",
-      "tag_count": 1,
-      "default_branch": "main",
-      "last_commit": "2026-12-18T20:27:43Z",
-      "created": "2026-12-18T20:27:44Z",
-      "stars": 3,
-      "license": "Apache-2.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "partial_fns": 0,
-        "pub_fns": 0,
-        "pub_fns_specified": 0,
-        "contracts": [],
-        "holes": 0,
-        "audited_ref": "build-3237c1496"
-      },
-      "compat": {
-        "linux": {
-          "status": "skip",
-          "reason": "prebuilt compiler archive",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-21T11:57:23Z"
         }
       },
       "deps": [],
@@ -3024,7 +2953,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-21T14:09:13Z",
+      "last_commit": "2026-12-21T20:03:46Z",
       "created": "2026-12-18T20:08:52Z",
       "stars": 2,
       "license": "Apache-2.0",
@@ -3717,7 +3646,7 @@
       "latest_tag": "v0.7.0",
       "tag_count": 7,
       "default_branch": "main",
-      "last_commit": "2026-12-20T19:55:07Z",
+      "last_commit": "2026-12-21T21:08:06Z",
       "created": "2026-12-19T00:15:59Z",
       "stars": 2,
       "license": "Apache-2.0",
@@ -4001,6 +3930,77 @@
       "trust_closure": null
     },
     {
+      "id": "decryptu-rattle-prebuilt",
+      "name": "rattle-prebuilt",
+      "ecosystem": "rattle",
+      "kind": "tool",
+      "category": "toolchains-and-builds",
+      "tags": [
+        "prebuilt",
+        "binary",
+        "compiler",
+        "bootstrap"
+      ],
+      "description": "Unofficial pre-bootstrapped x86-64 Linux archive of Anthropic's Rattle compiler and source tree distributed as a single zstd tarball to skip the multi-hour bootstrap.",
+      "repo": "https://github.com/Decryptu/rattle-prebuilt",
+      "url": "https://github.com/Decryptu/rattle-prebuilt",
+      "page": "https://safdafang.github.io/rattle-index/e/decryptu-rattle-prebuilt/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "build-3237c1496",
+      "tag_count": 1,
+      "default_branch": "main",
+      "last_commit": "2026-12-18T20:27:43Z",
+      "created": "2026-12-18T20:27:44Z",
+      "stars": 2,
+      "license": "Apache-2.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "partial_fns": 0,
+        "pub_fns": 0,
+        "pub_fns_specified": 0,
+        "contracts": [],
+        "holes": 0,
+        "audited_ref": "build-3237c1496"
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "prebuilt compiler archive",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T11:57:23Z"
+        }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
+    },
+    {
       "id": "mukkandi-sridhar-rattle-specgap",
       "name": "rattle-specgap",
       "ecosystem": "both",
@@ -4146,6 +4146,851 @@
       "trust_closure": null
     },
     {
+      "id": "constantine3-rjaq",
+      "name": "rjaq",
+      "ecosystem": "rattle",
+      "kind": "app",
+      "category": "text-and-parsing",
+      "tags": [
+        "jaq",
+        "jq",
+        "json",
+        "cli",
+        "interpreter"
+      ],
+      "description": "Standalone command-line interpreter for the jaq JSON filter language implemented across plain Rattle modules with no Rust runtime dependency.",
+      "repo": "https://github.com/Constantine3/rjaq",
+      "url": "https://github.com/Constantine3/rjaq",
+      "page": "https://safdafang.github.io/rattle-index/e/constantine3-rjaq/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.11.0",
+      "tag_count": 11,
+      "default_branch": "main",
+      "last_commit": "2026-12-20T08:05:40Z",
+      "created": "2026-12-19T10:28:27Z",
+      "stars": 2,
+      "license": "none",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "rjaq",
+        "targets": [
+          "//:rjaq"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "v0.11.0",
+        "pinned": true,
+        "commit": "a8b30b4feb872dfeb87db979f268aeabe97340a6",
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"rjaq\")\ngit_override(\n    module_name = \"rjaq\",\n    remote = \"https://github.com/Constantine3/rjaq.git\",\n    commit = \"a8b30b4feb872dfeb87db979f268aeabe97340a6\",\n)\n# In BUILD.bazel deps: \"@rjaq//:rjaq\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 65,
+        "rs_dialect_files": 0,
+        "antt_files": 1,
+        "bazel_files": 1,
+        "has_specs": false,
+        "has_proofs": true,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 207,
+        "partial_fns": 0,
+        "pub_fns": 333,
+        "pub_fns_specified": 41,
+        "contracts": [
+          {
+            "fn": "advance",
+            "file": "src/cursor.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "bound",
+                "text": "result ≤ end"
+              },
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "pos + width ≤ end → result ≡ pos + width"
+              },
+              {
+                "kind": "ensures",
+                "label": "clamp",
+                "text": "end ≤ pos + width → result ≡ end"
+              },
+              {
+                "kind": "ensures",
+                "label": "forward",
+                "text": "pos ≤ end → pos ≤ result"
+              },
+              {
+                "kind": "ensures",
+                "label": "progress",
+                "text": "pos < end → 0 < width → pos < result"
+              }
+            ]
+          },
+          {
+            "fn": "deeper",
+            "file": "src/cursor.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "bounded",
+                "text": "result ≤ 512"
+              },
+              {
+                "kind": "ensures",
+                "label": "descend",
+                "text": "depth < 512 → result ≡ depth + 1"
+              },
+              {
+                "kind": "ensures",
+                "label": "saturated",
+                "text": "512 ≤ depth → result ≡ 512"
+              }
+            ]
+          },
+          {
+            "fn": "clamp",
+            "file": "src/index.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "bound",
+                "text": "result ≤ len"
+              },
+              {
+                "kind": "ensures",
+                "label": "forward",
+                "text": "from_end ≡ false → distance ≤ len → result ≡ distance"
+              },
+              {
+                "kind": "ensures",
+                "label": "backward",
+                "text": "from_end ≡ true → distance ≤ len → result ≡ len - distance"
+              },
+              {
+                "kind": "ensures",
+                "label": "left",
+                "text": "from_end ≡ true → len < distance → result ≡ 0"
+              },
+              {
+                "kind": "ensures",
+                "label": "right",
+                "text": "from_end ≡ false → len < distance → result ≡ len"
+              }
+            ]
+          },
+          {
+            "fn": "increment",
+            "file": "src/index.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "bounded",
+                "text": "0 < radix → result.0 < radix"
+              },
+              {
+                "kind": "ensures",
+                "label": "next",
+                "text": "position + 1 < radix → result.0 ≡ position + 1 × result.1 ≡ false"
+              },
+              {
+                "kind": "ensures",
+                "label": "wrap",
+                "text": "radix ≤ position + 1 → result.0 ≡ 0 × result.1 ≡ true"
+              },
+              {
+                "kind": "ensures",
+                "label": "progress",
+                "text": "result.1 ≡ false → position < result.0"
+              }
+            ]
+          },
+          {
+            "fn": "offset",
+            "file": "src/index.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "bound",
+                "text": "(i : ℕ) → result ≡ Some i → i < len"
+              },
+              {
+                "kind": "ensures",
+                "label": "forward",
+                "text": "from_end ≡ false → distance < len → result ≡ Some distance"
+              },
+              {
+                "kind": "ensures",
+                "label": "backward",
+                "text": "from_end ≡ true → 0 < distance → distance ≤ len → result ≡ Some (len - distance)"
+              },
+              {
+                "kind": "ensures",
+                "label": "past_end",
+                "text": "from_end ≡ false → len ≤ distance → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "before_start",
+                "text": "from_end ≡ true → len < distance → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "zero_from_end",
+                "text": "from_end ≡ true → distance ≡ 0 → result ≡ None"
+              }
+            ]
+          },
+          {
+            "fn": "step",
+            "file": "src/quota.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "exhausted",
+                "text": "remaining ≡ 0 → result.0 ≡ 0"
+              },
+              {
+                "kind": "ensures",
+                "label": "progress",
+                "text": "0 < remaining → result.0 + 1 ≡ remaining"
+              },
+              {
+                "kind": "ensures",
+                "label": "decreases",
+                "text": "0 < remaining → result.0 < remaining"
+              },
+              {
+                "kind": "ensures",
+                "label": "limit",
+                "text": "skip ≡ false → 0 < remaining → result.1 ≡ true"
+              },
+              {
+                "kind": "ensures",
+                "label": "stop",
+                "text": "skip ≡ false → remaining ≡ 0 → result.1 ≡ false"
+              },
+              {
+                "kind": "ensures",
+                "label": "discard",
+                "text": "skip ≡ true → 0 < remaining → result.1 ≡ false"
+              },
+              {
+                "kind": "ensures",
+                "label": "forward",
+                "text": "skip ≡ true → remaining ≡ 0 → result.1 ≡ true"
+              }
+            ]
+          },
+          {
+            "fn": "compose",
+            "file": "src/unicode.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "value",
+                "text": "55296 ≤ high → high < 56320 → 56320 ≤ low → low < 57344 → result ≡ Some (65536 + (high - 55296) * 1024 + (low - 56320))"
+              },
+              {
+                "kind": "ensures",
+                "label": "scalar",
+                "text": "(u : ℕ) → result ≡ Some u → 65536 ≤ u × u ≤ 1114111"
+              },
+              {
+                "kind": "ensures",
+                "label": "first",
+                "text": "(u : ℕ) → result ≡ Some u → 55296 + (u - 65536) / 1024 ≡ high"
+              },
+              {
+                "kind": "ensures",
+                "label": "second",
+                "text": "(u : ℕ) → result ≡ Some u → 56320 + (u - 65536) % 1024 ≡ low"
+              },
+              {
+                "kind": "ensures",
+                "label": "early_high",
+                "text": "high < 55296 → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "late_high",
+                "text": "56320 ≤ high → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "early_low",
+                "text": "low < 56320 → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "late_low",
+                "text": "57344 ≤ low → result ≡ None"
+              }
+            ]
+          },
+          {
+            "fn": "extend",
+            "file": "src/unicode.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "value",
+                "text": "prefix < 4096 → digit < 16 → result ≡ Some (prefix * 16 + digit)"
+              },
+              {
+                "kind": "ensures",
+                "label": "bound",
+                "text": "(u : ℕ) → result ≡ Some u → u < 65536"
+              },
+              {
+                "kind": "ensures",
+                "label": "prefix_bits",
+                "text": "(u : ℕ) → result ≡ Some u → u / 16 ≡ prefix"
+              },
+              {
+                "kind": "ensures",
+                "label": "digit_bits",
+                "text": "(u : ℕ) → result ≡ Some u → u % 16 ≡ digit"
+              },
+              {
+                "kind": "ensures",
+                "label": "overflow",
+                "text": "4096 ≤ prefix → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "invalid",
+                "text": "16 ≤ digit → result ≡ None"
+              }
+            ]
+          },
+          {
+            "fn": "hex_digit",
+            "file": "src/unicode.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "decimal",
+                "text": "48 ≤ byte → byte ≤ 57 → result ≡ Some (byte - 48)"
+              },
+              {
+                "kind": "ensures",
+                "label": "upper",
+                "text": "65 ≤ byte → byte ≤ 70 → result ≡ Some (byte - 65 + 10)"
+              },
+              {
+                "kind": "ensures",
+                "label": "lower",
+                "text": "97 ≤ byte → byte ≤ 102 → result ≡ Some (byte - 97 + 10)"
+              },
+              {
+                "kind": "ensures",
+                "label": "below",
+                "text": "byte < 48 → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "punctuation",
+                "text": "57 < byte → byte < 65 → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "middle",
+                "text": "70 < byte → byte < 97 → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "above",
+                "text": "102 < byte → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "bound",
+                "text": "(d : ℕ) → result ≡ Some d → d < 16"
+              }
+            ]
+          },
+          {
+            "fn": "is_high",
+            "file": "src/unicode.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "high",
+                "text": "55296 ≤ unit → unit < 56320 → result ≡ true"
+              },
+              {
+                "kind": "ensures",
+                "label": "before",
+                "text": "unit < 55296 → result ≡ false"
+              },
+              {
+                "kind": "ensures",
+                "label": "after",
+                "text": "56320 ≤ unit → result ≡ false"
+              }
+            ]
+          },
+          {
+            "fn": "add",
+            "file": "src/bigint/block.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "fits",
+                "text": "result.0 < 10 ^ 18"
+              },
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "result.0 + cond result.1 (10 ^ 18) 0 ≡ x + y + cond carry 1 0"
+              }
+            ]
+          },
+          {
+            "fn": "append",
+            "file": "src/bigint/block.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "fits",
+                "text": "result.0 < 10 ^ 18"
+              },
+              {
+                "kind": "ensures",
+                "label": "decimal",
+                "text": "digit < 10 × result.1 < 10"
+              },
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "result.0 + (10 ^ 18) * result.1 ≡ x * 10 + digit"
+              }
+            ]
+          },
+          {
+            "fn": "decode",
+            "file": "src/bigint/block.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "valid",
+                "text": "48 ≤ byte → byte ≤ 57 → result ≡ Some (byte - 48)"
+              },
+              {
+                "kind": "ensures",
+                "label": "low",
+                "text": "byte < 48 → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "high",
+                "text": "57 < byte → result ≡ None"
+              }
+            ]
+          },
+          {
+            "fn": "from_digit",
+            "file": "src/bigint/block.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ d"
+              }
+            ]
+          },
+          {
+            "fn": "from_number",
+            "file": "src/bigint/block.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "n < 10 ^ 18 → result ≡ Some n"
+              },
+              {
+                "kind": "ensures",
+                "label": "full",
+                "text": "10 ^ 18 ≤ n → result ≡ None"
+              }
+            ]
+          },
+          {
+            "fn": "multiply",
+            "file": "src/bigint/block.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "fits",
+                "text": "result.0 < 10 ^ 18 × result.1 < 10 ^ 18"
+              },
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "result.0 + (10 ^ 18) * result.1 ≡ x * y + prior + carry"
+              }
+            ]
+          },
+          {
+            "fn": "number",
+            "file": "src/bigint/block.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "result ≡ x"
+              },
+              {
+                "kind": "ensures",
+                "label": "fits",
+                "text": "result < 10 ^ 18"
+              }
+            ]
+          },
+          {
+            "fn": "parse_step",
+            "file": "src/bigint/block.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "value",
+                "text": "x < 10 ^ 17 → result ≡ Some (x * 10 + digit)"
+              },
+              {
+                "kind": "ensures",
+                "label": "full",
+                "text": "10 ^ 17 ≤ x → result ≡ None"
+              }
+            ]
+          },
+          {
+            "fn": "subtract",
+            "file": "src/bigint/block.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "fits",
+                "text": "result.0 < 10 ^ 18"
+              },
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "result.0 + y + cond borrow 1 0 ≡ x + cond result.1 (10 ^ 18) 0"
+              }
+            ]
+          },
+          {
+            "fn": "zero",
+            "file": "src/bigint/block.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ 0"
+              }
+            ]
+          },
+          {
+            "fn": "add",
+            "file": "src/bigint/limb.rt",
+            "clauses": [
+              {
+                "kind": "requires",
+                "text": "x < 1000000000 × y < 1000000000 × carry ≤ 1"
+              },
+              {
+                "kind": "ensures",
+                "label": "limb",
+                "text": "result.0 < 1000000000"
+              },
+              {
+                "kind": "ensures",
+                "label": "bit",
+                "text": "result.1 ≤ 1"
+              },
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "result.0 + 1000000000 * result.1 ≡ x + y + carry"
+              }
+            ]
+          },
+          {
+            "fn": "append",
+            "file": "src/bigint/limb.rt",
+            "clauses": [
+              {
+                "kind": "requires",
+                "text": "x < 1000000000 × digit < 10"
+              },
+              {
+                "kind": "ensures",
+                "label": "limb",
+                "text": "result.0 < 1000000000"
+              },
+              {
+                "kind": "ensures",
+                "label": "next",
+                "text": "result.1 < 10"
+              },
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "result.0 + 1000000000 * result.1 ≡ x * 10 + digit"
+              }
+            ]
+          },
+          {
+            "fn": "digit",
+            "file": "src/bigint/limb.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "valid",
+                "text": "48 ≤ byte → byte ≤ 57 → result ≡ Some (byte - 48)"
+              },
+              {
+                "kind": "ensures",
+                "label": "bound",
+                "text": "(d : ℕ) → result ≡ Some d → d < 10"
+              },
+              {
+                "kind": "ensures",
+                "label": "low",
+                "text": "byte < 48 → result ≡ None"
+              },
+              {
+                "kind": "ensures",
+                "label": "high",
+                "text": "57 < byte → result ≡ None"
+              }
+            ]
+          },
+          {
+            "fn": "multiply",
+            "file": "src/bigint/limb.rt",
+            "clauses": [
+              {
+                "kind": "requires",
+                "text": "x < 1000000000 × y < 1000000000 × prior < 1000000000 × carry < 1000000000"
+              },
+              {
+                "kind": "ensures",
+                "label": "limb",
+                "text": "result.0 < 1000000000"
+              },
+              {
+                "kind": "ensures",
+                "label": "next",
+                "text": "result.1 < 1000000000"
+              },
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "result.0 + 1000000000 * result.1 ≡ x * y + prior + carry"
+              }
+            ]
+          },
+          {
+            "fn": "subtract",
+            "file": "src/bigint/limb.rt",
+            "clauses": [
+              {
+                "kind": "requires",
+                "text": "x < 1000000000 × y < 1000000000 × borrow ≤ 1"
+              },
+              {
+                "kind": "ensures",
+                "label": "limb",
+                "text": "result.0 < 1000000000"
+              },
+              {
+                "kind": "ensures",
+                "label": "bit",
+                "text": "result.1 ≤ 1"
+              },
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "result.0 + y + borrow ≡ x + 1000000000 * result.1"
+              }
+            ]
+          },
+          {
+            "fn": "days",
+            "file": "src/builtins/calendar.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "bounds",
+                "text": "pos 28 ≤ℤ result × result ≤ℤ pos 31"
+              },
+              {
+                "kind": "ensures",
+                "label": "feb",
+                "text": "month ≡ pos 2 → result ≤ℤ pos 29"
+              },
+              {
+                "kind": "ensures",
+                "label": "january",
+                "text": "month ≡ pos 1 → result ≡ pos 31"
+              },
+              {
+                "kind": "ensures",
+                "label": "april",
+                "text": "month ≡ pos 4 → result ≡ pos 30"
+              }
+            ]
+          },
+          {
+            "fn": "split",
+            "file": "src/builtins/calendar.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "hour",
+                "text": "result.0 < 24"
+              },
+              {
+                "kind": "ensures",
+                "label": "minute",
+                "text": "result.1 < 60"
+              },
+              {
+                "kind": "ensures",
+                "label": "second",
+                "text": "result.2 < 60"
+              },
+              {
+                "kind": "ensures",
+                "label": "nanos",
+                "text": "result.3 < 1000000000 × result.3 % 1000 ≡ 0"
+              },
+              {
+                "kind": "ensures",
+                "label": "exact",
+                "text": "(result.0 * 3600 + result.1 * 60 + result.2) * 1000000 + result.3 / 1000 ≡ us % 86400000000"
+              }
+            ]
+          },
+          {
+            "fn": "start",
+            "file": "src/builtins/calendar.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "bounds",
+                "text": "pos 0 -ℤ pos 5000000 ≤ℤ result × result ≤ℤ pos 5000000"
+              },
+              {
+                "kind": "ensures",
+                "label": "epoch",
+                "text": "year ≡ pos 1970 → result ≡ pos 0"
+              }
+            ]
+          },
+          {
+            "fn": "hex_pair",
+            "file": "src/builtins/encoding.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "decimal",
+                "text": "48 ≤ a → a ≤ 57 → 48 ≤ b → b ≤ 57 → result ≡ Some ((a - 48) * 16 + (b - 48))"
+              },
+              {
+                "kind": "ensures",
+                "label": "upper",
+                "text": "65 ≤ a → a ≤ 70 → 65 ≤ b → b ≤ 70 → result ≡ Some ((a - 65 + 10) * 16 + (b - 65 + 10))"
+              },
+              {
+                "kind": "ensures",
+                "label": "invalid",
+                "text": "102 < a → result ≡ None"
+              }
+            ]
+          },
+          {
+            "fn": "letter",
+            "file": "src/builtins/encoding.rt",
+            "clauses": [
+              {
+                "kind": "requires",
+                "text": "n < 64"
+              },
+              {
+                "kind": "ensures",
+                "label": "upper",
+                "text": "n < 26 → result ≡ 65 + n"
+              },
+              {
+                "kind": "ensures",
+                "label": "lower",
+                "text": "26 ≤ n → n < 52 → result ≡ 97 + (n - 26)"
+              },
+              {
+                "kind": "ensures",
+                "label": "number",
+                "text": "52 ≤ n → n < 62 → result ≡ 48 + (n - 52)"
+              },
+              {
+                "kind": "ensures",
+                "label": "plus",
+                "text": "n ≡ 62 → result ≡ 43"
+              },
+              {
+                "kind": "ensures",
+                "label": "slash",
+                "text": "n ≡ 63 → result ≡ 47"
+              },
+              {
+                "kind": "ensures",
+                "label": "ascii",
+                "text": "result < 128"
+              }
+            ]
+          }
+        ],
+        "holes": 0,
+        "audited_ref": "v0.11.0"
+      },
+      "compat": {
+        "linux": {
+          "status": "fail",
+          "ref": "v0.11.0",
+          "stage": "code-build",
+          "detail": "(timed out after 600s)",
+          "seconds": 600.0,
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-21T12:06:43Z"
+        }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
+    },
+    {
       "id": "ozanerdem-sattle",
       "name": "sattle",
       "ecosystem": "rattle",
@@ -4165,7 +5010,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-21T06:44:15Z",
+      "last_commit": "2026-12-21T19:39:05Z",
       "created": "2026-12-18T22:28:41Z",
       "stars": 2,
       "license": "MIT",
@@ -4720,7 +5565,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-21T15:39:38Z",
+      "last_commit": "2026-12-21T21:25:23Z",
       "created": "2026-12-19T06:10:30Z",
       "stars": 1,
       "license": "MIT",
@@ -6342,851 +7187,6 @@
           "seconds": 2.9,
           "toolchain": "0.1.0",
           "ran_at": "2026-12-21T12:50:41Z"
-        }
-      },
-      "deps": [],
-      "used_by": [],
-      "transitive_deps": [],
-      "trust_closure": null
-    },
-    {
-      "id": "constantine3-rjaq",
-      "name": "rjaq",
-      "ecosystem": "rattle",
-      "kind": "app",
-      "category": "text-and-parsing",
-      "tags": [
-        "jaq",
-        "jq",
-        "json",
-        "cli",
-        "interpreter"
-      ],
-      "description": "Standalone command-line interpreter for the jaq JSON filter language implemented across plain Rattle modules with no Rust runtime dependency.",
-      "repo": "https://github.com/Constantine3/rjaq",
-      "url": "https://github.com/Constantine3/rjaq",
-      "page": "https://safdafang.github.io/rattle-index/e/constantine3-rjaq/",
-      "available": true,
-      "archived": false,
-      "latest_tag": "v0.11.0",
-      "tag_count": 11,
-      "default_branch": "main",
-      "last_commit": "2026-12-20T08:05:40Z",
-      "created": "2026-12-19T10:28:27Z",
-      "stars": 1,
-      "license": "none",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": {
-        "system": "bazel",
-        "module": "rjaq",
-        "targets": [
-          "//:rjaq"
-        ],
-        "subdir": null,
-        "mount": null,
-        "project_file": null,
-        "native_extensions": [],
-        "entry": null,
-        "ref": "v0.11.0",
-        "pinned": true,
-        "commit": "a8b30b4feb872dfeb87db979f268aeabe97340a6",
-        "in_tree": null,
-        "snippet": "bazel_dep(name = \"rjaq\")\ngit_override(\n    module_name = \"rjaq\",\n    remote = \"https://github.com/Constantine3/rjaq.git\",\n    commit = \"a8b30b4feb872dfeb87db979f268aeabe97340a6\",\n)\n# In BUILD.bazel deps: \"@rjaq//:rjaq\""
-      },
-      "audit": {
-        "tier": "end-to-end",
-        "rt_files": 65,
-        "rs_dialect_files": 0,
-        "antt_files": 1,
-        "bazel_files": 1,
-        "has_specs": false,
-        "has_proofs": true,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 207,
-        "partial_fns": 0,
-        "pub_fns": 333,
-        "pub_fns_specified": 41,
-        "contracts": [
-          {
-            "fn": "advance",
-            "file": "src/cursor.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "bound",
-                "text": "result ≤ end"
-              },
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "pos + width ≤ end → result ≡ pos + width"
-              },
-              {
-                "kind": "ensures",
-                "label": "clamp",
-                "text": "end ≤ pos + width → result ≡ end"
-              },
-              {
-                "kind": "ensures",
-                "label": "forward",
-                "text": "pos ≤ end → pos ≤ result"
-              },
-              {
-                "kind": "ensures",
-                "label": "progress",
-                "text": "pos < end → 0 < width → pos < result"
-              }
-            ]
-          },
-          {
-            "fn": "deeper",
-            "file": "src/cursor.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "bounded",
-                "text": "result ≤ 512"
-              },
-              {
-                "kind": "ensures",
-                "label": "descend",
-                "text": "depth < 512 → result ≡ depth + 1"
-              },
-              {
-                "kind": "ensures",
-                "label": "saturated",
-                "text": "512 ≤ depth → result ≡ 512"
-              }
-            ]
-          },
-          {
-            "fn": "clamp",
-            "file": "src/index.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "bound",
-                "text": "result ≤ len"
-              },
-              {
-                "kind": "ensures",
-                "label": "forward",
-                "text": "from_end ≡ false → distance ≤ len → result ≡ distance"
-              },
-              {
-                "kind": "ensures",
-                "label": "backward",
-                "text": "from_end ≡ true → distance ≤ len → result ≡ len - distance"
-              },
-              {
-                "kind": "ensures",
-                "label": "left",
-                "text": "from_end ≡ true → len < distance → result ≡ 0"
-              },
-              {
-                "kind": "ensures",
-                "label": "right",
-                "text": "from_end ≡ false → len < distance → result ≡ len"
-              }
-            ]
-          },
-          {
-            "fn": "increment",
-            "file": "src/index.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "bounded",
-                "text": "0 < radix → result.0 < radix"
-              },
-              {
-                "kind": "ensures",
-                "label": "next",
-                "text": "position + 1 < radix → result.0 ≡ position + 1 × result.1 ≡ false"
-              },
-              {
-                "kind": "ensures",
-                "label": "wrap",
-                "text": "radix ≤ position + 1 → result.0 ≡ 0 × result.1 ≡ true"
-              },
-              {
-                "kind": "ensures",
-                "label": "progress",
-                "text": "result.1 ≡ false → position < result.0"
-              }
-            ]
-          },
-          {
-            "fn": "offset",
-            "file": "src/index.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "bound",
-                "text": "(i : ℕ) → result ≡ Some i → i < len"
-              },
-              {
-                "kind": "ensures",
-                "label": "forward",
-                "text": "from_end ≡ false → distance < len → result ≡ Some distance"
-              },
-              {
-                "kind": "ensures",
-                "label": "backward",
-                "text": "from_end ≡ true → 0 < distance → distance ≤ len → result ≡ Some (len - distance)"
-              },
-              {
-                "kind": "ensures",
-                "label": "past_end",
-                "text": "from_end ≡ false → len ≤ distance → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "before_start",
-                "text": "from_end ≡ true → len < distance → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "zero_from_end",
-                "text": "from_end ≡ true → distance ≡ 0 → result ≡ None"
-              }
-            ]
-          },
-          {
-            "fn": "step",
-            "file": "src/quota.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "exhausted",
-                "text": "remaining ≡ 0 → result.0 ≡ 0"
-              },
-              {
-                "kind": "ensures",
-                "label": "progress",
-                "text": "0 < remaining → result.0 + 1 ≡ remaining"
-              },
-              {
-                "kind": "ensures",
-                "label": "decreases",
-                "text": "0 < remaining → result.0 < remaining"
-              },
-              {
-                "kind": "ensures",
-                "label": "limit",
-                "text": "skip ≡ false → 0 < remaining → result.1 ≡ true"
-              },
-              {
-                "kind": "ensures",
-                "label": "stop",
-                "text": "skip ≡ false → remaining ≡ 0 → result.1 ≡ false"
-              },
-              {
-                "kind": "ensures",
-                "label": "discard",
-                "text": "skip ≡ true → 0 < remaining → result.1 ≡ false"
-              },
-              {
-                "kind": "ensures",
-                "label": "forward",
-                "text": "skip ≡ true → remaining ≡ 0 → result.1 ≡ true"
-              }
-            ]
-          },
-          {
-            "fn": "compose",
-            "file": "src/unicode.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "value",
-                "text": "55296 ≤ high → high < 56320 → 56320 ≤ low → low < 57344 → result ≡ Some (65536 + (high - 55296) * 1024 + (low - 56320))"
-              },
-              {
-                "kind": "ensures",
-                "label": "scalar",
-                "text": "(u : ℕ) → result ≡ Some u → 65536 ≤ u × u ≤ 1114111"
-              },
-              {
-                "kind": "ensures",
-                "label": "first",
-                "text": "(u : ℕ) → result ≡ Some u → 55296 + (u - 65536) / 1024 ≡ high"
-              },
-              {
-                "kind": "ensures",
-                "label": "second",
-                "text": "(u : ℕ) → result ≡ Some u → 56320 + (u - 65536) % 1024 ≡ low"
-              },
-              {
-                "kind": "ensures",
-                "label": "early_high",
-                "text": "high < 55296 → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "late_high",
-                "text": "56320 ≤ high → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "early_low",
-                "text": "low < 56320 → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "late_low",
-                "text": "57344 ≤ low → result ≡ None"
-              }
-            ]
-          },
-          {
-            "fn": "extend",
-            "file": "src/unicode.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "value",
-                "text": "prefix < 4096 → digit < 16 → result ≡ Some (prefix * 16 + digit)"
-              },
-              {
-                "kind": "ensures",
-                "label": "bound",
-                "text": "(u : ℕ) → result ≡ Some u → u < 65536"
-              },
-              {
-                "kind": "ensures",
-                "label": "prefix_bits",
-                "text": "(u : ℕ) → result ≡ Some u → u / 16 ≡ prefix"
-              },
-              {
-                "kind": "ensures",
-                "label": "digit_bits",
-                "text": "(u : ℕ) → result ≡ Some u → u % 16 ≡ digit"
-              },
-              {
-                "kind": "ensures",
-                "label": "overflow",
-                "text": "4096 ≤ prefix → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "invalid",
-                "text": "16 ≤ digit → result ≡ None"
-              }
-            ]
-          },
-          {
-            "fn": "hex_digit",
-            "file": "src/unicode.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "decimal",
-                "text": "48 ≤ byte → byte ≤ 57 → result ≡ Some (byte - 48)"
-              },
-              {
-                "kind": "ensures",
-                "label": "upper",
-                "text": "65 ≤ byte → byte ≤ 70 → result ≡ Some (byte - 65 + 10)"
-              },
-              {
-                "kind": "ensures",
-                "label": "lower",
-                "text": "97 ≤ byte → byte ≤ 102 → result ≡ Some (byte - 97 + 10)"
-              },
-              {
-                "kind": "ensures",
-                "label": "below",
-                "text": "byte < 48 → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "punctuation",
-                "text": "57 < byte → byte < 65 → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "middle",
-                "text": "70 < byte → byte < 97 → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "above",
-                "text": "102 < byte → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "bound",
-                "text": "(d : ℕ) → result ≡ Some d → d < 16"
-              }
-            ]
-          },
-          {
-            "fn": "is_high",
-            "file": "src/unicode.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "high",
-                "text": "55296 ≤ unit → unit < 56320 → result ≡ true"
-              },
-              {
-                "kind": "ensures",
-                "label": "before",
-                "text": "unit < 55296 → result ≡ false"
-              },
-              {
-                "kind": "ensures",
-                "label": "after",
-                "text": "56320 ≤ unit → result ≡ false"
-              }
-            ]
-          },
-          {
-            "fn": "add",
-            "file": "src/bigint/block.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "fits",
-                "text": "result.0 < 10 ^ 18"
-              },
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "result.0 + cond result.1 (10 ^ 18) 0 ≡ x + y + cond carry 1 0"
-              }
-            ]
-          },
-          {
-            "fn": "append",
-            "file": "src/bigint/block.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "fits",
-                "text": "result.0 < 10 ^ 18"
-              },
-              {
-                "kind": "ensures",
-                "label": "decimal",
-                "text": "digit < 10 × result.1 < 10"
-              },
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "result.0 + (10 ^ 18) * result.1 ≡ x * 10 + digit"
-              }
-            ]
-          },
-          {
-            "fn": "decode",
-            "file": "src/bigint/block.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "valid",
-                "text": "48 ≤ byte → byte ≤ 57 → result ≡ Some (byte - 48)"
-              },
-              {
-                "kind": "ensures",
-                "label": "low",
-                "text": "byte < 48 → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "high",
-                "text": "57 < byte → result ≡ None"
-              }
-            ]
-          },
-          {
-            "fn": "from_digit",
-            "file": "src/bigint/block.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ d"
-              }
-            ]
-          },
-          {
-            "fn": "from_number",
-            "file": "src/bigint/block.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "n < 10 ^ 18 → result ≡ Some n"
-              },
-              {
-                "kind": "ensures",
-                "label": "full",
-                "text": "10 ^ 18 ≤ n → result ≡ None"
-              }
-            ]
-          },
-          {
-            "fn": "multiply",
-            "file": "src/bigint/block.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "fits",
-                "text": "result.0 < 10 ^ 18 × result.1 < 10 ^ 18"
-              },
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "result.0 + (10 ^ 18) * result.1 ≡ x * y + prior + carry"
-              }
-            ]
-          },
-          {
-            "fn": "number",
-            "file": "src/bigint/block.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "result ≡ x"
-              },
-              {
-                "kind": "ensures",
-                "label": "fits",
-                "text": "result < 10 ^ 18"
-              }
-            ]
-          },
-          {
-            "fn": "parse_step",
-            "file": "src/bigint/block.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "value",
-                "text": "x < 10 ^ 17 → result ≡ Some (x * 10 + digit)"
-              },
-              {
-                "kind": "ensures",
-                "label": "full",
-                "text": "10 ^ 17 ≤ x → result ≡ None"
-              }
-            ]
-          },
-          {
-            "fn": "subtract",
-            "file": "src/bigint/block.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "fits",
-                "text": "result.0 < 10 ^ 18"
-              },
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "result.0 + y + cond borrow 1 0 ≡ x + cond result.1 (10 ^ 18) 0"
-              }
-            ]
-          },
-          {
-            "fn": "zero",
-            "file": "src/bigint/block.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ 0"
-              }
-            ]
-          },
-          {
-            "fn": "add",
-            "file": "src/bigint/limb.rt",
-            "clauses": [
-              {
-                "kind": "requires",
-                "text": "x < 1000000000 × y < 1000000000 × carry ≤ 1"
-              },
-              {
-                "kind": "ensures",
-                "label": "limb",
-                "text": "result.0 < 1000000000"
-              },
-              {
-                "kind": "ensures",
-                "label": "bit",
-                "text": "result.1 ≤ 1"
-              },
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "result.0 + 1000000000 * result.1 ≡ x + y + carry"
-              }
-            ]
-          },
-          {
-            "fn": "append",
-            "file": "src/bigint/limb.rt",
-            "clauses": [
-              {
-                "kind": "requires",
-                "text": "x < 1000000000 × digit < 10"
-              },
-              {
-                "kind": "ensures",
-                "label": "limb",
-                "text": "result.0 < 1000000000"
-              },
-              {
-                "kind": "ensures",
-                "label": "next",
-                "text": "result.1 < 10"
-              },
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "result.0 + 1000000000 * result.1 ≡ x * 10 + digit"
-              }
-            ]
-          },
-          {
-            "fn": "digit",
-            "file": "src/bigint/limb.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "valid",
-                "text": "48 ≤ byte → byte ≤ 57 → result ≡ Some (byte - 48)"
-              },
-              {
-                "kind": "ensures",
-                "label": "bound",
-                "text": "(d : ℕ) → result ≡ Some d → d < 10"
-              },
-              {
-                "kind": "ensures",
-                "label": "low",
-                "text": "byte < 48 → result ≡ None"
-              },
-              {
-                "kind": "ensures",
-                "label": "high",
-                "text": "57 < byte → result ≡ None"
-              }
-            ]
-          },
-          {
-            "fn": "multiply",
-            "file": "src/bigint/limb.rt",
-            "clauses": [
-              {
-                "kind": "requires",
-                "text": "x < 1000000000 × y < 1000000000 × prior < 1000000000 × carry < 1000000000"
-              },
-              {
-                "kind": "ensures",
-                "label": "limb",
-                "text": "result.0 < 1000000000"
-              },
-              {
-                "kind": "ensures",
-                "label": "next",
-                "text": "result.1 < 1000000000"
-              },
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "result.0 + 1000000000 * result.1 ≡ x * y + prior + carry"
-              }
-            ]
-          },
-          {
-            "fn": "subtract",
-            "file": "src/bigint/limb.rt",
-            "clauses": [
-              {
-                "kind": "requires",
-                "text": "x < 1000000000 × y < 1000000000 × borrow ≤ 1"
-              },
-              {
-                "kind": "ensures",
-                "label": "limb",
-                "text": "result.0 < 1000000000"
-              },
-              {
-                "kind": "ensures",
-                "label": "bit",
-                "text": "result.1 ≤ 1"
-              },
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "result.0 + y + borrow ≡ x + 1000000000 * result.1"
-              }
-            ]
-          },
-          {
-            "fn": "days",
-            "file": "src/builtins/calendar.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "bounds",
-                "text": "pos 28 ≤ℤ result × result ≤ℤ pos 31"
-              },
-              {
-                "kind": "ensures",
-                "label": "feb",
-                "text": "month ≡ pos 2 → result ≤ℤ pos 29"
-              },
-              {
-                "kind": "ensures",
-                "label": "january",
-                "text": "month ≡ pos 1 → result ≡ pos 31"
-              },
-              {
-                "kind": "ensures",
-                "label": "april",
-                "text": "month ≡ pos 4 → result ≡ pos 30"
-              }
-            ]
-          },
-          {
-            "fn": "split",
-            "file": "src/builtins/calendar.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "hour",
-                "text": "result.0 < 24"
-              },
-              {
-                "kind": "ensures",
-                "label": "minute",
-                "text": "result.1 < 60"
-              },
-              {
-                "kind": "ensures",
-                "label": "second",
-                "text": "result.2 < 60"
-              },
-              {
-                "kind": "ensures",
-                "label": "nanos",
-                "text": "result.3 < 1000000000 × result.3 % 1000 ≡ 0"
-              },
-              {
-                "kind": "ensures",
-                "label": "exact",
-                "text": "(result.0 * 3600 + result.1 * 60 + result.2) * 1000000 + result.3 / 1000 ≡ us % 86400000000"
-              }
-            ]
-          },
-          {
-            "fn": "start",
-            "file": "src/builtins/calendar.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "bounds",
-                "text": "pos 0 -ℤ pos 5000000 ≤ℤ result × result ≤ℤ pos 5000000"
-              },
-              {
-                "kind": "ensures",
-                "label": "epoch",
-                "text": "year ≡ pos 1970 → result ≡ pos 0"
-              }
-            ]
-          },
-          {
-            "fn": "hex_pair",
-            "file": "src/builtins/encoding.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "decimal",
-                "text": "48 ≤ a → a ≤ 57 → 48 ≤ b → b ≤ 57 → result ≡ Some ((a - 48) * 16 + (b - 48))"
-              },
-              {
-                "kind": "ensures",
-                "label": "upper",
-                "text": "65 ≤ a → a ≤ 70 → 65 ≤ b → b ≤ 70 → result ≡ Some ((a - 65 + 10) * 16 + (b - 65 + 10))"
-              },
-              {
-                "kind": "ensures",
-                "label": "invalid",
-                "text": "102 < a → result ≡ None"
-              }
-            ]
-          },
-          {
-            "fn": "letter",
-            "file": "src/builtins/encoding.rt",
-            "clauses": [
-              {
-                "kind": "requires",
-                "text": "n < 64"
-              },
-              {
-                "kind": "ensures",
-                "label": "upper",
-                "text": "n < 26 → result ≡ 65 + n"
-              },
-              {
-                "kind": "ensures",
-                "label": "lower",
-                "text": "26 ≤ n → n < 52 → result ≡ 97 + (n - 26)"
-              },
-              {
-                "kind": "ensures",
-                "label": "number",
-                "text": "52 ≤ n → n < 62 → result ≡ 48 + (n - 52)"
-              },
-              {
-                "kind": "ensures",
-                "label": "plus",
-                "text": "n ≡ 62 → result ≡ 43"
-              },
-              {
-                "kind": "ensures",
-                "label": "slash",
-                "text": "n ≡ 63 → result ≡ 47"
-              },
-              {
-                "kind": "ensures",
-                "label": "ascii",
-                "text": "result < 128"
-              }
-            ]
-          }
-        ],
-        "holes": 0,
-        "audited_ref": "v0.11.0"
-      },
-      "compat": {
-        "linux": {
-          "status": "fail",
-          "ref": "v0.11.0",
-          "stage": "code-build",
-          "detail": "(timed out after 600s)",
-          "seconds": 600.0,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-21T12:06:43Z"
         }
       },
       "deps": [],
@@ -14419,7 +14419,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-21T07:22:05Z",
+      "last_commit": "2026-12-21T20:56:07Z",
       "created": "2026-12-18T21:49:11Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -26844,7 +26844,7 @@
       "latest_tag": "v0.4.0",
       "tag_count": 9,
       "default_branch": "main",
-      "last_commit": "2026-12-21T01:29:55Z",
+      "last_commit": "2026-12-21T18:47:46Z",
       "created": "2026-12-20T00:06:29Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -31221,7 +31221,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-21T15:17:52Z",
+      "last_commit": "2026-12-21T21:18:00Z",
       "created": "2026-12-19T00:17:45Z",
       "stars": 0,
       "license": "Apache-2.0",

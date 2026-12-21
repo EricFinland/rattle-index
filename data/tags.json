@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T15:41:23Z",
+ "fetched_at": "2026-12-21T21:28:15Z",
  "entries": {
   "aarondcarr-rattle-automata": {
    "build-3237c1496": {
@@ -125,6 +125,11 @@
    }
   },
   "bndrwe-bob": {
+   "v1.0.3": {
+    "commit": "ffc04341257346579ea5f55ef7d7153540903eb4",
+    "first_seen": "2026-12-21",
+    "date": "2026-12-21"
+   },
    "v1.0.2": {
     "commit": "cdb261336e2c0286ad12db4316a3606a3cc390ab",
     "first_seen": "2026-12-21",

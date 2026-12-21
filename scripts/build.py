@@ -406,33 +406,33 @@ README_CI = {"proved": "CI: proved", "axioms": "CI: proved with axioms", "code":
              "fail": "CI: fails", "timeout": "CI: timed out"}
 
 
-def ri(name, alt, size=16):
-    """An icon tile for the README, with alt text so the line still reads without images."""
-    return f'<img src="{README_ICON}/{name}.svg" width="{size}" height="{size}" alt="{h(alt)}" title="{h(alt)}">'
+def ri(name, alt, size=18):
+    """An icon for the README, with alt text so the line still reads without images."""
+    return f'<img src="{README_ICON}/{name}.svg" width="{size}" height="{size}" align="absmiddle" alt="{h(alt)}" title="{h(alt)}">'
 
 
 def readme_entry(x):
     tier = tier_of(x)
     eco = ECOS.get(x["ecosystem"], x["ecosystem"])
-    facts = []
+    facts = [KINDS.get(x["kind"], x["kind"]).lower()]
     if x["stars"]:
-        facts.append(f'{ri("star", "stars", 15)} {x["stars"]}')
+        facts.append(f'{ri("star", "stars", 14)} {x["stars"]}')
     if x["latest_tag"]:
-        facts.append(f'{ri("tag", "latest tag", 15)} {md_escape(x["latest_tag"])}')
+        facts.append(md_escape(x["latest_tag"]))
     if tier != "not-applicable":
-        facts.append(f'{ri(tier, TIERS.get(tier, tier), 15)} {README_TIER_SHORT.get(tier, tier)}')
+        facts.append(f'{ri(tier, TIERS.get(tier, tier), 14)} {README_TIER_SHORT.get(tier, tier)}')
     cs = ci_of(x)
     if cs in README_CI:
-        facts.append(f'{ri(CI_ICON[cs], README_CI[cs], 15)} CI {cs}')
+        facts.append(f'{ri(CI_ICON[cs], README_CI[cs], 14)} CI {cs}')
     if x["license"] == "none":
-        facts.append(f'{ri("warn", "no license", 15)} no license')
+        facts.append(f'{ri("warn", "no license", 14)} no license')
     if x["archived"]:
-        facts.append(f'{ri("archived", "archived", 15)} archived')
-    tail = (" " + " · ".join(facts)) if facts else ""
+        facts.append(f'{ri("archived", "archived", 14)} archived')
+    tail = f"<br><sub>{' · '.join(facts)}</sub>"
     unavailable = " **repository unavailable**" if not x["available"] else ""
     return (
         f'- {ri(ECO_ICON.get(x["ecosystem"], "rattle"), eco)} **[{md_escape(x["name"])}]({x["url"]})** '
-        f'_{KINDS.get(x["kind"], x["kind"]).lower()}_ — {md_escape(x["description"])}{tail}{unavailable}'
+        f'{md_escape(x["description"])}{unavailable}{tail}'
     )
 
 
@@ -457,22 +457,25 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         f'<p align="center"><a href="{SITE}/"><img src=".github/assets/banner.png" alt="Rattle Index" width="100%"></a></p>',
         "",
         '<p align="center">',
-        f'  <a href="{SOURCE}/actions/workflows/update.yml"><img alt="update" src="{SOURCE}/actions/workflows/update.yml/badge.svg"></a>',
-        f'  <a href="{SOURCE}/actions/workflows/compat.yml"><img alt="compat" src="{SOURCE}/actions/workflows/compat.yml/badge.svg"></a>',
-        f'  <a href="#contents"><img alt="{n_total} entries" src="https://img.shields.io/badge/entries-{n_total}-1e2124?style=flat-square"></a>',
-        f'  <a href="{SITE}/verification/"><img alt="{n_clean} pass the static scan" src="https://img.shields.io/badge/static%20scan%20clean-{n_clean}-0d6a82?style=flat-square"></a>',
-        f'  <a href="{SITE}/compat/"><img alt="{n_ci} proof-checked in CI" src="https://img.shields.io/badge/proof--checked%20in%20CI-{n_ci}-{"1d7347" if n_ci else "6a7079"}?style=flat-square"></a>',
-        '  <a href="#licence"><img alt="Licence: MIT and CC0" src="https://img.shields.io/badge/licence-MIT%20%2B%20CC0-d14d2b?style=flat-square"></a>',
+        f'  <a href="{SITE}/"><img src=".github/assets/button-catalog.png" height="40" alt="Open the catalog"></a>',
+        f'  <a href="{SITE}/verification/"><img src=".github/assets/button-verification.png" height="40" alt="Verification matrix"></a>',
+        '  <a href="CONTRIBUTING.md"><img src=".github/assets/button-add.png" height="40" alt="Add a project"></a>',
         "</p>",
         "",
-        f'<p align="center"><b><a href="{SITE}/">Search the index</a></b> · '
-        f'<a href="{SITE}/verification/">Verification matrix</a> · '
-        f'<a href="{SITE}/compat/">Compatibility</a> · '
+        '<p align="center">',
+        f'  <a href="{SOURCE}/actions/workflows/update.yml"><img alt="update" src="{SOURCE}/actions/workflows/update.yml/badge.svg"></a>',
+        f'  <a href="{SOURCE}/actions/workflows/compat.yml"><img alt="compat" src="{SOURCE}/actions/workflows/compat.yml/badge.svg"></a>',
+        f'  <a href="#contents"><img alt="{n_total} entries" src="https://img.shields.io/badge/entries-{n_total}-c4431f"></a>',
+        f'  <a href="{SITE}/verification/"><img alt="{n_clean} pass the static scan" src="https://img.shields.io/badge/static%20scan%20clean-{n_clean}-0d6a82"></a>',
+        f'  <a href="{SITE}/compat/"><img alt="{n_ci} proof-checked in CI" src="https://img.shields.io/badge/proof--checked%20in%20CI-{n_ci}-{"1d7347" if n_ci else "6a7079"}"></a>',
+        '  <a href="#licence"><img alt="Licence: MIT and CC0" src="https://img.shields.io/badge/licence-MIT%20%2B%20CC0-6a7079"></a>',
+        "</p>",
+        "",
+        f'<p align="center"><a href="{SITE}/compat/">Compatibility</a> · '
         f'<a href="{SITE}/stats/">Stats</a> · '
         f'<a href="{SITE}/index.json"><code>index.json</code></a> · '
         f'<a href="{SITE}/llms.txt"><code>llms.txt</code></a> · '
-        f'<a href="{SITE}/feed.xml">Atom</a> · '
-        '<a href="CONTRIBUTING.md">Add a project</a></p>',
+        f'<a href="{SITE}/feed.xml">Atom</a></p>',
         "",
         f"Crates, AnTT formal models and proof libraries, toolchains, editor support and programs for "
         f"[Rattle](https://github.com/anthropics/rattle) and its proof assistant AnTT: **{n_total}** projects "
@@ -489,7 +492,8 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         "|" + "--:|" * (len(shown_kinds) + 1),
         "| " + " | ".join(str(kind_counts[k]) for k in shown_kinds) + f" | **{n_total}** |",
         "",
-        "## Legend",
+        "<details>",
+        "<summary><b>What the icons mean</b></summary>",
         "",
         "| Mark | Meaning |",
         "|---|---|",
@@ -499,16 +503,18 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         f'| {ri("memory-safe", "memory-safe")} {ri("partial", "partial")} {ri("unproved", "unproved")} | static scan: built through the verifier but states no contracts; some targets or modules unproved; no proofs |',
         f'| {ri("pass", "proved in CI")} {ri("axioms", "axioms in CI")} {ri("code", "code only")} {ri("fail", "fails")} {ri("timeout", "timeout")} | '
         f'CI on Linux x86-64{f" with Rattle {md_escape(tc)}" if tc else ""}: proved, proved with axioms, builds without running proofs, fails, timed out |',
-        f'| {ri("star", "stars")} {ri("tag", "tag")} | stars on the source repository; latest tag (untagged entries pin a branch, which moves) |',
+        f'| {ri("star", "stars")} | stars on the source repository |',
         f'| {ri("warn", "no license")} {ri("archived", "archived")} | no license file, so nobody may reuse the code yet; archived by its author |',
+        "",
+        "</details>",
         "",
         "## Contents",
         "",
     ]
-    for c in cats:
-        items = by_cat.get(c["id"], [])
-        if items:
-            lines.append(f'- {ri(c["id"], c["title"])} [{c["title"]}](#{anchor(c["title"])}) ({len(items)})')
+    cells = [f'<td>{ri(c["id"], c["title"], 20)} <a href="#{anchor(c["title"])}">{h(c["title"])}</a> {len(by_cat[c["id"]])}</td>'
+             for c in cats if by_cat.get(c["id"])]
+    # HTML, because a Markdown table cannot go without a header row.
+    lines += ["<table>"] + [f'<tr>{"".join(cells[i:i + 2])}</tr>' for i in range(0, len(cells), 2)] + ["</table>"]
 
     for c in cats:
         items = by_cat.get(c["id"], [])

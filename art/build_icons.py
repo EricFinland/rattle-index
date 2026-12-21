@@ -9,7 +9,7 @@ Outputs
     web/icons.svg                 sprite for the site: #i-name for small sizes,
                                   #d-name (duotone) for category and page tiles
     art/icons/<name>.svg          single icons, for reuse anywhere
-    .github/assets/icons/<name>.svg   20 px dark tiles for the README (legible on light and dark GitHub)
+    .github/assets/icons/<name>.svg   README icons in mid tones that read on light and dark GitHub
 
     python art/build_icons.py [path to an unpacked @phosphor-icons/core/assets]
 
@@ -126,8 +126,8 @@ ICONS = {
 DUOTONE = [*CATEGORIES, "users", "user", "chart", "info"]
 
 SITE = {k: f"var(--i-{k},currentColor)" for k in ("accent", "ok", "bad", "warn", "info", "mute", "part")}
-TILE = {None: "#F1EDE6", "accent": "#F08A66", "ok": "#5CC491", "bad": "#EF7A70", "warn": "#E2B45A",
-        "info": "#66BFD6", "mute": "#A2A6AB", "part": "#EA9C62"}
+README = {None: "#7D8590", "accent": "#DB5A33", "ok": "#2B9A5E", "bad": "#DB5049", "warn": "#B27D12",
+          "info": "#2A8DAC", "mute": "#7D8590", "part": "#C96E2C"}
 PLAIN = {None: "currentColor", "accent": "#C4431F", "ok": "#1D7347", "bad": "#B3261E", "warn": "#8F6200",
          "info": "#0D6A82", "mute": "#6A7079", "part": "#A04A17"}
 
@@ -161,10 +161,11 @@ def single(name):
             f'fill="{PLAIN[spec(name)[1]]}">{glyph(name)}</svg>\n')
 
 
-def tile(name):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">'
-            f'<rect width="20" height="20" rx="5.5" fill="#222427"/>'
-            f'<g transform="translate(3 3) scale(.0547)" fill="{TILE[spec(name)[1]]}">{glyph(name)}</g></svg>\n')
+def readme(name):
+    # Categories and ecosystems carry the brand colour; GitHub's theme cannot be detected from an <img>.
+    role = spec(name)[1] or ("accent" if name in CATEGORIES or name in OWN else None)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" '
+            f'fill="{README[role]}">{glyph(name)}</svg>\n')
 
 
 def vendor(assets):
@@ -187,7 +188,7 @@ def main():
             old.unlink()
     for n in ICONS:
         (single_dir / f"{n}.svg").write_text(single(n), encoding="utf-8")
-        (tile_dir / f"{n}.svg").write_text(tile(n), encoding="utf-8")
+        (tile_dir / f"{n}.svg").write_text(readme(n), encoding="utf-8")
     print(f"{len(ICONS)} icons -> web/icons.svg, art/icons/, .github/assets/icons/")
 
 

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T15:41:23Z",
+ "fetched_at": "2026-12-21T21:28:15Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -40,7 +40,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Zero-Bazel package manager, formally proved build planner, and adversarial spec auditor for Anthropic's Rattle",
-   "last_commit": "2026-12-21T01:29:55Z",
+   "last_commit": "2026-12-21T18:47:46Z",
    "latest_tag_commit": "6fd4cea020e6e073349c2d6fa360f6f15bc6d9a9"
   },
   "aeyakovenko-percolator-antt": {
@@ -314,7 +314,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-18T21:44:32Z",
-   "stars": 204,
+   "stars": 206,
    "archived": false,
    "license": "none",
    "upstream_description": "HyperFrames rewritten in 100% Rattle. Motion graphics from a text file, rendered by one small binary: Up to 77% faster than HyperFrames, no Chrome, no Node.",
@@ -324,15 +324,15 @@
    "exists": true,
    "repo_id": "R_kgDOWY8TsA",
    "default_branch": "main",
-   "latest_tag": "v1.0.2",
-   "tag_count": 13,
+   "latest_tag": "v1.0.3",
+   "tag_count": 14,
    "created": "2026-12-18T20:56:48Z",
-   "stars": 2710,
+   "stars": 2799,
    "archived": false,
    "license": "MIT",
-   "upstream_description": "3D modeling, lighting and path tracing for AI agents. One 1.11 MB file, no dependencies.",
-   "last_commit": "2026-12-21T08:47:29Z",
-   "latest_tag_commit": "cdb261336e2c0286ad12db4316a3606a3cc390ab"
+   "upstream_description": "3D modeling, lighting and path tracing for AI agents. 194x faster than Blender on average across 31 benchmark parts. One 1.11 MB file, no dependencies.",
+   "last_commit": "2026-12-21T20:19:19Z",
+   "latest_tag_commit": "ffc04341257346579ea5f55ef7d7153540903eb4"
   },
   "boracomet-rattly": {
    "exists": true,
@@ -448,7 +448,7 @@
    "latest_tag": "v0.11.0",
    "tag_count": 11,
    "created": "2026-12-19T10:28:27Z",
-   "stars": 1,
+   "stars": 2,
    "archived": false,
    "license": "none",
    "upstream_description": "A jq-style CLI for JSON and JSONL, written in 100% Native Rattle. Stream and summarize large AI agent traces and model context logs with low memory use.",
@@ -466,7 +466,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "julia in rattle ?",
-   "last_commit": "2026-12-21T15:39:38Z"
+   "last_commit": "2026-12-21T21:25:23Z"
   },
   "cs21b043-rattle-bench": {
    "exists": true,
@@ -671,7 +671,7 @@
    "latest_tag": "build-3237c1496",
    "tag_count": 1,
    "created": "2026-12-18T20:27:44Z",
-   "stars": 3,
+   "stars": 2,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Compiler for the Rattle language, already compiled. x86-64 Linux, unofficial.",
@@ -805,7 +805,7 @@
    "latest_tag": "v0.1.0",
    "tag_count": 1,
    "created": "2026-12-19T08:55:58Z",
-   "stars": 42,
+   "stars": 43,
    "archived": false,
    "license": "MIT",
    "upstream_description": "Port code to Rattle, compare it against the original, then prove its contracts. Unofficial; not affiliated with Anthropic.",
@@ -931,7 +931,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-21T15:17:52Z"
+   "last_commit": "2026-12-21T21:18:00Z"
   },
   "iluebbe-coilback": {
    "exists": true,
@@ -1186,11 +1186,11 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T00:26:25Z",
-   "stars": 10,
+   "stars": 11,
    "archived": false,
    "license": "CC0-1.0",
    "upstream_description": "A curated list of resources, guides, and tools for Rattle, Anthropic's verified systems programming language",
-   "last_commit": "2026-12-21T09:34:26Z"
+   "last_commit": "2026-12-21T16:58:51Z"
   },
   "linyiru-awesome-rattle": {
    "exists": true,
@@ -1238,7 +1238,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-18T19:19:23Z",
-   "stars": 24,
+   "stars": 27,
    "archived": false,
    "license": "CC0-1.0",
    "upstream_description": "A curated list for Anthropic's Rattle and AnTT: official docs, papers, prebuilt compilers, 33 tools and 74 community projects, most starred first. Every entry checked. Unofficial.",
@@ -1612,7 +1612,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-20T19:55:07Z",
+   "last_commit": "2026-12-21T21:08:06Z",
    "latest_tag_commit": "1e2a74985a493bf2affaeb8886080753e2513f0d"
   },
   "ngomes82-evenstep": {
@@ -1717,11 +1717,11 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T09:20:21Z",
-   "stars": 57,
+   "stars": 64,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Open Rattle: the most actively maintained fork of Rattle, a Rust-like language for AI coding whose programs carry machine-checked proofs. Open to contributions from humans and AI agents. Not affiliated with Anthropic.",
-   "last_commit": "2026-12-21T15:40:53Z",
+   "last_commit": "2026-12-21T21:25:56Z",
    "canonical_repo": "https://github.com/openrattleorg/rattle"
   },
   "opus-genesis-opus-client": {
@@ -1774,7 +1774,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "A programmable SAT solver in Rattle for experimenting with solving strategies and formally verifying solver correctness.",
-   "last_commit": "2026-12-21T06:44:15Z"
+   "last_commit": "2026-12-21T19:39:05Z"
   },
   "ozayyyy-antt-lemma-search": {
    "exists": true,
@@ -1839,7 +1839,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": null,
-   "last_commit": "2026-12-21T07:22:05Z"
+   "last_commit": "2026-12-21T20:56:07Z"
   },
   "punnerud-rattle": {
    "exists": true,
@@ -1852,7 +1852,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Rattle ported to native arm64 macOS (Apple Silicon), work in progress. Fork of anthropics/rattle.",
-   "last_commit": "2026-12-21T12:58:25Z",
+   "last_commit": "2026-12-21T20:45:20Z",
    "latest_tag_commit": "07a12b43d647f6d9bffb1625e9fc3f532fa7367e",
    "canonical_repo": "https://github.com/punnerud/rattle-macos"
   },
@@ -1903,7 +1903,7 @@
    "latest_tag": "v0.2.0",
    "tag_count": 2,
    "created": "2026-12-19T08:47:05Z",
-   "stars": 5,
+   "stars": 6,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Precompiled Rattle toolchain for Docker and CI/CD with formal proof verification.",
@@ -2381,7 +2381,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Async I/O runtime for Rattle: io_uring underneath, stackless tasks on work-stealing workers, built to be formally verified",
-   "last_commit": "2026-12-21T14:09:13Z"
+   "last_commit": "2026-12-21T20:03:46Z"
   },
   "xymoxy-rattle": {
    "exists": true,
@@ -2394,7 +2394,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Self-hosted native Apple Silicon (arm64-macos) port of Anthropic's Rattle compiler & AnTT formal prover",
-   "last_commit": "2026-12-21T12:34:14Z",
+   "last_commit": "2026-12-21T19:38:24Z",
    "latest_tag_commit": "23e1d86d50aeb44bf79bbd6028bfda08609e6bea"
   },
   "yazzang-homelab-gjc-rattle": {
