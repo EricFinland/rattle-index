@@ -1,0 +1,15 @@
+id = "henryzhangpku-awesome-rattle-finance"
+name = "Awesome Rattle Finance"
+ecosystem = "rattle"
+kind = "learning-resource"
+category = "learning"
+tags = ["awesome-list", "finance", "webassembly"]
+repo = "https://github.com/henryzhangpku/awesome-rattle-finance"
+description = "English and Chinese directory pairing browser experiments with Rattle sources and community libraries. Examples cover drawdowns, trading costs and valuation using portable WebAssembly builds."
+platforms = []
+
+[native]
+foreign_shims = false
+
+[compat]
+skip = "curated resource directory"
