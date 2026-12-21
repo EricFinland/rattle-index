@@ -219,7 +219,7 @@ _Ray tracers, rendering, motion graphics, image or audio codecs and games._
 
 | Project | Ecosystem | Kind | Verification | Stars | License | Description |
 |---|---|---|---|---:|---|---|
-| [bob](https://github.com/Bndrwe/bob) | Rattle | App | Partial | 2685 | MIT | Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export. |
+| [bob](https://github.com/Bndrwe/bob) | Rattle | App | Partial | 2686 | MIT | Single-binary 3D solid modeling, lighting and physically based path-tracing engine in plain Rattle with contract-checked closed-solid geometry and GLB/STL/OBJ export. |
 | [andrewframes](https://github.com/Bndrwe/andrewframes) | Rattle | App | Unproved | 202 | none | Declarative text-to-video motion graphics renderer written in Rattle, compiling to a compact static executable with no browser or Node runtime required. |
 | [lanternwold](https://github.com/mikamika06/lanternwold) | Rattle | App | End-to-end | 5 | Apache-2.0 | Terminal and browser 3D voxel sandbox authored in Rattle's Rust dialect, passing full memory-safety proof verdicts with frame-identical output to rustc. |
 | [coiltile](https://github.com/iluebbe/coiltile) | Rattle | Crate | End-to-end | 0 | Apache-2.0 | ISO/IEC 18004 QR code encoder and SVG CLI built atop coilmend with forty AnTT proof files proving that decoding recovers the encoded payload. |
@@ -327,7 +327,7 @@ _Standalone programs written in Rattle: CLIs, servers, renderers, engines and si
 | [ranotion](https://github.com/nwnuyhs/ranotion) | Rattle | App | Memory-safe | 1 | Apache-2.0 | Block-based personal notes application featuring a slash-command editor and a backend service compiled in Rattle's Rust dialect. |
 | [io](https://github.com/AsyncFuncAI/io) | Rattle | App | End-to-end | 0 | MIT | Partial port of the oi coding agent's core routines into Rattle with differential tests and performance measurements against the upstream implementation. |
 | [rattle-automata](https://github.com/aarondcarr/rattle-automata) | Rattle | App | End-to-end | 0 | Apache-2.0 | Two verified Rattle executables: a rule-proved cellular automaton and a tiny stack-machine compiler proved to match its source semantics, with an unofficial prebuilt Linux compiler attached as a release. |
-| [rattle-cat](https://github.com/mikekelly/rattle-cat) | Rattle | App | End-to-end | 0 | MIT | A throwaway ACME certificate authority and enrolment client assembled from the crates above: it hands out an ML-DSA-65 certificate over PQ TLS, and a launcher runs issuance, policy-denial and lost-reply scenarios afresh and accepts a run only if its recorded evidence matches the published claims. |
+| [rattle-cat](https://github.com/mikekelly/rattle-cat) | Rattle | App | End-to-end | 0 | MIT | A throwaway ACME certificate authority and enrolment client built on the author's PQ crypto, PKI, JOSE and TLS crates. It issues an ML-DSA-65 certificate over PQ TLS; a launcher reruns issuance, policy-denial and lost-reply scenarios and accepts a run only if its evidence matches the published claims. |
 | [rattlebrain](https://github.com/rattlebarbor/rattlebrain) | Rattle | App | End-to-end | 0 | MIT | Spiking neural network simulation of 7,424 leaky integrate-and-fire neurons written in Rattle's Rust dialect and compiled with O3 for paper-trading experiments. |
 | [rattledex](https://github.com/Decryptu/rattledex) | Rattle | App | Partial | 0 | MIT | Terminal Pokemon sprite viewer ported from zigdex and goosedex into Rattle, compiled as a verified O3 executable with byte-identical rendering output. |
 
@@ -368,4 +368,4 @@ _Tutorials, guides, annotated examples, starter templates, workshops and curated
 
 ---
 
-Generated from `entries/*.toml` at `2026-12-21T14:39:20Z`. Do not edit `README.md` or `index.json` by hand.
+Generated from `entries/*.toml` at `2026-12-21T14:40:34Z`. Do not edit `README.md` or `index.json` by hand.

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T14:39:04Z",
+ "fetched_at": "2026-12-21T14:40:33Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -327,7 +327,7 @@
    "latest_tag": "v1.0.2",
    "tag_count": 13,
    "created": "2026-12-18T20:56:48Z",
-   "stars": 2685,
+   "stars": 2686,
    "archived": false,
    "license": "MIT",
    "upstream_description": "3D modeling, lighting and path tracing for AI agents. One 1.11 MB file, no dependencies.",
