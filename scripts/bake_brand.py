@@ -1,4 +1,4 @@
-"""Render banner.png, logo.png and social.png from art/brand.html into .github/assets/.
+"""Render the banner, logo, link preview and README buttons from art/brand.html into .github/assets/.
 
 Uses Playwright if installed, otherwise falls back to headless Chrome/Edge.
 
@@ -17,9 +17,12 @@ SRC = ROOT / "art" / "brand.html"
 OUT = ROOT / ".github" / "assets"
 
 SHOTS = {
-    "banner": (1280, 220, "#1e2124"),
-    "logo": (512, 512, "#f6f5f2"),
-    "social": (1280, 640, "#1e2124"),
+    "banner": (1280, 340),
+    "logo": (512, 512),
+    "social": (1280, 640),
+    "button-catalog": (196, 44),
+    "button-verification": (186, 44),
+    "button-add": (154, 44),
 }
 
 
@@ -45,14 +48,15 @@ def find_browser():
 
 def bake_with_chrome(browser):
     html_src = SRC.read_text(encoding="utf-8").replace("<!--MARK-->", mark_svg())
+    html_src = html_src.replace("../web/fonts/", (ROOT / "web" / "fonts").as_uri() + "/")
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as td:
-        for name, (w, h, bg) in SHOTS.items():
+        for name, (w, h) in SHOTS.items():
             hide_others = "".join(
                 f"#{other} {{ display: none !important; }}\n" for other in SHOTS if other != name
             )
             inject = (
-                f"<style>html, body {{ margin: 0 !important; padding: 0 !important; background: {bg} !important; "
+                f"<style>html, body {{ margin: 0 !important; padding: 0 !important; background: transparent !important; "
                 f"overflow: hidden !important; }} {hide_others}</style>"
             )
             page = pathlib.Path(td) / f"{name}.html"
@@ -64,6 +68,8 @@ def bake_with_chrome(browser):
                 "--disable-gpu",
                 "--hide-scrollbars",
                 "--force-device-scale-factor=2",
+                "--default-background-color=00000000",
+                "--allow-file-access-from-files",
                 f"--window-size={w},{h}",
                 f"--screenshot={out_png}",
             ]
