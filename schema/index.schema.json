@@ -456,6 +456,46 @@
                 "string",
                 "null"
               ]
+            },
+            "pub_fns": {
+              "type": "integer"
+            },
+            "pub_fns_specified": {
+              "type": "integer"
+            },
+            "contracts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "fn": {
+                    "type": "string"
+                  },
+                  "file": {
+                    "type": "string"
+                  },
+                  "partial": {
+                    "type": "boolean"
+                  },
+                  "clauses": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string"
+                        },
+                        "label": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         },

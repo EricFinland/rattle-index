@@ -175,6 +175,67 @@
               "in-tree",
               null
             ]
+          },
+          "pub_fns": {
+            "description": "Public functions in Rattle sources outside tests, benches and examples.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "pub_fns_specified": {
+            "description": "Of those, how many carry at least one requires/ensures/invariant/decreases clause.",
+            "type": "integer",
+            "minimum": 0
+          },
+          "contracts": {
+            "description": "Contracts of up to 30 public functions, shallowest files first: what the crate states and asks the prover to check.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fn",
+                "file",
+                "clauses"
+              ],
+              "properties": {
+                "fn": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "partial": {
+                  "type": "boolean"
+                },
+                "clauses": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "text"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "requires",
+                          "ensures",
+                          "invariant",
+                          "decreases"
+                        ]
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }

@@ -31,7 +31,7 @@ GITHUB = re.compile(r"^https://github\.com/([^/]+/[^/]+)$")
 OUT = ROOT / "data" / "audit.json"
 
 # Bump when the scan or the tier rules change: every entry is audited again on the next run.
-ALGORITHM = 2
+ALGORITHM = 3
 MAX_ARCHIVE_BYTES = 1024 * 1024 * 1024
 MAX_FILE_BYTES = 2 * 1024 * 1024
 
@@ -54,6 +54,12 @@ ANTT_HOLE = re.compile(r"(?<!\S)\?(?!\S)")
 # Direct compiler invocations in scripts and CI, for projects built without Bazel.
 CLI_PROVED = [re.compile(r"\brattle-run\b[^\n]*--proved\b"), re.compile(r"\brattle\s+build\b(?![^\n]*--unproved)")]
 CLI_UNPROVED = [re.compile(r"\brattle-run\b(?![^\n]*--proved)"), re.compile(r"\brattle\s+build\b[^\n]*--unproved")]
+
+PUB_FN = re.compile(r"\bpub(?:\([^)]*\))?\s+(?:(?:const|unsafe|ghost|extern)\s+)*fn\s+([A-Za-z_]\w*)")
+CLAUSE_AT = re.compile(r"(requires|ensures|invariant|decreases)\b(?:\s+([A-Za-z_]\w*))?\s*\{")
+ATTRS_BEFORE = re.compile(r"((?:[ \t]*(?:#\[[^\]]*\]|///?[^\n]*)[ \t]*\n)*)[ \t]*$")
+MAX_CONTRACT_FNS = 30
+MAX_CLAUSE_CHARS = 240
 
 SOURCE_EXT = (".rt", ".rs", ".antt")
 SCRIPT_EXT = (".sh", ".bash", ".mk")
@@ -98,6 +104,52 @@ def call_body(text, open_idx):
                 return text[open_idx + 1:i]
         i += 1
     return text[open_idx + 1:]
+
+
+def balanced(text, i, open_c, close_c):
+    """Index just past the bracket that closes the one at text[i], or len(text)."""
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == open_c:
+            depth += 1
+        elif text[j] == close_c:
+            depth -= 1
+            if depth == 0:
+                return j + 1
+    return len(text)
+
+
+def public_contracts(text, path):
+    """[(name, partial, [(kind, label, body)])] for every pub fn in a comment-stripped Rattle source."""
+    out = []
+    for m in PUB_FN.finditer(text):
+        i = text.find("(", m.end())
+        if i == -1:
+            continue
+        i = balanced(text, i, "(", ")")
+        clauses = []
+        while i < len(text):
+            c = CLAUSE_AT.match(text, i)
+            if c:
+                end = balanced(text, c.end() - 1, "{", "}")
+                body = " ".join(text[c.end():end - 1].split())
+                if len(body) > MAX_CLAUSE_CHARS:
+                    body = body[:MAX_CLAUSE_CHARS - 1] + "…"
+                clauses.append((c.group(1), c.group(2) or "", body))
+                i = end
+                continue
+            ch = text[i]
+            if ch in "{;":
+                break
+            if ch in "[(":
+                # Types like [u8; 16] or (A, B) in the return position: skip them whole.
+                i = balanced(text, i, ch, "]" if ch == "[" else ")")
+                continue
+            i += 1
+        attrs = ATTRS_BEFORE.search(text, 0, m.start())
+        partial = bool(attrs and PARTIAL_FN.search(attrs.group(1) or ""))
+        out.append((m.group(1), partial, clauses, path))
+    return out
 
 
 def parse_build_bazel(text):
@@ -210,6 +262,9 @@ def empty_audit(source=None, ref=None):
         "contract_clauses": 0,
         "partial_fns": 0,
         "holes": 0,
+        "pub_fns": 0,
+        "pub_fns_specified": 0,
+        "contracts": [],
         "cli_build": None,
         "label_style": None,
         "ref": ref,
@@ -313,6 +368,11 @@ def fetch_tree(full, ref):
     raise RuntimeError(f"download failed: {last}")
 
 
+def is_test_path(p):
+    parts = p.split("/")
+    return any(x in ("tests", "test", "benches", "examples", "fuzz") for x in parts[:-1])
+
+
 def dirname(p):
     return p.rsplit("/", 1)[0] if "/" in p else ""
 
@@ -383,8 +443,11 @@ def scan(entry, paths, texts):
 
     contract_clauses = partial_fns = holes = rs_dialect_files = 0
     has_rust_dialect = False
+    api = []
     for p in rt_paths:
         clean = strip_line_comments(texts.get(p) or "", "//")
+        if not is_test_path(p):
+            api.extend(public_contracts(clean, p))
         contract_clauses += len(CONTRACT_CLAUSE.findall(clean))
         partial_fns += len(PARTIAL_FN.findall(clean)) + len(PARTIAL_CRATE.findall(clean))
         if RUST_DIALECT.search(clean):
@@ -401,6 +464,8 @@ def scan(entry, paths, texts):
             if RUST_DIALECT.search(clean) or in_rattle_crate:
                 rs_dialect_files += 1
                 has_rust_dialect = True
+                if not is_test_path(p):
+                    api.extend(public_contracts(clean, p))
                 contract_clauses += len(CONTRACT_CLAUSE.findall(clean))
                 partial_fns += len(PARTIAL_FN.findall(clean))
 
@@ -435,6 +500,15 @@ def scan(entry, paths, texts):
         "partial_fns": partial_fns,
         "holes": holes,
         "label_style": "external" if styles == {"external"} else ("in-tree" if "in-tree" in styles else None),
+        "pub_fns": len(api),
+        "pub_fns_specified": sum(1 for _, _, cl, _ in api if cl),
+        "contracts": [
+            {"fn": name, "file": path, **({"partial": True} if partial else {}),
+             "clauses": [{"kind": k, **({"label": lb} if lb else {}), "text": body} for k, lb, body in cl]}
+            for name, partial, cl, path in sorted(
+                (x for x in api if x[2]), key=lambda x: (x[3].count("/"), x[3], x[0])
+            )[:MAX_CONTRACT_FNS]
+        ],
         "cli_build": cli_build(t for pth, t in texts.items() if is_script(pth) or pth.rsplit("/", 1)[-1] in ("Makefile", "justfile", "Justfile")),
     }
     info["tier"] = classify_tier(entry, info)

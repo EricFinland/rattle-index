@@ -224,6 +224,9 @@ def model(e, m, audit_rec, compat_rec):
             "axioms": audit_rec.get("axioms") or [],
             "contract_clauses": audit_rec.get("contract_clauses", 0),
             "partial_fns": audit_rec.get("partial_fns", 0),
+            "pub_fns": audit_rec.get("pub_fns", 0),
+            "pub_fns_specified": audit_rec.get("pub_fns_specified", 0),
+            "contracts": audit_rec.get("contracts") or [],
             "holes": audit_rec.get("holes", 0),
             "audited_ref": audit_rec.get("ref"),
         }
@@ -800,7 +803,7 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
         if not flags and tier != "not-applicable":
             flags.append("<li>No <code>proved = False</code>, <code>unproved</code> lists, foreign shims or AnTT axioms found by the static scan.</li>")
         if tier != "not-applicable":
-            flags.append("<li>This is a static scan of the source, not a proof check: see <em>Build &amp; proof check</em> "
+            flags.append("<li>This is a static scan of the source, not a proof check: see <em>CI build &amp; proof check</em> "
                          "for what the compiler accepted in CI.</li>")
 
         folders = [name for name, key in (("specs/", "has_specs"), ("proofs/", "has_proofs"), ("lemmas/", "has_lemmas")) if audit.get(key)]
@@ -819,6 +822,28 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
   </div>
   <h3>Trust assumptions &amp; notes</h3>
   <ul>{"".join(flags)}</ul>""")
+
+    contracts_html = ""
+    if audit and audit.get("pub_fns"):
+        n, k = audit["pub_fns"], audit.get("pub_fns_specified", 0)
+        pct = round(100 * k / n) if n else 0
+        items = []
+        for c in audit.get("contracts") or []:
+            part = ' <span class="badge">#[partial]</span>' if c.get("partial") else ""
+            lis = "".join(
+                f'<li><span class="ck">{h(cl["kind"])}{(" " + h(cl["label"])) if cl.get("label") else ""}</span>'
+                f'<code>{h(cl["text"])}</code></li>'
+                for cl in c["clauses"]
+            )
+            items.append(f'<div class="contract"><h4><code>fn {h(c["fn"])}</code>{part}'
+                         f'<span class="cfile">{h(c["file"])}</span></h4><ul>{lis}</ul></div>')
+        more = ""
+        if k > len(items):
+            more = f'<p class="cnote">Showing {len(items)} of {k} specified functions, shallowest files first.</p>'
+        body = (f'<p class="cnote"><strong>{k}</strong> of <strong>{n}</strong> public functions ({pct}%) state a '
+                "contract. These are the properties the author asks the prover to check; whether it accepted them "
+                "is shown under <em>CI build &amp; proof check</em>.</p>" + "".join(items) + more)
+        contracts_html = panel("What it claims &middot; public API contracts", "formal-models", R, body)
 
     compat_html = ""
     c_linux = ((x.get("compat") or {}).get("linux"))
@@ -885,6 +910,7 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
   <div>
     {snippet_html}
     {passport_html}
+    {contracts_html}
     {compat_html}
     {tags_html}
     {sim_html}
@@ -959,6 +985,7 @@ def verification_page(entries):
             f"{name_cell(x, R)}<td>{eco_badge(x, R)}</td><td>{tb}</td>"
             f'<td class="n">{a.get("rt_files", 0)} / {a.get("antt_files", 0)}</td>'
             f'<td class="n">{a.get("contract_clauses", 0)}</td>'
+            f'<td class="n">{(str(a.get("pub_fns_specified", 0)) + " / " + str(a["pub_fns"])) if a.get("pub_fns") else "–"}</td>'
             f'<td>{h(", ".join(assumptions) or "none detected")}</td></tr>'
         )
     tier_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in TIERS.items())
@@ -971,7 +998,7 @@ def verification_page(entries):
 {controls(R, "vq", "Filter by project, tag or assumption", sels, "verif-table-count", len(entries))}
 <div class="table-wrap">
   <table id="verif-table">
-    <thead><tr><th>Project</th><th>Ecosystem</th><th>Static tier</th><th class="n">.rt / .antt</th><th class="n">Clauses</th><th>Assumptions / notes</th></tr></thead>
+    <thead><tr><th>Project</th><th>Ecosystem</th><th>Static tier</th><th class="n">.rt / .antt</th><th class="n">Clauses</th><th class="n" title="Public functions with a contract / all public functions">Specified API</th><th>Assumptions / notes</th></tr></thead>
     <tbody>{"".join(rows)}</tbody>
   </table>
 </div>
@@ -1144,8 +1171,17 @@ def notfound_page():
 
 def badge_svg(x):
     tier = tier_of(x)
-    right = TIERS.get(tier, tier) if tier != "not-applicable" else ECOS.get(x["ecosystem"], x["ecosystem"])
-    color = TIER_COLORS.get(tier, "#6a7079")
+    cs = ci_of(x)
+    if cs in ("proved", "axioms"):
+        # Only a proof check by the compiler earns the green "proved" badge.
+        right = "proved in CI" if cs == "proved" else "proved in CI, axioms"
+        color = TIER_COLORS["end-to-end"] if cs == "proved" else TIER_COLORS.get("with-axioms", "#6a7079")
+    elif tier != "not-applicable":
+        right = f"{TIERS.get(tier, tier)} (static)"
+        color = "#0d6a82" if tier in ("end-to-end", "antt-proved") else TIER_COLORS.get(tier, "#6a7079")
+    else:
+        right = ECOS.get(x["ecosystem"], x["ecosystem"])
+        color = "#6a7079"
     lw = 82
     rw = max(56, len(right) * 7 + 16)
     tw = lw + rw
