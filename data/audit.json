@@ -1,6 +1,6 @@
 {
  "version": 1,
- "audited_at": "2026-12-21T13:25:46Z",
+ "audited_at": "2026-12-21T14:38:11Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "tier": "not-applicable",
@@ -906,9 +906,9 @@
    "tier": "end-to-end"
   },
   "crutcher-jattle": {
-   "rt_files": 105,
+   "rt_files": 106,
    "rs_dialect_files": 0,
-   "antt_files": 199,
+   "antt_files": 202,
    "bazel_files": 2,
    "has_specs": true,
    "has_proofs": true,
@@ -929,7 +929,7 @@
    "mounts": [],
    "contract_clauses": 116,
    "holes": 0,
-   "head_sha": "2026-12-21T13:16:48Z",
+   "head_sha": "2026-12-21T14:36:05Z",
    "tier": "end-to-end"
   },
   "cs21b043-rattle-bench": {
@@ -1805,7 +1805,7 @@
   "iluebbe-coilback": {
    "rt_files": 4,
    "rs_dialect_files": 0,
-   "antt_files": 9,
+   "antt_files": 12,
    "bazel_files": 2,
    "has_specs": true,
    "has_proofs": true,
@@ -1824,15 +1824,15 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 4,
+   "contract_clauses": 6,
    "holes": 0,
-   "head_sha": "2026-12-20T20:18:38Z",
+   "head_sha": "2026-12-21T14:14:45Z",
    "tier": "end-to-end"
   },
   "iluebbe-coilcsv": {
    "rt_files": 4,
    "rs_dialect_files": 0,
-   "antt_files": 10,
+   "antt_files": 12,
    "bazel_files": 2,
    "has_specs": true,
    "has_proofs": true,
@@ -1851,9 +1851,9 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 8,
+   "contract_clauses": 9,
    "holes": 0,
-   "head_sha": "2026-12-20T18:25:59Z",
+   "head_sha": "2026-12-21T14:14:58Z",
    "tier": "end-to-end"
   },
   "iluebbe-coildate": {
@@ -1880,7 +1880,7 @@
    "mounts": [],
    "contract_clauses": 13,
    "holes": 0,
-   "head_sha": "2026-12-20T20:19:10Z",
+   "head_sha": "2026-12-21T14:15:10Z",
    "tier": "end-to-end"
   },
   "iluebbe-coildiff": {
@@ -1913,7 +1913,7 @@
   "iluebbe-coilmend": {
    "rt_files": 6,
    "rs_dialect_files": 0,
-   "antt_files": 18,
+   "antt_files": 20,
    "bazel_files": 2,
    "has_specs": true,
    "has_proofs": true,
@@ -1932,9 +1932,9 @@
    "axioms": [],
    "native_extensions": [],
    "mounts": [],
-   "contract_clauses": 18,
+   "contract_clauses": 20,
    "holes": 0,
-   "head_sha": "2026-12-20T18:25:16Z",
+   "head_sha": "2026-12-21T14:15:05Z",
    "tier": "end-to-end"
   },
   "iluebbe-coilregex": {
@@ -1961,7 +1961,7 @@
    "mounts": [],
    "contract_clauses": 27,
    "holes": 0,
-   "head_sha": "2026-12-20T18:26:20Z",
+   "head_sha": "2026-12-21T14:15:33Z",
    "tier": "end-to-end"
   },
   "iluebbe-coilroute": {
@@ -1988,7 +1988,7 @@
    "mounts": [],
    "contract_clauses": 3,
    "holes": 0,
-   "head_sha": "2026-12-20T18:26:10Z",
+   "head_sha": "2026-12-21T14:15:36Z",
    "tier": "end-to-end"
   },
   "iluebbe-coilson": {
@@ -2015,7 +2015,7 @@
    "mounts": [],
    "contract_clauses": 12,
    "holes": 0,
-   "head_sha": "2026-12-20T20:18:55Z",
+   "head_sha": "2026-12-21T14:15:17Z",
    "tier": "end-to-end"
   },
   "iluebbe-coiltile": {
@@ -2904,7 +2904,7 @@
    "mounts": [],
    "contract_clauses": 0,
    "holes": 0,
-   "head_sha": "2026-12-21T13:14:06Z"
+   "head_sha": "2026-12-21T14:33:35Z"
   },
   "opus-genesis-opus-client": {
    "rt_files": 2,
@@ -4267,7 +4267,7 @@
    "mounts": [],
    "contract_clauses": 44,
    "holes": 0,
-   "head_sha": "2026-12-21T13:03:22Z",
+   "head_sha": "2026-12-21T14:09:13Z",
    "tier": "partial"
   },
   "xymoxy-rattle": {

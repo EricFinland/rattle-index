@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-21T13:25:42Z",
+ "fetched_at": "2026-12-21T14:38:01Z",
  "entries": {
   "aahmed-se-sublime-rattle": {
    "exists": true,
@@ -300,7 +300,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-18T21:44:32Z",
-   "stars": 198,
+   "stars": 202,
    "archived": false,
    "license": "none",
    "upstream_description": "HyperFrames rewritten in 100% Rattle. Motion graphics from a text file, rendered by one small binary: Up to 77% faster than HyperFrames, no Chrome, no Node.",
@@ -313,7 +313,7 @@
    "latest_tag": "v1.0.2",
    "tag_count": 13,
    "created": "2026-12-18T20:56:48Z",
-   "stars": 2656,
+   "stars": 2685,
    "archived": false,
    "license": "MIT",
    "upstream_description": "3D modeling, lighting and path tracing for AI agents. One 1.11 MB file, no dependencies.",
@@ -452,7 +452,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "julia in rattle ?",
-   "last_commit": "2026-12-21T13:16:48Z"
+   "last_commit": "2026-12-21T14:36:05Z"
   },
   "cs21b043-rattle-bench": {
    "exists": true,
@@ -909,43 +909,43 @@
    "exists": true,
    "repo_id": "R_kgDOWZfIXQ",
    "default_branch": "main",
-   "latest_tag": "v0.1.1",
-   "tag_count": 3,
+   "latest_tag": "v0.1.2",
+   "tag_count": 4,
    "created": "2026-12-19T10:23:13Z",
    "stars": 0,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Hex and Base64 (RFC 4648) in Rattle, with proved contracts: decoding gives back what was encoded",
-   "last_commit": "2026-12-20T20:18:38Z",
-   "latest_tag_commit": "a76b7439f7106217b19d1dc37167659bbc3f16bb"
+   "last_commit": "2026-12-21T14:14:45Z",
+   "latest_tag_commit": "2199f4301d0bdd03852c429e89eadbca0f92cab1"
   },
   "iluebbe-coilcsv": {
    "exists": true,
    "repo_id": "R_kgDOWZoA8Q",
    "default_branch": "main",
-   "latest_tag": "v0.1.1",
-   "tag_count": 2,
+   "latest_tag": "v0.1.2",
+   "tag_count": 3,
    "created": "2026-12-19T13:11:19Z",
    "stars": 0,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "CSV (RFC 4180) in Rattle, with proved contracts: reading gives back what was written",
-   "last_commit": "2026-12-20T18:25:59Z",
-   "latest_tag_commit": "7d72e377e5b178c189c6f4cc95dfc6cc22f8f8ec"
+   "last_commit": "2026-12-21T14:14:58Z",
+   "latest_tag_commit": "7cdfec506d331dd6ba57ccecc699df730540445b"
   },
   "iluebbe-coildate": {
    "exists": true,
    "repo_id": "R_kgDOWZn_2w",
    "default_branch": "main",
-   "latest_tag": "v0.1.1",
-   "tag_count": 2,
+   "latest_tag": "v0.1.2",
+   "tag_count": 3,
    "created": "2026-12-19T13:10:59Z",
    "stars": 0,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Calendar dates in Rattle, with proved contracts that say exactly what each function returns",
-   "last_commit": "2026-12-20T20:19:10Z",
-   "latest_tag_commit": "f7e056c228b2ddc298bf2f62d2d2b68eabff8ff0"
+   "last_commit": "2026-12-21T14:15:10Z",
+   "latest_tag_commit": "8b7fda01b8ae2db22d994af95a8b46a501a85995"
   },
   "iluebbe-coildiff": {
    "exists": true,
@@ -965,15 +965,15 @@
    "exists": true,
    "repo_id": "R_kgDOWZfLXg",
    "default_branch": "main",
-   "latest_tag": "v0.1.1",
-   "tag_count": 2,
+   "latest_tag": "v0.1.2",
+   "tag_count": 3,
    "created": "2026-12-19T10:24:06Z",
    "stars": 0,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Reed-Solomon codes in Rattle, with proved contracts: finds and mends damage up to the limit of the code",
-   "last_commit": "2026-12-20T18:25:16Z",
-   "latest_tag_commit": "da5112299f836df5d3efba652b3c4be1813815c5"
+   "last_commit": "2026-12-21T14:15:05Z",
+   "latest_tag_commit": "359ba97071dc0195124dbdb5684c42af012b323c"
   },
   "iluebbe-coilregex": {
    "exists": true,
@@ -986,7 +986,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Regular expressions in Rattle, with a proof that a search finds the first match and its longest end",
-   "last_commit": "2026-12-20T18:26:20Z",
+   "last_commit": "2026-12-21T14:15:33Z",
    "latest_tag_commit": "c6cdef8e777c164b07524ace4cc43a5144d85040"
   },
   "iluebbe-coilroute": {
@@ -1000,22 +1000,22 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Shortest paths in Rattle, with a proof that each path exists and that none is shorter",
-   "last_commit": "2026-12-20T18:26:10Z",
+   "last_commit": "2026-12-21T14:15:36Z",
    "latest_tag_commit": "b8c9d3c0c350fae4dae884d5ba88febdf32172d6"
   },
   "iluebbe-coilson": {
    "exists": true,
    "repo_id": "R_kgDOWZfJzg",
    "default_branch": "main",
-   "latest_tag": "v0.1.1",
-   "tag_count": 2,
+   "latest_tag": "v0.1.2",
+   "tag_count": 3,
    "created": "2026-12-19T10:23:40Z",
    "stars": 0,
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "JSON (RFC 8259) in Rattle, with proved contracts that say exactly which texts are read, and as what",
-   "last_commit": "2026-12-20T20:18:55Z",
-   "latest_tag_commit": "7d95ef46106dbd015ae643afe3d5c097ca1f6acd"
+   "last_commit": "2026-12-21T14:15:17Z",
+   "latest_tag_commit": "21ad7073eb4210c91eb3564391a5488dfbb6db36"
   },
   "iluebbe-coiltile": {
    "exists": true,
@@ -1472,7 +1472,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Open Rattle: the most actively maintained fork of Rattle, a Rust-like language for AI coding whose programs carry machine-checked proofs. Open to contributions from humans and AI agents. Not affiliated with Anthropic.",
-   "last_commit": "2026-12-21T13:14:06Z",
+   "last_commit": "2026-12-21T14:33:35Z",
    "canonical_repo": "https://github.com/openrattleorg/rattle"
   },
   "opus-genesis-opus-client": {
@@ -1696,7 +1696,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T10:05:15Z",
-   "stars": 14,
+   "stars": 15,
    "archived": false,
    "license": "CC0-1.0",
    "upstream_description": "🪇 Rattle and AnTT projects, libraries, tools and learning resources, with links straight to the source.",
@@ -2132,7 +2132,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Async I/O runtime for Rattle: io_uring underneath, stackless tasks on work-stealing workers, built to be formally verified",
-   "last_commit": "2026-12-21T13:03:22Z"
+   "last_commit": "2026-12-21T14:09:13Z"
   },
   "xymoxy-rattle": {
    "exists": true,
