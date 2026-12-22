@@ -14,3 +14,6 @@ native_extensions = ["nat"]
 
 [native]
 foreign_shims = false
+
+[compat]
+skip = "its npm tools first extract the parts of Rattle that it mounts"

@@ -229,6 +229,10 @@ def tidy(log, base):
 
 def first_error(log):
     lines = [ln.strip() for ln in log.splitlines() if ln.strip()]
+    # What the compiler or a build rule says is wrong, rather than Bazel's line about the step that failed.
+    for ln in lines:
+        if re.match(r"error(\[\w+\])?: |Error in \w+: ", ln):
+            return ln[:240]
     for pat in (r"\berror\b[: ]|ERROR:|fatal error|rejected|OutOfMemory", r"timed out|not found|cannot|no such", r"failed"):
         for ln in lines:
             if re.search(pat, ln, re.I):
@@ -737,7 +741,7 @@ PROOF_ERROR = re.compile(r"^\s*(?:otherwise answer each goal in proofs/|-->\s+(?
 
 def names_missing_target(targets, log):
     """Whether a label that the index entry names is missing, and not one that the project's own files name."""
-    if re.search(r"^\s*(?:ERROR: )?(?:Traceback|Error in |error loading package)", log, re.M):
+    if re.search(r"^\s*(?:ERROR: )?(?:Traceback|Error in |error loading package)|no such attribute '", log, re.M):
         return False
     asked = {full_label(t) for t in targets}
     packages = {t[2:].split(":")[0] for t in asked}

@@ -91,6 +91,10 @@ class TestCompatAndBuild(unittest.TestCase):
         # The label is missing because the BUILD file that declares it is wrong.
         self.assertEqual(self.build_failure("ERROR: Traceback (most recent call last):\nError in fail: proofs/ may have only .antt files\n" + no.format(":app")),
                          ("fail", "code-build", False))
+        self.assertEqual(self.build_failure("ERROR: /repo/BUILD.bazel:4:1: //:app: no such attribute 'stands_in' in '_library' rule\n" + no.format(":app")),
+                         ("fail", "code-build", False))
+        self.assertEqual(compat.first_error("ERROR: /repo/BUILD.bazel:4:1: Running the step failed: (Exit 1): rattle failed: error executing X\n"
+                                            "\nerror: nothing named `alloc` is in scope\n"), "error: nothing named `alloc` is in scope")
         goal = "error: 1 goal is open\n    otherwise answer each goal in proofs/, like this:\n"
         self.assertEqual(self.build_failure(goal), ("proof-fail", "prove", False))
         self.assertEqual(self.build_failure("error: has no field `some`\n   --> proofs/A.antt:453:32\n"), ("proof-fail", "prove", False))
