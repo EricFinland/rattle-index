@@ -68,6 +68,20 @@ def inline_mark():
 LOGO_SVG = inline_mark()
 
 
+def reel_mark():
+    """The header's logo: a close-up of the mark that moves down it piece by piece.
+
+    A second copy follows one seam below the first. The pieces alternate in colour and there are six of
+    them, so the end of the loop looks the same as its start.
+    """
+    pieces = "".join(re.findall(r"<path[^>]*/>", LOGO_SVG))
+    return ('<svg class="reel" viewBox="28 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">'
+            f'<g class="reel-strip"><g id="reel-mark">{pieces}</g><use href="#reel-mark" y="97.31"/></g></svg>')
+
+
+REEL_SVG = reel_mark()
+
+
 def now_utc():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -631,7 +645,7 @@ def page_shell(root, title, body, desc="", active=None, path=None, full=False):
 <body>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="{root}">{LOGO_SVG}<span>Rattle Index</span></a>
+    <a class="brand" href="{root}">{REEL_SVG}<span>Rattle Index</span></a>
     <nav class="nav" aria-label="Primary">{nav_html}<a class="ext" href="{SOURCE}">{icon("git", root)}GitHub</a></nav>
   </div>
 </header>
