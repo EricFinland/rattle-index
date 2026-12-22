@@ -226,6 +226,17 @@
       "type": "string",
       "maxLength": 200
     },
+    "notify": {
+      "description": "GitHub accounts to mention in an issue here when CI finds that the project's proofs broke. Only the accounts' owners may ask for this.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9](-?[A-Za-z0-9]){0,38}$"
+      }
+    },
     "compat": {
       "description": "Overrides for the automated compatibility runner.",
       "type": "object",
@@ -251,6 +262,11 @@
         },
         "antt_check_dir": {
           "type": "string"
+        },
+        "entry": {
+          "type": "string",
+          "description": "For a crate with no Bazel files: the file of its root module, such as src/main.rt. The runner writes standard build files next to it and checks its proofs with them.",
+          "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*\\.r[ts]$"
         }
       }
     }

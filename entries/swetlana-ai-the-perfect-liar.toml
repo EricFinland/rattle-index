@@ -9,10 +9,9 @@ description = "Browser puzzle about writing specifications: the player states ru
 platforms = []
 
 [build]
-system = "none"
+system = "bazel"
+subdir = "perfect_liar"
+in_tree = "examples/perfect_liar"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "builds only inside a checkout of the Rattle repository"

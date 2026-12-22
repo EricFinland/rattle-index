@@ -12,7 +12,9 @@ Statuses:
 
     python scripts/compat.py libs [--shard 0/2] [--only id,id] [--stale]
     python scripts/compat.py run --out F [--shard 0/2] [--only id,id] [--stale] [--prove]
-    python scripts/compat.py merge F... [--run-url URL]
+    python scripts/compat.py merge F... [--run-url URL] [--accept]
+    python scripts/compat.py newest     the newest toolchain version there is
+    python scripts/compat.py is-new     whether the installed compiler still has to be tried on the index
 """
 
 import argparse
@@ -32,8 +34,10 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from audit import (  # noqa: E402
-    ANTT_AXIOM, ATTR, is_test_path, iter_calls, parse_build_bazel, strip_line_comments, strip_starlark_comments,
+    ANTT_AXIOM, ATTR, is_test_path, iter_calls, parse_build_bazel, strip_code_comments, strip_line_comments,
+    strip_starlark_comments,
 )
+import checks  # noqa: E402
 from entries import ROOT, load_entries, load_meta  # noqa: E402
 
 OS = {"Linux": "linux", "Darwin": "macos", "Windows": "windows"}.get(platform.system(), "linux")
@@ -77,12 +81,63 @@ def toolchain_info():
     return None, "unknown", "unknown"
 
 
-def load_compat():
+def load_compat_doc():
+    """data/compat.json, with the compiler named in results that date from before each one said it."""
     p = ROOT / "data" / "compat.json"
-    return json.loads(p.read_text(encoding="utf-8")).get("results", {}) if p.exists() else {}
+    doc = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    if doc.get("upstream_commit"):
+        for per_os in (doc.get("results") or {}).values():
+            for r in per_os.values():
+                if r.get("toolchain") == doc.get("toolchain") and r.get("status") != "skip":
+                    r.setdefault("compiler", doc["upstream_commit"])
+    return doc
 
 
-def select_ids(es, shard="0/1", only="", stale=False, toolchain=None):
+def load_compat():
+    return load_compat_doc().get("results") or {}
+
+
+TOOLCHAIN_REPO = "rattle-tools/rattle-toolchain"
+
+
+def newest_toolchain(found):
+    """The newest version in GitHub's list of the toolchain's releases that has a Linux archive."""
+    versions = []
+    for r in found:
+        v = (r.get("tag_name") or "").removeprefix("v")
+        if r.get("draft") or r.get("prerelease") or not re.fullmatch(r"\d+(\.\d+){1,3}", v):
+            continue
+        if any(a.get("name") == f"rattle-{v}-linux-x86_64.tar.gz" for a in r.get("assets") or []):
+            versions.append(v)
+    return max(versions, key=checks.version_key) if versions else None
+
+
+def print_newest_toolchain():
+    import ghapi
+    v = newest_toolchain(ghapi.rest(f"repos/{TOOLCHAIN_REPO}/releases", {"per_page": 100}) or [])
+    if not v:
+        sys.exit(f"found no usable release of {TOOLCHAIN_REPO}")
+    print(v)
+
+
+def is_new_compiler(doc, commit):
+    """Whether most of the recorded results are from other compilers, and this one was not turned down before."""
+    if (doc.get("rejected") or {}).get("compiler") == commit:
+        return False
+    verdicts = [r for per_os in (doc.get("results") or {}).values() for r in per_os.values() if r.get("status") != "skip"]
+    return 2 * sum(r.get("compiler") == commit for r in verdicts) <= len(verdicts)
+
+
+def print_is_new():
+    _, tc, commit = toolchain_info()
+    if commit == "unknown":
+        sys.exit("the installed toolchain doesn't say which compiler it has")
+    new = is_new_compiler(load_compat_doc(), commit)
+    print(f"toolchain {tc} has compiler {commit}, which is {'new' if new else 'not new'} to the index", file=sys.stderr)
+    print("true" if new else "false")
+
+
+def select_ids(es, shard="0/1", only="", stale=False, compiler=None):
     k, n = (int(x) for x in shard.split("/"))
     ids = {i.strip() for i in only.split(",") if i.strip()} if only else None
     todo = [i for i in es if (ids is None or i in ids) and shard_of(i, n) == k]
@@ -92,7 +147,7 @@ def select_ids(es, shard="0/1", only="", stale=False, toolchain=None):
     return [
         i for i in todo
         if not (r := (prev.get(i) or {}).get(OS))
-        or (r.get("status") != "skip" and r.get("toolchain") != toolchain)
+        or (r.get("status") != "skip" and r.get("compiler") != compiler)
     ]
 
 
@@ -116,6 +171,8 @@ def plan(e, m):
 
     build = e.get("build") or {}
     bsys = build.get("system")
+    if c.get("entry"):
+        return "rattle-cli", ref
     if bsys == "bazel":
         return "bazel", ref
     if bsys == "antt":
@@ -135,9 +192,9 @@ def plan(e, m):
 def libs(shard="0/1", only="", stale=False):
     es = {id_: e for id_, (_, e) in load_entries().items()}
     ms = load_meta()
-    _, tc, _ = toolchain_info()
+    _, _, commit = toolchain_info()
     seen = []
-    for id_ in select_ids(es, shard, only, stale, tc if stale else None):
+    for id_ in select_ids(es, shard, only, stale, commit):
         if plan(es[id_], ms.get(id_))[0] == "skip":
             continue
         for lib in (es[id_].get("native", {}).get("system_libs") or {}).get(OS, []):
@@ -189,6 +246,16 @@ def result(status, ref, stage, log="", **extra):
 
 
 def clone_repo(repo_url, ref, dest, env):
+    if re.fullmatch(r"[0-9a-f]{40,64}", ref):
+        # git clone takes no commit, so fetch it on its own.
+        log = ""
+        dest.mkdir(parents=True, exist_ok=True)
+        for args in (["init", "-q"], ["fetch", "-q", "--depth", "1", repo_url + ".git", ref], ["checkout", "-q", "FETCH_HEAD"],
+                     ["submodule", "update", "-q", "--init", "--recursive", "--depth", "1"]):
+            rc, log, _ = sh(["git", *args], dest, env, 300)
+            if rc != 0:
+                break
+        return rc, log, 0
     return sh(
         ["git", "clone", "--depth", "1", "--branch", ref, "--recurse-submodules",
          "--shallow-submodules", repo_url + ".git", str(dest)],
@@ -391,7 +458,8 @@ def run_bazel(e, ref, work, env, home, prove=False, code_only=False, modules=Non
     cwd = (repo_dir / subdir) if subdir else repo_dir
     if not cwd.is_dir():
         return result("skip", ref, "plan", reason=f"index entry: build.subdir {subdir} does not exist at {ref}")
-    targets = (e.get("compat") or {}).get("targets") or build.get("targets") or ["//..."]
+    whole = f"//{build['in_tree']}/..." if build.get("in_tree") else "//..."
+    targets = (e.get("compat") or {}).get("targets") or build.get("targets") or [whole]
     caches = [f"--repository_cache={CACHE_DIR / 'repo'}", f"--disk_cache={CACHE_DIR / 'disk'}"]
     commit = head_commit(repo_dir, env)
     extra = {"commit": commit} if commit else {}
@@ -436,6 +504,134 @@ def run_bazel(e, ref, work, env, home, prove=False, code_only=False, modules=Non
         return _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra, gaps)
     finally:
         bazel_shutdown(work, cwd, env)
+
+
+LIBRARY_CRATES = ("std", "alloc", "os", "heap", "access", "global")
+CRATE_IN_PROOFS = re.compile(r"\bRattle\.([A-Za-z_][A-Za-z0-9_]*)\.crate\b")
+
+
+def generate_package(root, name):
+    """Write the MODULE.bazel and BUILD.bazel a crate without build files needs. Returns (folder, crate name).
+
+    root is the file of its root module. The crate gets the name its proofs call it by, since they import
+    Rattle.NAME.crate, and depends on std and on each other library crate that its source names.
+    """
+    in_src = root.parent.name == "src"
+    pkg = root.parent.parent if in_src else root.parent
+    names = {}
+    for d in ("proofs", "specs", "lemmas"):
+        for p in sorted((pkg / d).rglob("*.antt")):
+            for n in CRATE_IN_PROOFS.findall(p.read_text(encoding="utf-8", errors="replace")):
+                if n != "core" and n not in LIBRARY_CRATES:
+                    names[n] = names.get(n, 0) + 1
+    crate = max(names, key=names.get) if names else re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+    if crate == "core" or crate in LIBRARY_CRATES or not re.match(r"[A-Za-z_]", crate):
+        crate = f"crate_{crate}"
+
+    sources = [p for p in sorted((root.parent if in_src else pkg).rglob("*")) if p.suffix in (".rt", ".rs") and p.is_file()]
+    text = "\n".join(strip_code_comments(p.read_text(encoding="utf-8", errors="replace")) for p in sources)
+    deps = [c for c in LIBRARY_CRATES if c == "std" or re.search(rf"(?<![\w:]){c}::", text)]
+    own = strip_code_comments(root.read_text(encoding="utf-8", errors="replace"))
+    rule = "rattle_binary" if root.stem == "main" or re.search(r"^\s*(?:pub\s+)?fn\s+main\s*\(", own, re.M) else "rattle_library"
+
+    attrs = [f'    name = "{crate}",', f'    root = "{root.relative_to(pkg).as_posix()}",']
+    if not in_src:
+        attrs.append('    srcs = glob(["**/*.rt", "**/*.rs"], allow_empty = True),')
+    if re.search(r"\bthread_local!|\bstatic\s+(?:mut\s+)?\w+\s*:|\bconst\s+\w+\s*:[^=;]*=[^;]*\w\(", text):
+        attrs.append("    const_eval = True,")
+    attrs.append("    deps = [" + ", ".join(f'"@rattle//library/{c}"' for c in deps) + "],")
+    (pkg / "MODULE.bazel").write_text(WRAPPER_MODULE.replace(
+        "the repository has BUILD files naming @rattle but no module", "the repository has no Bazel files"), encoding="utf-8")
+    (pkg / "BUILD.bazel").write_text(
+        f'load("@rattle//bazel:rules.bzl", "{rule}")\n\n{rule}(\n' + "\n".join(attrs) + "\n)\n", encoding="utf-8")
+    return pkg, crate
+
+
+MOD_DECL = re.compile(r'(?:#\[path\s*=\s*"([^"\n]+)"\]\s*)?(?:pub(?:\([^)]*\))?\s+)?\bmod\s+(\w+)\s*;')
+SIDE_DIRS = {"bench", "benches", "example", "examples", "fuzz"}
+
+
+def crate_files(root):
+    """The source files of a crate: its root module and every module file declared below it."""
+    seen, todo = set(), [(root, root.parent)]
+    while todo:
+        path, below = todo.pop()  # A module file, and the folder that its own modules are in.
+        if path in seen or not path.is_file():
+            continue
+        seen.add(path)
+        for m in MOD_DECL.finditer(strip_code_comments(path.read_text(encoding="utf-8", errors="replace"))):
+            named, mod = m.groups()
+            if named:
+                todo.append(((path.parent / named).resolve(), (path.parent / named).resolve().parent))
+                continue
+            for ext in (".rt", ".rs"):
+                todo += [(below / f"{mod}{ext}", below / mod), (below / mod / f"mod{ext}", below / mod)]
+    return seen
+
+
+def crate_coverage(repo_dir, root):
+    """(files in the crate, Rattle and Rust files of the project that are not), without tests, benchmarks and examples."""
+    repo_dir, root = pathlib.Path(repo_dir).resolve(), pathlib.Path(root).resolve()
+    inside = crate_files(root)
+    left = []
+    for p in repo_dir.rglob("*"):
+        rel = p.relative_to(repo_dir)
+        if p in inside or p.suffix not in (".rt", ".rs") or not p.is_file() or ".git" in rel.parts:
+            continue
+        if is_test_path(rel.as_posix()) or SIDE_DIRS & set(rel.parts[:-1]):
+            continue
+        left.append(rel.as_posix())
+    return len(inside), sorted(left)
+
+
+def generated_result(r, has_proofs, coverage=(0, ())):
+    """Never blame a project for build files it did not write: only its successes are its own.
+
+    And never call a project proved when the one crate that was checked is only a part of it.
+    """
+    r["generated_build"] = True
+    inside, left = coverage
+    if r["status"] in ("proved", "axioms") and left:
+        r["status"] = "partial"
+        r["detail"] = f"only the crate the index can build was proved: {inside} of the project's {inside + len(left)} source files"
+    if r["status"] == "fail":
+        r["status"] = "skip"
+        r["reason"] = "has no Bazel files, and does not build with the standard ones the index generates"
+        r.pop("detail", None)
+    elif r["status"] == "proof-fail":
+        r["status"] = "code"
+        r["detail"] = ("builds, but its proofs were not accepted with the build files the index generates" if has_proofs
+                       else "builds, but it ships no proofs and its safety was not proved automatically")
+    return r
+
+
+def run_generated(e, ref, work, env, home, prove=False):
+    """Test a crate that has no Bazel files, with ones written for it, so that its proofs are checked too."""
+    entry = (e.get("compat") or {}).get("entry") or e["build"]["entry"]
+    repo_dir = work / "repo"
+    work.mkdir(parents=True, exist_ok=True)
+    rc, log, _ = clone_repo(e["repo"], ref, repo_dir, env)
+    if rc != 0:
+        return result("fail", ref, "clone", log)
+    root = repo_dir / entry
+    if not root.is_file():
+        return result("skip", ref, "plan", reason=f"index entry: {entry} does not exist at {ref}")
+    pkg = root.parent.parent if root.parent.name == "src" else root.parent
+    own = [f for f in ("MODULE.bazel", "BUILD.bazel", "BUILD") if (pkg / f).exists()]
+    if own:
+        return result("skip", ref, "plan", reason=f"index entry: it has its own {own[0]}; set build.system to bazel")
+    commit = head_commit(repo_dir, env)
+    coverage = crate_coverage(repo_dir, root)
+    pkg, crate = generate_package(root, e["name"])
+    override = [f"--override_module=rattle={home / 'rattle'}"] if home and (home / "rattle").exists() else []
+    caches = [f"--repository_cache={CACHE_DIR / 'repo'}", f"--disk_cache={CACHE_DIR / 'disk'}"]
+    base_cmd = [*bazel_startup(work), "build", *override, *caches, "--local_resources=memory=10000"]
+    try:
+        r = _bazel_steps(e, ref, pkg, env, base_cmd, [f"//:{crate}"], prove, False,
+                         {"commit": commit} if commit else {}, proof_gaps(pkg))
+    finally:
+        bazel_shutdown(work, pkg, env)
+    return generated_result(r, any(repo_dir.rglob("*.antt")), coverage)
 
 
 def _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra, gaps):
@@ -591,7 +787,7 @@ def proof_order(ids, prev):
 
 
 def keep_proof_result(old, new):
-    """A run that skipped proofs must not erase a proof result for the same commit and toolchain.
+    """A run that skipped proofs must not erase a proof result for the same commit and compiler.
 
     The ref is not enough: a branch keeps its name when its code changes, and tags get moved.
     """
@@ -599,7 +795,8 @@ def keep_proof_result(old, new):
         return False
     skipped_proofs = new.get("status") == "code" and new.get("stage") == "code-build"
     had_proofs = old.get("stage") in ("prove", "antt-check")
-    same = bool(old.get("commit")) and all(old.get(k) == new.get(k) for k in ("commit", "ref", "toolchain"))
+    same = bool(old.get("commit")) and all(old.get(k) == new.get(k) for k in ("commit", "ref")) \
+        and checks.compiler_of(old) == checks.compiler_of(new)
     return skipped_proofs and had_proofs and same
 
 
@@ -625,14 +822,32 @@ def write_results(out_path, toolchain, commit, results):
     os.replace(tmp, out)
 
 
+def upgrade_cause(old, new, check_commit):
+    """Why proofs that passed with an earlier compiler fail now: 'compiler', 'commit', or None if that is unclear.
+
+    When the project moved on too, the commit that passed is checked again, with the new compiler.
+    """
+    if not old or old.get("status") not in checks.PROVED or new.get("status") not in checks.FAILED:
+        return None
+    if checks.compiler_of(old) == checks.compiler_of(new) or not (old.get("commit") and new.get("commit")):
+        return None
+    if old["commit"] == new["commit"]:
+        return "compiler"
+    again = check_commit(old["commit"])
+    if again.get("stage") == "clone" or not checks.is_verdict(again):
+        return None  # The commit is gone, or the check timed out.
+    return "compiler" if again["status"] in checks.FAILED else "commit"
+
+
 def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_minutes=0):
     global BASE
     es = {id_: e for id_, (_, e) in load_entries().items()}
     ms = load_meta()
     home, tc, commit = toolchain_info()
-    ids = select_ids(es, shard, only, stale, tc if stale else None)
+    ids = select_ids(es, shard, only, stale, commit)
+    prev = load_compat()
     if prove:
-        ids = proof_order(ids, load_compat())
+        ids = proof_order(ids, prev)
     deadline = time.time() + budget_minutes * 60 if budget_minutes else None
     modules = indexed_modules(es, ms)
     antt_mounts = indexed_antt_mounts(es, ms)
@@ -653,16 +868,19 @@ def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_min
             mode, info = plan(e, ms.get(id_))
             print(f"[{id_}] {mode} ({info})", flush=True)
             work = BASE / id_
+
+            def check(ref, work):
+                if mode in ("bazel", "bazel-code"):
+                    return run_bazel(e, ref, work, env, home, prove=prove, code_only=(mode == "bazel-code"), modules=modules)
+                if mode == "antt":
+                    return run_antt(e, ref, work, env, home, antt_mounts=antt_mounts)
+                return run_generated(e, ref, work, env, home, prove=prove)
+
             try:
                 spare_disk()
-                if mode == "skip":
-                    res = {"status": "skip", "reason": info}
-                elif mode in ("bazel", "bazel-code"):
-                    res = run_bazel(e, info, work, env, home, prove=prove, code_only=(mode == "bazel-code"), modules=modules)
-                elif mode == "antt":
-                    res = run_antt(e, info, work, env, home, antt_mounts=antt_mounts)
-                else:
-                    res = {"status": "skip", "reason": f"mode {mode} not yet automated"}
+                res = {"status": "skip", "reason": info} if mode == "skip" else check(info, work)
+                if commit != "unknown":
+                    res["compiler"] = commit
             except Exception as ex:
                 # The runner broke, not the project: keep its previous result and go on with the others.
                 print(f"::warning::[{id_}] runner error, no result recorded: {type(ex).__name__}: {ex}", flush=True)
@@ -671,6 +889,16 @@ def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_min
                 continue
             res["toolchain"] = tc
             res["ran_at"] = utc_now()
+            if prove and mode != "skip":
+                try:
+                    force_rmtree(work)
+                    cause = upgrade_cause((prev.get(id_) or {}).get(OS), res, lambda c: check(c, BASE / f"{id_}-before"))
+                    if cause:
+                        res["cause"] = cause
+                        print(f"[{id_}] proofs passed with an earlier compiler; what broke them: {cause}", flush=True)
+                except Exception as ex:
+                    print(f"::warning::[{id_}] could not find what broke the proofs: {type(ex).__name__}: {ex}", flush=True)
+                force_rmtree(BASE / f"{id_}-before")
             if res.get("stage") in ("prove", "antt-check"):
                 res["proof_checked_at"] = res["ran_at"]
             results[id_] = res
@@ -684,25 +912,52 @@ def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_min
         sys.exit("the runner failed on every entry")
 
 
-def merge(files, run_url=""):
+def merge(files, run_url="", accept=False):
     compat_path = ROOT / "data" / "compat.json"
     hist_path = ROOT / "data" / "history.json"
-    existing = json.loads(compat_path.read_text(encoding="utf-8")) if compat_path.exists() else {}
+    checks_path = ROOT / "data" / "checks.json"
+    existing = load_compat_doc()
     results = existing.get("results", {})
     valid_ids = set(load_entries())
     results = {k: v for k, v in results.items() if k in valid_ids}
+    checked = json.loads(checks_path.read_text(encoding="utf-8")).get("entries", {}) if checks_path.exists() else {}
+    checked = {k: v for k, v in checked.items() if k in valid_ids}
 
     tc = existing.get("toolchain")
     commit = existing.get("upstream_commit")
     ran_at = utc_now()
 
-    for f in files:
-        doc = json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
+    docs = [json.loads(pathlib.Path(f).read_text(encoding="utf-8")) for f in files]
+    for doc in docs:
+        for r in (doc.get("results") or {}).values():
+            if doc.get("upstream_commit") not in (None, "unknown") and r.get("status") != "skip":
+                r.setdefault("compiler", doc["upstream_commit"])
+
+    fresh = {i: r for doc in docs if doc.get("os", "linux") == "linux" for i, r in (doc.get("results") or {}).items()}
+    bad = checks.suspect_compiler({i: r.get("linux") for i, r in results.items()}, fresh)
+    if bad and not accept:
+        # Keep every result, and remember the compiler so that the daily look doesn't try it again.
+        new = next(doc for doc in docs if doc.get("upstream_commit"))
+        existing["rejected"] = {"compiler": new["upstream_commit"], "toolchain": new.get("toolchain"), "broken": bad[0],
+                                "checked": bad[1], "ran_at": ran_at, "run_url": run_url}
+        compat_path.write_text(json.dumps(existing, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"::error::Rattle {new.get('toolchain')} fails {bad[0]} of the {bad[1]} projects that passed before. That looks like a broken "
+              "toolchain, so nothing was recorded. If the projects really broke, run the workflow again with accept.")
+        return
+
+    for doc in docs:
         os_name = doc.get("os", "linux")
         tc = doc.get("toolchain") or tc
         commit = doc.get("upstream_commit") or commit
         for id_, r in (doc.get("results") or {}).items():
             if id_ in valid_ids:
+                rows = (checked.get(id_) or {}).get(os_name)
+                before = (results.get(id_) or {}).get(os_name)
+                if not rows and before:
+                    rows = checks.record([], before, existing.get("run_url") or "")
+                rows = checks.record(rows, r, run_url)
+                if rows:
+                    checked.setdefault(id_, {})[os_name] = rows
                 old = (results.get(id_) or {}).get(os_name)
                 if keep_proof_result(old, r):
                     continue
@@ -719,12 +974,15 @@ def merge(files, run_url=""):
     compat_path.parent.mkdir(exist_ok=True)
     compat_path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    doc = {"version": 1, "entries": dict(sorted(checked.items()))}
+    checks_path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
     counts = {}
     for per_os in results.values():
         st = (per_os.get("linux") or {}).get("status", "untested")
         counts[st] = counts.get(st, 0) + 1
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else {"version": 1, "runs": []}
-    history["runs"].append({"ran_at": ran_at, "toolchain": tc, "counts": counts})
+    history["runs"].append({"ran_at": ran_at, "toolchain": tc, "counts": counts, **({"run_url": run_url} if run_url else {})})
     history["runs"] = history["runs"][-60:]
     hist_path.write_text(json.dumps(history, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"merged {len(files)} file(s) into data/compat.json: {counts}")
@@ -749,6 +1007,9 @@ def main():
     p_merge = sub.add_parser("merge")
     p_merge.add_argument("files", nargs="+")
     p_merge.add_argument("--run-url", default="")
+    p_merge.add_argument("--accept", action="store_true", help="record the results even if a new compiler fails nearly every project")
+    sub.add_parser("newest", help="print the newest toolchain version")
+    sub.add_parser("is-new", help="print whether the installed compiler is new to the index")
 
     a = ap.parse_args()
     if a.cmd == "libs":
@@ -756,7 +1017,11 @@ def main():
     elif a.cmd == "run":
         run_all(a.out, a.shard, a.only, a.stale, a.prove, a.budget_minutes)
     elif a.cmd == "merge":
-        merge(a.files, a.run_url)
+        merge(a.files, a.run_url, a.accept)
+    elif a.cmd == "newest":
+        print_newest_toolchain()
+    elif a.cmd == "is-new":
+        print_is_new()
 
 
 if __name__ == "__main__":

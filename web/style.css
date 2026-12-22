@@ -370,6 +370,8 @@ aside .snippet-box pre { white-space: pre-wrap; word-break: break-all; }
 .controls select { height: 46px; }
 .controls .count { padding: 0 6px 0 10px; font-size: 14px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+td.d { white-space: nowrap; }
+.feed-note { padding: 0 24px 6px; }
 .table-wrap { overflow-x: auto; background: var(--surface); border-radius: var(--r-l); padding: 6px 0; }
 .panel .table-wrap { background: none; border-radius: 0; padding: 6px 0 10px; }
 table { width: 100%; border-collapse: collapse; font-size: 14.5px; }

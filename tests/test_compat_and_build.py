@@ -110,6 +110,73 @@ class TestCompatAndBuild(unittest.TestCase):
         _, stopped = self.run_all(["b"], run_bazel)
         self.assertIsInstance(stopped, SystemExit)
 
+    def generate(self, files, entry, name="My-Crate"):
+        with tempfile.TemporaryDirectory() as td:
+            for path, text in files.items():
+                p = pathlib.Path(td) / path
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            pkg, crate = compat.generate_package(pathlib.Path(td) / entry, name)
+            rel = pkg.relative_to(td).as_posix()
+            return rel, crate, (pkg / "BUILD.bazel").read_text(encoding="utf-8"), (pkg / "MODULE.bazel").read_text(encoding="utf-8")
+
+    def test_generated_build_files(self):
+        proofs = "from Rattle.core.crate.x use a\nfrom Rattle.bank.crate.needs use b\n"
+        pkg, crate, text, module = self.generate(
+            {"app/src/main.rt": "use os::linux;\nuse std::os::fd;\n// heap::x\nfn main() {}\n", "app/proofs/Lib.antt": proofs},
+            "app/src/main.rt")
+        self.assertEqual((pkg, crate), ("app", "bank"))  # the name its proofs import
+        self.assertIn('rattle_binary(\n    name = "bank",\n    root = "src/main.rt",', text)
+        self.assertIn('deps = ["@rattle//library/std", "@rattle//library/os"]', text)
+        self.assertNotIn("const_eval", text)
+        self.assertIn('bazel_dep(name = "rattle")', module)
+
+        pkg, crate, text, _ = self.generate(
+            {"src/lib.rt": "mod a;\n", "src/a.rt": "static N: AtomicUsize = AtomicUsize::new(0);\n"}, "src/lib.rt")
+        self.assertEqual((pkg, crate), (".", "my_crate"))
+        self.assertIn("rattle_library(", text)
+        self.assertIn("const_eval = True", text)
+
+        pkg, _, text, _ = self.generate({"check/main.rt": "fn main() {}\n"}, "check/main.rt")
+        self.assertEqual(pkg, "check")
+        self.assertIn('srcs = glob(["**/*.rt", "**/*.rs"], allow_empty = True)', text)
+        self.assertEqual(self.generate({"src/lib.rt": ""}, "src/lib.rt", "std")[1], "crate_std")
+
+    def test_generated_build_files_never_blame_the_project(self):
+        def r(status, has_proofs=False):
+            return compat.generated_result({"status": status, "stage": "prove", "detail": "error: x"}, has_proofs)
+        self.assertEqual(r("proved")["status"], "proved")
+        self.assertTrue(r("proved")["generated_build"])
+        self.assertEqual(r("fail")["status"], "skip")
+        self.assertIn("generates", r("fail")["reason"])
+        self.assertEqual((r("proof-fail")["status"], r("proof-fail", True)["status"]), ("code", "code"))
+        self.assertIn("ships no proofs", r("proof-fail")["detail"])
+        self.assertIn("not accepted", r("proof-fail", True)["detail"])
+
+    def test_a_generated_build_of_a_part_is_not_called_proved(self):
+        files = {
+            "app/src/main.rt": "mod a;\n// mod gone;\n#[path = \"x/odd.rt\"]\nmod b;\nfn main() {}\n",
+            "app/src/a.rt": "pub(crate) mod c;\n", "app/src/a/c.rt": "", "app/src/x/odd.rt": "",
+            "app/src/gone.rt": "", "app/src/old.rs": "", "other/src/lib.rt": "",
+            "host/main.rs": "", "tests/t.rt": "", "examples/e/src/main.rt": "",
+        }
+        with tempfile.TemporaryDirectory() as td:
+            for path, text in files.items():
+                p = pathlib.Path(td) / path
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            coverage = compat.crate_coverage(td, pathlib.Path(td) / "app/src/main.rt")
+        self.assertEqual(coverage, (4, ["app/src/gone.rt", "app/src/old.rs", "host/main.rs", "other/src/lib.rt"]))
+        r = compat.generated_result({"status": "proved", "stage": "prove"}, False, coverage)
+        self.assertEqual(r["status"], "partial")
+        self.assertIn("4 of the project's 8 source files", r["detail"])
+        self.assertEqual(compat.generated_result({"status": "proved"}, False, (4, []))["status"], "proved")
+
+    def test_compat_entry_selects_a_generated_build(self):
+        m = {"exists": True, "default_branch": "main", "latest_tag": None}
+        e = {"kind": "app", "repo": "https://github.com/a/b", "build": {"system": "none"}, "compat": {"entry": "src/main.rt"}}
+        self.assertEqual(compat.plan(e, m), ("rattle-cli", "main"))
+
     def test_workflow_shards_match_the_matrix(self):
         import re
         text = (compat.ROOT / ".github" / "workflows" / "compat.yml").read_text(encoding="utf-8")

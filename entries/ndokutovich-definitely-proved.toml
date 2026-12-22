@@ -9,10 +9,9 @@ description = "Contracts and proofs kept outside existing Rust libraries, in the
 platforms = []
 
 [build]
-system = "none"
+system = "bazel"
+subdir = "contracts"
+in_tree = "contracts"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "builds only inside a checkout of the Rattle repository"

@@ -129,7 +129,7 @@ def toml_entry(e):
     if "compat" in e:
         c = e["compat"]
         lines += ["", "[compat]"]
-        for k in ("skip", "mode", "targets", "antt_check_dir"):
+        for k in ("skip", "mode", "targets", "antt_check_dir", "entry"):
             if k in c:
                 lines.append(f"{k} = {q(c[k])}")
     return "\n".join(lines) + "\n"

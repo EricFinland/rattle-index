@@ -15,4 +15,4 @@ system = "none"
 foreign_shims = false
 
 [compat]
-skip = "no build rules in the repository"
+entry = "src/lib.rt"

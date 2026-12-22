@@ -9,10 +9,8 @@ description = "Chess engine with a proof that its move generator lists all legal
 platforms = ["linux"]
 
 [build]
-system = "none"
+system = "bazel"
+in_tree = "chess"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "builds only inside a checkout of the Rattle repository"

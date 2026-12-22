@@ -101,7 +101,7 @@ jobs:
             git add entries/
             git commit -m "Add $N $noun found by the scout"
             for i in 1 2 3 4; do
-              if git pull --rebase origin main && git push origin HEAD:main; then
+              if git pull --rebase --autostash origin main && git push origin HEAD:main; then
                 merged=1
                 echo "url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
                 break
@@ -165,7 +165,7 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Record scout run"
           for i in 1 2 3 4; do
-            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then exit 0; fi
             sleep $((i * 5))
           done
           exit 1
