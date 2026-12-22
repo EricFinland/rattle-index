@@ -15,3 +15,6 @@ targets = ["//live:live", "//plan:plan", "//kernel:kernel"]
 
 [native]
 foreign_shims = false
+
+[compat]
+skip = "its verify.sh first adds crates from two other repositories"

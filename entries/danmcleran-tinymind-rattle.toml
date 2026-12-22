@@ -11,7 +11,10 @@ platforms = ["linux"]
 [build]
 system = "bazel"
 module = "tinymind_rattle"
-targets = ["//tinymind:tinymind", "//itests:rattle_library"]
+targets = ["//tinymind:tinymind"]
 
 [native]
 foreign_shims = false
+
+[compat]
+skip = "its sources are generated from another repository by sync.sh"

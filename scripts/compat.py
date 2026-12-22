@@ -7,7 +7,7 @@ Statuses:
   code        - Rattle code built (`--output_groups=code`); proofs not run, or every target opts out of them
   proof-fail  - Rattle code built, but the proof build failed
   fail        - clone, code build or `antt check` failed
-  timeout     - proof check exceeded time or memory limit after code built
+  timeout     - the build or the proof check exceeded its time or memory limit
   skip        - entry is not build-tested
 
     python scripts/compat.py libs [--shard 0/2] [--only id,id] [--stale]
@@ -246,7 +246,7 @@ def result(status, ref, stage, log="", **extra):
 
 
 def clone_repo(repo_url, ref, dest, env):
-    if re.fullmatch(r"[0-9a-f]{40,64}", ref):
+    if ref and re.fullmatch(r"[0-9a-f]{40,64}", ref):
         # git clone takes no commit, so fetch it on its own.
         log = ""
         dest.mkdir(parents=True, exist_ok=True)
@@ -257,7 +257,7 @@ def clone_repo(repo_url, ref, dest, env):
                 break
         return rc, log, 0
     return sh(
-        ["git", "clone", "--depth", "1", "--branch", ref, "--recurse-submodules",
+        ["git", "clone", "--depth", "1", *(["--branch", ref] if ref else []), "--recurse-submodules",
          "--shallow-submodules", repo_url + ".git", str(dest)],
         dest.parent, env, 300,
     )
@@ -331,53 +331,142 @@ def proof_status(e, targets, gaps, log):
 
 
 def indexed_modules(es, ms):
-    """{bazel module name: (repo url, ref, commit)} for entries that declare a build.module."""
+    """{bazel module name: [(repo url, ref, commit, subdir)]} for entries that declare a build.module."""
     out = {}
     for id_, e in es.items():
-        mod = (e.get("build") or {}).get("module")
+        b = e.get("build") or {}
         m = ms.get(id_) or {}
         repo = m.get("canonical_repo") or e.get("repo")
-        if not mod or not repo or not m.get("exists"):
+        if not b.get("module") or not repo or not m.get("exists"):
             continue
-        out.setdefault(mod, (repo, m.get("latest_tag") or m.get("default_branch") or "main", m.get("latest_tag_commit")))
+        out.setdefault(b["module"], []).append(
+            (repo, m.get("latest_tag") or m.get("default_branch") or "main", m.get("latest_tag_commit"), b.get("subdir")))
     return out
 
 
-def rewrite_local_overrides(module_bazel, modules):
-    """Point local_path_override()s at something the runner can fetch.
+def owner_url(repo_url):
+    return repo_url.rstrip("/").rsplit("/", 1)[0].lower()
+
+
+def bazel_deps(text, root=True):
+    """({module: version or None}, {module: (kind of override, its path, its text)}) of a MODULE.bazel.
+
+    Bazel leaves out the dev_dependency ones of every module but the root.
+    """
+    deps, overrides = {}, {}
+    for _, body, _, _ in iter_calls(text, ("bazel_dep",)):
+        body = strip_starlark_comments(body)
+        a = dict(ATTR.findall(body))
+        if a.get("name") and (root or not re.search(r"\bdev_dependency\s*=\s*True", body)):
+            deps[a["name"]] = a.get("version")
+    kinds = ("local_path_override", "git_override", "archive_override")
+    for kind, body, start, end in iter_calls(text, kinds):
+        a = dict(ATTR.findall(strip_starlark_comments(body)))
+        if a.get("module_name"):
+            overrides[a["module_name"]] = (kind, a.get("path"), text[start:end])
+    return deps, overrides
+
+
+def module_sources(name, version, path, folder, repo_dir, repo_url, tagged, modules):
+    """Where a module that Bazel cannot fetch may be: [(repo url, ref or None, subdir)], the likeliest first.
+
+    Authors keep their projects side by side, so ../rattle-json is their own rattle-json and not that of
+    somebody else who chose the same module name. A branch goes with the branches beside it, a release
+    with releases.
+    """
+    mine = owner_url(repo_url)
+    known = modules.get(name) or []
+    out = []
+    for repo, ref, commit, sub in known:
+        if owner_url(repo) == mine:
+            if version:
+                out.append((repo, f"v{version}", sub))
+            out.append((repo, (commit or ref) if tagged else None, sub))
+    if path:
+        beside = os.path.relpath(os.path.normpath(folder / path), repo_dir.parent).replace("\\", "/")
+        first, _, sub = beside.partition("/")
+        if first == "..":
+            first, sub = pathlib.PurePosixPath(path).name, ""
+        if first != repo_dir.name and re.fullmatch(r"[A-Za-z0-9._-]+", first):
+            out.append((f"{repo_url.rsplit('/', 1)[0]}/{first}", None, sub or None))
+    if not version:
+        if not path:
+            out += [(f"{repo_url.rsplit('/', 1)[0]}/{n}", None, None) for n in dict.fromkeys((name.replace("_", "-"), name))]
+        out += [(repo, commit or ref, sub) for repo, ref, commit, sub in known if owner_url(repo) != mine]
+    return list(dict.fromkeys(out))
+
+
+def fetch_module(name, sources, dest, env):
+    """Clone the first of the sources that holds the module: (its folder, its repo url) or None."""
+    for repo, ref, sub in sources:
+        force_rmtree(dest)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if clone_repo(repo, ref, dest, env)[0] != 0:
+            continue
+        folder = dest / sub if sub else dest
+        f = folder / "MODULE.bazel"
+        if f.is_file():
+            for _, body, _, _ in iter_calls(f.read_text(encoding="utf-8", errors="replace"), ("module",)):
+                if dict(ATTR.findall(strip_starlark_comments(body))).get("name") == name:
+                    return folder, repo
+    force_rmtree(dest)
+    return None
+
+
+def provide_modules(cwd, repo_dir, repo_url, work, env, modules):
+    """Fetch the modules that a project expects beside it on its author's disk, and point MODULE.bazel at them.
 
     The rattle module is overridden on the command line with the installed toolchain, so its local
-    override is dropped. A module another entry publishes becomes a git_override of that entry's repo.
-    Others are left alone; Bazel then reports the missing directory.
+    override is dropped. Bazel reads only the root's overrides, so those of the fetched modules are
+    written into the root too. What nobody has is left alone; Bazel then reports it.
     """
-    if not module_bazel.exists():
+    root = cwd / "MODULE.bazel"
+    if not root.exists():
         return []
-    text = module_bazel.read_text(encoding="utf-8", errors="replace")
-    resolved = []
-
-    def sub_override(name, original):
-        if name == "rattle":
-            return "# local_path_override for rattle removed by compat runner"
-        if name in modules:
-            repo, ref, commit = modules[name]
-            pin = f'commit = "{commit}"' if commit else f'branch = "{ref}"'
+    tagged = sh(["git", "symbolic-ref", "-q", "HEAD"], repo_dir, env, 60)[0] != 0
+    text = root.read_text(encoding="utf-8", errors="replace")
+    settled = {"rattle"} | {n for n, (kind, path, _) in bazel_deps(text)[1].items()
+                            if kind != "local_path_override" or (path and (cwd / path).exists())}
+    dropped, added, resolved = {"rattle"}, [], []
+    todo = [(text, cwd, repo_dir, repo_url)]
+    while todo:
+        module_text, folder, clone, url = todo.pop(0)
+        deps, overrides = bazel_deps(module_text, root=folder == cwd)
+        for name, version in deps.items():
+            if name in settled:
+                continue
+            kind, path, call = overrides.get(name, (None, None, ""))
+            if kind and kind != "local_path_override":
+                settled.add(name)
+                added.append(call)
+                continue
+            if kind and path and (folder / path).exists():
+                got = folder / path, url
+            else:
+                got = fetch_module(name, module_sources(name, None if kind else version, path, folder, clone, url, tagged, modules),
+                                   work / "deps" / name, env)
+            if not got:
+                continue
+            settled.add(name)
+            dropped.add(name)
             resolved.append(name)
-            return (f"# local_path_override for {name} replaced by compat runner\n"
-                    f'git_override(module_name = "{name}", remote = "{repo}.git", {pin})')
-        return original
+            added.append(f'local_path_override(module_name = "{name}", path = "{got[0].resolve().as_posix()}")')
+            dep_text = got[0] / "MODULE.bazel"
+            if dep_text.is_file():
+                own_clone = work / "deps" / name if got[1] != url else clone
+                todo.append((dep_text.read_text(encoding="utf-8", errors="replace"), got[0], own_clone, got[1]))
 
     out, pos = [], 0
     for _, body, start, end in iter_calls(text, ("local_path_override",)):
         name = dict(ATTR.findall(strip_starlark_comments(body))).get("module_name")
-        if not name:
-            continue
-        out.append(text[pos:start])
-        out.append(sub_override(name, text[start:end]))
-        pos = end
+        if name in dropped:
+            out += [text[pos:start], f"# local_path_override for {name} replaced by compat runner"]
+            pos = end
     out.append(text[pos:])
-    new_text = "".join(out)
-    if new_text != text:
-        module_bazel.write_text(new_text, encoding="utf-8")
+    if added:
+        out.append("\n# Added by the compat runner.\n" + "\n".join(added) + "\n")
+    if "".join(out) != text:
+        root.write_text("".join(out), encoding="utf-8")
     return resolved
 
 
@@ -397,7 +486,8 @@ def indexed_antt_mounts(es, ms):
 def bazel_startup(work, home_rc=True):
     # setup-rattle writes --override_module=rattle=<toolchain> into ~/.bazelrc. That is right for a crate
     # of its own, and invalid when rattle is the root module, as in an in-tree build: skip it there.
-    return ["bazel", f"--output_base={work / 'bazel-out'}", "--max_idle_secs=15", *([] if home_rc else ["--nohome_rc"])]
+    # A project's .bazelrc may name folders of its author's machine, so say where the outputs go.
+    return ["bazel", f"--output_user_root={CACHE_DIR / 'user'}", f"--output_base={work / 'bazel-out'}", "--max_idle_secs=15", *([] if home_rc else ["--nohome_rc"])]
 
 
 def bazel_shutdown(work, cwd, env, home_rc=True):
@@ -494,10 +584,18 @@ def run_bazel(e, ref, work, env, home, prove=False, code_only=False, modules=Non
             where = f"{subdir}/" if subdir else "the repository root"
             return result("skip", ref, "plan", reason=f"index entry: no MODULE.bazel in {where}{hint}")
 
-    resolved = rewrite_local_overrides(cwd / "MODULE.bazel", modules or {})
+    if "rattlex" in bazel_deps((cwd / "MODULE.bazel").read_text(encoding="utf-8", errors="replace"))[0]:
+        return result("skip", ref, "plan", reason="builds with the Rattlex toolchain, not with Rattle's", **extra)
+    pins = (e.get("compat") or {}).get("pins") or {}
+    modules = {**(modules or {}), **{n: [(repo, pin, pin, sub) for repo, _, _, sub in (modules or {}).get(n, [])] for n, pin in pins.items()}}
+    resolved = provide_modules(cwd, repo_dir, e["repo"], work, env, modules)
     if resolved:
         extra["resolved_overrides"] = resolved
     override = [f"--override_module=rattle={home / 'rattle'}"] if home and (home / "rattle").exists() else []
+    rc_file = cwd / ".bazelrc"
+    if rc_file.is_file() and re.search(r"checked=take\b", rc_file.read_text(encoding="utf-8", errors="replace")):
+        # That takes the standard library's proofs from a release's folder, which the toolchain does not have: check them.
+        override.append("--define=checked=off")
     base_cmd = [*bazel_startup(work), "build", *override, *caches, "--local_resources=memory=10000"]
 
     try:
@@ -634,10 +732,28 @@ def run_generated(e, ref, work, env, home, prove=False):
     return generated_result(r, any(repo_dir.rglob("*.antt")), coverage)
 
 
+PROOF_ERROR = re.compile(r"^\s*(?:otherwise answer each goal in proofs/|-->\s+(?:\S*/)?proofs/\S+\.antt:)", re.M)
+
+
+def names_missing_target(targets, log):
+    """Whether a label that the index entry names is missing, and not one that the project's own files name."""
+    if re.search(r"^\s*(?:ERROR: )?(?:Traceback|Error in |error loading package)", log, re.M):
+        return False
+    asked = {full_label(t) for t in targets}
+    packages = {t[2:].split(":")[0] for t in asked}
+    return (any(full_label(t) in asked for t in re.findall(r"no such target '(//[^']*)'", log))
+            or any(p in packages for p in re.findall(r"no such package '([^'@]*)'", log)))
+
+
 def _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra, gaps):
     rc, log, secs = sh([*base_cmd, "--output_groups=code", *targets], cwd, env, CODE_TIMEOUT)
     if rc != 0:
-        if re.search(r"no such (target|package) '//", log):
+        if rc == -1:
+            return result("timeout", ref, "code-build", log, seconds=secs, **extra)
+        if PROOF_ERROR.search(log):
+            # A crate that others are built on is proved first, so its proofs can fail in this step already.
+            return result("proof-fail", ref, "prove", log, seconds=secs, **extra)
+        if names_missing_target(targets, log):
             # The entry names a label the repository does not have: the index is wrong, not the project.
             r = result("fail", ref, "plan", log, seconds=secs, **extra)
             r["detail"] = "index entry: build.targets name a missing target: " + r.get("detail", "")
@@ -708,7 +824,23 @@ def find_antt_lib(home):
     return None
 
 
-def rewrite_antt_project(proj_path, antt_lib, antt_mounts, work, env, resolved, depth=0):
+MOUNT_NAMES = {"RattleGenerated": "generated", "RattleLemmas": "lemmas", "Rattle.syntax.types": "syntax_types"}
+
+
+def rattle_mount(name, path, home):
+    """The folder of the toolchain's Rattle tree that a mount means, by its path in a checkout or by its usual name."""
+    tree = home / "rattle" if home else None
+    if not tree or not tree.is_dir():
+        return None
+    parts = pathlib.PurePosixPath(str(path)).parts
+    tries = [tree.joinpath(*parts[i + 1:]) for i, part in enumerate(parts) if part == "rattle" and parts[i + 1:]]
+    known = MOUNT_NAMES.get(name) or (m.group(1) if (m := re.fullmatch(r"Rattle\.(\w+)\.specs", name)) else None)
+    if known:
+        tries.append(tree / "reference" / "mounts" / known)
+    return next((str(t) for t in tries if (t / "antt-project.json").is_file()), None)
+
+
+def rewrite_antt_project(proj_path, antt_lib, antt_mounts, work, env, resolved, depth=0, home=None):
     """Point an antt-project.json's mounts at things that exist on the runner.
 
     std and native go to the toolchain's AnTT library. A mount on another indexed AnTT project
@@ -729,6 +861,9 @@ def rewrite_antt_project(proj_path, antt_lib, antt_mounts, work, env, resolved, 
     for name, path in list(mounts.items()):
         if name in ("std", "native") or (proj_path.parent / str(path)).exists():
             continue
+        if own := rattle_mount(name, path, home):
+            mounts[name] = own
+            continue
         dep = antt_mounts.get(name)
         if not dep:
             continue
@@ -739,11 +874,20 @@ def rewrite_antt_project(proj_path, antt_lib, antt_mounts, work, env, resolved, 
             if clone_repo(repo, dep_ref, dest, env)[0] != 0:
                 continue
             dep_root = dest / dep_sub if dep_sub else dest
-            rewrite_antt_project(dep_root / "antt-project.json", antt_lib, antt_mounts, work, env, resolved, depth + 1)
+            rewrite_antt_project(dep_root / "antt-project.json", antt_lib, antt_mounts, work, env, resolved, depth + 1, home)
         mounts[name] = str(dest / dep_sub) if dep_sub else str(dest)
         resolved.append(name)
     doc["mounts"] = mounts
     proj_path.write_text(json.dumps(doc, indent=2), encoding="utf-8")
+
+
+def antt_source(proj_path):
+    """The folder an antt-project.json names as its source root, if it names one."""
+    try:
+        src = json.loads(proj_path.read_text(encoding="utf-8")).get("src")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return src if isinstance(src, str) and (proj_path.parent / src).is_dir() else None
 
 
 def run_antt(e, ref, work, env, home, antt_mounts=None):
@@ -764,12 +908,28 @@ def run_antt(e, ref, work, env, home, antt_mounts=None):
     commit = head_commit(repo_dir, env)
     antt_lib = find_antt_lib(home)
     resolved = []
-    rewrite_antt_project(proj_path, antt_lib, antt_mounts or {}, work, env, resolved)
+    c = e.get("compat") or {}
+    mounts = {n: (repo, (c.get("pins") or {}).get(n, dep_ref), sub) for n, (repo, dep_ref, sub) in (antt_mounts or {}).items()}
+    in_tree = None
+    if build.get("in_tree"):
+        # A library of the anthropics/rattle checkout: its mounts are the folders around it there.
+        if not home or not (home / "rattle").is_dir():
+            return result("skip", ref, "plan", reason="in-tree check needs the rattle workspace from the toolchain")
+        in_tree = home / "rattle" / build["in_tree"]
+        if in_tree.exists():
+            return result("fail", ref, "plan", reason=f"{build['in_tree']} already exists in the rattle workspace")
+        shutil.copytree(cwd, in_tree, ignore=shutil.ignore_patterns(".git"))
+        cwd, proj_path = in_tree, in_tree / proj_path.name
+    rewrite_antt_project(proj_path, antt_lib, mounts, work, env, resolved, home=home)
 
-    check_dir = (e.get("compat") or {}).get("antt_check_dir") or ("src" if (cwd / "src").is_dir() else ".")
+    check_dir = c.get("antt_check_dir") or antt_source(proj_path) or ("src" if (cwd / "src").is_dir() else ".")
     env_antt = dict(env, ANTT_CACHE_DIR=str(work / "antt-cache"))
     extra = {**({"commit": commit} if commit else {}), **({"resolved_mounts": resolved} if resolved else {})}
-    rc, log, secs = sh([antt, "check", check_dir], cwd, env_antt, ANTT_TIMEOUT)
+    try:
+        rc, log, secs = sh([antt, "check", check_dir], cwd, env_antt, ANTT_TIMEOUT)
+    finally:
+        if in_tree:
+            force_rmtree(in_tree)
     if rc == 0:
         st = "axioms" if "accepted:with-axioms" in log else "proved"
         return result(st, ref, "antt-check", seconds=secs, **extra)
@@ -860,6 +1020,7 @@ def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_min
     with tempfile.TemporaryDirectory(prefix="rattle-compat-", ignore_cleanup_errors=True) as tmp:
         BASE = pathlib.Path(tmp)
         env = {k: v for k, v in os.environ.items() if not k.startswith(("GH_", "GITHUB_", "ACTIONS_", "OPENROUTER_"))}
+        env["GIT_TERMINAL_PROMPT"] = "0"  # A repository that is not there fails instead of asking for a password.
         for n, id_ in enumerate(ids):
             if deadline and time.time() > deadline:
                 print(f"time budget of {budget_minutes} min used up; {len(ids) - n} entries left for the next run", flush=True)

@@ -10,7 +10,8 @@ platforms = ["linux"]
 
 [build]
 system = "bazel"
-targets = ["//:rsh"]
+in_tree = "shell"
+targets = ["//shell:rsh"]
 
 [native]
 foreign_shims = false
