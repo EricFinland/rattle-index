@@ -212,6 +212,7 @@ jobs:
           path: |
             data/compat.json
             data/history.json
+            data/checks.json
           overwrite: true
 
   record:
@@ -228,9 +229,9 @@ jobs:
         with:
           name: merged-results
           path: data
-      - name: Commit data/compat.json and data/history.json
+      - name: Commit the results and their history
         run: |
-          git add data/compat.json data/history.json
+          git add data/compat.json data/history.json data/checks.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

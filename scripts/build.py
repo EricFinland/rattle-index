@@ -15,6 +15,7 @@ import tomllib
 import urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import checks  # noqa: E402
 from entries import ROOT, load_audit, load_entries, load_meta  # noqa: E402
 
 SITE = "https://safdafang.github.io/rattle-index"
@@ -345,6 +346,10 @@ def link_dependencies(entries, audit):
         x["trust_closure"] = worst
 
 
+CHANGE_LABELS = {"broke": "Proofs broke", "fixed": "Proofs pass again", "proved": "Proofs pass", "changed": "Verdict changed"}
+CHANGE_CI = {"broke": "fail", "fixed": "proved", "proved": "proved", "changed": "partial"}
+
+
 def load_all():
     with (ROOT / "schema" / "categories.toml").open("rb") as f:
         cats = tomllib.load(f)["category"]
@@ -355,6 +360,7 @@ def load_all():
     history_doc = read_json(ROOT / "data" / "history.json")
     tags_doc = read_json(ROOT / "data" / "tags.json")
     swh_doc = read_json(ROOT / "data" / "swh.json")
+    checks_doc = read_json(ROOT / "data" / "checks.json")
 
     meta = meta_doc.get("entries") or {}
     audit = audit_doc.get("entries") or {}
@@ -363,7 +369,7 @@ def load_all():
     entries = [model(e, meta.get(id_), audit.get(id_), compat.get(id_)) for id_, (_, e) in raw_entries.items()]
     link_dependencies(entries, audit)
     entries.sort(key=lambda x: (-(x["stars"] or 0), x["name"].lower()))
-    return cats, entries, meta_doc, audit_doc, compat_doc, history_doc, tags_doc, swh_doc
+    return cats, entries, meta_doc, audit_doc, compat_doc, history_doc, tags_doc, swh_doc, checks_doc
 
 
 def write_index_json(cats, entries, meta_doc, audit_doc, compat_doc, at):
@@ -544,7 +550,9 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         f"- **Data for tools.** [`index.json`](index.json) (also at {SITE}/index.json) holds every entry with its build snippet, "
         "audit and CI results; its format is documented in [docs/index-json.md](docs/index-json.md). For AI agents, "
         f"[`llms.txt`]({SITE}/llms.txt) and [`llms-full.txt`]({SITE}/llms-full.txt) summarize the catalog in plain text; "
-        f"Atom feeds list new projects ([`feed.xml`]({SITE}/feed.xml)) and tagged releases ([`releases.xml`]({SITE}/releases.xml)).",
+        f"Atom feeds list new projects ([`feed.xml`]({SITE}/feed.xml)), tagged releases ([`releases.xml`]({SITE}/releases.xml)) and "
+        f"proofs that broke or started to pass ([`checks.xml`]({SITE}/checks.xml)). "
+        "An [MCP server](mcp-server/README.md) lets an AI assistant search the index.",
         "",
         "## Contributing",
         "",
@@ -864,7 +872,37 @@ def panel(title, ico, root, inner, body=True):
     return f'<section class="panel"><h2>{icon(ico, root)}{title}</h2>{content}</section>'
 
 
-def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
+def commit_link(repo, commit):
+    if not commit:
+        return '<span class="na">not recorded</span>'
+    return f'<a href="{h(repo)}/commit/{h(commit)}"><code>{h(commit[:10])}</code></a>' if repo else f"<code>{h(commit[:10])}</code>"
+
+
+def ci_cell(status, root):
+    return ci_badge(status, root).replace("CI ", "")
+
+
+def check_history_panel(x, checks_doc, root):
+    """Every result the CI recorded for a project, newest first, with what changed between them."""
+    rows = ((checks_doc.get("entries") or {}).get(x["id"]) or {}).get("linux") or []
+    if not rows:
+        return ""
+    trs = []
+    for i in range(len(rows) - 1, -1, -1):
+        r = rows[i]
+        c = checks.change(rows[i - 1], r) if i else None
+        what = f"{CHANGE_LABELS[c[0]]} ({c[1]})" if c else ("First check" if not i else "")
+        when = r["first"][:10] + (f" to {r['last'][:10]}" if r["last"][:10] != r["first"][:10] else "")
+        if r.get("run_url"):
+            when = f'<a href="{h(r["run_url"])}">{h(when)}</a>'
+        trs.append(f'<tr><td class="d">{when}</td><td>{ci_cell(r["status"], root)}</td><td>{commit_link(x.get("repo"), r.get("commit"))}</td>'
+                   f"<td><code>{h(r.get('toolchain') or '')}</code></td><td>{h(what)}</td></tr>")
+    return panel("Check history", "chart", root,
+                 '<div class="table-wrap"><table><thead><tr><th>Checked</th><th>Result</th><th>Commit</th><th>Rattle</th><th>Change</th></tr></thead>'
+                 f'<tbody>{"".join(trs)}</tbody></table></div>', body=False)
+
+
+def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc, checks_doc):
     R = "../../"
     cat = cats_by_id[x["category"]]
     owner = owner_of(x)
@@ -983,6 +1021,8 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
         excluded = (c_linux.get("proved_false_targets") or []) + (c_linux.get("unproved_modules") or [])
         if excluded:
             rows.append(f"<dt>Not proved</dt><dd>{', '.join(f'<code>{h(t)}</code>' for t in excluded)}</dd>")
+        if c_linux.get("generated_build"):
+            rows.append("<dt>Build files</dt><dd>written by the index: the project has no Bazel files</dd>")
         if note:
             rows.append(f"<dt>Note</dt><dd>{h(note)}</dd>")
         compat_html = panel("CI build &amp; proof check &middot; Linux x86-64", "compilers-and-vms", R,
@@ -1042,6 +1082,7 @@ def entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc):
     {contracts_html}
     {deps_html}
     {compat_html}
+    {check_history_panel(x, checks_doc, R)}
     {tags_html}
     {sim_html}
   </div>
@@ -1137,7 +1178,35 @@ def verification_page(entries):
     return page_shell(R, "Verification Matrix | Rattle Index", body, active="verification", path="/verification/")
 
 
-def compat_page(entries, compat_doc):
+def changes_html(entries, checks_doc, history_doc, root):
+    """The latest proofs that broke or started to pass, and how many projects passed in each run."""
+    by_id = {x["id"]: x for x in entries}
+    trs = []
+    for ev in [ev for ev in checks.events(checks_doc) if ev["id"] in by_id][:25]:
+        x = by_id[ev["id"]]
+        trs.append(f'<tr>{name_cell(x, root)}<td class="d">{h(ev["at"][:10])}</td>'
+                   f'<td><span class="badge st-{CHANGE_CI[ev["kind"]]}">{h(CHANGE_LABELS[ev["kind"]])}</span></td>'
+                   f"<td>{ci_cell(ev['old']['status'], root)} {ci_cell(ev['new']['status'], root)}</td>"
+                   f"<td>{commit_link(x.get('repo'), ev['new'].get('commit'))}</td><td>{h(ev['cause'])}</td></tr>")
+    out = ""
+    if trs:
+        out += panel("What changed", "chart", root,
+                     '<div class="table-wrap"><table><thead><tr><th>Project</th><th>Date</th><th>Change</th><th>Before and after</th>'
+                     f'<th>Commit</th><th>Cause</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>', body=False)
+    runs = [r for r in (history_doc.get("runs") or []) if any((r.get("counts") or {}).get(s) for s in checks.PROVED)][-12:]
+    if runs:
+        rows = "".join(
+            "<tr><td>" + (f'<a href="{h(r["run_url"])}">{h(r["ran_at"][:10])}</a>' if r.get("run_url") else h(r["ran_at"][:10])) + "</td>"
+            + "".join(f'<td class="n">{r["counts"].get(s, 0)}</td>' for s in ("proved", "axioms", "partial", "code", "proof-fail", "fail", "timeout"))
+            + f"<td><code>{h(r.get('toolchain') or '')}</code></td></tr>" for r in reversed(runs))
+        out += panel("Runs", "compilers-and-vms", root,
+                     '<div class="table-wrap"><table><thead><tr><th>Date</th><th class="n">Proved</th><th class="n">With axioms</th>'
+                     '<th class="n">Partly</th><th class="n">Code only</th><th class="n">Proofs fail</th><th class="n">Fail</th>'
+                     f'<th class="n">Timeout</th><th>Rattle</th></tr></thead><tbody>{rows}</tbody></table></div>', body=False)
+    return out
+
+
+def compat_page(entries, compat_doc, checks_doc, history_doc):
     R = "../"
     tc = compat_doc.get("toolchain") or "not yet run"
     ran = compat_doc.get("ran_at") or "never"
@@ -1160,6 +1229,7 @@ def compat_page(entries, compat_doc):
             '<option value="timeout">timeout</option><option value="skip">skip</option><option value="untested">untested</option></select>')
     body = f"""
 {page_head("Build &amp; proof compatibility", f"Automated Linux x86-64 checks using a precompiled Rattle toolchain and AnTT checker. Toolchain <code>{h(tc)}</code>, last run <code>{h(ran)}</code>.", big_tile("compilers-and-vms", R))}
+{changes_html(entries, checks_doc, history_doc, R)}
 {controls(R, "cq", "Filter compatibility results", sels, "compat-table-count", len(entries))}
 <div class="table-wrap">
   <table id="compat-table">
@@ -1286,6 +1356,8 @@ def about_page(entries):
         <dt>LLM digest</dt><dd><a href="{R}llms.txt">llms.txt</a></dd>
         <dt>New entries</dt><dd><a href="{R}feed.xml">feed.xml</a></dd>
         <dt>Releases</dt><dd><a href="{R}releases.xml">releases.xml</a></dd>
+        <dt>MCP server</dt><dd><a href="{SOURCE}/tree/main/mcp-server">mcp-server</a>, to search the index from an AI assistant</dd>
+        <dt>Proof checks</dt><dd><a href="{R}checks.xml">checks.xml</a>, <a href="{R}checks.json">checks.json</a></dd>
       </dl>''', body=False)}
   </aside>
 </div>
@@ -1369,6 +1441,8 @@ def llms_txt(cats, entries, at):
         f"- {SITE}/index.json: Complete machine-readable catalog",
         f"- {SITE}/llms-full.txt: Full text listing with Bazel/AnTT usage snippets and static audit",
         f"- {SITE}/verification/: Static verification matrix",
+        f"- {SOURCE}/tree/main/mcp-server: MCP server to search the index",
+        f"- {SITE}/checks.json: What the compiler said about each project's proofs over time",
         "",
         "## Categories",
     ]
@@ -1427,6 +1501,31 @@ def atom_feed(filename, title, subtitle, items, at):
     )
 
 
+def checks_feed(entries, checks_doc, at):
+    """An Atom feed of proofs that broke or started to pass."""
+    by_id = {x["id"]: x for x in entries}
+    items = []
+    for ev in [ev for ev in checks.events(checks_doc) if ev["id"] in by_id][:60]:
+        x, new = by_id[ev["id"]], ev["new"]
+        commit = f" at commit {new['commit'][:10]}" if new.get("commit") else ""
+        items.append(
+            f"  <entry>\n"
+            f"    <id>{h(x['page'])}#{h(ev['at'])}</id>\n"
+            f"    <title>{h(x['name'])}: {h(CHANGE_LABELS[ev['kind']].lower())}</title>\n"
+            f"    <link href=\"{h(x['page'])}\"/>\n"
+            f"    <updated>{h(ev['at'])}</updated>\n"
+            f"    <summary>{h(ev['old']['status'])} to {h(new['status'])}{h(commit)} with Rattle {h(new.get('toolchain') or '')} ({h(ev['cause'])}).</summary>\n"
+            f"  </entry>"
+        )
+    return (
+        '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        f"  <id>{SITE}/checks.xml</id>\n  <title>Rattle Index: proof checks</title>\n"
+        "  <subtitle>Projects whose proofs broke or started to pass in CI</subtitle>\n"
+        f"  <link href=\"{SITE}/checks.xml\" rel=\"self\"/>\n  <link href=\"{SITE}/compat/\"/>\n  <updated>{at}</updated>\n"
+        + "\n".join(items) + "\n</feed>\n"
+    )
+
+
 def sitemap_xml(cats, entries, authors):
     urls = [f"{SITE}/", f"{SITE}/verification/", f"{SITE}/compat/", f"{SITE}/u/", f"{SITE}/stats/", f"{SITE}/about/"]
     urls += [f"{SITE}/c/{c['id']}/" for c in cats]
@@ -1436,7 +1535,7 @@ def sitemap_xml(cats, entries, authors):
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
 
 
-def write_site(out_dir, cats, entries, compat_doc, tags_doc, swh_doc, index_text, ref_time, at):
+def write_site(out_dir, cats, entries, compat_doc, history_doc, tags_doc, swh_doc, checks_doc, index_text, ref_time, at):
     out = pathlib.Path(out_dir)
     if out.exists():
         shutil.rmtree(out)
@@ -1467,7 +1566,7 @@ def write_site(out_dir, cats, entries, compat_doc, tags_doc, swh_doc, index_text
 
     for rel, content in [
         ("verification/index.html", verification_page(entries)),
-        ("compat/index.html", compat_page(entries, compat_doc)),
+        ("compat/index.html", compat_page(entries, compat_doc, checks_doc, history_doc)),
         ("u/index.html", authors_page(authors)),
         ("stats/index.html", stats_page(cats, entries, authors)),
         ("about/index.html", about_page(entries)),
@@ -1489,13 +1588,15 @@ def write_site(out_dir, cats, entries, compat_doc, tags_doc, swh_doc, index_text
     for x in entries:
         p = out / "e" / x["id"] / "index.html"
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc), encoding="utf-8")
+        p.write_text(entry_page(x, cats_by_id, entries, ref_time, tags_doc, swh_doc, checks_doc), encoding="utf-8")
         (out / "badge" / f"{x['id']}.svg").write_text(badge_svg(x), encoding="utf-8")
 
     newest = sorted([(x, x["created"] or at) for x in entries], key=lambda t: t[1], reverse=True)
     releases = sorted([(x, x["last_commit"] or at) for x in entries if x["latest_tag"]], key=lambda t: t[1], reverse=True)
     (out / "feed.xml").write_text(atom_feed("feed.xml", "Rattle Index: new projects", "Newly listed Rattle and AnTT projects", newest, at), encoding="utf-8")
     (out / "releases.xml").write_text(atom_feed("releases.xml", "Rattle Index: releases", "Tagged Rattle and AnTT projects", releases, at), encoding="utf-8")
+    (out / "checks.xml").write_text(checks_feed(entries, checks_doc, at), encoding="utf-8")
+    (out / "checks.json").write_text(json.dumps(checks_doc or {"version": 1, "entries": {}}, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "sitemap.xml").write_text(sitemap_xml(cats, entries, authors), encoding="utf-8")
 
 
@@ -1505,12 +1606,12 @@ def main():
     a = ap.parse_args()
 
     at = now_utc()
-    cats, entries, meta_doc, audit_doc, compat_doc, _, tags_doc, swh_doc = load_all()
+    cats, entries, meta_doc, audit_doc, compat_doc, history_doc, tags_doc, swh_doc, checks_doc = load_all()
     ref_time = meta_doc.get("fetched_at") or at
     index_text = write_index_json(cats, entries, meta_doc, audit_doc, compat_doc, at)
     write_readme(cats, entries, audit_doc, compat_doc, at)
     if a.site:
-        write_site(a.site, cats, entries, compat_doc, tags_doc, swh_doc, index_text, ref_time, at)
+        write_site(a.site, cats, entries, compat_doc, history_doc, tags_doc, swh_doc, checks_doc, index_text, ref_time, at)
     print(f"built {len(entries)} entries (README.md, index.json{', ' + a.site if a.site else ''})")
 
 

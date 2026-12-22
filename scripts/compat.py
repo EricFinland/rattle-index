@@ -35,6 +35,7 @@ from audit import (  # noqa: E402
     ANTT_AXIOM, ATTR, is_test_path, iter_calls, parse_build_bazel, strip_code_comments, strip_line_comments,
     strip_starlark_comments,
 )
+import checks  # noqa: E402
 from entries import ROOT, load_entries, load_meta  # noqa: E402
 
 OS = {"Linux": "linux", "Darwin": "macos", "Windows": "windows"}.get(platform.system(), "linux")
@@ -774,10 +775,13 @@ def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_min
 def merge(files, run_url=""):
     compat_path = ROOT / "data" / "compat.json"
     hist_path = ROOT / "data" / "history.json"
+    checks_path = ROOT / "data" / "checks.json"
     existing = json.loads(compat_path.read_text(encoding="utf-8")) if compat_path.exists() else {}
     results = existing.get("results", {})
     valid_ids = set(load_entries())
     results = {k: v for k, v in results.items() if k in valid_ids}
+    checked = json.loads(checks_path.read_text(encoding="utf-8")).get("entries", {}) if checks_path.exists() else {}
+    checked = {k: v for k, v in checked.items() if k in valid_ids}
 
     tc = existing.get("toolchain")
     commit = existing.get("upstream_commit")
@@ -790,6 +794,9 @@ def merge(files, run_url=""):
         commit = doc.get("upstream_commit") or commit
         for id_, r in (doc.get("results") or {}).items():
             if id_ in valid_ids:
+                rows = checks.record((checked.get(id_) or {}).get(os_name), r, run_url)
+                if rows:
+                    checked.setdefault(id_, {})[os_name] = rows
                 old = (results.get(id_) or {}).get(os_name)
                 if keep_proof_result(old, r):
                     continue
@@ -806,12 +813,15 @@ def merge(files, run_url=""):
     compat_path.parent.mkdir(exist_ok=True)
     compat_path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    doc = {"version": 1, "entries": dict(sorted(checked.items()))}
+    checks_path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
     counts = {}
     for per_os in results.values():
         st = (per_os.get("linux") or {}).get("status", "untested")
         counts[st] = counts.get(st, 0) + 1
     history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else {"version": 1, "runs": []}
-    history["runs"].append({"ran_at": ran_at, "toolchain": tc, "counts": counts})
+    history["runs"].append({"ran_at": ran_at, "toolchain": tc, "counts": counts, **({"run_url": run_url} if run_url else {})})
     history["runs"] = history["runs"][-60:]
     hist_path.write_text(json.dumps(history, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"merged {len(files)} file(s) into data/compat.json: {counts}")

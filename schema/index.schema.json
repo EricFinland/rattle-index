@@ -537,6 +537,10 @@
               "commit": {
                 "type": "string"
               },
+              "generated_build": {
+                "description": "The project has no Bazel files, and the index wrote the ones it was built with.",
+                "type": "boolean"
+              },
               "proved_false_targets": {
                 "type": "array",
                 "items": {

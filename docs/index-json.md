@@ -29,6 +29,8 @@ Each object in `entries[]` combines:
    the compiler accepted the proofs but the project excludes some targets or modules from them, listed
    in `proved_false_targets` and `unproved_modules`; `code` means it builds and nothing was proved;
    `proof-fail` means it builds and the proof build failed. `commit` is the commit that was built.
+   `generated_build` is true when the project has no Bazel files and the index wrote standard ones to
+   build it with. Such a build never yields `fail` or `proof-fail`.
 
 ## Related endpoints on the site
 
@@ -36,4 +38,13 @@ Each object in `entries[]` combines:
 - `/search.json`: compact client-side search payload
 - `/llms.txt` and `/llms-full.txt`: compact and full plain-text indexes for language models
 - `/feed.xml` and `/releases.xml`: Atom feeds for newly listed projects and new tags
+- `/checks.json`: how each entry's result changed over time. `entries.<id>.linux` is a list of rows,
+  oldest first, with `status`, `stage`, `ref`, `commit`, `toolchain`, `first` and `last` (when that
+  result was first and last seen), `runs` and `run_url`. A row is added when the status, commit, ref or
+  toolchain changes. Skipped checks are left out.
+- `/checks.xml`: Atom feed of proofs that broke or started to pass
 - `/badge/<id>.svg`: per-entry SVG status badge
+
+## MCP server
+
+[mcp-server/](../mcp-server/README.md) lets an AI assistant search this data.
