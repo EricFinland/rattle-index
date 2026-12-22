@@ -9,6 +9,19 @@
     "fail": 46,
     "code": 34
    }
+  },
+  {
+   "ran_at": "2026-12-22T02:48:47Z",
+   "toolchain": "0.1.0",
+   "counts": {
+    "skip": 609,
+    "proved": 350,
+    "proof-fail": 23,
+    "fail": 70,
+    "partial": 41,
+    "code": 115,
+    "axioms": 6
+   }
   }
  ]
 }
