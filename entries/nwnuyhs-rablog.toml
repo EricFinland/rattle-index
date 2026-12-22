@@ -15,4 +15,4 @@ system = "rattle-cli"
 foreign_shims = false
 
 [compat]
-skip = "built by the repository's own scripts"
+entry = "src/main.rs"

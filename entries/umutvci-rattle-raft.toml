@@ -9,10 +9,9 @@ description = "Deterministic simulation of a three-node Raft cluster in a single
 platforms = ["linux"]
 
 [build]
-system = "none"
+system = "bazel"
+subdir = "toolchain"
+in_tree = "rattle_raft"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "builds only inside a checkout of the Rattle repository"

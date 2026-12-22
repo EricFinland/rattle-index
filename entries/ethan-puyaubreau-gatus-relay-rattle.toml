@@ -9,10 +9,9 @@ description = "Webhook relay that groups Gatus health-check alerts so each outag
 platforms = ["linux"]
 
 [build]
-system = "none"
+system = "bazel"
+subdir = "ledger"
+in_tree = "gatus_ledger"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "builds only inside a checkout of the Rattle repository"

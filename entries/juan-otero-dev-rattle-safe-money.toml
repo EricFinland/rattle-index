@@ -9,10 +9,9 @@ description = "Splits amounts in whole cents and proves that the shares always a
 platforms = []
 
 [build]
-system = "none"
+system = "bazel"
+subdir = "rattle"
+in_tree = "tests/programs/safe_money"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "no build rules in the repository"

@@ -9,10 +9,9 @@ description = "Thirteen verified data-pipeline rules, from Brazilian tax number 
 platforms = ["linux"]
 
 [build]
-system = "none"
+system = "bazel"
+subdir = "rattle"
+in_tree = "brdocs"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "builds only inside a checkout of the Rattle repository"

@@ -15,4 +15,4 @@ system = "none"
 foreign_shims = false
 
 [compat]
-skip = "no build rules in the repository"
+entry = "rattle-core/rattle/src/lib.rt"

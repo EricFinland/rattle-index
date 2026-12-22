@@ -32,7 +32,8 @@ import time
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from audit import (  # noqa: E402
-    ANTT_AXIOM, ATTR, is_test_path, iter_calls, parse_build_bazel, strip_line_comments, strip_starlark_comments,
+    ANTT_AXIOM, ATTR, is_test_path, iter_calls, parse_build_bazel, strip_code_comments, strip_line_comments,
+    strip_starlark_comments,
 )
 from entries import ROOT, load_entries, load_meta  # noqa: E402
 
@@ -116,6 +117,8 @@ def plan(e, m):
 
     build = e.get("build") or {}
     bsys = build.get("system")
+    if c.get("entry"):
+        return "rattle-cli", ref
     if bsys == "bazel":
         return "bazel", ref
     if bsys == "antt":
@@ -391,7 +394,8 @@ def run_bazel(e, ref, work, env, home, prove=False, code_only=False, modules=Non
     cwd = (repo_dir / subdir) if subdir else repo_dir
     if not cwd.is_dir():
         return result("skip", ref, "plan", reason=f"index entry: build.subdir {subdir} does not exist at {ref}")
-    targets = (e.get("compat") or {}).get("targets") or build.get("targets") or ["//..."]
+    whole = f"//{build['in_tree']}/..." if build.get("in_tree") else "//..."
+    targets = (e.get("compat") or {}).get("targets") or build.get("targets") or [whole]
     caches = [f"--repository_cache={CACHE_DIR / 'repo'}", f"--disk_cache={CACHE_DIR / 'disk'}"]
     commit = head_commit(repo_dir, env)
     extra = {"commit": commit} if commit else {}
@@ -436,6 +440,89 @@ def run_bazel(e, ref, work, env, home, prove=False, code_only=False, modules=Non
         return _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra, gaps)
     finally:
         bazel_shutdown(work, cwd, env)
+
+
+LIBRARY_CRATES = ("std", "alloc", "os", "heap", "access", "global")
+CRATE_IN_PROOFS = re.compile(r"\bRattle\.([A-Za-z_][A-Za-z0-9_]*)\.crate\b")
+
+
+def generate_package(root, name):
+    """Write the MODULE.bazel and BUILD.bazel a crate without build files needs. Returns (folder, crate name).
+
+    root is the file of its root module. The crate gets the name its proofs call it by, since they import
+    Rattle.NAME.crate, and depends on std and on each other library crate that its source names.
+    """
+    in_src = root.parent.name == "src"
+    pkg = root.parent.parent if in_src else root.parent
+    names = {}
+    for d in ("proofs", "specs", "lemmas"):
+        for p in sorted((pkg / d).rglob("*.antt")):
+            for n in CRATE_IN_PROOFS.findall(p.read_text(encoding="utf-8", errors="replace")):
+                if n != "core" and n not in LIBRARY_CRATES:
+                    names[n] = names.get(n, 0) + 1
+    crate = max(names, key=names.get) if names else re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+    if crate == "core" or crate in LIBRARY_CRATES or not re.match(r"[A-Za-z_]", crate):
+        crate = f"crate_{crate}"
+
+    sources = [p for p in sorted((root.parent if in_src else pkg).rglob("*")) if p.suffix in (".rt", ".rs") and p.is_file()]
+    text = "\n".join(strip_code_comments(p.read_text(encoding="utf-8", errors="replace")) for p in sources)
+    deps = [c for c in LIBRARY_CRATES if c == "std" or re.search(rf"(?<![\w:]){c}::", text)]
+    own = strip_code_comments(root.read_text(encoding="utf-8", errors="replace"))
+    rule = "rattle_binary" if root.stem == "main" or re.search(r"^\s*(?:pub\s+)?fn\s+main\s*\(", own, re.M) else "rattle_library"
+
+    attrs = [f'    name = "{crate}",', f'    root = "{root.relative_to(pkg).as_posix()}",']
+    if not in_src:
+        attrs.append('    srcs = glob(["**/*.rt", "**/*.rs"]),')
+    if re.search(r"\bthread_local!|\bstatic\s+(?:mut\s+)?\w+\s*:|\bconst\s+\w+\s*:[^=;]*=[^;]*\w\(", text):
+        attrs.append("    const_eval = True,")
+    attrs.append("    deps = [" + ", ".join(f'"@rattle//library/{c}"' for c in deps) + "],")
+    (pkg / "MODULE.bazel").write_text(WRAPPER_MODULE.replace(
+        "the repository has BUILD files naming @rattle but no module", "the repository has no Bazel files"), encoding="utf-8")
+    (pkg / "BUILD.bazel").write_text(
+        f'load("@rattle//bazel:rules.bzl", "{rule}")\n\n{rule}(\n' + "\n".join(attrs) + "\n)\n", encoding="utf-8")
+    return pkg, crate
+
+
+def generated_result(r, has_proofs):
+    """Never blame a project for build files it did not write: only its successes are its own."""
+    r["generated_build"] = True
+    if r["status"] == "fail":
+        r["status"] = "skip"
+        r["reason"] = "has no Bazel files, and does not build with the standard ones the index generates"
+        r.pop("detail", None)
+    elif r["status"] == "proof-fail":
+        r["status"] = "code"
+        r["detail"] = ("builds, but its proofs were not accepted with the build files the index generates" if has_proofs
+                       else "builds, but it ships no proofs and its safety was not proved automatically")
+    return r
+
+
+def run_generated(e, ref, work, env, home, prove=False):
+    """Test a crate that has no Bazel files, with ones written for it, so that its proofs are checked too."""
+    entry = (e.get("compat") or {}).get("entry") or e["build"]["entry"]
+    repo_dir = work / "repo"
+    work.mkdir(parents=True, exist_ok=True)
+    rc, log, _ = clone_repo(e["repo"], ref, repo_dir, env)
+    if rc != 0:
+        return result("fail", ref, "clone", log)
+    root = repo_dir / entry
+    if not root.is_file():
+        return result("skip", ref, "plan", reason=f"index entry: {entry} does not exist at {ref}")
+    pkg = root.parent.parent if root.parent.name == "src" else root.parent
+    own = [f for f in ("MODULE.bazel", "BUILD.bazel", "BUILD") if (pkg / f).exists()]
+    if own:
+        return result("skip", ref, "plan", reason=f"index entry: it has its own {own[0]}; set build.system to bazel")
+    commit = head_commit(repo_dir, env)
+    pkg, crate = generate_package(root, e["name"])
+    override = [f"--override_module=rattle={home / 'rattle'}"] if home and (home / "rattle").exists() else []
+    caches = [f"--repository_cache={CACHE_DIR / 'repo'}", f"--disk_cache={CACHE_DIR / 'disk'}"]
+    base_cmd = [*bazel_startup(work), "build", *override, *caches, "--local_resources=memory=10000"]
+    try:
+        r = _bazel_steps(e, ref, pkg, env, base_cmd, [f"//:{crate}"], prove, False,
+                         {"commit": commit} if commit else {}, proof_gaps(pkg))
+    finally:
+        bazel_shutdown(work, pkg, env)
+    return generated_result(r, any((pkg / "proofs").rglob("*.antt")))
 
 
 def _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra, gaps):
@@ -662,7 +749,7 @@ def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_min
                 elif mode == "antt":
                     res = run_antt(e, info, work, env, home, antt_mounts=antt_mounts)
                 else:
-                    res = {"status": "skip", "reason": f"mode {mode} not yet automated"}
+                    res = run_generated(e, info, work, env, home, prove=prove)
             except Exception as ex:
                 # The runner broke, not the project: keep its previous result and go on with the others.
                 print(f"::warning::[{id_}] runner error, no result recorded: {type(ex).__name__}: {ex}", flush=True)

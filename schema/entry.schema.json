@@ -251,6 +251,11 @@
         },
         "antt_check_dir": {
           "type": "string"
+        },
+        "entry": {
+          "type": "string",
+          "description": "For a crate with no Bazel files: the file of its root module, such as src/main.rt. The runner writes standard build files next to it and checks its proofs with them.",
+          "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*\\.r[ts]$"
         }
       }
     }

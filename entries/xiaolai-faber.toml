@@ -9,10 +9,9 @@ description = "Workbench for reviewing user interfaces across browsers and opera
 platforms = []
 
 [build]
-system = "none"
+system = "bazel"
+subdir = "verification"
+in_tree = "faber_verification"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "no build rules in the repository"

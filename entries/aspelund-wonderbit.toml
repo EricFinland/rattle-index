@@ -9,10 +9,9 @@ description = "Fantasy console for 8-bit style games, with an assembler and cart
 platforms = ["linux"]
 
 [build]
-system = "none"
+system = "bazel"
+subdir = "rattle"
+in_tree = "wonderbit"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "builds only inside a checkout of the Rattle repository"

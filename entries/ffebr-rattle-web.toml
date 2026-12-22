@@ -9,10 +9,8 @@ description = "Task list application whose HTTP server and PostgreSQL driver sha
 platforms = ["linux"]
 
 [build]
-system = "none"
+system = "bazel"
+in_tree = "rattle_web"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "builds only inside a checkout of the Rattle repository"

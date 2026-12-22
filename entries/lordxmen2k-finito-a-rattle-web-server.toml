@@ -9,10 +9,9 @@ description = "Bounded HTTP/1.1 server for static sites, free of foreign code an
 platforms = ["linux"]
 
 [build]
-system = "none"
+system = "bazel"
+subdir = "prototype"
+in_tree = "prototype"
 
 [native]
 foreign_shims = false
-
-[compat]
-skip = "builds only inside a checkout of the Rattle repository"
