@@ -17,17 +17,22 @@ on:
         required: false
         default: false
       prove:
-        description: "Attempt full Bazel proof builds after code builds (slow and memory intensive; scheduled runs always do)"
+        description: "Check proofs after code builds (slow; scheduled runs always do). Off: only test that the code builds"
         type: boolean
         required: false
-        default: false
+        default: true
       budget:
         description: "Minutes per shard before no new entry is started (0: no limit)"
         required: false
-        default: "0"
+        default: "230"
 
 permissions:
   contents: read
+
+env:
+  # Keep equal to the length of matrix.shard below. At about 70 s per built entry, 8 shards go through
+  # the 600 or so entries that can be built in well under the time budget.
+  SHARDS: 8
 
 jobs:
   antt:
@@ -84,7 +89,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
@@ -145,7 +150,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
           STALE: ${{ inputs.stale && '1' || '' }}
         run: |
-          libs=$(python scripts/compat.py libs --shard "$SHARD/2" --only "$ONLY" ${STALE:+--stale})
+          libs=$(python scripts/compat.py libs --shard "$SHARD/$SHARDS" --only "$ONLY" ${STALE:+--stale})
           [ -n "$libs" ] || exit 0
           sudo apt-get update -q
           for p in $libs; do
@@ -160,13 +165,13 @@ jobs:
           ONLY: ${{ inputs.only }}
           SHARD: ${{ matrix.shard }}
           STALE: ${{ inputs.stale && '1' || '' }}
-          # Scheduled runs check proofs within a time budget, oldest-checked entries first, so the whole
-          # index is proof-checked over a few weeks.
+          # Entries whose proofs were checked longest ago go first, so what a run does not get to within
+          # its time budget comes first in the next one.
           PROVE: ${{ (github.event_name == 'schedule' || inputs.prove) && '1' || '' }}
-          BUDGET: ${{ github.event_name == 'schedule' && '230' || inputs.budget || '0' }}
+          BUDGET: ${{ github.event_name == 'schedule' && '230' || inputs.budget || '230' }}
           COMPAT_CACHE: ${{ runner.temp }}/bazel-cache
         run: |
-          python scripts/compat.py run --shard "$SHARD/2" --only "$ONLY" \
+          python scripts/compat.py run --shard "$SHARD/$SHARDS" --only "$ONLY" \
             ${STALE:+--stale} ${PROVE:+--prove} --budget-minutes "$BUDGET" --out "compat-linux-$SHARD.json"
       - uses: actions/upload-artifact@v7
         if: always()
@@ -195,7 +200,12 @@ jobs:
       - name: Merge results
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python scripts/compat.py merge results/*.json --run-url "$RUN_URL"
+        run: |
+          set -o pipefail
+          python scripts/compat.py merge results/*.json --run-url "$RUN_URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::notice::Run from $GITHUB_REF_NAME: these results are not recorded. Only runs from main update the site."
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: merged-results
