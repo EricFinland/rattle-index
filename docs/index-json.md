@@ -33,6 +33,12 @@ Each object in `entries[]` combines:
    build it with. Such a build never yields `fail` or `proof-fail`, and yields `partial` when the crate
    that was checked is only a part of the project; `detail` then says how many files it has.
 
+`toolchain` is the version of the package that Rattle came in, and `compiler` is the commit of
+`anthropics/rattle` it was built from. Packages 0.1.0 and 0.2.0 have the same compiler, for example, so
+compare `compiler` to learn whether two results are from different ones. When proofs that passed with an
+earlier compiler fail with a new one, `cause` says whether Rattle (`compiler`) or the project's own
+change (`commit`) broke them.
+
 ## Related endpoints on the site
 
 - `/index.json`: full index
@@ -40,10 +46,13 @@ Each object in `entries[]` combines:
 - `/llms.txt` and `/llms-full.txt`: compact and full plain-text indexes for language models
 - `/feed.xml` and `/releases.xml`: Atom feeds for newly listed projects and new tags
 - `/checks.json`: how each entry's result changed over time. `entries.<id>.linux` is a list of rows,
-  oldest first, with `status`, `stage`, `ref`, `commit`, `toolchain`, `first` and `last` (when that
-  result was first and last seen), `runs` and `run_url`. A row is added when the status, commit, ref or
-  toolchain changes. Skipped checks are left out.
-- `/checks.xml`: Atom feed of proofs that broke or started to pass
+  oldest first, with `status`, `stage`, `ref`, `commit`, `toolchain`, `compiler`, `first` and `last`
+  (when that result was first and last seen), `runs` and `run_url`. A row is added when the status,
+  commit, ref or compiler changes. Skipped checks are left out.
+- `/status.json`: the latest result of every project, compact; see [statuses.md](statuses.md)
+- `/checks.xml`: Atom feed of proofs that broke or started to pass, and `/e/<id>/checks.xml` for one
+  checked project
+- `/weekly/` and `/weekly.xml`: a digest of each week
 - `/badge/<id>.svg`: per-entry SVG status badge
 
 ## MCP server

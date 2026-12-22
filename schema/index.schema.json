@@ -537,6 +537,17 @@
               "commit": {
                 "type": "string"
               },
+              "compiler": {
+                "description": "The anthropics/rattle commit that the compiler was built from.",
+                "type": "string"
+              },
+              "cause": {
+                "description": "What broke proofs that passed with an earlier compiler. The runner tried the commit that passed with the new compiler.",
+                "enum": [
+                  "compiler",
+                  "commit"
+                ]
+              },
               "generated_build": {
                 "description": "The project has no Bazel files, and the index wrote the ones it was built with.",
                 "type": "boolean"

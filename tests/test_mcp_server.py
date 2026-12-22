@@ -10,7 +10,14 @@ import unittest
 SERVER = pathlib.Path(__file__).resolve().parent.parent / "mcp-server"
 
 
-@unittest.skipUnless(importlib.util.find_spec("mcp"), "the MCP SDK is not installed")
+def has_sdk():
+    if not importlib.util.find_spec("mcp"):
+        return False
+    import mcp
+    return hasattr(mcp, "Client")  # New in version 2, which the server needs.
+
+
+@unittest.skipUnless(has_sdk(), "version 2 of the MCP SDK is not installed")
 class TestServer(unittest.TestCase):
     def test_a_client_can_use_the_tools(self):
         from mcp import Client, StdioServerParameters, stdio_client

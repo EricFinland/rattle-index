@@ -38,7 +38,7 @@ class TestChecks(unittest.TestCase):
         def c(a, b):
             return checks.change(*self.rows(a, b))
         self.assertEqual(c(r("proved"), r("proof-fail", "c2")), ("broke", "new commit"))
-        self.assertEqual(c(r("proved"), r("fail", tc="0.2.0")), ("broke", "new toolchain"))
+        self.assertEqual(c(r("proved"), r("fail", tc="0.2.0")), ("broke", "new Rattle"))
         self.assertEqual(c(r("proof-fail"), r("axioms", "c2")), ("fixed", "new commit"))
         self.assertEqual(c(r("code"), r("proved", "c2")), ("proved", "new commit"))
         self.assertEqual(c(r("proved"), r("axioms", "c2")), ("changed", "new commit"))
@@ -62,7 +62,7 @@ class TestChecks(unittest.TestCase):
         page = build.check_history_panel(x, doc, "../../")
         self.assertIn("Proofs broke (new commit)", page)
         self.assertIn("https://github.com/a/b/commit/c2", page)
-        feed = build.checks_feed([x], doc, "2026-12-08T00:00:00Z")
+        feed = build.checks_feed([x], checks.events(doc), "2026-12-08T00:00:00Z")
         self.assertIn("&lt;b&gt;: proofs broke", feed)
         self.assertEqual(build.check_history_panel(x, {}, ""), "")
 
