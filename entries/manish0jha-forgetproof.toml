@@ -10,7 +10,7 @@ platforms = []
 
 [build]
 system = "antt"
-mount = "FPWire"
+mount = "forgetproof"
 project_file = "applications/forgetproof/formal/antt-project.json"
 native_extensions = ["nat"]
 

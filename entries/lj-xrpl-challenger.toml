@@ -11,7 +11,21 @@ platforms = []
 [build]
 system = "bazel"
 module = "xrpl_rattle_experimental"
-targets = ["//xrpl-ffi-rattle:xrpl_ffi", "//rattle-shamap:xrpl_shamap", "//xrpl-codec-rattle:xrpl_codec"]
+targets = [
+  "//xrpl-archive-rattle:xrpl_archive",
+  "//xrpl-base58-rattle:xrpl_base58",
+  "//xrpl-bonneville-rattle:xrpl_bonneville",
+  "//xrpl-checks-rattle:xrpl_checks",
+  "//xrpl-codec-rattle:xrpl_codec",
+  "//xrpl-consensus-rattle:xrpl_consensus",
+  "//xrpl-light-rattle:xrpl_light",
+  "//xrpl-orderbook-rattle:xrpl_orderbook",
+  "//xrpl-overlay-rattle:xrpl_overlay",
+  "//xrpl-pathfind-rattle:xrpl_pathfind",
+  "//xrpl-shamap-rattle:xrpl_shamap",
+  "//xrpl-txengine-rattle:xrpl_txengine",
+  "//xrpl-vault-rattle:xrpl_vault",
+]
 subdir = "experimental/rattle"
 
 [native]

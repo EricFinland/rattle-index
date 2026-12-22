@@ -40,7 +40,7 @@ an hour: it changes about once a day.
 | `code` | It builds, and nothing was proved |
 | `proof-fail` | It builds, and the compiler did not accept its proofs |
 | `fail` | It does not build |
-| `timeout`, `skip`, `untested` | There is no result |
+| `timeout`, `skip`, `untested` | There is no result: it took too long, the index does not build it, or it was not tried yet |
 
 A result is about the commit in `commit`, not about what the project has become since. A proof shows only
 what its specification says, so please don't turn `proved` into "secure" or "free of bugs".

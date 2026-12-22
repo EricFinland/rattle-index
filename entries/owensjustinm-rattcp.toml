@@ -10,7 +10,7 @@ platforms = []
 
 [build]
 system = "bazel"
-targets = ["//diagmath:diagmath", "//diagmath/selfcheck:selfcheck"]
+targets = ["//:rattcp", "//diagmath:diagmath"]
 
 [native]
 foreign_shims = false

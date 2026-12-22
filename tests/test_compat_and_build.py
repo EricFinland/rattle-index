@@ -9,28 +9,121 @@ import compat  # noqa: E402
 
 
 class TestCompatAndBuild(unittest.TestCase):
-    def test_rewrite_local_overrides(self):
+    def provide(self, module, repos, modules=None, files=None, url="https://github.com/Ann/app", branch=True):
+        """Run provide_modules on a project with this MODULE.bazel, where only these repositories exist."""
+        from unittest import mock
+        tried = []
+
+        def fake_clone(repo, ref, dest, env):
+            tried.append((repo, ref))
+            if (repo, ref) not in repos:
+                return 128, "not found", 0
+            for name, text in repos[repo, ref].items():
+                (dest / name).parent.mkdir(parents=True, exist_ok=True)
+                (dest / name).write_text(text, encoding="utf-8")
+            return 0, "", 0
+
         with tempfile.TemporaryDirectory() as td:
-            p = pathlib.Path(td) / "MODULE.bazel"
-            p.write_text(
-                'module(name = "demo")\nbazel_dep(name = "rattle")\nbazel_dep(name = "dinero")\n'
-                'local_path_override(\n    module_name = "rattle",\n    path = "../rattle/rattle",\n)\n'
-                'local_path_override(module_name = "dinero", path = "../rattle-dinero")\n'
-                'local_path_override(module_name = "unknown", path = "../x")\n'
-                'local_path_override(\n    module_name = "rattle",\n'
-                '    # A symlink to a checkout (README.md, "Build").\n    path = ".rattle",\n)\n'
-                'bazel_dep(name = "platforms", version = "1.0.0")\n',
-                encoding="utf-8",
-            )
-            mods = {"dinero": ("https://github.com/a/rattle-dinero", "v1", "abc123")}
-            self.assertEqual(compat.rewrite_local_overrides(p, mods), ["dinero"])
-            out = p.read_text(encoding="utf-8")
-            self.assertNotIn('module_name = "rattle",', out)
-            self.assertIn('git_override(module_name = "dinero", remote = "https://github.com/a/rattle-dinero.git", commit = "abc123")', out)
-            self.assertIn('local_path_override(module_name = "unknown"', out)
-            self.assertIn('bazel_dep(name = "rattle")', out)
-            self.assertNotIn('".rattle"', out)
-            self.assertTrue(out.rstrip().endswith('bazel_dep(name = "platforms", version = "1.0.0")'))
+            work = pathlib.Path(td)
+            root = work / "repo"
+            root.mkdir()
+            for name, text in {"MODULE.bazel": module, **(files or {})}.items():
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_text(text, encoding="utf-8")
+            with mock.patch.object(compat, "clone_repo", fake_clone), mock.patch.object(compat, "sh", lambda *a: (0 if branch else 1, "", 0)):
+                resolved = compat.provide_modules(root, root, url, work, {}, modules or {})
+            out = (root / "MODULE.bazel").read_text(encoding="utf-8")
+            return resolved, out.replace(work.resolve().as_posix(), "WORK"), tried
+
+    def test_neighbours_come_from_the_same_author(self):
+        def dep(name, path):
+            return f'bazel_dep(name = "{name}")\nlocal_path_override(\n    module_name = "{name}",\n    path = "{path}",  # "a" (b)\n)\n'
+        json = {"MODULE.bazel": 'module(name = "rattle_json")\nbazel_dep(name = "rattle")\n'}
+        repos = {
+            ("https://github.com/Ann/rattle-json", None): json,
+            ("https://github.com/bob/rattle-json", "main"): json,
+            ("https://github.com/Ann/web", None): {"http/MODULE.bazel": 'module(name = "rattle_http")\n' + dep("rattle_bytes", "../../bytes")
+                                                   + 'bazel_dep(name = "tests", dev_dependency = True)\n'},
+            ("https://github.com/Ann/bytes", None): {"MODULE.bazel": 'module(name = "rattle_bytes")\n'},
+        }
+        mods = {"rattle_json": [("https://github.com/bob/rattle-json", "main", None, None)]}
+        module = ('module(name = "app")\n' + dep("rattle", "../rattle/rattle") + dep("rattle_json", "../rattle-json") + dep("rattle_http", "../web/http")
+                  + dep("unknown", "../x") + dep("local", "third_party/local") + 'bazel_dep(name = "platforms", version = "1.0.0")\n')
+        resolved, out, tried = self.provide(module, repos, mods, {"third_party/local/MODULE.bazel": 'module(name = "local")\n'})
+        self.assertEqual(resolved, ["rattle_json", "rattle_http", "rattle_bytes"])
+        self.assertNotIn(("https://github.com/bob/rattle-json", "main"), tried)
+        self.assertFalse([t for t in tried if "platforms" in t[0] or "tests" in t[0]])
+        self.assertIn('local_path_override(module_name = "rattle_http", path = "WORK/deps/rattle_http/http")', out)
+        self.assertIn('local_path_override(module_name = "rattle_bytes", path = "WORK/deps/rattle_bytes")', out)
+        for kept in ('path = "../x"', 'path = "third_party/local"', 'bazel_dep(name = "rattle")'):
+            self.assertIn(kept, out)
+        for gone in ('path = "../rattle/rattle"', 'path = "../rattle-json"', 'path = "../web/http"'):
+            self.assertNotIn(gone, out)
+
+    def test_modules_without_an_override(self):
+        tls = {"MODULE.bazel": 'module(name = "tls_crypto")\n'}
+        # Named with no version, as the author passes --override_module: the author's repository of that name.
+        self.assertEqual(self.provide('bazel_dep(name = "tls_crypto")\n', {("https://github.com/Ann/tls-crypto", None): tls})[0], ["tls_crypto"])
+        # A repository of that name that holds another module is not it.
+        self.assertEqual(self.provide('bazel_dep(name = "tls")\n', {("https://github.com/Ann/tls", None): tls})[0], [])
+        # In no registry, with a version: that release of the author's own project, and never of somebody else's.
+        mods = {"tls_crypto": [("https://github.com/bob/tls", "v9", "b" * 40, None), ("https://github.com/ann/tls-crypto", "v2", "a" * 40, None)]}
+        dep = 'bazel_dep(name = "tls_crypto", version = "1.0.0")\n'
+        resolved, _, tried = self.provide(dep, {("https://github.com/ann/tls-crypto", "v1.0.0"): tls}, mods, branch=False)
+        self.assertEqual((resolved, tried), (["tls_crypto"], [("https://github.com/ann/tls-crypto", "v1.0.0")]))
+        resolved, out, tried = self.provide(dep, {}, mods, branch=False)
+        self.assertEqual((resolved, out), ([], dep))
+        self.assertEqual(tried[1:], [("https://github.com/ann/tls-crypto", "a" * 40)])
+
+    def build_failure(self, log, targets=("//:app",), rc=1):
+        from unittest import mock
+        with mock.patch.object(compat, "sh", lambda *a: (rc, log, 1.0)):
+            r = compat._bazel_steps({}, "main", None, {}, ["bazel"], list(targets), True, False, {}, None)
+        return r["status"], r["stage"], "index entry" in r["detail"]
+
+    def test_who_is_blamed_for_a_failed_build(self):
+        no = "ERROR: /repo/BUILD.bazel:3:1: no such target '//{0}': target not declared\n"
+        self.assertEqual(self.build_failure(no.format(":app")), ("fail", "plan", True))
+        self.assertEqual(self.build_failure("ERROR: no such package 'lib': BUILD file not found\n", ["//lib"]), ("fail", "plan", True))
+        # The project's own files name a label that is not there.
+        self.assertEqual(self.build_failure(no.format("sync:sync")), ("fail", "code-build", False))
+        self.assertEqual(self.build_failure("ERROR: no such package 'tr/checks': BUILD file not found\n"), ("fail", "code-build", False))
+        # The label is missing because the BUILD file that declares it is wrong.
+        self.assertEqual(self.build_failure("ERROR: Traceback (most recent call last):\nError in fail: proofs/ may have only .antt files\n" + no.format(":app")),
+                         ("fail", "code-build", False))
+        self.assertEqual(self.build_failure("ERROR: /repo/BUILD.bazel:4:1: //:app: no such attribute 'stands_in' in '_library' rule\n" + no.format(":app")),
+                         ("fail", "code-build", False))
+        self.assertEqual(compat.first_error("ERROR: /repo/BUILD.bazel:4:1: Running the step failed: (Exit 1): rattle failed: error executing X\n"
+                                            "\nerror: nothing named `alloc` is in scope\n"), "error: nothing named `alloc` is in scope")
+        goal = "error: 1 goal is open\n    otherwise answer each goal in proofs/, like this:\n"
+        self.assertEqual(self.build_failure(goal), ("proof-fail", "prove", False))
+        self.assertEqual(self.build_failure("error: has no field `some`\n   --> proofs/A.antt:453:32\n"), ("proof-fail", "prove", False))
+        self.assertEqual(self.build_failure("error: expected `T`\n   --> src/a.rt:1:2\n"), ("fail", "code-build", False))
+        self.assertEqual(self.build_failure("Loading:\n(timed out after 900s)", rc=-1), ("timeout", "code-build", False))
+
+    def test_mounts_in_the_rattle_tree(self):
+        with tempfile.TemporaryDirectory() as td:
+            home = pathlib.Path(td)
+            for d in ("reference/mounts/core", "reference/mounts/generated", "logic/semantics/language"):
+                (home / "rattle" / d).mkdir(parents=True)
+                (home / "rattle" / d / "antt-project.json").write_text("{}")
+            (home / "rattle" / "examples").mkdir()
+
+            def found(name, path):
+                got = compat.rattle_mount(name, path, home)
+                return got and pathlib.Path(got).relative_to(home / "rattle").as_posix()
+            self.assertEqual(found("RattleLanguage", "../rattle/rattle/logic/semantics/language"), "logic/semantics/language")
+            self.assertEqual(found("Rattle.core.specs", ".cache/core"), "reference/mounts/core")
+            self.assertEqual(found("RattleGenerated", ".cache/prelude"), "reference/mounts/generated")
+            self.assertIsNone(found("svm", "../svm-antt"))
+            self.assertIsNone(found("examples", "../rattle/rattle/examples"))
+            self.assertIsNone(compat.rattle_mount("RattleGenerated", "x", None))
+
+            p = home / "antt-project.json"
+            for src, want in (("specs", "specs"), ("gone", None), (["specs"], None)):
+                (home / "specs").mkdir(exist_ok=True)
+                p.write_text(__import__("json").dumps({"name": "x", "src": src}))
+                self.assertEqual(compat.antt_source(p), want)
 
     def test_force_rmtree_read_only(self):
         import os

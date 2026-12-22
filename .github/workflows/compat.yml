@@ -171,16 +171,17 @@ jobs:
           chmod +x "$RUNNER_TEMP/antt-bin/antt"
           echo "ANTT_BIN=$RUNNER_TEMP/antt-bin/antt" >> "$GITHUB_ENV"
           echo "$RUNNER_TEMP/antt-bin" >> "$GITHUB_PATH"
-      - name: Add the upstream examples and tests the prebuilt tree leaves out
-        # Some crates depend on packages such as @rattle//examples/zlib/common or @rattle//tests:defs.bzl.
+      - name: Add the upstream folders the prebuilt tree leaves out
+        # Some crates depend on packages such as @rattle//examples/zlib/common or @rattle//tests:defs.bzl,
+        # and AnTT projects mount folders such as reference/mounts/core.
         continue-on-error: true
         run: |
           sha=$(python3 -c 'import json,os,pathlib; p=pathlib.Path(os.environ["RATTLE_HOME"])/"TOOLCHAIN.json"; d=json.loads(p.read_text()) if p.exists() else {}; print(d.get("upstream_commit") or d.get("commit") or "")')
           [ -n "$sha" ] || exit 0
           git clone -q --filter=blob:none --no-checkout https://github.com/anthropics/rattle.git "$RUNNER_TEMP/upstream"
-          git -C "$RUNNER_TEMP/upstream" sparse-checkout set rattle/examples rattle/tests
+          git -C "$RUNNER_TEMP/upstream" sparse-checkout set rattle/examples rattle/tests rattle/reference rattle/logic
           git -C "$RUNNER_TEMP/upstream" checkout -q "$sha"
-          for d in examples tests; do
+          for d in examples tests reference logic; do
             if [ -d "$RUNNER_TEMP/upstream/rattle/$d" ] && [ ! -e "$RATTLE_HOME/rattle/$d" ]; then
               cp -r "$RUNNER_TEMP/upstream/rattle/$d" "$RATTLE_HOME/rattle/$d"; echo "added rattle/$d"
             fi

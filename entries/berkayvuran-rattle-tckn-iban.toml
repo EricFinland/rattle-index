@@ -10,7 +10,8 @@ platforms = []
 
 [build]
 system = "bazel"
-targets = ["//checks:checks", "//validate:validate"]
+in_tree = "tr"
+targets = ["//tr/checks:checks", "//tr/validate:validate"]
 
 [native]
 foreign_shims = false

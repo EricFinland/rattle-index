@@ -10,7 +10,8 @@ platforms = []
 
 [build]
 system = "antt"
-mount = "RattleAssertions"
+mount = "RattleStack"
+in_tree = "logic/stack"
 project_file = "m1/rattle/logic/stack/antt-project.json"
 native_extensions = ["char", "nat", "string"]
 

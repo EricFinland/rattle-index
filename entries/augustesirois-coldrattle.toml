@@ -15,3 +15,6 @@ native_extensions = ["nat"]
 
 [native]
 foreign_shims = false
+
+[compat]
+pins = { svm = "4011cc5b4ac378bac4e167ef31785d77158c153c" }

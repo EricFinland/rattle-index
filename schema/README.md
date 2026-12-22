@@ -55,3 +55,18 @@ targets = ["//evenstep:evenstep"]
 
 Crates whose BUILD files name `@rattle//...` but have no `MODULE.bazel` need nothing extra: the
 compat runner writes a minimal module around them.
+
+An AnTT library whose mounts are its neighbours in that checkout, such as `"RattleSep": "../sep"`, also
+sets `in_tree`, e.g. `in_tree = "logic/stack"`.
+
+## Projects built against other projects
+
+The compat runner fetches what a project expects beside it: a `local_path_override` to `../rattle-json`,
+or a `bazel_dep` with no version, means the same author's repository of that name, and otherwise the
+indexed project with that `build.module`. AnTT mounts are matched by `build.mount`. If the project names
+a commit of the other one and does not work with its latest, pin it:
+
+```toml
+[compat]
+pins = { svm = "4011cc5b4ac378bac4e167ef31785d77158c153c" }
+```

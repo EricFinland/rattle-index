@@ -141,7 +141,7 @@
           "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"
         },
         "in_tree": {
-          "description": "For a crate without its own MODULE.bazel that is built as a package inside an anthropics/rattle checkout: the directory under the checkout's rattle/ workspace that build.subdir (or the repository) is copied to, e.g. examples/ode. build.targets are then labels in that workspace, e.g. //examples/ode:steppers.",
+          "description": "For a crate without its own MODULE.bazel, or an AnTT library, that is built inside an anthropics/rattle checkout: the directory under the checkout's rattle/ workspace that build.subdir (or the repository) is copied to, e.g. examples/ode. build.targets are then labels in that workspace, e.g. //examples/ode:steppers.",
           "type": "string",
           "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]*(/[A-Za-z0-9_][A-Za-z0-9._-]*)*$"
         },
@@ -262,6 +262,14 @@
         },
         "antt_check_dir": {
           "type": "string"
+        },
+        "pins": {
+          "description": "Commits of the other indexed projects this one is built against, by Bazel module or AnTT mount name, when it names a commit of them and does not work with their latest.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
         },
         "entry": {
           "type": "string",
