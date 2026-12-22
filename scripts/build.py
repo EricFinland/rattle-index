@@ -127,8 +127,7 @@ def build_snippet(e, m, a=None):
             f"git clone --depth 1 --branch {ref} {repo}.git /tmp/{e['name']}",
             f"mkdir -p {b['in_tree']} && cp -r {src} {b['in_tree']}/",
         ]
-        if targets:
-            lines.append(f"bazel build {' '.join(targets[:2])}")
+        lines.append(f"bazel build {' '.join(targets[:2]) if targets else '//' + b['in_tree'] + '/...'}")
         return "\n".join(lines)
 
     if sys_kind == "bazel" and repo and a and a.get("source") and not a.get("module_roots"):
@@ -556,8 +555,8 @@ def write_readme(cats, entries, audit_doc, compat_doc, at):
         "",
         "## Licence",
         "",
-        "The code here (`scripts/`, `web/`, `.github/`) is [MIT](LICENSE); the entry data and descriptions (`entries/`, `data/`, "
-        "this README and `index.json`) are [CC0 1.0](LICENSE). Listed projects keep their own licenses. Rattle and AnTT are "
+        "The code here (`scripts/`, `web/`, `mcp-server/`, `.github/`) is [MIT](LICENSE); the entry data and descriptions (`entries/`, `data/`, "
+        "this README and `index.json`) are [CC0 1.0](data/LICENSE). Listed projects keep their own licenses. Rattle and AnTT are "
         "projects of their own authors; this index is not affiliated with them.",
         "",
         f"<sub>Generated {at}. Icons: [art/icons](art/icons), built by `art/build_icons.py`.</sub>",

@@ -1,12 +1,3 @@
-The code in this repository (scripts/, web/, .github/) is licensed under the MIT
-License below. The index data (entries/, data/, schema/categories.toml,
-discovery/candidates.csv, and the generated README.md and index.json) is
-dedicated to the public domain under CC0 1.0:
-https://creativecommons.org/publicdomain/zero/1.0/
-
-The projects the index links to are not part of this repository and keep their
-own licenses.
-
 MIT License
 
 Copyright (c) 2026 the Rattle Index contributors
