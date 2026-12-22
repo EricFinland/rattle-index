@@ -36,6 +36,21 @@
     "axioms": 6
    },
    "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+  },
+  {
+   "ran_at": "2026-12-22T16:55:45Z",
+   "toolchain": "0.2.0",
+   "counts": {
+    "skip": 566,
+    "fail": 33,
+    "proved": 397,
+    "proof-fail": 26,
+    "partial": 56,
+    "code": 127,
+    "axioms": 7,
+    "timeout": 2
+   },
+   "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
   }
  ]
 }

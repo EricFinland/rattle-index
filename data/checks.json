@@ -1,6 +1,22 @@
 {
  "version": 1,
  "entries": {
+  "0xhayd3n-threert": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v1.0.0",
+     "commit": "cb87451aba61c2e3884c7caf07473875f49376ea",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:17:38Z",
+     "last": "2026-12-22T16:25:09Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "aalindog-openui-rattle": {
    "linux": [
     {
@@ -15,6 +31,142 @@
      "last": "2026-12-22T03:03:24Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "abdulrehmankz1-pennyproof": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "378ac6d2fbe4984ca3ea46b204074412976f3014",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:38:29Z",
+     "last": "2026-12-22T01:38:29Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proof-fail",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "378ac6d2fbe4984ca3ea46b204074412976f3014",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:36:23Z",
+     "last": "2026-12-22T16:36:23Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "adityaakr-parallel-rattle-evm": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "d403ce93b174c13aaebc21a64c8303c51dcb5605",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:18:17Z",
+     "last": "2026-12-22T16:25:07Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "aeyakovenko-percolator-antt": {
+   "linux": [
+    {
+     "status": "proved",
+     "stage": "antt-check",
+     "ref": "main",
+     "commit": "1c1f9414541822e4005f729cf5f044ca0394d94e",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:18:31Z",
+     "last": "2026-12-22T16:45:02Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "apenugon-rattle-beancount": {
+   "linux": [
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "9280bd6576b7e5377c18dfa11e37513fcb51dcd4",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:36:42Z",
+     "last": "2026-12-22T16:45:51Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "apenugon-rattle-dinero": {
+   "linux": [
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "4479ec946774b7f8c9a76510f6d352db42344997",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:32:04Z",
+     "last": "2026-12-22T16:54:15Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "apenugon-rattle-spliit": {
+   "linux": [
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "e0ea87d14a13f903cee9136066be31bdf7c2e906",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:32:48Z",
+     "last": "2026-12-22T16:54:58Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "augustesirois-coldrattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "antt-check",
+     "ref": "main",
+     "commit": "e4bf508e82955df8ae31133614127a90d383b5cb",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:37:31Z",
+     "last": "2026-12-22T01:37:31Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "antt-check",
+     "ref": "main",
+     "commit": "e4bf508e82955df8ae31133614127a90d383b5cb",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:45:58Z",
+     "last": "2026-12-22T16:45:58Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -69,6 +221,50 @@
     }
    ]
   },
+  "backendcat-rattle-lemmas": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "antt-check",
+     "ref": "main",
+     "commit": "814d3e5d26a753c4ec95e4dc70dc9a5edbbafa7a",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:35:18Z",
+     "last": "2026-12-22T01:35:18Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "berkayvuran-rattle-tckn-iban": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "2b2be4da4564a161bf50ae5b4e2355236eb5e326",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:35:25Z",
+     "last": "2026-12-22T01:35:25Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "2b2be4da4564a161bf50ae5b4e2355236eb5e326",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:37:09Z",
+     "last": "2026-12-22T16:37:09Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "bndrwe-andrewframes": {
    "linux": [
     {
@@ -120,6 +316,322 @@
     }
    ]
   },
+  "chigwell-rattle-json": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.2.1",
+     "commit": "933290d27e8f4d3df413ea69cdd9ea3c93cf7af0",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:28:06Z",
+     "last": "2026-12-22T01:28:06Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-html-entities": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.1",
+     "commit": "59229cf0af7fd921cd72424a1f829e5be1b8e512",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:28:57Z",
+     "last": "2026-12-22T01:28:57Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-html-escape": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.1",
+     "commit": "aa995bc8db0affab63e0a0f66604ef1b6d365044",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:32:04Z",
+     "last": "2026-12-22T01:32:04Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-http": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.0",
+     "commit": "696ccdda110e6f77a17d2b7dd0c4b72e2468855b",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:43:16Z",
+     "last": "2026-12-22T01:43:16Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-httpx": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.0",
+     "commit": "3eb7ace050384900c22a4e1d47c8b94f91bb074d",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:28:59Z",
+     "last": "2026-12-22T01:28:59Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-markdown": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.4",
+     "commit": "b75000a961fcc6771b97d3487a9927db65bf0b11",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:32:06Z",
+     "last": "2026-12-22T01:32:06Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-markdown-ast": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.2",
+     "commit": "7322ec923868e81a606bc984f8444ed947ea3925",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:28:08Z",
+     "last": "2026-12-22T01:28:08Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-markdown-cli": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.4",
+     "commit": "580d630ac2b21d0511c644e88eb58f553be2c9a4",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:29:02Z",
+     "last": "2026-12-22T01:29:02Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-markdown-html": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.2",
+     "commit": "3c95f03a0d90ebf19f9472bd88d5aa47fbafea9f",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:28:10Z",
+     "last": "2026-12-22T01:28:10Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-static": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.0",
+     "commit": "cac5c671057f84d36201c4f28d047282c109fa8e",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:32:20Z",
+     "last": "2026-12-22T01:32:20Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-unicode": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.1",
+     "commit": "bee3f82d2a40e5ca6b4b81e3719760f7a88e62c4",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:32:24Z",
+     "last": "2026-12-22T01:32:24Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "chigwell-rattlex-uri": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.1",
+     "commit": "0ad025755ff2ced01fedd1d07f356a5af3355086",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:43:18Z",
+     "last": "2026-12-22T01:43:18Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "codejunkie99-rattledoc": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v3.0.0",
+     "commit": "a7d642907872752f2d3dc8a7bcadf27441484e67",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:32:33Z",
+     "last": "2026-12-22T16:25:19Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "codejunkie99-zerochrome": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "27eda1efdeb3a8be682e753559658a0a3680fbf6",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:28:28Z",
+     "last": "2026-12-22T01:28:28Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proof-fail",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "27eda1efdeb3a8be682e753559658a0a3680fbf6",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:26:22Z",
+     "last": "2026-12-22T16:26:22Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "dalangdalang934-rattle-fx": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.0",
+     "commit": "cc020f29cd8a919911a8fba995444d0bd045812f",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:32:44Z",
+     "last": "2026-12-22T16:25:29Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "danieljohnmorris-rattle-async": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "plan",
+     "ref": "v0.8.0",
+     "commit": "f2238d7ba1e7136f7668740c792439479b48a65f",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:42:20Z",
+     "last": "2026-12-22T16:37:18Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "danieljohnmorris-rattle-tls": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.5.0",
+     "commit": "ca0a0c15782633de45b4e75fb29386dc421f10ac",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:42:23Z",
+     "last": "2026-12-22T16:37:25Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "danmcleran-tinymind-rattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "plan",
+     "ref": "main",
+     "commit": "66f3638593baf3d10e0b8e579a3c2f2b973b6c4f",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:31:55Z",
+     "last": "2026-12-22T01:31:55Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "decryptu-rattledex": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.0",
+     "commit": "dc6f66836274862c995371dde9d1c8142ac3f7f2",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:33:08Z",
+     "last": "2026-12-22T16:32:57Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "dj3400-rattle-chrome": {
    "linux": [
     {
@@ -154,6 +666,50 @@
     }
    ]
   },
+  "edmer664-vial-todo": {
+   "linux": [
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "16af5d8eb5b4c4c00ff130c190e0c01f1f50959c",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:31:57Z",
+     "last": "2026-12-22T16:37:57Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "enter-tainer-libultrahdr-rattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "master",
+     "commit": "e95ebbf65ad6b6de6b4f28496623f730a0eb1ee5",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:04:23Z",
+     "last": "2026-12-22T02:04:23Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "timeout",
+     "stage": "code-build",
+     "ref": "master",
+     "commit": "4f9a2f8b966c08fbeeb11600831aeefcd7667ff6",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:40:04Z",
+     "last": "2026-12-22T16:40:04Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "ethan-puyaubreau-gatus-relay-rattle": {
    "linux": [
     {
@@ -167,6 +723,94 @@
      "last": "2026-12-22T03:15:53Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "haileyok-diamondback": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:48:15Z",
+     "last": "2026-12-22T01:48:15Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "0f02e9c3d14ea63d9308303b2eca1ddd91d6b1c2",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:46:42Z",
+     "last": "2026-12-22T16:46:42Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "haow85-clickhouse-in-rattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "9fa748f22575b95f21449de3e403129b164101d3",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:34:03Z",
+     "last": "2026-12-22T16:32:47Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "haow85-spark-in-rattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "e7f9a2c30143dc7d942c2b4cd5f00fe30f0f7080",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:48:49Z",
+     "last": "2026-12-22T16:47:00Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "hardt-llc-hum": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.0-alpha.9",
+     "commit": "e22a8ecb469b1b7eb82dabf406df855134357fcc",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:02:02Z",
+     "last": "2026-12-22T02:02:02Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "v0.1.0-alpha.9",
+     "commit": "e22a8ecb469b1b7eb82dabf406df855134357fcc",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:38:24Z",
+     "last": "2026-12-22T16:38:24Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -187,6 +831,34 @@
     }
    ]
   },
+  "hipparchus2000-lenaos-rattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "7a9f314fcc06dcbad7e929b0098b576cb4f84a75",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:34:17Z",
+     "last": "2026-12-22T01:34:17Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v1.02-beta",
+     "commit": "1691e90a3cfeebb8992923fc4ad5e06e7501c627",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:33:09Z",
+     "last": "2026-12-22T16:33:09Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "hyunwinter-rattletape": {
    "linux": [
     {
@@ -201,6 +873,54 @@
      "last": "2026-12-22T03:02:21Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "iritur-rex": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "33ce7747714df5352ed1c1121a878a369ff988d6992171ae44310a1c850cc750",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:43:30Z",
+     "last": "2026-12-22T16:43:41Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "ivanmetrikin-rattle-eth": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "00c8839b0159c751affe146aea5243c07f0e6ebd",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:36:09Z",
+     "last": "2026-12-22T16:30:17Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "jaher-otp-rattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "2e1d12217e893e65808eba2e643cb1f1935c10bf",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:43:39Z",
+     "last": "2026-12-22T16:43:51Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -238,6 +958,134 @@
     }
    ]
   },
+  "jimmychung28-rattle-png": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "3ff2cec35bd445b5ffcc08521783c53b00a3cb9e",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:15:43Z",
+     "last": "2026-12-22T02:15:43Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "partial",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "3ff2cec35bd445b5ffcc08521783c53b00a3cb9e",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:42:18Z",
+     "last": "2026-12-22T16:42:18Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "jtrefry-rattle-axum": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "41199583fdec85fa27e53e3c161411ed09b2080e",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:38:54Z",
+     "last": "2026-12-22T01:38:54Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "partial",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "ccc2b33959e75f5dda9aecb44dd3fc4f38ed75ef",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:34:20Z",
+     "last": "2026-12-22T16:34:20Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "jtrefry-rattle-postgres": {
+   "linux": [
+    {
+     "status": "partial",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "36a84d0c81db5cb36e5d51ba7a86931a2fb87249",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:39:11Z",
+     "last": "2026-12-22T16:38:41Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "jtrefry-rattle-tiny-api": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "1a18fd78bb1ea61d86f6f2d46f174e67d301a05a",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:51:32Z",
+     "last": "2026-12-22T01:51:32Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "partial",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "8635abc2f98ab4e0bbfe75d9f7bfa047c495bb4a",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:45:58Z",
+     "last": "2026-12-22T16:45:58Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "jtrefry-rattle-web": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.0",
+     "commit": "6258bdade923b437c43c3fcc7b00d620c7e0c4fc",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:45:20Z",
+     "last": "2026-12-22T01:45:20Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "v0.1.0",
+     "commit": "6258bdade923b437c43c3fcc7b00d620c7e0c4fc",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:35:15Z",
+     "last": "2026-12-22T16:35:15Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "juan-otero-dev-rattle-safe-money": {
    "linux": [
     {
@@ -251,6 +1099,22 @@
      "last": "2026-12-22T03:10:18Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "jzacharie-kusanagi2": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "plan",
+     "ref": "main",
+     "commit": "2a21c23d5e09ee6875a948da70990018c3afab2d",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:52:10Z",
+     "last": "2026-12-22T16:46:05Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -268,6 +1132,38 @@
      "last": "2026-12-22T03:03:57Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "katepallewarprathmesh-sketch-prooflock": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "69507f8a543f7f7f2abb527e7d6c1da8ed2538e5",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:39:49Z",
+     "last": "2026-12-22T16:34:26Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "khairallaha-openchart": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "d560d7dd9841b18400409dd0e4d17b02682b7576",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:02:46Z",
+     "last": "2026-12-22T16:52:02Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -322,6 +1218,62 @@
     }
    ]
   },
+  "layfate-supabase-rattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.4.0",
+     "commit": "b35798c8708cb6d10561a4498627f44d880ee847",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:52:58Z",
+     "last": "2026-12-22T01:52:58Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.5.0",
+     "commit": "fab03fad020cdea74b08ae8003ddd423c89fa27f",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:46:15Z",
+     "last": "2026-12-22T16:46:15Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "lj-xrpl-challenger": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.6",
+     "commit": "86386b7f4b98ec2155e551c5e779339d6d8e7527",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:39:58Z",
+     "last": "2026-12-22T01:39:58Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "v0.1.6",
+     "commit": "86386b7f4b98ec2155e551c5e779339d6d8e7527",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:35:46Z",
+     "last": "2026-12-22T16:35:46Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "lobotomy-labs-verified-core-rs": {
    "linux": [
     {
@@ -336,6 +1288,34 @@
      "last": "2026-12-22T03:17:41Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "longma7532-hash-manning-mcp": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "c2a7773624cdd390baa467e5ee6bdfa36a35f07f",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:16:34Z",
+     "last": "2026-12-22T02:16:34Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "81971c88a37121c1bb5e6b7f017a7e5dbed049a5",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:38:56Z",
+     "last": "2026-12-22T16:38:56Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -355,6 +1335,22 @@
     }
    ]
   },
+  "machatter1-rattle-queue": {
+   "linux": [
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "5460b51c07b0344aad95cbcb600c478eeec267ce",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:03:34Z",
+     "last": "2026-12-22T16:55:21Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "malazooads-blip-rattle-files": {
    "linux": [
     {
@@ -369,6 +1365,66 @@
      "last": "2026-12-22T03:02:33Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "manish0jha-forgetproof": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "antt-check",
+     "ref": "main",
+     "commit": "ffc21fbdac9fce968103d7e34e9ef1b3c72839de",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:03:35Z",
+     "last": "2026-12-22T02:03:35Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "antt-check",
+     "ref": "main",
+     "commit": "ffc21fbdac9fce968103d7e34e9ef1b3c72839de",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:55:24Z",
+     "last": "2026-12-22T16:55:24Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "martinshane-rattle-mcp-server": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.0",
+     "commit": "ecbb076be4447bfb81e444d8a1b0cd86169e9a59",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:17:29Z",
+     "last": "2026-12-22T02:17:29Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "mateooo93-shake": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "57b2cdd8d3101213c9022401538f70f0ea19f1b0",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:06:20Z",
+     "last": "2026-12-22T16:25:15Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -473,6 +1529,38 @@
     }
    ]
   },
+  "ngocchau-ai-cautreo-rt": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "b754211c2b168e1ad0c44ce2a625c4afb3c97a65",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:19:58Z",
+     "last": "2026-12-22T16:39:08Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "nuthatch-org-seal-cut-rt": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "af01bfc9896fecb6bb89f2e993101574340ff41c",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:00:50Z",
+     "last": "2026-12-22T16:35:24Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "nwnuyhs-rablog": {
    "linux": [
     {
@@ -507,6 +1595,62 @@
     }
    ]
   },
+  "olivetty-ecmascript-parser": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "e03679830aa45384393112242a18b40fac81658d",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:00:52Z",
+     "last": "2026-12-22T02:00:52Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "e03679830aa45384393112242a18b40fac81658d",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:36:47Z",
+     "last": "2026-12-22T16:36:47Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "olivetty-tls-client": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "a5f363749e4b7af5aa73135c8b998b908e4c5489",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:56:59Z",
+     "last": "2026-12-22T01:56:59Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "a5f363749e4b7af5aa73135c8b998b908e4c5489",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:47:18Z",
+     "last": "2026-12-22T16:47:18Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "omnet-systems-rattle-http": {
    "linux": [
     {
@@ -521,6 +1665,98 @@
      "last": "2026-12-22T03:02:40Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "owensjustinm-rattcp": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "plan",
+     "ref": "main",
+     "commit": "b6cdc8864161866348c3376993a5bcb403c3d712",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:14:27Z",
+     "last": "2026-12-22T02:14:27Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "partial",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "b6cdc8864161866348c3376993a5bcb403c3d712",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:52:23Z",
+     "last": "2026-12-22T16:52:23Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "praxisgrove-rattle-kv": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "ee9be54decbee28c0c82f63049b663887f56a13a",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:50:21Z",
+     "last": "2026-12-22T16:26:37Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "praxisgrove-rattle-semver": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "bbd69020a2b2164c0a1a6f550605ad9e94363839",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:26:22Z",
+     "last": "2026-12-22T16:25:25Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "praxisgrove-rattle-unicode": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "b067951013e0f3141efdc2d94d05c63fcc0e8cd0",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:18:12Z",
+     "last": "2026-12-22T16:52:36Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "princedotrs-pmamm-antt": {
+   "linux": [
+    {
+     "status": "proved",
+     "stage": "antt-check",
+     "ref": "master",
+     "commit": "f6428adf2649e44b59c877835528e594bbfe025c",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:51:18Z",
+     "last": "2026-12-22T16:39:02Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -744,6 +1980,38 @@
     }
    ]
   },
+  "ritonchain-opentick": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "5ca2a77fc4cc3e97cfd19509753653a6c237b265",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:34:55Z",
+     "last": "2026-12-22T16:43:11Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "ritonchain-terminal-zero": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "1ae0e1c6d4fc72da0b797bc2855db80ad5a6b96e",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:53:00Z",
+     "last": "2026-12-22T16:36:40Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "saggl-rattle-wasm-runtime": {
    "linux": [
     {
@@ -795,6 +2063,38 @@
     }
    ]
   },
+  "secretarrow-startsvpn": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "b962a8bbd80cf30bec3efd5358c3b992777a0a72",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T01:56:57Z",
+     "last": "2026-12-22T16:36:53Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "sejalsani23-a11y-the-last-60-seconds": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "a1b373ac20aca127b4501219dbd0d1df072039b4",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:34:15Z",
+     "last": "2026-12-22T16:25:28Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "shuaixinhuang-sculta-rattle": {
    "linux": [
     {
@@ -809,6 +2109,34 @@
      "last": "2026-12-22T03:19:09Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "sikbik-fluxd-rattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:20:57Z",
+     "last": "2026-12-22T02:20:57Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "timeout",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "8f9d9a29501c851f2daea2a333bf1bfc639f6edf",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:51:54Z",
+     "last": "2026-12-22T16:51:54Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -828,6 +2156,62 @@
     }
    ]
   },
+  "slawekradzyminski-ollama-mock-rattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v1.0.1",
+     "commit": "3223df662b4f7b768d572f5ce9d4c5b52b57c372",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:35:54Z",
+     "last": "2026-12-22T02:35:54Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "prove",
+     "ref": "v1.0.1",
+     "commit": "3223df662b4f7b768d572f5ce9d4c5b52b57c372",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:44:05Z",
+     "last": "2026-12-22T16:44:05Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "sujayakar-popcorn": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "fd0f5dede19375f389d2b3ff32a6fe6aae2f2ebc",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:26:14Z",
+     "last": "2026-12-22T02:26:14Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "6c20b5f6737ee58e329ace1c3b4d4f77b536c845",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:53:12Z",
+     "last": "2026-12-22T16:53:12Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "swetlana-ai-the-perfect-liar": {
    "linux": [
     {
@@ -841,6 +2225,22 @@
      "last": "2026-12-22T03:10:17Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "swmmbobswmm6-swmm5-xsect-rattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "da87355c0a3e37dbc3d872da6f04acbbeb137958",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:06:06Z",
+     "last": "2026-12-22T16:47:30Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -877,6 +2277,62 @@
     }
    ]
   },
+  "thegoat-cipher-rattle-idea": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "antt-check",
+     "ref": "main",
+     "commit": "c0a580402af8e18630a32f7358f8daef515a57df",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:36:35Z",
+     "last": "2026-12-22T02:36:35Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "antt-check",
+     "ref": "main",
+     "commit": "c0a580402af8e18630a32f7358f8daef515a57df",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:46:00Z",
+     "last": "2026-12-22T16:46:00Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "tsigafoos-sccl-ais": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "05c0e9ea7518d7c2695adbeb49f2f4d57b4ce0f9",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:15:38Z",
+     "last": "2026-12-22T02:15:38Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "axioms",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "723195aba61732a091c7ee273ca8bf137cfe259a",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:45:05Z",
+     "last": "2026-12-22T16:45:05Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "tsk-brc-rattle-ledger": {
    "linux": [
     {
@@ -890,6 +2346,22 @@
      "last": "2026-12-22T03:19:56Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "umairhaider-rattle-api": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "3bc4acde9e0b717b5270923e0ac5260fded3137b",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:15:46Z",
+     "last": "2026-12-22T16:45:14Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
@@ -944,6 +2416,22 @@
     }
    ]
   },
+  "xiaokaizhou-rattleworks": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "29e95fca0047fe02339a321b4cb616b5ab02b8f4",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:10:13Z",
+     "last": "2026-12-22T16:47:34Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
   "yablokolabs-rill": {
    "linux": [
     {
@@ -958,6 +2446,78 @@
      "last": "2026-12-22T03:04:49Z",
      "runs": 1,
      "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    }
+   ]
+  },
+  "yashjakhotiya-rattle-roundtrip": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "antt-check",
+     "ref": "develop",
+     "commit": "324f2ccdd9263d2f11e6969aa7f52f45bb0c187b",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:07:35Z",
+     "last": "2026-12-22T02:07:35Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proved",
+     "stage": "antt-check",
+     "ref": "develop",
+     "commit": "324f2ccdd9263d2f11e6969aa7f52f45bb0c187b",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:39:04Z",
+     "last": "2026-12-22T16:39:04Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "zdgsd-openrattle": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "main",
+     "commit": "5ae01f6afe69a29d5dfa259123621708c7d87311",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:38:21Z",
+     "last": "2026-12-22T02:38:21Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    },
+    {
+     "status": "proof-fail",
+     "stage": "prove",
+     "ref": "main",
+     "commit": "5ae01f6afe69a29d5dfa259123621708c7d87311",
+     "toolchain": "0.2.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T16:30:46Z",
+     "last": "2026-12-22T16:30:46Z",
+     "runs": 1,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
+    }
+   ]
+  },
+  "zdgsd-rattle-json": {
+   "linux": [
+    {
+     "status": "fail",
+     "stage": "code-build",
+     "ref": "v0.1.0",
+     "commit": "9ff71e995c8016cda01b219808921e89da9b0005",
+     "toolchain": "0.1.0",
+     "compiler": "3237c1496bb7",
+     "first": "2026-12-22T02:08:02Z",
+     "last": "2026-12-22T16:37:03Z",
+     "runs": 2,
+     "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
     }
    ]
   },
