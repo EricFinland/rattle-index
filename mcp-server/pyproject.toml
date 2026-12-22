@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rattle-index-mcp"
+version = "0.1.0"
+description = "MCP server for Rattle Index, the catalog of Rattle and AnTT projects"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["mcp>=2.4,<3"]
+
+[project.urls]
+Homepage = "https://safdafang.github.io/rattle-index/"
+Source = "https://github.com/safdafang/rattle-index"
+
+[project.scripts]
+rattle-index-mcp = "rattle_index_mcp.server:main"
