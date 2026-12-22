@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-22T02:53:27Z",
+ "fetched_at": "2026-12-22T03:28:12Z",
  "entries": {
   "0xhayd3n-threert": {
    "v1.0.0": {
@@ -4482,6 +4482,11 @@
    }
   },
   "rattlery-action": {
+   "v0.2.1": {
+    "commit": "12b031c77f68ba4981cf6b90f1a423473e844908",
+    "first_seen": "2026-12-22",
+    "date": "2026-12-22"
+   },
    "v0.2.0": {
     "commit": "3c0ea95a275ef5f8256bbc9ca3583b7e6a271b83",
     "first_seen": "2026-12-21",
@@ -4524,6 +4529,11 @@
    }
   },
   "rattlery-rtly": {
+   "v0.8.0": {
+    "commit": "e2ae10e8977e512125291d943af45c1de7492320",
+    "first_seen": "2026-12-22",
+    "date": "2026-12-22"
+   },
    "v0.7.4": {
     "commit": "e5bfcd1553eb91a9948baae3522e278ec47f70e0",
     "first_seen": "2026-12-22",
@@ -5454,6 +5464,11 @@
    }
   },
   "velofy-recuva": {
+   "v0.2.1": {
+    "commit": "47135425131d91a3a832d255ac82595a1bd37b9f",
+    "first_seen": "2026-12-22",
+    "date": "2026-12-22"
+   },
    "v0.2.0": {
     "commit": "9b0a0e24bc6e3e85af872910c100b44050ddaa45",
     "first_seen": "2026-12-22",
@@ -5624,6 +5639,11 @@
    }
   },
   "wunianze666-netizen-unrattle": {
+   "v0.2.0": {
+    "commit": "392870e4980be720a94fed4a9b9ccee070dab5c9",
+    "first_seen": "2026-12-22",
+    "date": "2026-12-22"
+   },
    "v0.1.0": {
     "commit": "e6081794646d3ae9b4f856dd8309f8522cf30f5e",
     "first_seen": "2026-12-21",
