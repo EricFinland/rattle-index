@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-22T16:25:19Z",
+ "fetched_at": "2026-12-22T16:36:55Z",
  "entries": {
   "0sumtx-rattle-draft-proof": {
    "exists": true,
@@ -556,7 +556,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "Trajectory generation proved correct: math in Lean, code in Rattle, tested against Ruckig",
-   "last_commit": "2026-12-22T16:22:32Z"
+   "last_commit": "2026-12-22T16:33:29Z"
   },
   "alsopgroup-rattle-policy-gate-experiment": {
    "exists": true,
@@ -582,7 +582,7 @@
    "archived": false,
    "license": "CC0-1.0",
    "upstream_description": "A curated list of guides, examples, and libraries for Rattle, Anthropic’s language for machine-checked program proofs.",
-   "last_commit": "2026-12-22T16:12:58Z"
+   "last_commit": "2026-12-22T16:28:04Z"
   },
   "amdeep-rattle-agent-policy-lab": {
    "exists": true,
@@ -1900,7 +1900,7 @@
    "latest_tag": "v1.1.1",
    "tag_count": 16,
    "created": "2026-12-18T20:56:48Z",
-   "stars": 2973,
+   "stars": 2976,
    "archived": false,
    "license": "MIT",
    "upstream_description": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
@@ -2683,7 +2683,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "A research project on deterministic simulation and formal verification for cooperative games and persistent worlds.",
-   "last_commit": "2026-12-22T15:44:56Z"
+   "last_commit": "2026-12-22T16:27:35Z"
   },
   "cre47e-rattle-prog-lang": {
    "exists": true,
@@ -3077,7 +3077,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "Building tinymind-rs with Rattle, an experimental verified Rust-like language",
-   "last_commit": "2026-12-22T16:17:18Z"
+   "last_commit": "2026-12-22T16:33:17Z"
   },
   "dappweb-rattle-cn": {
    "exists": true,
@@ -10268,7 +10268,7 @@
    "archived": false,
    "license": "Apache-2.0",
    "upstream_description": "Open Rattle: the most actively maintained fork of Rattle, a Rust-like language for AI coding whose programs carry machine-checked proofs. Open to contributions from humans and AI agents. Not affiliated with Anthropic.",
-   "last_commit": "2026-12-22T16:18:16Z"
+   "last_commit": "2026-12-22T16:32:56Z"
   },
   "opencolin-rattleskin-site": {
    "exists": true,
@@ -10559,7 +10559,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "A lightweight Bazel-compatible module registry for Rattle packages — static files, no server",
-   "last_commit": "2026-12-22T14:30:07Z"
+   "last_commit": "2026-12-22T16:31:00Z"
   },
   "papaonlegs-rattle-tar": {
    "exists": true,
@@ -14435,7 +14435,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": null,
-   "last_commit": "2026-12-22T15:36:31Z"
+   "last_commit": "2026-12-22T16:34:49Z"
   },
   "suraj-nagendra-learn-rattle": {
    "exists": true,
@@ -14553,7 +14553,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "C++ compiler",
-   "last_commit": "2026-12-22T16:23:11Z"
+   "last_commit": "2026-12-22T16:28:31Z"
   },
   "tann2019-coil": {
    "exists": true,

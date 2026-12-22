@@ -1,7 +1,7 @@
 {
  "version": 1,
  "algorithm": 6,
- "audited_at": "2026-12-22T16:25:34Z",
+ "audited_at": "2026-12-22T16:36:56Z",
  "entries": {
   "0sumtx-rattle-draft-proof": {
    "tier": "not-applicable",
@@ -3752,7 +3752,7 @@
    "cli_build": "proved",
    "tier": "partial",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-22T16:22:32Z#cec53be5"
+   "source": "a6:branch:main@2026-12-22T16:33:29Z#cec53be5"
   },
   "alsopgroup-rattle-policy-gate-experiment": {
    "tier": "not-applicable",
@@ -3820,7 +3820,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "master",
-   "source": "a6:branch:master@2026-12-22T16:12:58Z#44136fa3"
+   "source": "a6:branch:master@2026-12-22T16:28:04Z#44136fa3"
   },
   "amdeep-rattle-agent-policy-lab": {
    "tier": "not-applicable",
@@ -20439,7 +20439,7 @@
    "cli_build": "proved",
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-22T15:44:56Z#5c2f1cd5"
+   "source": "a6:branch:main@2026-12-22T16:27:35Z#5c2f1cd5"
   },
   "cre47e-rattle-prog-lang": {
    "tier": "not-applicable",
@@ -23824,7 +23824,7 @@
   "danmcleran-tinymind-rattle": {
    "rt_files": 0,
    "rs_dialect_files": 1,
-   "antt_files": 32,
+   "antt_files": 33,
    "bazel_files": 3,
    "has_specs": true,
    "has_proofs": true,
@@ -23859,7 +23859,7 @@
    "cli_build": null,
    "tier": "memory-safe",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-22T16:17:18Z#6b2da709"
+   "source": "a6:branch:main@2026-12-22T16:33:17Z#6b2da709"
   },
   "dappweb-rattle-cn": {
    "tier": "not-applicable",
@@ -106909,7 +106909,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a6:branch:main@2026-12-22T16:18:16Z#44136fa3"
+   "source": "a6:branch:main@2026-12-22T16:32:56Z#44136fa3"
   },
   "opencolin-rattleskin-site": {
    "tier": "not-applicable",
@@ -108519,7 +108519,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a6:branch:main@2026-12-22T14:30:07Z#44136fa3"
+   "source": "a6:branch:main@2026-12-22T16:31:00Z#44136fa3"
   },
   "papaonlegs-rattle-tar": {
    "rt_files": 2,
@@ -131706,11 +131706,11 @@
     "RattleSpecs": "../logic/specs",
     "RattleStatements": "../logic/statements"
    },
-   "contract_clauses": 258,
-   "partial_fns": 7,
+   "contract_clauses": 260,
+   "partial_fns": 0,
    "holes": 0,
    "label_style": "external",
-   "pub_fns": 97,
+   "pub_fns": 98,
    "pub_fns_specified": 91,
    "contracts": [
     {
@@ -131963,7 +131963,6 @@
     {
      "fn": "outb",
      "file": "os/src/lib.rt",
-     "partial": true,
      "clauses": [
       {
        "kind": "requires",
@@ -132064,7 +132063,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-22T15:36:31Z#9c6047b5"
+   "source": "a6:branch:main@2026-12-22T16:34:49Z#9c6047b5"
   },
   "suraj-nagendra-learn-rattle": {
    "tier": "not-applicable",
@@ -132555,7 +132554,7 @@
    "cli_build": null,
    "label_style": null,
    "ref": "main",
-   "source": "a6:branch:main@2026-12-22T16:23:11Z#44136fa3"
+   "source": "a6:branch:main@2026-12-22T16:28:31Z#44136fa3"
   },
   "tann2019-coil": {
    "rt_files": 2,
