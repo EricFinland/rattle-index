@@ -62,6 +62,61 @@ class TestCompatAndBuild(unittest.TestCase):
         self.assertFalse(compat.keep_proof_result(proved, dict(code, status="fail")))
         self.assertFalse(compat.keep_proof_result(None, code))
 
+    def run_all(self, entries, run_bazel, **kw):
+        """Run compat.run_all over stub entries and return (results file, exception that stopped the run)."""
+        import json
+        m = {"exists": True, "default_branch": "main", "latest_tag": None}
+        stubs = {
+            "load_entries": lambda: {i: (None, {"kind": "crate", "repo": f"https://github.com/a/{i}"}) for i in entries},
+            "load_meta": lambda: {i: m for i in entries},
+            "toolchain_info": lambda: (None, "0.1.0", "abc"),
+            "find_antt_bin": lambda home: None,
+            "find_antt_lib": lambda home: None,
+            "run_bazel": run_bazel,
+        }
+        real = {k: getattr(compat, k) for k in (*stubs, "BASE", "CACHE_DIR")}
+        with tempfile.TemporaryDirectory() as td:
+            out, stopped = pathlib.Path(td) / "out.json", None
+            try:
+                for k, v in stubs.items():
+                    setattr(compat, k, v)
+                compat.CACHE_DIR = pathlib.Path(td) / "cache"
+                compat.run_all(out, **kw)
+            except BaseException as ex:
+                stopped = ex
+            finally:
+                for k, v in real.items():
+                    setattr(compat, k, v)
+            return json.loads(out.read_text(encoding="utf-8"))["results"], stopped
+
+    def test_a_stopped_run_keeps_the_results_it_has(self):
+        def run_bazel(e, *a, **k):
+            if e["repo"].endswith("/c"):
+                raise KeyboardInterrupt
+            return {"status": "proved", "stage": "prove"}
+        results, stopped = self.run_all(["a", "b", "c", "d"], run_bazel)
+        self.assertIsInstance(stopped, KeyboardInterrupt)
+        self.assertEqual({k: r["status"] for k, r in results.items()}, {"a": "proved", "b": "proved"})
+        self.assertIn("proof_checked_at", results["a"])
+
+    def test_a_runner_error_costs_one_entry_and_blames_no_project(self):
+        def run_bazel(e, *a, **k):
+            if e["repo"].endswith("/b"):
+                raise OSError("disk full")
+            return {"status": "code", "stage": "code-build"}
+        results, stopped = self.run_all(["a", "b", "c"], run_bazel)
+        self.assertIsNone(stopped)
+        self.assertEqual(sorted(results), ["a", "c"])
+        _, stopped = self.run_all(["b"], run_bazel)
+        self.assertIsInstance(stopped, SystemExit)
+
+    def test_workflow_shards_match_the_matrix(self):
+        import re
+        text = (compat.ROOT / ".github" / "workflows" / "compat.yml").read_text(encoding="utf-8")
+        n = int(re.search(r"^  SHARDS: (\d+)$", text, re.M)[1])
+        shards = re.search(r"^        shard: \[(.*)\]$", text, re.M)[1]
+        self.assertEqual([int(s) for s in shards.split(",")], list(range(n)))
+
     def test_antt_dependency_mounts_are_rewritten(self):
         import json
         with tempfile.TemporaryDirectory() as td:

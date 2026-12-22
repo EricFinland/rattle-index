@@ -41,6 +41,7 @@ ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 CODE_TIMEOUT = 900
 PROVE_TIMEOUT = 1500
 ANTT_TIMEOUT = 600
+MIN_FREE_BYTES = 6 * 1024 ** 3
 BASE = None
 # Bazel caches shared by every entry of a run: downloads and actions are reused instead of redone.
 CACHE_DIR = pathlib.Path(os.environ.get("COMPAT_CACHE") or (pathlib.Path(tempfile.gettempdir()) / "rattle-compat-cache"))
@@ -602,6 +603,28 @@ def keep_proof_result(old, new):
     return skipped_proofs and had_proofs and same
 
 
+def spare_disk():
+    """Drop the shared action cache when the disk is nearly full, which would fail builds that are fine."""
+    if shutil.disk_usage(CACHE_DIR).free < MIN_FREE_BYTES and (CACHE_DIR / "disk").exists():
+        print("disk nearly full: dropping the shared action cache", flush=True)
+        force_rmtree(CACHE_DIR / "disk")
+
+
+def write_results(out_path, toolchain, commit, results):
+    """Write a shard's results in one step, so a run that is stopped leaves the last complete file."""
+    doc = {
+        "os": OS,
+        "toolchain": toolchain,
+        "upstream_commit": commit,
+        "ran_at": utc_now(),
+        "results": results,
+    }
+    out = pathlib.Path(out_path)
+    tmp = out.with_name(out.name + ".tmp")
+    tmp.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp, out)
+
+
 def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_minutes=0):
     global BASE
     es = {id_: e for id_, (_, e) in load_entries().items()}
@@ -616,9 +639,10 @@ def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_min
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     antt = find_antt_bin(home)
     print(f"toolchain {tc} at {home}; antt: {antt or 'NOT FOUND'}; antt lib: {find_antt_lib(home) or 'NOT FOUND'}", flush=True)
-    results = {}
+    results, broken = {}, []
+    write_results(out_path, tc, commit, results)
 
-    with tempfile.TemporaryDirectory(prefix="rattle-compat-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="rattle-compat-", ignore_cleanup_errors=True) as tmp:
         BASE = pathlib.Path(tmp)
         env = {k: v for k, v in os.environ.items() if not k.startswith(("GH_", "GITHUB_", "ACTIONS_", "OPENROUTER_"))}
         for n, id_ in enumerate(ids):
@@ -629,30 +653,35 @@ def run_all(out_path, shard="0/1", only="", stale=False, prove=False, budget_min
             mode, info = plan(e, ms.get(id_))
             print(f"[{id_}] {mode} ({info})", flush=True)
             work = BASE / id_
-            if mode == "skip":
-                res = {"status": "skip", "reason": info}
-            elif mode in ("bazel", "bazel-code"):
-                res = run_bazel(e, info, work, env, home, prove=prove, code_only=(mode == "bazel-code"), modules=modules)
-            elif mode == "antt":
-                res = run_antt(e, info, work, env, home, antt_mounts=antt_mounts)
-            else:
-                res = {"status": "skip", "reason": f"mode {mode} not yet automated"}
+            try:
+                spare_disk()
+                if mode == "skip":
+                    res = {"status": "skip", "reason": info}
+                elif mode in ("bazel", "bazel-code"):
+                    res = run_bazel(e, info, work, env, home, prove=prove, code_only=(mode == "bazel-code"), modules=modules)
+                elif mode == "antt":
+                    res = run_antt(e, info, work, env, home, antt_mounts=antt_mounts)
+                else:
+                    res = {"status": "skip", "reason": f"mode {mode} not yet automated"}
+            except Exception as ex:
+                # The runner broke, not the project: keep its previous result and go on with the others.
+                print(f"::warning::[{id_}] runner error, no result recorded: {type(ex).__name__}: {ex}", flush=True)
+                broken.append(id_)
+                force_rmtree(work)
+                continue
             res["toolchain"] = tc
             res["ran_at"] = utc_now()
             if res.get("stage") in ("prove", "antt-check"):
                 res["proof_checked_at"] = res["ran_at"]
             results[id_] = res
+            write_results(out_path, tc, commit, results)
+            if mode != "skip":
+                print(f"[{id_}] -> {res['status']} ({res.get('seconds', 0)}s)", flush=True)
             force_rmtree(work)
 
-    doc = {
-        "os": OS,
-        "toolchain": tc,
-        "upstream_commit": commit,
-        "ran_at": utc_now(),
-        "results": results,
-    }
-    pathlib.Path(out_path).write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"wrote {out_path}: {len(results)} results")
+    print(f"wrote {out_path}: {len(results)} results" + (f"; runner errors: {', '.join(broken)}" if broken else ""))
+    if broken and not results:
+        sys.exit("the runner failed on every entry")
 
 
 def merge(files, run_url=""):
