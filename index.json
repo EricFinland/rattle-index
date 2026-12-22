@@ -2,14 +2,14 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-22T16:36:57Z",
-  "meta_fetched_at": "2026-12-22T16:36:55Z",
-  "audited_at": "2026-12-22T16:36:56Z",
+  "generated_at": "2026-12-22T16:58:13Z",
+  "meta_fetched_at": "2026-12-22T16:58:05Z",
+  "audited_at": "2026-12-22T16:58:12Z",
   "compat": {
     "toolchain": "0.2.0",
     "upstream_commit": "3237c1496bb7",
-    "ran_at": "2026-12-22T03:25:54Z",
-    "run_url": "https://github.com/safdafang/rattle-index/actions/runs/50957687355"
+    "ran_at": "2026-12-22T16:55:45Z",
+    "run_url": "https://github.com/safdafang/rattle-index/actions/runs/51108559408"
   },
   "site": "https://safdafang.github.io/rattle-index",
   "source": "https://github.com/safdafang/rattle-index",
@@ -173,7 +173,7 @@
       "default_branch": "main",
       "last_commit": "2026-12-22T14:05:08Z",
       "created": "2026-12-18T20:56:48Z",
-      "stars": 2976,
+      "stars": 2983,
       "license": "MIT",
       "license_source": "github",
       "platforms": [
@@ -333,7 +333,7 @@
       "default_branch": "main",
       "last_commit": "2026-12-20T10:27:19Z",
       "created": "2026-12-19T18:23:00Z",
-      "stars": 1326,
+      "stars": 1330,
       "license": "MIT",
       "license_source": "github",
       "platforms": [
@@ -411,12 +411,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /ritonchain-opentick/repo/crates/server/BUILD.bazel:6:14: Checking the theorem of //crates/server:opentick.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //crates/server:openti",
-          "seconds": 64.1,
+          "detail": "error: the codegen interfaces don't describe `core::time::Duration`, so one is out of date, or a constant needs it and the crate's rule lacks `const_eval = True`",
+          "seconds": 49.8,
           "commit": "5ca2a77fc4cc3e97cfd19509753653a6c237b265",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:34:55Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:43:11Z"
         }
       },
       "deps": [],
@@ -766,15 +766,16 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proof-fail",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "ERROR: /codejunkie99-zerochrome/repo/crates/remotion_core/BUILD.bazel:3:15: Checking the theorem of //crates/remotion_core:remotion_core failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //cra",
-          "seconds": 16.8,
+          "stage": "prove",
+          "detail": "error: `layout-flex_row_item` has goals that its tactic doesn't prove",
+          "seconds": 135.4,
           "commit": "27eda1efdeb3a8be682e753559658a0a3680fbf6",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:28:28Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:26:22Z",
+          "proof_checked_at": "2026-12-22T16:26:22Z"
         }
       },
       "deps": [],
@@ -1074,12 +1075,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /ritonchain-terminal-zero/repo/crates/server/BUILD.bazel:6:14: Checking the theorem of //crates/server:terminal_zero.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //crates/ser",
-          "seconds": 47.5,
+          "detail": "error: the codegen interfaces don't describe `core::time::Duration`, so one is out of date, or a constant needs it and the crate's rule lacks `const_eval = True`",
+          "seconds": 601.7,
           "commit": "1ae0e1c6d4fc72da0b797bc2855db80ad5a6b96e",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:53:00Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:36:40Z"
         }
       },
       "deps": [],
@@ -1108,7 +1109,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T16:32:56Z",
+      "last_commit": "2026-12-22T16:55:27Z",
       "created": "2026-12-19T09:20:21Z",
       "stars": 76,
       "license": "Apache-2.0",
@@ -2561,12 +2562,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /khairallaha-openchart/repo/crates/types/BUILD.bazel:3:15: Checking the contracts of //crates/types:openchart_types failed: (Exit 1): rattle failed: error executing RattleContracts command (from _library rule target //crates/types:op",
-          "seconds": 53.2,
+          "detail": "error: `<=` is not in scope; a comparison comes from a library: write `a ≤ b` or `a < b`, the smaller side first, so `a > b` is `b < a`",
+          "seconds": 300.1,
           "commit": "d560d7dd9841b18400409dd0e4d17b02682b7576",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:02:46Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:52:02Z"
         }
       },
       "deps": [],
@@ -2805,7 +2806,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T11:14:19Z",
+      "last_commit": "2026-12-22T16:39:08Z",
       "created": "2026-12-19T15:02:16Z",
       "stars": 14,
       "license": "GPL-3.0",
@@ -3039,15 +3040,15 @@
           "status": "proved",
           "ref": "main",
           "stage": "antt-check",
-          "seconds": 73.7,
+          "seconds": 48.1,
           "commit": "1c1f9414541822e4005f729cf5f044ca0394d94e",
           "resolved_mounts": [
             "svm"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:18:31Z",
-          "proof_checked_at": "2026-12-22T01:18:31Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:45:02Z",
+          "proof_checked_at": "2026-12-22T16:45:02Z"
         }
       },
       "deps": [
@@ -4384,7 +4385,7 @@
       "latest_tag": "v0.1.6",
       "tag_count": 17,
       "default_branch": "main",
-      "last_commit": "2026-12-22T15:37:46Z",
+      "last_commit": "2026-12-22T16:49:33Z",
       "created": "2026-11-28T06:04:25Z",
       "stars": 11,
       "license": "MIT",
@@ -4806,15 +4807,15 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "v0.1.6",
-          "stage": "code-build",
-          "detail": "ERROR: Skipping '//xrpl-ffi-rattle:xrpl_ffi': error loading package 'xrpl-ffi-rattle': Unable to find package for @@[unknown repo 'rules_cc' requested from @@]//cc:cc_binary.bzl: The repository '@@[unknown repo 'rules_cc' requested from @@]",
-          "seconds": 7.0,
+          "stage": "prove",
+          "seconds": 77.6,
           "commit": "86386b7f4b98ec2155e551c5e779339d6d8e7527",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:39:58Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:35:46Z",
+          "proof_checked_at": "2026-12-22T16:35:46Z"
         }
       },
       "deps": [],
@@ -6115,12 +6116,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /haileyok-diamondback/repo/crates/say/BUILD.bazel:5:15: Checking the theorem of //crates/say:say.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //crates/say:say.tests) bazel-ou",
-          "seconds": 17.3,
-          "commit": "36913434474d76cf3111c3a194fa208b660fcca1",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:48:15Z",
-          "compiler": "3237c1496bb7"
+          "detail": "error: `Arc<PipeWriter>` doesn't implement `AsRawFd`",
+          "seconds": 554.4,
+          "commit": "0f02e9c3d14ea63d9308303b2eca1ddd91d6b1c2",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:46:42Z"
         }
       },
       "deps": [],
@@ -6645,7 +6646,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T16:15:56Z",
+      "last_commit": "2026-12-22T16:49:42Z",
       "created": "2026-12-19T14:07:01Z",
       "stars": 8,
       "license": "none",
@@ -6678,9 +6679,9 @@
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 200,
+        "rt_files": 206,
         "rs_dialect_files": 0,
-        "antt_files": 692,
+        "antt_files": 696,
         "bazel_files": 16,
         "has_specs": true,
         "has_proofs": true,
@@ -6690,10 +6691,10 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 5056,
+        "contract_clauses": 5221,
         "partial_fns": 0,
-        "pub_fns": 1458,
-        "pub_fns_specified": 1314,
+        "pub_fns": 1508,
+        "pub_fns_specified": 1363,
         "contracts": [
           {
             "fn": "clock_timer",
@@ -9131,6 +9132,75 @@
       "trust_closure": null
     },
     {
+      "id": "jackdanger-danger",
+      "name": "danger",
+      "ecosystem": "rattle",
+      "kind": "tool",
+      "category": "compilers-and-vms",
+      "tags": [
+        "tla-plus",
+        "cargo-compatible",
+        "modelling",
+        "language"
+      ],
+      "description": "Language and build tool compatible with both Rust and Rattle that adds TLA+ style modelling to the specification syntax.",
+      "repo": "https://github.com/JackDanger/danger",
+      "url": "https://github.com/JackDanger/danger",
+      "page": "https://safdafang.github.io/rattle-index/e/jackdanger-danger/",
+      "available": true,
+      "archived": false,
+      "latest_tag": "v0.1.26",
+      "tag_count": 27,
+      "default_branch": "main",
+      "last_commit": "2026-12-22T08:55:04Z",
+      "created": "2026-12-19T09:51:53Z",
+      "stars": 5,
+      "license": "none",
+      "license_source": "github",
+      "platforms": [],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": null,
+      "audit": {
+        "tier": "not-applicable",
+        "rt_files": 0,
+        "rs_dialect_files": 0,
+        "antt_files": 0,
+        "bazel_files": 0,
+        "has_specs": false,
+        "has_proofs": false,
+        "has_lemmas": false,
+        "has_foreign_shims": false,
+        "has_rust_dialect": false,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 0,
+        "partial_fns": 0,
+        "pub_fns": 0,
+        "pub_fns_specified": 0,
+        "contracts": [],
+        "holes": 0,
+        "audited_ref": "v0.1.26"
+      },
+      "compat": {
+        "linux": {
+          "status": "skip",
+          "reason": "developer tool",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-22T01:43:33Z"
+        }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
+    },
+    {
       "id": "mikamika06-lanternwold",
       "name": "lanternwold",
       "ecosystem": "rattle",
@@ -10405,75 +10475,6 @@
       "trust_closure": null
     },
     {
-      "id": "jackdanger-danger",
-      "name": "danger",
-      "ecosystem": "rattle",
-      "kind": "tool",
-      "category": "compilers-and-vms",
-      "tags": [
-        "tla-plus",
-        "cargo-compatible",
-        "modelling",
-        "language"
-      ],
-      "description": "Language and build tool compatible with both Rust and Rattle that adds TLA+ style modelling to the specification syntax.",
-      "repo": "https://github.com/JackDanger/danger",
-      "url": "https://github.com/JackDanger/danger",
-      "page": "https://safdafang.github.io/rattle-index/e/jackdanger-danger/",
-      "available": true,
-      "archived": false,
-      "latest_tag": "v0.1.26",
-      "tag_count": 27,
-      "default_branch": "main",
-      "last_commit": "2026-12-22T08:55:04Z",
-      "created": "2026-12-19T09:51:53Z",
-      "stars": 4,
-      "license": "none",
-      "license_source": "github",
-      "platforms": [],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": null,
-      "audit": {
-        "tier": "not-applicable",
-        "rt_files": 0,
-        "rs_dialect_files": 0,
-        "antt_files": 0,
-        "bazel_files": 0,
-        "has_specs": false,
-        "has_proofs": false,
-        "has_lemmas": false,
-        "has_foreign_shims": false,
-        "has_rust_dialect": false,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 0,
-        "partial_fns": 0,
-        "pub_fns": 0,
-        "pub_fns_specified": 0,
-        "contracts": [],
-        "holes": 0,
-        "audited_ref": "v0.1.26"
-      },
-      "compat": {
-        "linux": {
-          "status": "skip",
-          "reason": "developer tool",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:43:33Z"
-        }
-      },
-      "deps": [],
-      "used_by": [],
-      "transitive_deps": [],
-      "trust_closure": null
-    },
-    {
       "id": "ephemeral6-openscilang",
       "name": "OpenSciLang",
       "ecosystem": "both",
@@ -10703,7 +10704,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "master",
-      "last_commit": "2026-12-22T16:20:27Z",
+      "last_commit": "2026-12-22T16:51:20Z",
       "created": "2026-12-19T19:13:12Z",
       "stars": 4,
       "license": "Apache-2.0",
@@ -10734,10 +10735,10 @@
       },
       "audit": {
         "tier": "end-to-end",
-        "rt_files": 67,
+        "rt_files": 68,
         "rs_dialect_files": 0,
         "antt_files": 3,
-        "bazel_files": 4,
+        "bazel_files": 5,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -14768,15 +14769,18 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "ERROR: Error computing the main repository mapping: in module dependency chain <root> -> ecmascript_regex@_: bad bazel_dep on module 'ecmascript_regex' with no version. Did you forget to specify a version, or a non-registry override?",
-          "seconds": 1.4,
+          "stage": "prove",
+          "seconds": 82.0,
           "commit": "e03679830aa45384393112242a18b40fac81658d",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:00:52Z",
-          "compiler": "3237c1496bb7"
+          "resolved_overrides": [
+            "ecmascript_regex"
+          ],
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:36:47Z",
+          "proof_checked_at": "2026-12-22T16:36:47Z"
         }
       },
       "deps": [
@@ -15053,7 +15057,7 @@
       "latest_tag": "v1.142",
       "tag_count": 2,
       "default_branch": "main",
-      "last_commit": "2026-12-22T12:51:20Z",
+      "last_commit": "2026-12-22T16:55:16Z",
       "created": "2026-12-21T20:17:57Z",
       "stars": 2,
       "license": "Apache-2.0",
@@ -22848,17 +22852,17 @@
           "status": "proved",
           "ref": "main",
           "stage": "prove",
-          "seconds": 20.3,
+          "seconds": 19.5,
           "commit": "5460b51c07b0344aad95cbcb600c478eeec267ce",
           "resolved_overrides": [
             "rattle_bytes",
             "rattle_parse",
             "rattle_cli"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:03:34Z",
-          "proof_checked_at": "2026-12-22T02:03:34Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:55:21Z",
+          "proof_checked_at": "2026-12-22T16:55:21Z"
         }
       },
       "deps": [],
@@ -23954,15 +23958,15 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "v0.1.0-alpha.9",
-          "stage": "code-build",
-          "detail": "ERROR: /hardt-llc-hum/bazel-out/external/rattle+/bazel/BUILD.bazel:116:14: Taking the logic of @@rattle+//bazel:checked_logic failed: (Exit 1): bash failed: error executing RattleTake command (from checked_logic rule target @@rattle+//bazel",
-          "seconds": 8.7,
+          "stage": "prove",
+          "seconds": 118.7,
           "commit": "e22a8ecb469b1b7eb82dabf406df855134357fcc",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:02:02Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:38:24Z",
+          "proof_checked_at": "2026-12-22T16:38:24Z"
         }
       },
       "deps": [],
@@ -23991,7 +23995,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T16:08:26Z",
+      "last_commit": "2026-12-22T16:46:11Z",
       "created": "2026-12-19T06:10:30Z",
       "stars": 1,
       "license": "MIT",
@@ -24026,7 +24030,7 @@
         "tier": "partial",
         "rt_files": 142,
         "rs_dialect_files": 0,
-        "antt_files": 278,
+        "antt_files": 279,
         "bazel_files": 47,
         "has_specs": true,
         "has_proofs": true,
@@ -24049,10 +24053,10 @@
         ],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 3168,
-        "partial_fns": 233,
-        "pub_fns": 1074,
-        "pub_fns_specified": 1004,
+        "contract_clauses": 3173,
+        "partial_fns": 235,
+        "pub_fns": 1077,
+        "pub_fns_specified": 1007,
         "contracts": [
           {
             "fn": "copy_expr",
@@ -24413,7 +24417,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "master",
-      "last_commit": "2026-12-22T15:26:21Z",
+      "last_commit": "2026-12-22T16:54:48Z",
       "created": "2026-12-19T19:40:39Z",
       "stars": 1,
       "license": "MIT",
@@ -25742,18 +25746,19 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proof-fail",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "ERROR: /zdgsd-openrattle/repo/BUILD.bazel:3:15: in _library rule //:agent.tests:",
-          "seconds": 7.0,
+          "stage": "prove",
+          "detail": "error: `message-text_of` has goals that proofs/ doesn't answer",
+          "seconds": 316.8,
           "commit": "5ae01f6afe69a29d5dfa259123621708c7d87311",
           "resolved_overrides": [
             "rattle-json"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:38:21Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:30:46Z",
+          "proof_checked_at": "2026-12-22T16:30:46Z"
         }
       },
       "deps": [
@@ -25850,15 +25855,15 @@
           "status": "proved",
           "ref": "master",
           "stage": "antt-check",
-          "seconds": 6.1,
+          "seconds": 10.3,
           "commit": "f6428adf2649e44b59c877835528e594bbfe025c",
           "resolved_mounts": [
             "svm"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:51:18Z",
-          "proof_checked_at": "2026-12-22T01:51:18Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:39:02Z",
+          "proof_checked_at": "2026-12-22T16:39:02Z"
         }
       },
       "deps": [
@@ -26303,11 +26308,11 @@
           "ref": "main",
           "stage": "code-build",
           "detail": "ERROR: /sujayakar-popcorn/repo/os/BUILD.bazel:4:15: //os:os: no such attribute 'stands_in' in '_library' rule",
-          "seconds": 8.9,
-          "commit": "fd0f5dede19375f389d2b3ff32a6fe6aae2f2ebc",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:26:14Z",
-          "compiler": "3237c1496bb7"
+          "seconds": 12.7,
+          "commit": "6c20b5f6737ee58e329ace1c3b4d4f77b536c845",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:53:12Z"
         }
       },
       "deps": [],
@@ -29059,13 +29064,13 @@
         "linux": {
           "status": "fail",
           "ref": "v0.8.0",
-          "stage": "plan",
-          "detail": "index entry: build.targets name a missing target: ERROR: /danieljohnmorris-rattle-async/repo/crates/sync/BUILD.bazel: no such target '//crates/sync:rattle_async_sync': target 'rattle_async_sync' not declared in package 'crates/sync' defined by /danieljohnmorris-rattle-async/repo/crates/syn",
-          "seconds": 5.9,
+          "stage": "code-build",
+          "detail": "ERROR: /danieljohnmorris-rattle-async/repo/crates/sync/BUILD.bazel: no such target '//crates/sync:rattle_async_sync': target 'rattle_async_sync' not declared in package 'crates/sync' defined by /danieljohnmorris-rattle-async/repo/crates/syn",
+          "seconds": 6.0,
           "commit": "f2238d7ba1e7136f7668740c792439479b48a65f",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:42:20Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:37:18Z"
         }
       },
       "deps": [],
@@ -31050,12 +31055,12 @@
           "status": "fail",
           "ref": "v0.1.0",
           "stage": "code-build",
-          "detail": "ERROR: /zdgsd-rattle-json/repo/BUILD.bazel:3:15: Running the bodies step of //:json failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //:json) bazel-out/k8-fastbuild/bin/external/rattle+/rattle",
-          "seconds": 8.4,
+          "detail": "error: this attribute goes on a crate, as `#![..]` in its root",
+          "seconds": 9.4,
           "commit": "9ff71e995c8016cda01b219808921e89da9b0005",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:08:02Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:37:03Z"
         }
       },
       "deps": [],
@@ -31212,15 +31217,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.2.1",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattle-json/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 1.3,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "933290d27e8f4d3df413ea69cdd9ea3c93cf7af0",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:28:06Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:24:05Z"
         }
       },
       "deps": [],
@@ -33884,12 +33888,15 @@
           "status": "fail",
           "ref": "v0.5.0",
           "stage": "code-build",
-          "detail": "ERROR: Error computing the main repository mapping: in module dependency chain <root> -> rattle_async@0.5.0: module rattle_async@0.5.0 not found in registries:",
-          "seconds": 2.4,
+          "detail": "ERROR: /danieljohnmorris-rattle-tls/repo/crates/tls/BUILD.bazel:3:15: //crates/tls:rattle_tls: no such attribute 'crate_root' in '_library' rule (did you mean 'crate_env'?)",
+          "seconds": 5.5,
           "commit": "ca0a0c15782633de45b4e75fb29386dc421f10ac",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:42:23Z",
-          "compiler": "3237c1496bb7"
+          "resolved_overrides": [
+            "rattle_async"
+          ],
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:37:25Z"
         }
       },
       "deps": [
@@ -34236,7 +34243,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T16:02:00Z",
+      "last_commit": "2026-12-22T16:38:47Z",
       "created": "2026-12-21T08:23:19Z",
       "stars": 1,
       "license": "MIT",
@@ -34279,7 +34286,7 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 1730,
+        "contract_clauses": 1731,
         "partial_fns": 0,
         "pub_fns": 394,
         "pub_fns_specified": 393,
@@ -36081,15 +36088,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.1",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-html-entities/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 1.7,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "59229cf0af7fd921cd72424a1f829e5be1b8e512",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:28:57Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:09Z"
         }
       },
       "deps": [],
@@ -36208,15 +36214,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.1",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-html-escape/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 1.4,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "aa995bc8db0affab63e0a0f66604ef1b6d365044",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:32:04Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:24:09Z"
         }
       },
       "deps": [],
@@ -36384,15 +36389,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.0",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-httpx/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 1.7,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "3eb7ace050384900c22a4e1d47c8b94f91bb074d",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:28:59Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:10Z"
         }
       },
       "deps": [
@@ -36514,15 +36518,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.4",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-markdown/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 1.5,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "b75000a961fcc6771b97d3487a9927db65bf0b11",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:32:06Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:24:09Z"
         }
       },
       "deps": [
@@ -36655,15 +36658,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.2",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-markdown-ast/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 1.3,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "7322ec923868e81a606bc984f8444ed947ea3925",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:28:08Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:24:05Z"
         }
       },
       "deps": [
@@ -36785,15 +36787,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.4",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-markdown-cli/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 1.7,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "580d630ac2b21d0511c644e88eb58f553be2c9a4",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:29:02Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:10Z"
         }
       },
       "deps": [
@@ -36937,15 +36938,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.2",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-markdown-html/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 1.2,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "3c95f03a0d90ebf19f9472bd88d5aa47fbafea9f",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:28:10Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:24:05Z"
         }
       },
       "deps": [
@@ -37070,15 +37070,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.1",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-unicode/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 1.6,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "bee3f82d2a40e5ca6b4b81e3719760f7a88e62c4",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:32:24Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:24:07Z"
         }
       },
       "deps": [],
@@ -37183,15 +37182,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.1",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-uri/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 2.0,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "0ad025755ff2ced01fedd1d07f356a5af3355086",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:43:18Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:24:04Z"
         }
       },
       "deps": [],
@@ -37288,15 +37286,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.0",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-http/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 2.0,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "696ccdda110e6f77a17d2b7dd0c4b72e2468855b",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:43:16Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:24:03Z"
         }
       },
       "deps": [],
@@ -37403,15 +37400,14 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "skip",
           "ref": "v0.1.0",
-          "stage": "code-build",
-          "detail": "ERROR: /chigwell-rattlex-static/bazel-out/external/bazel_tools/tools/build_defs/repo/local.bzl:55:13: An error occurred during the fetch of repository 'rattlex+':",
-          "seconds": 2.0,
+          "stage": "plan",
+          "reason": "builds with the Rattlex toolchain, not with Rattle's",
           "commit": "cac5c671057f84d36201c4f28d047282c109fa8e",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:32:20Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:08Z"
         }
       },
       "deps": [
@@ -37648,7 +37644,7 @@
       "latest_tag": "v0.8.0",
       "tag_count": 16,
       "default_branch": "main",
-      "last_commit": "2026-12-22T14:29:16Z",
+      "last_commit": "2026-12-22T16:47:05Z",
       "created": "2026-12-19T20:58:32Z",
       "stars": 1,
       "license": "Apache-2.0",
@@ -39234,13 +39230,13 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: error loading package 'src/layout': Label '@@rattle+//tools:rattle.bzl' is invalid because 'tools' is not a package; perhaps you meant to put the colon here: '@@rattle+//:tools/rattle.bzl'?",
-          "seconds": 4.5,
+          "detail": "ERROR: error loading package 'src/animation': Label '//build:rattle.bzl' is invalid because 'build' is not a package; perhaps you meant to put the colon here: '//:build/rattle.bzl'?",
+          "seconds": 4.0,
           "commit": "57b2cdd8d3101213c9022401538f70f0ea19f1b0",
           "wrapped": true,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:06:20Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:15Z"
         }
       },
       "deps": [],
@@ -39269,10 +39265,10 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T15:54:04Z",
+      "last_commit": "2026-12-22T16:26:19Z",
       "created": "2026-12-18T23:21:08Z",
       "stars": 1,
-      "license": "none",
+      "license": "Apache-2.0",
       "license_source": "github",
       "platforms": [],
       "native": {
@@ -45793,7 +45789,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T13:50:09Z",
+      "last_commit": "2026-12-22T16:28:48Z",
       "created": "2026-12-21T13:15:14Z",
       "stars": 0,
       "license": "other",
@@ -47132,7 +47128,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "master",
-      "last_commit": "2026-12-22T16:28:04Z",
+      "last_commit": "2026-12-22T16:40:26Z",
       "created": "2026-12-21T02:44:03Z",
       "stars": 0,
       "license": "CC0-1.0",
@@ -52301,12 +52297,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /ngocchau-ai-cautreo-rt/repo/crates/cautreo-rt-spec/BUILD.bazel:5:15: Running the interface step of //crates/cautreo-rt-spec:cautreo-rt-spec failed: (Exit 1): rattle failed: error executing RattleInterface command (from _library rule",
-          "seconds": 8.6,
+          "detail": "error: the crate name `cautreo-rt-spec` isn't an identifier",
+          "seconds": 9.8,
           "commit": "b754211c2b168e1ad0c44ce2a625c4afb3c97a65",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:19:58Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:39:08Z"
         }
       },
       "deps": [],
@@ -53313,13 +53309,13 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /haow85-clickhouse-in-rattle/repo/BUILD.bazel:19:14: Checking the theorem of //:clickhouse_rt_bin.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //:clickhouse_rt_bin.tests) baz",
-          "seconds": 17.3,
+          "detail": "error: a dependency's public items use `std`, so this crate has to depend on the same `std`",
+          "seconds": 436.5,
           "commit": "9fa748f22575b95f21449de3e403129b164101d3",
           "wrapped": true,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:34:03Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:32:47Z"
         }
       },
       "deps": [],
@@ -56605,19 +56601,18 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "main",
           "stage": "antt-check",
-          "detail": "src/CpiBlock.antt:115:5: DependsOnUnadmitted: 1 declaration that depends on `sys-cpi`, which was rejected, was not checked: cp-cpi",
-          "seconds": 5.5,
+          "seconds": 4.6,
           "commit": "e4bf508e82955df8ae31133614127a90d383b5cb",
           "resolved_mounts": [
             "svm"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:37:31Z",
-          "proof_checked_at": "2026-12-22T01:37:31Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:45:58Z",
+          "proof_checked_at": "2026-12-22T16:45:58Z"
         }
       },
       "deps": [
@@ -65226,15 +65221,15 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "timeout",
           "ref": "main",
           "stage": "code-build",
           "detail": "(timed out after 900s)",
           "seconds": 900.0,
-          "commit": "39748313f1849a9747765e2c9325ca9efdbe348e",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:20:57Z",
-          "compiler": "3237c1496bb7"
+          "commit": "8f9d9a29501c851f2daea2a333bf1bfc639f6edf",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:51:54Z"
         }
       },
       "deps": [],
@@ -65879,16 +65874,15 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "main",
           "stage": "antt-check",
-          "detail": "antt: src is neither a project's folder (it holds no antt-project.json) nor the source root of a library, nor a folder below one: give the project's folder (.), for all its libraries, or the source root of one: `forgetproof` (specs), `std` ",
-          "seconds": 0.0,
+          "seconds": 1.4,
           "commit": "ffc21fbdac9fce968103d7e34e9ef1b3c72839de",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:03:35Z",
-          "proof_checked_at": "2026-12-22T02:03:35Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:55:24Z",
+          "proof_checked_at": "2026-12-22T16:55:24Z"
         }
       },
       "deps": [],
@@ -74347,13 +74341,13 @@
         "linux": {
           "status": "fail",
           "ref": "main",
-          "stage": "plan",
-          "detail": "index entry: build.targets name a missing target: ERROR: Traceback (most recent call last):",
-          "seconds": 5.1,
+          "stage": "code-build",
+          "detail": "Error in fail: proofs/ and lemmas/ may have only .antt files, and no package, but there is proofs/README.md",
+          "seconds": 4.3,
           "commit": "2a21c23d5e09ee6875a948da70990018c3afab2d",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:52:10Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:46:05Z"
         }
       },
       "deps": [],
@@ -75933,15 +75927,15 @@
       "compat": {
         "linux": {
           "status": "fail",
-          "ref": "main",
+          "ref": "v1.02-beta",
           "stage": "code-build",
-          "detail": "ERROR: /hipparchus2000-lenaos-rattle/repo/userspace/supervisor/BUILD.bazel:8:15: Running the bodies step of //userspace/supervisor:supervisor failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target /",
-          "seconds": 7.3,
-          "commit": "7a9f314fcc06dcbad7e929b0098b576cb4f84a75",
+          "detail": "error: expected `=>`",
+          "seconds": 8.6,
+          "commit": "1691e90a3cfeebb8992923fc4ad5e06e7501c627",
           "wrapped": true,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:34:17Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:33:09Z"
         }
       },
       "deps": [],
@@ -76935,15 +76929,15 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "timeout",
           "ref": "master",
           "stage": "code-build",
-          "detail": "ERROR: /enter-tainer-libultrahdr-rattle/repo/BUILD.bazel:11:15: Checking the theorem of //:uhdr failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //:uhdr) bazel-out/k8-fastbuild/bin/external/r",
-          "seconds": 608.4,
-          "commit": "e95ebbf65ad6b6de6b4f28496623f730a0eb1ee5",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:04:23Z",
-          "compiler": "3237c1496bb7"
+          "detail": "(timed out after 900s)",
+          "seconds": 900.1,
+          "commit": "4f9a2f8b966c08fbeeb11600831aeefcd7667ff6",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:40:04Z"
         }
       },
       "deps": [],
@@ -77704,15 +77698,15 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "ERROR: /longma7532-hash-manning-mcp/repo/servidor/BUILD.bazel:6:14: Checking the theorem of //servidor:servidor.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //servidor:servidor.test",
-          "seconds": 11.5,
-          "commit": "c2a7773624cdd390baa467e5ee6bdfa36a35f07f",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:16:34Z",
-          "compiler": "3237c1496bb7"
+          "stage": "prove",
+          "seconds": 28.7,
+          "commit": "81971c88a37121c1bb5e6b7f017a7e5dbed049a5",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:38:56Z",
+          "proof_checked_at": "2026-12-22T16:38:56Z"
         }
       },
       "deps": [],
@@ -82704,15 +82698,15 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "v1.0.1",
-          "stage": "code-build",
-          "detail": "FATAL: mkdir('/work/bazel-root'): (error: 13): Permission denied",
-          "seconds": 0.0,
+          "stage": "prove",
+          "seconds": 50.9,
           "commit": "3223df662b4f7b768d572f5ce9d4c5b52b57c372",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:35:54Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:44:05Z",
+          "proof_checked_at": "2026-12-22T16:44:05Z"
         }
       },
       "deps": [],
@@ -84310,12 +84304,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /jaher-otp-rattle/repo/crates/otp_behaviours/BUILD.bazel:3:15: Label '@@rattle+//library/core:core' is duplicated in the 'deps' attribute of rule 'otp_behaviours.dev'",
-          "seconds": 5.2,
+          "detail": "ERROR: /jaher-otp-rattle/repo/crates/otp_runtime/BUILD.bazel:3:15: Label '@@rattle+//library/core:core' is duplicated in the 'deps' attribute of rule 'otp_runtime.dev'",
+          "seconds": 4.5,
           "commit": "2e1d12217e893e65808eba2e643cb1f1935c10bf",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:43:39Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:43:51Z"
         }
       },
       "deps": [],
@@ -85007,12 +85001,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /adityaakr-parallel-rattle-evm/repo/rattle/BUILD.bazel:3:15: Running the bodies step of //:parallel_rattle_evm failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //:parallel_rattle_evm) b",
-          "seconds": 64.9,
+          "detail": "error: this attribute goes on a crate, as `#![..]` in its root",
+          "seconds": 35.6,
           "commit": "d403ce93b174c13aaebc21a64c8303c51dcb5605",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:18:17Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:07Z"
         }
       },
       "deps": [],
@@ -86382,15 +86376,16 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proof-fail",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "ERROR: /abdulrehmankz1-pennyproof/repo/split/BUILD.bazel:3:15: Checking the theorem of //split:split failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //split:split) bazel-out/k8-fastbuild/bin",
-          "seconds": 18.9,
+          "stage": "prove",
+          "detail": "error: `split` has goals that its tactic doesn't prove",
+          "seconds": 738.9,
           "commit": "378ac6d2fbe4984ca3ea46b204074412976f3014",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:38:29Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:36:23Z",
+          "proof_checked_at": "2026-12-22T16:36:23Z"
         }
       },
       "deps": [],
@@ -88950,14 +88945,14 @@
           "ref": "main",
           "stage": "code-build",
           "detail": "ERROR: no such package '@@boros+//classification': BUILD file not found in directory 'classification' of external repository @@boros+. Add a BUILD file to a directory to mark it as a package.",
-          "seconds": 4.0,
+          "seconds": 3.7,
           "commit": "69507f8a543f7f7f2abb527e7d6c1da8ed2538e5",
           "resolved_overrides": [
             "boros"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:39:49Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:34:26Z"
         }
       },
       "deps": [
@@ -89862,7 +89857,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T15:38:25Z",
+      "last_commit": "2026-12-22T16:36:29Z",
       "created": "2026-12-20T04:57:54Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -89895,9 +89890,9 @@
       "audit": {
         "tier": "end-to-end",
         "rt_files": 74,
-        "rs_dialect_files": 166,
-        "antt_files": 118,
-        "bazel_files": 55,
+        "rs_dialect_files": 195,
+        "antt_files": 122,
+        "bazel_files": 61,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -89908,7 +89903,7 @@
         "axioms": [],
         "contract_clauses": 546,
         "partial_fns": 23,
-        "pub_fns": 977,
+        "pub_fns": 1062,
         "pub_fns_specified": 139,
         "contracts": [
           {
@@ -93540,15 +93535,18 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "partial",
           "ref": "main",
-          "stage": "plan",
-          "detail": "index entry: build.targets name a missing target: ERROR: /owensjustinm-rattcp/repo/BUILD.bazel: no such target '//:diagmath': target 'diagmath' not declared in package '' defined by /owensjustinm-rattcp/repo/BUILD.bazel; however, a source directory of this name exists.  (Perhaps add 'expor",
-          "seconds": 6.1,
+          "stage": "prove",
+          "seconds": 19.3,
           "commit": "b6cdc8864161866348c3376993a5bcb403c3d712",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:14:27Z",
-          "compiler": "3237c1496bb7"
+          "proved_false_targets": [
+            "//:rattcp"
+          ],
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:52:23Z",
+          "proof_checked_at": "2026-12-22T16:52:23Z"
         }
       },
       "deps": [],
@@ -94603,7 +94601,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T12:26:59Z",
+      "last_commit": "2026-12-22T16:39:46Z",
       "created": "2026-12-21T08:25:09Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -98389,12 +98387,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /umairhaider-rattle-api/repo/crates/json/BUILD.bazel:3:15: Running the object step of //crates/json:json failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //crates/json:json) bazel-out/k",
-          "seconds": 7.2,
+          "detail": "error: nothing named `Frame` is in scope",
+          "seconds": 7.4,
           "commit": "3bc4acde9e0b717b5270923e0ac5260fded3137b",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:15:46Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:45:14Z"
         }
       },
       "deps": [],
@@ -100271,20 +100269,23 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "partial",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "ERROR: Error computing the main repository mapping: in module dependency chain <root> -> rattle_json@_ -> rattlex@_: bad bazel_dep on module 'rattlex' with no version. Did you forget to specify a version, or a non-registry override?",
-          "seconds": 1.9,
-          "commit": "41199583fdec85fa27e53e3c161411ed09b2080e",
+          "stage": "prove",
+          "seconds": 69.8,
+          "commit": "ccc2b33959e75f5dda9aecb44dd3fc4f38ed75ef",
           "resolved_overrides": [
             "rattle_http",
             "rattle_json",
             "rattle_crypto"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:38:54Z",
-          "compiler": "3237c1496bb7"
+          "proved_false_targets": [
+            "//:axum_unproved"
+          ],
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:34:20Z",
+          "proof_checked_at": "2026-12-22T16:34:20Z"
         }
       },
       "deps": [
@@ -101061,15 +101062,15 @@
           "status": "proved",
           "ref": "main",
           "stage": "prove",
-          "seconds": 75.7,
+          "seconds": 47.5,
           "commit": "9280bd6576b7e5377c18dfa11e37513fcb51dcd4",
           "resolved_overrides": [
             "rattle_fin"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:36:42Z",
-          "proof_checked_at": "2026-12-22T01:36:42Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:45:51Z",
+          "proof_checked_at": "2026-12-22T16:45:51Z"
         }
       },
       "deps": [
@@ -110846,15 +110847,15 @@
           "status": "proved",
           "ref": "main",
           "stage": "prove",
-          "seconds": 56.4,
+          "seconds": 59.9,
           "commit": "4479ec946774b7f8c9a76510f6d352db42344997",
           "resolved_overrides": [
             "rattle_fin"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:32:04Z",
-          "proof_checked_at": "2026-12-22T01:32:04Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:54:15Z",
+          "proof_checked_at": "2026-12-22T16:54:15Z"
         }
       },
       "deps": [
@@ -113643,12 +113644,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /ivanmetrikin-rattle-eth/repo/BUILD.bazel:3:14: Checking the theorem of //:rattle_eth.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //:rattle_eth.tests) bazel-out/k8-fastbuild",
-          "seconds": 8.6,
+          "detail": "error: the codegen interfaces don't describe `core::sync::atomic::plain::Atomic`, so one is out of date, or a constant needs it and the crate's rule lacks `const_eval = True`",
+          "seconds": 370.2,
           "commit": "00c8839b0159c751affe146aea5243c07f0e6ebd",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:36:09Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:30:17Z"
         }
       },
       "deps": [],
@@ -115808,12 +115809,12 @@
           "status": "fail",
           "ref": "v0.1.0",
           "stage": "code-build",
-          "detail": "ERROR: /dalangdalang934-rattle-fx/repo/BUILD.bazel:3:15: Running the bodies step of //:rattle_fx failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //:rattle_fx) bazel-out/k8-fastbuild/bin/exter",
-          "seconds": 10.3,
+          "detail": "error: no token starts with this character",
+          "seconds": 9.6,
           "commit": "cc020f29cd8a919911a8fba995444d0bd045812f",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:32:44Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:29Z"
         }
       },
       "deps": [],
@@ -116005,7 +116006,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T14:59:36Z",
+      "last_commit": "2026-12-22T16:50:16Z",
       "created": "2026-12-21T21:30:25Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -119482,19 +119483,15 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "main",
           "stage": "antt-check",
-          "detail": "antt: /thegoat-cipher-rattle-idea/repo/m1/rattle/logic/stack/antt-project.json: cannot mount /thegoat-cipher-rattle-idea/deps/RattleAssertions at \"RattleAssertions\": cannot read its antt-project.json: No such file or directory (os error 2)",
-          "seconds": 0.0,
+          "seconds": 1.4,
           "commit": "c0a580402af8e18630a32f7358f8daef515a57df",
-          "resolved_mounts": [
-            "RattleAssertions"
-          ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:36:35Z",
-          "proof_checked_at": "2026-12-22T02:36:35Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:46:00Z",
+          "proof_checked_at": "2026-12-22T16:46:00Z"
         }
       },
       "deps": [],
@@ -123079,12 +123076,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /praxisgrove-rattle-kv/repo/BUILD.bazel:5:15: Running the object step of //:rattle_kv failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //:rattle_kv) bazel-out/k8-fastbuild/bin/external/",
-          "seconds": 7.6,
+          "detail": "error: this has no size, so it has to be behind a reference, or in a type such as `Box`",
+          "seconds": 12.2,
           "commit": "ee9be54decbee28c0c82f63049b663887f56a13a",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:50:21Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:26:37Z"
         }
       },
       "deps": [
@@ -124176,16 +124173,11 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
-          "ref": "main",
-          "stage": "antt-check",
-          "detail": "antt: /backendcat-rattle-lemmas/repo/antt-project.json: cannot mount /backendcat-rattle-lemmas/repo/.cache/core at \"Rattle.core.specs\": cannot read its antt-project.json: No such file or directory (os error 2)",
-          "seconds": 0.0,
-          "commit": "814d3e5d26a753c4ec95e4dc70dc9a5edbbafa7a",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:35:18Z",
-          "proof_checked_at": "2026-12-22T01:35:18Z",
-          "compiler": "3237c1496bb7"
+          "status": "skip",
+          "reason": "its npm tools first extract the parts of Rattle that it mounts",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:54:59Z"
         }
       },
       "deps": [],
@@ -127369,15 +127361,11 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
-          "ref": "v0.1.0",
-          "stage": "code-build",
-          "detail": "ERROR: no such package 'request': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
-          "seconds": 3.0,
-          "commit": "ecbb076be4447bfb81e444d8a1b0cd86169e9a59",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:17:29Z",
-          "compiler": "3237c1496bb7"
+          "status": "skip",
+          "reason": "its verify.sh first adds crates from two other repositories",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:38:57Z"
         }
       },
       "deps": [],
@@ -130433,7 +130421,7 @@
       "latest_tag": null,
       "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-22T12:27:30Z",
+      "last_commit": "2026-12-22T16:45:52Z",
       "created": "2026-12-21T18:26:44Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -136704,15 +136692,18 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "partial",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "FATAL: mkdir('/work/bazel-png'): (error: 13): Permission denied",
-          "seconds": 0.0,
+          "stage": "prove",
+          "seconds": 124.4,
           "commit": "3ff2cec35bd445b5ffcc08521783c53b00a3cb9e",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:15:43Z",
-          "compiler": "3237c1496bb7"
+          "proved_false_targets": [
+            "//pngdec:pngdec_fast"
+          ],
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:42:18Z",
+          "proof_checked_at": "2026-12-22T16:42:18Z"
         }
       },
       "deps": [],
@@ -137004,7 +136995,7 @@
           "status": "partial",
           "ref": "main",
           "stage": "prove",
-          "seconds": 25.8,
+          "seconds": 41.5,
           "commit": "36a84d0c81db5cb36e5d51ba7a86931a2fb87249",
           "resolved_overrides": [
             "rattle_crypto"
@@ -137012,10 +137003,10 @@
           "proved_false_targets": [
             "//:postgres_unproved"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:39:11Z",
-          "proof_checked_at": "2026-12-22T01:39:11Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:38:41Z",
+          "proof_checked_at": "2026-12-22T16:38:41Z"
         }
       },
       "deps": [
@@ -138799,10 +138790,10 @@
       "page": "https://safdafang.github.io/rattle-index/e/guofeng201507-rattle-quant/",
       "available": true,
       "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
+      "latest_tag": "v0.1.0",
+      "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-22T14:56:15Z",
+      "last_commit": "2026-12-22T16:46:12Z",
       "created": "2026-12-20T15:13:44Z",
       "stars": 0,
       "license": "MIT",
@@ -138829,18 +138820,18 @@
         "project_file": null,
         "native_extensions": [],
         "entry": null,
-        "ref": "main",
-        "pinned": false,
-        "commit": null,
+        "ref": "v0.1.0",
+        "pinned": true,
+        "commit": "3aa71ee13b1b78ff7755dea88fe87115255246c0",
         "in_tree": null,
-        "snippet": "bazel_dep(name = \"rattle_quant\")\ngit_override(\n    module_name = \"rattle_quant\",\n    remote = \"https://github.com/guofeng201507/rattle-quant.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@rattle_quant//rattle:spot_ledger\""
+        "snippet": "bazel_dep(name = \"rattle_quant\")\ngit_override(\n    module_name = \"rattle_quant\",\n    remote = \"https://github.com/guofeng201507/rattle-quant.git\",\n    commit = \"3aa71ee13b1b78ff7755dea88fe87115255246c0\",\n)\n# In BUILD.bazel deps: \"@rattle_quant//rattle:spot_ledger\""
       },
       "audit": {
         "tier": "partial",
-        "rt_files": 11,
+        "rt_files": 12,
         "rs_dialect_files": 0,
-        "antt_files": 17,
-        "bazel_files": 11,
+        "antt_files": 20,
+        "bazel_files": 12,
         "has_specs": true,
         "has_proofs": true,
         "has_lemmas": false,
@@ -138950,7 +138941,7 @@
           }
         ],
         "holes": 0,
-        "audited_ref": "main"
+        "audited_ref": "v0.1.0"
       },
       "compat": {
         "linux": {
@@ -143473,16 +143464,15 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "develop",
           "stage": "antt-check",
-          "detail": "antt: /yashjakhotiya-rattle-roundtrip/repo/antt-project.json: cannot mount /yashjakhotiya-rattle-roundtrip/repo/../rattle/rattle/reference/mounts/syntax at \"Rattle.syntax.specs\": cannot read its antt-project.json: No such file or directory ",
-          "seconds": 0.0,
+          "seconds": 1.8,
           "commit": "324f2ccdd9263d2f11e6969aa7f52f45bb0c187b",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:07:35Z",
-          "proof_checked_at": "2026-12-22T02:07:35Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:39:04Z",
+          "proof_checked_at": "2026-12-22T16:39:04Z"
         }
       },
       "deps": [
@@ -145573,12 +145563,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /praxisgrove-rattle-semver/repo/BUILD.bazel:5:15: Running the object step of //:rattle_semver failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //:rattle_semver) bazel-out/k8-fastbuild/b",
-          "seconds": 8.8,
+          "detail": "error: nothing named `fmt` is in scope",
+          "seconds": 9.0,
           "commit": "bbd69020a2b2164c0a1a6f550605ad9e94363839",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:26:22Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:25Z"
         }
       },
       "deps": [],
@@ -149054,15 +149044,15 @@
           "status": "proved",
           "ref": "main",
           "stage": "prove",
-          "seconds": 41.7,
+          "seconds": 40.5,
           "commit": "e0ea87d14a13f903cee9136066be31bdf7c2e906",
           "resolved_overrides": [
             "rattle_fin"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:32:48Z",
-          "proof_checked_at": "2026-12-22T01:32:48Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:54:58Z",
+          "proof_checked_at": "2026-12-22T16:54:58Z"
         }
       },
       "deps": [
@@ -151635,16 +151625,16 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "ERROR: no such package 'tr/checks': BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.",
-          "seconds": 5.7,
+          "stage": "prove",
+          "seconds": 782.1,
           "commit": "2b2be4da4564a161bf50ae5b4e2355236eb5e326",
-          "wrapped": true,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:35:25Z",
-          "compiler": "3237c1496bb7"
+          "in_tree": "tr",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:37:09Z",
+          "proof_checked_at": "2026-12-22T16:37:09Z"
         }
       },
       "deps": [],
@@ -152157,12 +152147,11 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "partial",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "ERROR: Error computing the main repository mapping: in module dependency chain <root> -> rattle_json@_ -> rattlex@_: bad bazel_dep on module 'rattlex' with no version. Did you forget to specify a version, or a non-registry override?",
-          "seconds": 2.7,
-          "commit": "1a18fd78bb1ea61d86f6f2d46f174e67d301a05a",
+          "stage": "prove",
+          "seconds": 124.6,
+          "commit": "8635abc2f98ab4e0bbfe75d9f7bfa047c495bb4a",
           "resolved_overrides": [
             "rattle_http",
             "rattle_json",
@@ -152170,9 +152159,13 @@
             "rattle_crypto",
             "rattle_postgres"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:51:32Z",
-          "compiler": "3237c1496bb7"
+          "proved_false_targets": [
+            "//:tiny_api_unproved"
+          ],
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:45:58Z",
+          "proof_checked_at": "2026-12-22T16:45:58Z"
         }
       },
       "deps": [
@@ -155441,12 +155434,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /praxisgrove-rattle-unicode/repo/BUILD.bazel:5:15: Running the object step of //:rattle_unicode failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //:rattle_unicode) bazel-out/k8-fastbuil",
+          "detail": "error: a source file can't hold this character",
           "seconds": 11.2,
           "commit": "b067951013e0f3141efdc2d94d05c63fcc0e8cd0",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:18:12Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:52:36Z"
         }
       },
       "deps": [],
@@ -159134,11 +159127,10 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "v0.1.0",
-          "stage": "code-build",
-          "detail": "ERROR: Error computing the main repository mapping: in module dependency chain <root> -> rattle_json@_ -> rattlex@_: bad bazel_dep on module 'rattlex' with no version. Did you forget to specify a version, or a non-registry override?",
-          "seconds": 2.3,
+          "stage": "prove",
+          "seconds": 295.8,
           "commit": "6258bdade923b437c43c3fcc7b00d620c7e0c4fc",
           "resolved_overrides": [
             "rattle_http",
@@ -159147,9 +159139,10 @@
             "rattle_axum",
             "rattle_gzip"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:45:20Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:35:15Z",
+          "proof_checked_at": "2026-12-22T16:35:15Z"
         }
       },
       "deps": [
@@ -164576,12 +164569,12 @@
           "status": "fail",
           "ref": "v0.1.0",
           "stage": "code-build",
-          "detail": "ERROR: /decryptu-rattledex/repo/BUILD.bazel:8:14: Checking the theorem of //:rattledex.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //:rattledex.tests) bazel-out/k8-fastbuild/bin/ex",
-          "seconds": 8.2,
+          "detail": "error: can't read src/pokedex.rt: No such file or directory (os error 2)",
+          "seconds": 526.8,
           "commit": "dc6f66836274862c995371dde9d1c8142ac3f7f2",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:33:08Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:32:57Z"
         }
       },
       "deps": [],
@@ -165035,12 +165028,12 @@
           "status": "fail",
           "ref": "v3.0.0",
           "stage": "code-build",
-          "detail": "ERROR: /codejunkie99-rattledoc/repo/crates/os/BUILD.bazel:3:15: Running the interface step of //crates/os:os failed: (Exit 1): rattle failed: error executing RattleInterface command (from _library rule target //crates/os:os) bazel-out/k8-fa",
-          "seconds": 10.8,
+          "detail": "error: only a crate in `--library-crates` can have this name, or declare the prelude",
+          "seconds": 9.6,
           "commit": "a7d642907872752f2d3dc8a7bcadf27441484e67",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:32:33Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:19Z"
         }
       },
       "deps": [],
@@ -168368,11 +168361,11 @@
           "ref": "main",
           "stage": "code-build",
           "detail": "ERROR: Error computing the main repository mapping: the root module specifies overrides on nonexistent module(s): rattle",
-          "seconds": 3.8,
+          "seconds": 3.0,
           "commit": "29e95fca0047fe02339a321b4cb616b5ab02b8f4",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:10:13Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:47:34Z"
         }
       },
       "deps": [],
@@ -168537,7 +168530,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T16:02:37Z",
+      "last_commit": "2026-12-22T16:51:47Z",
       "created": "2026-12-21T07:21:19Z",
       "stars": 0,
       "license": "GPL-3.0",
@@ -168578,9 +168571,9 @@
         "proved_false_targets": [],
         "unproved_modules": [],
         "axioms": [],
-        "contract_clauses": 743,
+        "contract_clauses": 780,
         "partial_fns": 0,
-        "pub_fns": 86,
+        "pub_fns": 87,
         "pub_fns_specified": 75,
         "contracts": [
           {
@@ -170719,12 +170712,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /iritur-rex/repo/tools/bazel/system.bzl:15:13: An error occurred during the fetch of repository '+system_tool+system_qemu':",
-          "seconds": 401.4,
+          "detail": "error: unknown attribute",
+          "seconds": 651.3,
           "commit": "33ce7747714df5352ed1c1121a878a369ff988d6992171ae44310a1c850cc750",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:43:30Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:43:41Z"
         }
       },
       "deps": [],
@@ -175464,16 +175457,16 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "axioms",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "ERROR: Skipping '//:rsh': error loading package '': Unable to find package for @@[unknown repo 'rules_cc' requested from @@]//cc:cc_library.bzl: The repository '@@[unknown repo 'rules_cc' requested from @@]' could not be resolved: No reposi",
-          "seconds": 3.0,
-          "commit": "05c0e9ea7518d7c2695adbeb49f2f4d57b4ce0f9",
-          "wrapped": true,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:15:38Z",
-          "compiler": "3237c1496bb7"
+          "stage": "prove",
+          "seconds": 557.9,
+          "commit": "723195aba61732a091c7ee273ca8bf137cfe259a",
+          "in_tree": "shell",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:45:05Z",
+          "proof_checked_at": "2026-12-22T16:45:05Z"
         }
       },
       "deps": [],
@@ -176353,12 +176346,12 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /nuthatch-org-seal-cut-rt/repo/BUILD.bazel:5:15: Running the object step of //:seal_cut failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //:seal_cut) bazel-out/k8-fastbuild/bin/external",
-          "seconds": 9.0,
+          "detail": "error: a value that can't be dropped is lost here; pass it on, or give its type `Drop` by a derive or a bound",
+          "seconds": 7.3,
           "commit": "af01bfc9896fecb6bb89f2e993101574340ff41c",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:00:50Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:35:24Z"
         }
       },
       "deps": [],
@@ -181870,13 +181863,13 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /haow85-spark-in-rattle/repo/BUILD.bazel:15:14: Checking the theorem of //:spark_rt.tests failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //:spark_rt.tests) bazel-out/k8-fastbuild/bin",
-          "seconds": 13.7,
+          "detail": "error: expected `T`, found `Result<T, Infallible>`",
+          "seconds": 15.6,
           "commit": "e7f9a2c30143dc7d942c2b4cd5f00fe30f0f7080",
           "wrapped": true,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:48:49Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:47:00Z"
         }
       },
       "deps": [],
@@ -182421,13 +182414,13 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /secretarrow-startsvpn/repo/node/rattle-research/BUILD.bazel:12:15: Running the bodies step of //node/rattle-research:stvp failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //node/rattle",
-          "seconds": 7.2,
+          "detail": "error: expected `usize`, found `&u8`",
+          "seconds": 10.4,
           "commit": "b962a8bbd80cf30bec3efd5358c3b992777a0a72",
           "wrapped": true,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:56:57Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:36:53Z"
         }
       },
       "deps": [],
@@ -183539,14 +183532,14 @@
       "compat": {
         "linux": {
           "status": "fail",
-          "ref": "v0.4.0",
+          "ref": "v0.5.0",
           "stage": "code-build",
-          "detail": "ERROR: /layfate-supabase-rattle/repo/BUILD.bazel:4:15: Running the bodies step of //:supabase failed: (Exit 1): rattle failed: error executing RattleBodies command (from _library rule target //:supabase) bazel-out/k8-fastbuild/bin/external/",
-          "seconds": 10.8,
-          "commit": "b35798c8708cb6d10561a4498627f44d880ee847",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:52:58Z",
-          "compiler": "3237c1496bb7"
+          "detail": "error: a type parameter can't be `str`, a slice or a `dyn`, even with `?Sized`, so write that type in its place, or make the pointer the parameter",
+          "seconds": 9.3,
+          "commit": "fab03fad020cdea74b08ae8003ddd423c89fa27f",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:46:15Z"
         }
       },
       "deps": [],
@@ -183853,13 +183846,13 @@
           "status": "fail",
           "ref": "main",
           "stage": "code-build",
-          "detail": "ERROR: /swmmbobswmm6-swmm5-xsect-rattle/repo/rattle/BUILD.bazel:4:15: Running the object step of //rattle:swmm_xsect failed: (Exit 1): rattle failed: error executing RattleObject command (from _library rule target //rattle:swmm_xsect) bazel",
-          "seconds": 10.7,
+          "detail": "error: expected `usize`, found `MaybeNan<f64>`",
+          "seconds": 9.7,
           "commit": "da87355c0a3e37dbc3d872da6f04acbbeb137958",
           "wrapped": true,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:06:06Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:47:30Z"
         }
       },
       "deps": [],
@@ -184064,7 +184057,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T16:27:35Z",
+      "last_commit": "2026-12-22T16:42:43Z",
       "created": "2026-12-19T12:38:03Z",
       "stars": 0,
       "license": "Apache-2.0",
@@ -185672,12 +185665,12 @@
           "ref": "main",
           "stage": "code-build",
           "detail": "ERROR: Skipping '//rattle-core:last60_core': error loading package 'rattle-core': Label '@@rattle+//rules:defs.bzl' is invalid because 'rules' is not a package; perhaps you meant to put the colon here: '@@rattle+//:rules/defs.bzl'?",
-          "seconds": 3.6,
+          "seconds": 3.0,
           "commit": "a1b373ac20aca127b4501219dbd0d1df072039b4",
           "wrapped": true,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T02:34:15Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:28Z"
         }
       },
       "deps": [],
@@ -185936,13 +185929,13 @@
           "status": "fail",
           "ref": "v1.0.0",
           "stage": "code-build",
-          "detail": "ERROR: /0xhayd3n-threert/repo/crates/math/BUILD.bazel:6:15: Running the interface step of //crates/math:threers_math failed: (Exit 1): rattle failed: error executing RattleInterface command (from _library rule target //crates/math:threers_m",
-          "seconds": 27.1,
+          "detail": "error: nothing named `alloc` is in scope",
+          "seconds": 65.2,
           "commit": "cb87451aba61c2e3884c7caf07473875f49376ea",
           "wrapped": true,
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:17:38Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:09Z"
         }
       },
       "deps": [],
@@ -186396,7 +186389,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T16:33:17Z",
+      "last_commit": "2026-12-22T16:51:03Z",
       "created": "2026-12-21T13:32:14Z",
       "stars": 0,
       "license": "MIT",
@@ -186431,7 +186424,7 @@
         "tier": "memory-safe",
         "rt_files": 0,
         "rs_dialect_files": 1,
-        "antt_files": 33,
+        "antt_files": 34,
         "bazel_files": 3,
         "has_specs": true,
         "has_proofs": true,
@@ -186451,15 +186444,11 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
-          "ref": "main",
-          "stage": "plan",
-          "detail": "index entry: build.targets name a missing target: ERROR: Traceback (most recent call last):",
-          "seconds": 7.4,
-          "commit": "66f3638593baf3d10e0b8e579a3c2f2b973b6c4f",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:31:55Z",
-          "compiler": "3237c1496bb7"
+          "status": "skip",
+          "reason": "its sources are generated from another repository by sync.sh",
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:25:10Z"
         }
       },
       "deps": [],
@@ -187133,15 +187122,19 @@
       },
       "compat": {
         "linux": {
-          "status": "fail",
+          "status": "proved",
           "ref": "main",
-          "stage": "code-build",
-          "detail": "ERROR: Error computing the main repository mapping: in module dependency chain <root> -> tls_crypto@_: bad bazel_dep on module 'tls_crypto' with no version. Did you forget to specify a version, or a non-registry override?",
-          "seconds": 1.9,
+          "stage": "prove",
+          "seconds": 61.8,
           "commit": "a5f363749e4b7af5aa73135c8b998b908e4c5489",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:56:59Z",
-          "compiler": "3237c1496bb7"
+          "resolved_overrides": [
+            "tls_crypto",
+            "brotli_decoder"
+          ],
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:47:18Z",
+          "proof_checked_at": "2026-12-22T16:47:18Z"
         }
       },
       "deps": [
@@ -193560,7 +193553,7 @@
       "latest_tag": null,
       "tag_count": 2,
       "default_branch": "main",
-      "last_commit": "2026-12-22T11:46:08Z",
+      "last_commit": "2026-12-22T16:44:36Z",
       "created": "2026-12-21T09:25:23Z",
       "stars": 0,
       "license": "other",
@@ -195063,15 +195056,15 @@
           "status": "proved",
           "ref": "main",
           "stage": "prove",
-          "seconds": 25.1,
+          "seconds": 52.0,
           "commit": "16af5d8eb5b4c4c00ff130c190e0c01f1f50959c",
           "resolved_overrides": [
             "vial"
           ],
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:31:57Z",
-          "proof_checked_at": "2026-12-22T01:31:57Z",
-          "compiler": "3237c1496bb7"
+          "compiler": "3237c1496bb7",
+          "toolchain": "0.2.0",
+          "ran_at": "2026-12-22T16:37:57Z",
+          "proof_checked_at": "2026-12-22T16:37:57Z"
         }
       },
       "deps": [
@@ -195372,9 +195365,9 @@
       "available": true,
       "archived": false,
       "latest_tag": "v0.1.0",
-      "tag_count": 5,
+      "tag_count": 6,
       "default_branch": "main",
-      "last_commit": "2026-12-22T14:40:29Z",
+      "last_commit": "2026-12-22T16:56:42Z",
       "created": "2026-12-21T14:26:02Z",
       "stars": 0,
       "license": "Apache-2.0",

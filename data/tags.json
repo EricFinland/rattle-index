@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-22T16:36:55Z",
+ "fetched_at": "2026-12-22T16:58:05Z",
  "entries": {
   "0xhayd3n-threert": {
    "v1.0.0": {
@@ -2069,6 +2069,13 @@
     "commit": "fb56722bffe932a83b7bb7f26e7395b1843d4100",
     "first_seen": "2026-12-21",
     "date": "2026-12-19"
+   }
+  },
+  "guofeng201507-rattle-quant": {
+   "v0.1.0": {
+    "commit": "3aa71ee13b1b78ff7755dea88fe87115255246c0",
+    "first_seen": "2026-12-22",
+    "date": "2026-12-22"
    }
   },
   "happycatkitten-reee": {
@@ -4253,6 +4260,11 @@
    }
   },
   "notfully-vow": {
+   "check-v0.3.2": {
+    "commit": "a8fba0a1d4a41d36bbfc630fc0f5ec81648ad65d",
+    "first_seen": "2026-12-22",
+    "date": "2026-12-22"
+   },
    "check-v0.3.1": {
     "commit": "998ee94c993ec5f038400bef62cb9190a2e2433e",
     "first_seen": "2026-12-22",
