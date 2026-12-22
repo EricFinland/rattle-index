@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-21T13:25:59Z",
+ "updated_at": "2026-12-22T12:56:50Z",
  "entries": {
   "aeyakovenko-percolator-antt": {
    "url": "https://github.com/aeyakovenko/percolator-antt",
@@ -15,6 +15,12 @@
    "snapshot": "decfb7a3ca6846ce77a769c22e5a702111a64868",
    "last_visit": "2026-12-20T11:01:12Z",
    "checked_at": "2026-12-21T13:25:47Z"
+  },
+  "amir-bk-fangengine": {
+   "url": "https://github.com/Amir-BK/FangEngine",
+   "status": "pending",
+   "requested_at": "2026-12-22T12:56:48Z",
+   "checked_at": "2026-12-22T12:56:48Z"
   },
   "apenugon-rattle-beancount": {
    "url": "https://github.com/apenugon/rattle-beancount",
@@ -32,39 +38,57 @@
   },
   "apenugon-rattle-fin": {
    "url": "https://github.com/apenugon/rattle-fin",
-   "status": "pending",
-   "requested_at": "2026-12-21T13:25:52Z",
-   "checked_at": "2026-12-21T13:25:52Z"
+   "status": "archived",
+   "snapshot": "80bc7e816873c216b27df8079d1446beafa6677c",
+   "last_visit": "2026-12-21T13:25:56Z",
+   "checked_at": "2026-12-22T12:56:37Z"
   },
   "apenugon-rattle-spliit": {
    "url": "https://github.com/apenugon/rattle-spliit",
-   "status": "pending",
-   "requested_at": "2026-12-21T13:25:53Z",
-   "checked_at": "2026-12-21T13:25:53Z"
+   "status": "archived",
+   "snapshot": "a3546becbdc32fde1e595069a6f14d076cafa61e",
+   "last_visit": "2026-12-21T13:25:56Z",
+   "checked_at": "2026-12-22T12:56:37Z"
   },
   "asdat-games-rattle-economy": {
    "url": "https://github.com/asdat-games/rattle-economy",
-   "status": "pending",
-   "requested_at": "2026-12-21T13:25:54Z",
-   "checked_at": "2026-12-21T13:25:54Z"
+   "status": "archived",
+   "snapshot": "6adea26265f4a15c745bcb543065fae87581aa6e",
+   "last_visit": "2026-12-21T13:25:56Z",
+   "checked_at": "2026-12-22T12:56:38Z"
   },
   "asdat-rattle-ledger": {
    "url": "https://github.com/asdat/rattle-ledger",
-   "status": "pending",
-   "requested_at": "2026-12-21T13:25:55Z",
-   "checked_at": "2026-12-21T13:25:55Z"
+   "status": "archived",
+   "snapshot": "8a0cc7fc7918321d3177f9c6ab5e8330dc98c064",
+   "last_visit": "2026-12-21T13:26:06Z",
+   "checked_at": "2026-12-22T12:56:39Z"
   },
   "augustesirois-coldrattle": {
    "url": "https://github.com/augustesirois/coldrattle",
+   "status": "archived",
+   "snapshot": "7ab35ff7cdd7cc24ab6b4b32f07d86d4e3e602ec",
+   "last_visit": "2026-12-21T13:26:06Z",
+   "checked_at": "2026-12-22T12:56:39Z"
+  },
+  "avias8-rpui": {
+   "url": "https://github.com/avias8/rpui",
    "status": "pending",
-   "requested_at": "2026-12-21T13:25:57Z",
-   "checked_at": "2026-12-21T13:25:57Z"
+   "requested_at": "2026-12-22T12:56:42Z",
+   "checked_at": "2026-12-22T12:56:42Z"
+  },
+  "benelog-keratine": {
+   "url": "https://github.com/benelog/keratine",
+   "status": "pending",
+   "requested_at": "2026-12-22T12:56:45Z",
+   "checked_at": "2026-12-22T12:56:45Z"
   },
   "bionicles-rattlebones": {
    "url": "https://github.com/bionicles/rattlebones",
-   "status": "pending",
-   "requested_at": "2026-12-21T13:25:58Z",
-   "checked_at": "2026-12-21T13:25:58Z"
+   "status": "archived",
+   "snapshot": "6793f16dbba9e5330a9f11a1a5bcbce02be43406",
+   "last_visit": "2026-12-21T13:26:06Z",
+   "checked_at": "2026-12-22T12:56:40Z"
   },
   "boracomet-rattly": {
    "url": "https://github.com/boracomet/rattly",
@@ -80,11 +104,35 @@
    "last_visit": "2026-12-20T11:01:12Z",
    "checked_at": "2026-12-21T13:25:48Z"
   },
+  "johnpyp-rattle-libs": {
+   "url": "https://github.com/johnpyp/rattle-libs",
+   "status": "pending",
+   "requested_at": "2026-12-22T12:56:44Z",
+   "checked_at": "2026-12-22T12:56:44Z"
+  },
+  "liubf21-rattle-bpe": {
+   "url": "https://github.com/liubf21/rattle-bpe",
+   "status": "none",
+   "checked_at": "2026-12-22T12:56:34Z"
+  },
+  "liubf21-rattle-lz4": {
+   "url": "https://github.com/liubf21/rattle-lz4",
+   "status": "none",
+   "checked_at": "2026-12-22T12:56:34Z"
+  },
+  "rattlesolana-boros": {
+   "url": "https://github.com/RattleSolana/boros",
+   "status": "pending",
+   "requested_at": "2026-12-22T12:56:40Z",
+   "checked_at": "2026-12-22T12:56:40Z"
+  },
   "xuckless-ratio": {
    "url": "https://github.com/xuckless/ratio",
-   "status": "pending",
-   "requested_at": "2026-12-21T13:25:50Z",
-   "checked_at": "2026-12-21T13:25:50Z"
+   "status": "archived",
+   "snapshot": "ff4f79a736b88c0c224b5098caaca07419e7cf19",
+   "last_visit": "2026-12-21T13:25:56Z",
+   "checked_at": "2026-12-22T12:56:35Z",
+   "refresh_requested_at": "2026-12-22T12:56:35Z"
   },
   "zdgsd-rattle-json": {
    "url": "https://github.com/Zdgsd/rattle-json",
@@ -92,6 +140,12 @@
    "snapshot": "d89b9c6ee4a60d8760f75768461880015b93830d",
    "last_visit": "2026-12-20T11:01:12Z",
    "checked_at": "2026-12-21T13:25:49Z"
+  },
+  "zw471-ml-with-rattle": {
+   "url": "https://github.com/ZW471/ml-with-rattle",
+   "status": "pending",
+   "requested_at": "2026-12-22T12:56:47Z",
+   "checked_at": "2026-12-22T12:56:47Z"
   }
  }
 }
