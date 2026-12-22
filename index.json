@@ -2,9 +2,9 @@
   "$schema": "https://safdafang.github.io/rattle-index/schema/index.schema.json",
   "format": "rattle-index",
   "version": 1,
-  "generated_at": "2026-12-22T02:51:15Z",
-  "meta_fetched_at": "2026-12-22T02:51:04Z",
-  "audited_at": "2026-12-22T02:51:14Z",
+  "generated_at": "2026-12-22T02:53:29Z",
+  "meta_fetched_at": "2026-12-22T02:53:27Z",
+  "audited_at": "2026-12-22T02:53:27Z",
   "compat": {
     "toolchain": "0.1.0",
     "upstream_commit": "3237c1496bb7",
@@ -887,7 +887,7 @@
       "default_branch": "main",
       "last_commit": "2026-12-21T04:08:13Z",
       "created": "2026-12-19T06:18:05Z",
-      "stars": 198,
+      "stars": 199,
       "license": "GPL-3.0",
       "license_source": "github",
       "platforms": [],
@@ -21159,10 +21159,10 @@
       },
       "upstream_fork": null,
       "build": {
-        "system": "none",
+        "system": "bazel",
         "module": null,
         "targets": [],
-        "subdir": null,
+        "subdir": "contracts",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -21170,8 +21170,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "in_tree": null,
-        "snippet": null
+        "in_tree": "contracts",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch main https://github.com/ndokutovich/definitely-proved.git /tmp/definitely-proved\nmkdir -p contracts && cp -r /tmp/definitely-proved/contracts/. contracts/\nbazel build //contracts/..."
       },
       "audit": {
         "tier": "end-to-end",
@@ -21808,6 +21808,508 @@
           "reason": "learning material",
           "toolchain": "0.1.0",
           "ran_at": "2026-12-22T02:25:42Z"
+        }
+      },
+      "deps": [],
+      "used_by": [],
+      "transitive_deps": [],
+      "trust_closure": null
+    },
+    {
+      "id": "jiayaoqijia-evm-rattle",
+      "name": "evm-rattle (jiayaoqijia)",
+      "ecosystem": "rattle",
+      "kind": "crate",
+      "category": "compilers-and-vms",
+      "tags": [
+        "evm",
+        "ethereum",
+        "opcodes",
+        "interpreter"
+      ],
+      "description": "Ethereum Virtual Machine whose whole opcode set is verified against a specification, extending up to block execution. Unaudited research.",
+      "repo": "https://github.com/jiayaoqijia/evm-rattle",
+      "url": "https://github.com/jiayaoqijia/evm-rattle",
+      "page": "https://safdafang.github.io/rattle-index/e/jiayaoqijia-evm-rattle/",
+      "available": true,
+      "archived": false,
+      "latest_tag": null,
+      "tag_count": 0,
+      "default_branch": "main",
+      "last_commit": "2026-12-21T12:47:02Z",
+      "created": "2026-12-19T13:20:58Z",
+      "stars": 1,
+      "license": "GPL-3.0",
+      "license_source": "github",
+      "platforms": [
+        "linux"
+      ],
+      "native": {
+        "foreign_shims": false,
+        "system_libs": {},
+        "tools": []
+      },
+      "upstream_fork": null,
+      "build": {
+        "system": "bazel",
+        "module": "evm_rattle",
+        "targets": [
+          "//evm:evm",
+          "//rlp:rlp",
+          "//code:code"
+        ],
+        "subdir": null,
+        "mount": null,
+        "project_file": null,
+        "native_extensions": [],
+        "entry": null,
+        "ref": "main",
+        "pinned": false,
+        "commit": null,
+        "in_tree": null,
+        "snippet": "bazel_dep(name = \"evm_rattle\")\ngit_override(\n    module_name = \"evm_rattle\",\n    remote = \"https://github.com/jiayaoqijia/evm-rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@evm_rattle//evm:evm\""
+      },
+      "audit": {
+        "tier": "end-to-end",
+        "rt_files": 141,
+        "rs_dialect_files": 22,
+        "antt_files": 266,
+        "bazel_files": 46,
+        "has_specs": true,
+        "has_proofs": true,
+        "has_lemmas": true,
+        "has_foreign_shims": false,
+        "has_rust_dialect": true,
+        "proved_false_targets": [],
+        "unproved_modules": [],
+        "axioms": [],
+        "contract_clauses": 1213,
+        "partial_fns": 22,
+        "pub_fns": 560,
+        "pub_fns_specified": 515,
+        "contracts": [
+          {
+            "fn": "compress",
+            "file": "blake2/src/compression.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.compress rounds h.now m.now t0 t1 is_last"
+              }
+            ]
+          },
+          {
+            "fn": "blake2f",
+            "file": "blake2/src/contract.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.blake2f input.now"
+              }
+            ]
+          },
+          {
+            "fn": "rounds",
+            "file": "blake2/src/contract.rt",
+            "clauses": [
+              {
+                "kind": "requires",
+                "text": "4 ≤ length input.now"
+              },
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.rounds input.now"
+              }
+            ]
+          },
+          {
+            "fn": "execute_block",
+            "file": "blocks/src/applying.rt",
+            "partial": true,
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "specs.Applies env.old block world.old result world.new"
+              },
+              {
+                "kind": "ensures",
+                "label": "only",
+                "text": "(it : _) (after : _) → specs.Applies env.old block world.old it after → (result ≡ it) × (world.new ≡ after) ⊎ Leaves_open_block env.old block world.old"
+              }
+            ]
+          },
+          {
+            "fn": "add",
+            "file": "bn254/src/lib.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.alt_bn128_add x1 y1 x2 y2"
+              }
+            ]
+          },
+          {
+            "fn": "mul",
+            "file": "bn254/src/lib.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.alt_bn128_mul x y k"
+              }
+            ]
+          },
+          {
+            "fn": "decode",
+            "file": "bodies/src/reading.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "label": "found",
+                "text": "(it : _) → result ≡ Some it → (bytes.now ≡ specs.encode it) × specs.Fits it"
+              },
+              {
+                "kind": "ensures",
+                "label": "only",
+                "text": "(it : _) → result ≡ Some it → (block : specs.Body) → specs.Fits block → bytes.now ≡ specs.encode block → it ≡ block"
+              },
+              {
+                "kind": "ensures",
+                "label": "missing",
+                "text": "result ≡ None → (block : specs.Body) → specs.Fits block → bytes.now ≢ specs.encode block"
+              }
+            ]
+          },
+          {
+            "fn": "listed",
+            "file": "bodies/src/writing.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.sequence items.now"
+              }
+            ]
+          },
+          {
+            "fn": "sent",
+            "file": "bodies/src/writing.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.sent entry.now"
+              }
+            ]
+          },
+          {
+            "fn": "withdrawal_bytes",
+            "file": "bodies/src/writing.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.withdrawal it.now"
+              }
+            ]
+          },
+          {
+            "fn": "base_fee",
+            "file": "chain/src/fees.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "(fee : ℕ) → result ≡ Some fee → specs.base_fee parent_limit parent_used parent_fee ≡ fee"
+              },
+              {
+                "kind": "ensures",
+                "label": "missing",
+                "text": "result ≡ None → 2 ≤ parent_limit → 2 ^ 256 ≤ specs.base_fee parent_limit parent_used parent_fee"
+              }
+            ]
+          },
+          {
+            "fn": "blob_price",
+            "file": "chain/src/fees.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "(price : ℕ) → result ≡ Some price → specs.blob_price schedule.now excess ≡ specs.some price"
+              },
+              {
+                "kind": "ensures",
+                "label": "missing",
+                "text": "result ≡ None → 0 < schedule.now.fraction → (price : ℕ) → specs.blob_price schedule.now excess ≡ specs.some price → 2 ^ 192 ≤ price"
+              }
+            ]
+          },
+          {
+            "fn": "bpo1",
+            "file": "chain/src/fees.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.bpo1"
+              }
+            ]
+          },
+          {
+            "fn": "bpo2",
+            "file": "chain/src/fees.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.bpo2"
+              }
+            ]
+          },
+          {
+            "fn": "excess",
+            "file": "chain/src/fees.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "(wanted : ℕ) → result ≡ Some wanted → specs.excess schedule.now parent.now ≡ specs.some wanted"
+              },
+              {
+                "kind": "ensures",
+                "label": "missing",
+                "text": "result ≡ None → 0 < schedule.now.fraction → 0 < schedule.now.most → parent.now.excess_blob_gas < 2 ^ 64 → parent.now.blob_gas_used < 2 ^ 64 → (wanted : ℕ) → specs.excess schedule.now parent.now ≡ specs.some wanted → specs.Is_huge schedule.…"
+              }
+            ]
+          },
+          {
+            "fn": "osaka",
+            "file": "chain/src/fees.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.osaka"
+              }
+            ]
+          },
+          {
+            "fn": "valid",
+            "file": "chain/src/following.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "(is_valid : Bool) → result ≡ Some is_valid → specs.valid schedule.now parent_is_amsterdam parent.now header.now ≡ specs.some is_valid"
+              },
+              {
+                "kind": "ensures",
+                "label": "missing",
+                "text": "result ≡ None → 0 < schedule.now.fraction → 0 < schedule.now.most → specs.Fits_words parent.now → specs.Fits_words header.now → specs.valid schedule.now parent_is_amsterdam parent.now header.now ≡ specs.some true → specs.Is_huge schedule.n…"
+              }
+            ]
+          },
+          {
+            "fn": "byte_at",
+            "file": "code/src/lib.rt",
+            "clauses": [
+              {
+                "kind": "requires",
+                "text": "place ≤ length self.now"
+              },
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.byte_at self.now place"
+              },
+              {
+                "kind": "ensures",
+                "label": "inside",
+                "text": "place < 2 ^ 63"
+              }
+            ]
+          },
+          {
+            "fn": "bytes",
+            "file": "code/src/lib.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result.now ≡ self.now"
+              }
+            ]
+          },
+          {
+            "fn": "is_jumpdest",
+            "file": "code/src/lib.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.is_jumpdest self.now place"
+              },
+              {
+                "kind": "ensures",
+                "label": "inside",
+                "text": "result ≡ true → place < 2 ^ 63"
+              }
+            ]
+          },
+          {
+            "fn": "len",
+            "file": "code/src/lib.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ length self.now"
+              },
+              {
+                "kind": "ensures",
+                "label": "small",
+                "text": "result < 2 ^ 63"
+              }
+            ]
+          },
+          {
+            "fn": "new",
+            "file": "code/src/lib.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ bytes"
+              }
+            ]
+          },
+          {
+            "fn": "push_data",
+            "file": "code/src/lib.rt",
+            "clauses": [
+              {
+                "kind": "requires",
+                "text": "place ≤ length self.now"
+              },
+              {
+                "kind": "requires",
+                "label": "size",
+                "text": "0 < size × size ≤ 32"
+              },
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.push_data self.now place size"
+              },
+              {
+                "kind": "ensures",
+                "label": "inside",
+                "text": "place < 2 ^ 63"
+              }
+            ]
+          },
+          {
+            "fn": "access_cost",
+            "file": "evm/src/accounts.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "result ≡ specs.shared.access_cost fork world.now address"
+              },
+              {
+                "kind": "ensures",
+                "label": "small",
+                "text": "result ≤ 3000"
+              }
+            ]
+          },
+          {
+            "fn": "balance",
+            "file": "evm/src/accounts.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "specs.after result (self.new, world.new) ≡ specs.shared.balance self.old (specs.looks.see_if (specs.looks.asked_about (λ _. 0) self.old world.old) world.old)"
+              },
+              {
+                "kind": "ensures",
+                "label": "kept",
+                "text": "result ≡ None → world.new ≡ specs.looks.see_if (specs.looks.asked_about (λ _. 0) self.old world.old) world.old"
+              }
+            ]
+          },
+          {
+            "fn": "code_hash_of",
+            "file": "evm/src/accounts.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "specs.after result (self.new, world.new) ≡ specs.shared.code_hash_of self.old (specs.looks.see_if (specs.looks.asked_about (λ _. 0) self.old world.old) world.old)"
+              },
+              {
+                "kind": "ensures",
+                "label": "kept",
+                "text": "result ≡ None → world.new ≡ specs.looks.see_if (specs.looks.asked_about (λ _. 0) self.old world.old) world.old"
+              }
+            ]
+          },
+          {
+            "fn": "code_size",
+            "file": "evm/src/accounts.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "specs.after result (self.new, world.new) ≡ specs.shared.code_size self.old (specs.looks.see_if (specs.looks.asked_about specs.forks.code_access self.old world.old) world.old)"
+              },
+              {
+                "kind": "ensures",
+                "label": "kept",
+                "text": "result ≡ None → world.new ≡ specs.looks.see_if (specs.looks.asked_about specs.forks.code_access self.old world.old) world.old"
+              }
+            ]
+          },
+          {
+            "fn": "copy_code_of",
+            "file": "evm/src/accounts.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "specs.after result (self.new, world.new) ≡ specs.shared.copy_code_of self.old (specs.looks.see_if (specs.looks.copied_from self.old world.old) world.old)"
+              },
+              {
+                "kind": "ensures",
+                "label": "kept",
+                "text": "result ≡ None → world.new ≡ specs.looks.see_if (specs.looks.copied_from self.old world.old) world.old"
+              }
+            ]
+          },
+          {
+            "fn": "log",
+            "file": "evm/src/accounts.rt",
+            "clauses": [
+              {
+                "kind": "requires",
+                "text": "n ≤ 4"
+              },
+              {
+                "kind": "ensures",
+                "text": "specs.after result (self.new, world.new) ≡ specs.shared.log n self.old world.old"
+              },
+              {
+                "kind": "ensures",
+                "label": "kept",
+                "text": "result ≡ None → world.new ≡ world.old"
+              }
+            ]
+          },
+          {
+            "fn": "log_transfer",
+            "file": "evm/src/accounts.rt",
+            "clauses": [
+              {
+                "kind": "ensures",
+                "text": "world.new ≡ specs.shared.log_transfer fork from to value world.old"
+              }
+            ]
+          }
+        ],
+        "holes": 0,
+        "audited_ref": "main"
+      },
+      "compat": {
+        "linux": {
+          "status": "proved",
+          "ref": "main",
+          "stage": "prove",
+          "seconds": 89.6,
+          "commit": "745e131821ae58249bf32c09c76a6ba25eca1c29",
+          "toolchain": "0.1.0",
+          "ran_at": "2026-12-22T01:37:08Z",
+          "proof_checked_at": "2026-12-22T01:37:08Z"
         }
       },
       "deps": [],
@@ -24359,7 +24861,7 @@
       "latest_tag": null,
       "tag_count": 0,
       "default_branch": "main",
-      "last_commit": "2026-12-22T02:36:28Z",
+      "last_commit": "2026-12-22T02:51:16Z",
       "created": "2026-12-21T04:03:57Z",
       "stars": 1,
       "license": "none",
@@ -24396,7 +24898,7 @@
         "tier": "partial",
         "rt_files": 33,
         "rs_dialect_files": 0,
-        "antt_files": 412,
+        "antt_files": 415,
         "bazel_files": 16,
         "has_specs": true,
         "has_proofs": true,
@@ -58989,508 +59491,6 @@
       "trust_closure": null
     },
     {
-      "id": "jiayaoqijia-evm-rattle",
-      "name": "evm-rattle (jiayaoqijia)",
-      "ecosystem": "rattle",
-      "kind": "crate",
-      "category": "compilers-and-vms",
-      "tags": [
-        "evm",
-        "ethereum",
-        "opcodes",
-        "interpreter"
-      ],
-      "description": "Ethereum Virtual Machine whose whole opcode set is verified against a specification, extending up to block execution. Unaudited research.",
-      "repo": "https://github.com/jiayaoqijia/evm-rattle",
-      "url": "https://github.com/jiayaoqijia/evm-rattle",
-      "page": "https://safdafang.github.io/rattle-index/e/jiayaoqijia-evm-rattle/",
-      "available": true,
-      "archived": false,
-      "latest_tag": null,
-      "tag_count": 0,
-      "default_branch": "main",
-      "last_commit": "2026-12-21T12:47:02Z",
-      "created": "2026-12-19T13:20:58Z",
-      "stars": 0,
-      "license": "GPL-3.0",
-      "license_source": "github",
-      "platforms": [
-        "linux"
-      ],
-      "native": {
-        "foreign_shims": false,
-        "system_libs": {},
-        "tools": []
-      },
-      "upstream_fork": null,
-      "build": {
-        "system": "bazel",
-        "module": "evm_rattle",
-        "targets": [
-          "//evm:evm",
-          "//rlp:rlp",
-          "//code:code"
-        ],
-        "subdir": null,
-        "mount": null,
-        "project_file": null,
-        "native_extensions": [],
-        "entry": null,
-        "ref": "main",
-        "pinned": false,
-        "commit": null,
-        "in_tree": null,
-        "snippet": "bazel_dep(name = \"evm_rattle\")\ngit_override(\n    module_name = \"evm_rattle\",\n    remote = \"https://github.com/jiayaoqijia/evm-rattle.git\",\n    branch = \"main\",\n)\n# In BUILD.bazel deps: \"@evm_rattle//evm:evm\""
-      },
-      "audit": {
-        "tier": "end-to-end",
-        "rt_files": 141,
-        "rs_dialect_files": 22,
-        "antt_files": 266,
-        "bazel_files": 46,
-        "has_specs": true,
-        "has_proofs": true,
-        "has_lemmas": true,
-        "has_foreign_shims": false,
-        "has_rust_dialect": true,
-        "proved_false_targets": [],
-        "unproved_modules": [],
-        "axioms": [],
-        "contract_clauses": 1213,
-        "partial_fns": 22,
-        "pub_fns": 560,
-        "pub_fns_specified": 515,
-        "contracts": [
-          {
-            "fn": "compress",
-            "file": "blake2/src/compression.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.compress rounds h.now m.now t0 t1 is_last"
-              }
-            ]
-          },
-          {
-            "fn": "blake2f",
-            "file": "blake2/src/contract.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.blake2f input.now"
-              }
-            ]
-          },
-          {
-            "fn": "rounds",
-            "file": "blake2/src/contract.rt",
-            "clauses": [
-              {
-                "kind": "requires",
-                "text": "4 ≤ length input.now"
-              },
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.rounds input.now"
-              }
-            ]
-          },
-          {
-            "fn": "execute_block",
-            "file": "blocks/src/applying.rt",
-            "partial": true,
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "specs.Applies env.old block world.old result world.new"
-              },
-              {
-                "kind": "ensures",
-                "label": "only",
-                "text": "(it : _) (after : _) → specs.Applies env.old block world.old it after → (result ≡ it) × (world.new ≡ after) ⊎ Leaves_open_block env.old block world.old"
-              }
-            ]
-          },
-          {
-            "fn": "add",
-            "file": "bn254/src/lib.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.alt_bn128_add x1 y1 x2 y2"
-              }
-            ]
-          },
-          {
-            "fn": "mul",
-            "file": "bn254/src/lib.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.alt_bn128_mul x y k"
-              }
-            ]
-          },
-          {
-            "fn": "decode",
-            "file": "bodies/src/reading.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "label": "found",
-                "text": "(it : _) → result ≡ Some it → (bytes.now ≡ specs.encode it) × specs.Fits it"
-              },
-              {
-                "kind": "ensures",
-                "label": "only",
-                "text": "(it : _) → result ≡ Some it → (block : specs.Body) → specs.Fits block → bytes.now ≡ specs.encode block → it ≡ block"
-              },
-              {
-                "kind": "ensures",
-                "label": "missing",
-                "text": "result ≡ None → (block : specs.Body) → specs.Fits block → bytes.now ≢ specs.encode block"
-              }
-            ]
-          },
-          {
-            "fn": "listed",
-            "file": "bodies/src/writing.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.sequence items.now"
-              }
-            ]
-          },
-          {
-            "fn": "sent",
-            "file": "bodies/src/writing.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.sent entry.now"
-              }
-            ]
-          },
-          {
-            "fn": "withdrawal_bytes",
-            "file": "bodies/src/writing.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.withdrawal it.now"
-              }
-            ]
-          },
-          {
-            "fn": "base_fee",
-            "file": "chain/src/fees.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "(fee : ℕ) → result ≡ Some fee → specs.base_fee parent_limit parent_used parent_fee ≡ fee"
-              },
-              {
-                "kind": "ensures",
-                "label": "missing",
-                "text": "result ≡ None → 2 ≤ parent_limit → 2 ^ 256 ≤ specs.base_fee parent_limit parent_used parent_fee"
-              }
-            ]
-          },
-          {
-            "fn": "blob_price",
-            "file": "chain/src/fees.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "(price : ℕ) → result ≡ Some price → specs.blob_price schedule.now excess ≡ specs.some price"
-              },
-              {
-                "kind": "ensures",
-                "label": "missing",
-                "text": "result ≡ None → 0 < schedule.now.fraction → (price : ℕ) → specs.blob_price schedule.now excess ≡ specs.some price → 2 ^ 192 ≤ price"
-              }
-            ]
-          },
-          {
-            "fn": "bpo1",
-            "file": "chain/src/fees.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.bpo1"
-              }
-            ]
-          },
-          {
-            "fn": "bpo2",
-            "file": "chain/src/fees.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.bpo2"
-              }
-            ]
-          },
-          {
-            "fn": "excess",
-            "file": "chain/src/fees.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "(wanted : ℕ) → result ≡ Some wanted → specs.excess schedule.now parent.now ≡ specs.some wanted"
-              },
-              {
-                "kind": "ensures",
-                "label": "missing",
-                "text": "result ≡ None → 0 < schedule.now.fraction → 0 < schedule.now.most → parent.now.excess_blob_gas < 2 ^ 64 → parent.now.blob_gas_used < 2 ^ 64 → (wanted : ℕ) → specs.excess schedule.now parent.now ≡ specs.some wanted → specs.Is_huge schedule.…"
-              }
-            ]
-          },
-          {
-            "fn": "osaka",
-            "file": "chain/src/fees.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.osaka"
-              }
-            ]
-          },
-          {
-            "fn": "valid",
-            "file": "chain/src/following.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "(is_valid : Bool) → result ≡ Some is_valid → specs.valid schedule.now parent_is_amsterdam parent.now header.now ≡ specs.some is_valid"
-              },
-              {
-                "kind": "ensures",
-                "label": "missing",
-                "text": "result ≡ None → 0 < schedule.now.fraction → 0 < schedule.now.most → specs.Fits_words parent.now → specs.Fits_words header.now → specs.valid schedule.now parent_is_amsterdam parent.now header.now ≡ specs.some true → specs.Is_huge schedule.n…"
-              }
-            ]
-          },
-          {
-            "fn": "byte_at",
-            "file": "code/src/lib.rt",
-            "clauses": [
-              {
-                "kind": "requires",
-                "text": "place ≤ length self.now"
-              },
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.byte_at self.now place"
-              },
-              {
-                "kind": "ensures",
-                "label": "inside",
-                "text": "place < 2 ^ 63"
-              }
-            ]
-          },
-          {
-            "fn": "bytes",
-            "file": "code/src/lib.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result.now ≡ self.now"
-              }
-            ]
-          },
-          {
-            "fn": "is_jumpdest",
-            "file": "code/src/lib.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.is_jumpdest self.now place"
-              },
-              {
-                "kind": "ensures",
-                "label": "inside",
-                "text": "result ≡ true → place < 2 ^ 63"
-              }
-            ]
-          },
-          {
-            "fn": "len",
-            "file": "code/src/lib.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ length self.now"
-              },
-              {
-                "kind": "ensures",
-                "label": "small",
-                "text": "result < 2 ^ 63"
-              }
-            ]
-          },
-          {
-            "fn": "new",
-            "file": "code/src/lib.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ bytes"
-              }
-            ]
-          },
-          {
-            "fn": "push_data",
-            "file": "code/src/lib.rt",
-            "clauses": [
-              {
-                "kind": "requires",
-                "text": "place ≤ length self.now"
-              },
-              {
-                "kind": "requires",
-                "label": "size",
-                "text": "0 < size × size ≤ 32"
-              },
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.push_data self.now place size"
-              },
-              {
-                "kind": "ensures",
-                "label": "inside",
-                "text": "place < 2 ^ 63"
-              }
-            ]
-          },
-          {
-            "fn": "access_cost",
-            "file": "evm/src/accounts.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "result ≡ specs.shared.access_cost fork world.now address"
-              },
-              {
-                "kind": "ensures",
-                "label": "small",
-                "text": "result ≤ 3000"
-              }
-            ]
-          },
-          {
-            "fn": "balance",
-            "file": "evm/src/accounts.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "specs.after result (self.new, world.new) ≡ specs.shared.balance self.old (specs.looks.see_if (specs.looks.asked_about (λ _. 0) self.old world.old) world.old)"
-              },
-              {
-                "kind": "ensures",
-                "label": "kept",
-                "text": "result ≡ None → world.new ≡ specs.looks.see_if (specs.looks.asked_about (λ _. 0) self.old world.old) world.old"
-              }
-            ]
-          },
-          {
-            "fn": "code_hash_of",
-            "file": "evm/src/accounts.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "specs.after result (self.new, world.new) ≡ specs.shared.code_hash_of self.old (specs.looks.see_if (specs.looks.asked_about (λ _. 0) self.old world.old) world.old)"
-              },
-              {
-                "kind": "ensures",
-                "label": "kept",
-                "text": "result ≡ None → world.new ≡ specs.looks.see_if (specs.looks.asked_about (λ _. 0) self.old world.old) world.old"
-              }
-            ]
-          },
-          {
-            "fn": "code_size",
-            "file": "evm/src/accounts.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "specs.after result (self.new, world.new) ≡ specs.shared.code_size self.old (specs.looks.see_if (specs.looks.asked_about specs.forks.code_access self.old world.old) world.old)"
-              },
-              {
-                "kind": "ensures",
-                "label": "kept",
-                "text": "result ≡ None → world.new ≡ specs.looks.see_if (specs.looks.asked_about specs.forks.code_access self.old world.old) world.old"
-              }
-            ]
-          },
-          {
-            "fn": "copy_code_of",
-            "file": "evm/src/accounts.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "specs.after result (self.new, world.new) ≡ specs.shared.copy_code_of self.old (specs.looks.see_if (specs.looks.copied_from self.old world.old) world.old)"
-              },
-              {
-                "kind": "ensures",
-                "label": "kept",
-                "text": "result ≡ None → world.new ≡ specs.looks.see_if (specs.looks.copied_from self.old world.old) world.old"
-              }
-            ]
-          },
-          {
-            "fn": "log",
-            "file": "evm/src/accounts.rt",
-            "clauses": [
-              {
-                "kind": "requires",
-                "text": "n ≤ 4"
-              },
-              {
-                "kind": "ensures",
-                "text": "specs.after result (self.new, world.new) ≡ specs.shared.log n self.old world.old"
-              },
-              {
-                "kind": "ensures",
-                "label": "kept",
-                "text": "result ≡ None → world.new ≡ world.old"
-              }
-            ]
-          },
-          {
-            "fn": "log_transfer",
-            "file": "evm/src/accounts.rt",
-            "clauses": [
-              {
-                "kind": "ensures",
-                "text": "world.new ≡ specs.shared.log_transfer fork from to value world.old"
-              }
-            ]
-          }
-        ],
-        "holes": 0,
-        "audited_ref": "main"
-      },
-      "compat": {
-        "linux": {
-          "status": "proved",
-          "ref": "main",
-          "stage": "prove",
-          "seconds": 89.6,
-          "commit": "745e131821ae58249bf32c09c76a6ba25eca1c29",
-          "toolchain": "0.1.0",
-          "ran_at": "2026-12-22T01:37:08Z",
-          "proof_checked_at": "2026-12-22T01:37:08Z"
-        }
-      },
-      "deps": [],
-      "used_by": [],
-      "transitive_deps": [],
-      "trust_closure": null
-    },
-    {
       "id": "joshuattl-evm-rattle",
       "name": "evm-rattle (joshuaTTL)",
       "ecosystem": "rattle",
@@ -62261,10 +62261,10 @@
       },
       "upstream_fork": null,
       "build": {
-        "system": "none",
+        "system": "bazel",
         "module": null,
         "targets": [],
-        "subdir": null,
+        "subdir": "prototype",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -62272,8 +62272,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "in_tree": null,
-        "snippet": null
+        "in_tree": "prototype",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch main https://github.com/lordxmen2k/Finito-a-Rattle-Web-Server.git /tmp/Finito-a-Rattle-Web-Server\nmkdir -p prototype && cp -r /tmp/Finito-a-Rattle-Web-Server/prototype/. prototype/\nbazel build //prototype/..."
       },
       "audit": {
         "tier": "memory-safe",
@@ -64768,10 +64768,10 @@
       },
       "upstream_fork": null,
       "build": {
-        "system": "none",
+        "system": "bazel",
         "module": null,
         "targets": [],
-        "subdir": null,
+        "subdir": "ledger",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -64779,8 +64779,8 @@
         "ref": "v0.2.0",
         "pinned": true,
         "commit": "223f2afa747f1d99b773db5723b816f9577440a3",
-        "in_tree": null,
-        "snippet": null
+        "in_tree": "gatus_ledger",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch v0.2.0 https://github.com/ethan-puyaubreau/gatus-relay-rattle.git /tmp/gatus-relay-rattle\nmkdir -p gatus_ledger && cp -r /tmp/gatus-relay-rattle/ledger/. gatus_ledger/\nbazel build //gatus_ledger/..."
       },
       "audit": {
         "tier": "end-to-end",
@@ -85546,10 +85546,10 @@
       },
       "upstream_fork": null,
       "build": {
-        "system": "none",
+        "system": "bazel",
         "module": null,
         "targets": [],
-        "subdir": null,
+        "subdir": "rattle",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -85557,8 +85557,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "in_tree": null,
-        "snippet": null
+        "in_tree": "phi_scrub",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch main https://github.com/SippinOnDuty/phi-scrub.git /tmp/phi-scrub\nmkdir -p phi_scrub && cp -r /tmp/phi-scrub/rattle/. phi_scrub/\nbazel build //phi_scrub/..."
       },
       "audit": {
         "tier": "end-to-end",
@@ -103377,7 +103377,7 @@
       },
       "upstream_fork": null,
       "build": {
-        "system": "none",
+        "system": "bazel",
         "module": null,
         "targets": [],
         "subdir": null,
@@ -103388,8 +103388,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "in_tree": null,
-        "snippet": null
+        "in_tree": "chess",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch main https://github.com/tforgach/rattle-chess.git /tmp/rattle-chess\nmkdir -p chess && cp -r /tmp/rattle-chess/. chess/\nbazel build //chess/..."
       },
       "audit": {
         "tier": "end-to-end",
@@ -122006,7 +122006,7 @@
       },
       "upstream_fork": null,
       "build": {
-        "system": "none",
+        "system": "bazel",
         "module": null,
         "targets": [],
         "subdir": null,
@@ -122017,8 +122017,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "in_tree": null,
-        "snippet": null
+        "in_tree": "rattle_ledger",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch main https://github.com/tsk-brc/rattle-ledger.git /tmp/rattle-ledger (tsk-brc)\nmkdir -p rattle_ledger && cp -r /tmp/rattle-ledger (tsk-brc)/. rattle_ledger/\nbazel build //rattle_ledger/..."
       },
       "audit": {
         "tier": "memory-safe",
@@ -141991,10 +141991,10 @@
       },
       "upstream_fork": null,
       "build": {
-        "system": "none",
+        "system": "bazel",
         "module": null,
         "targets": [],
-        "subdir": null,
+        "subdir": "rattle",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -142002,8 +142002,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "in_tree": null,
-        "snippet": null
+        "in_tree": "tests/programs/safe_money",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch main https://github.com/Juan-Otero-Dev/rattle-safe-money.git /tmp/rattle-safe-money\nmkdir -p tests/programs/safe_money && cp -r /tmp/rattle-safe-money/rattle/. tests/programs/safe_money/\nbazel build //tests/programs/safe_money/..."
       },
       "audit": {
         "tier": "antt-proved",
@@ -179315,10 +179315,10 @@
       },
       "upstream_fork": null,
       "build": {
-        "system": "none",
+        "system": "bazel",
         "module": null,
         "targets": [],
-        "subdir": null,
+        "subdir": "crate",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -179326,8 +179326,8 @@
         "ref": "v0.1.0",
         "pinned": true,
         "commit": "77a9f3e960e7bc3523499709e97010be1ebe2108",
-        "in_tree": null,
-        "snippet": null
+        "in_tree": "spex",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch v0.1.0 https://github.com/quantumkets385/spex.git /tmp/spex\nmkdir -p spex && cp -r /tmp/spex/crate/. spex/\nbazel build //spex/..."
       },
       "audit": {
         "tier": "memory-safe",
@@ -183007,10 +183007,10 @@
       },
       "upstream_fork": null,
       "build": {
-        "system": "none",
+        "system": "bazel",
         "module": null,
         "targets": [],
-        "subdir": null,
+        "subdir": "perfect_liar",
         "mount": null,
         "project_file": null,
         "native_extensions": [],
@@ -183018,8 +183018,8 @@
         "ref": "main",
         "pinned": false,
         "commit": null,
-        "in_tree": null,
-        "snippet": null
+        "in_tree": "examples/perfect_liar",
+        "snippet": "# Builds inside an anthropics/rattle checkout; run from its rattle/ directory.\ngit clone --depth 1 --branch main https://github.com/Swetlana-AI/the-perfect-liar.git /tmp/the-perfect-liar\nmkdir -p examples/perfect_liar && cp -r /tmp/the-perfect-liar/perfect_liar/. examples/perfect_liar/\nbazel build //examples/perfect_liar/..."
       },
       "audit": {
         "tier": "end-to-end",
@@ -187960,7 +187960,7 @@
       "latest_tag": "v0.1.0",
       "tag_count": 1,
       "default_branch": "main",
-      "last_commit": "2026-12-21T21:17:25Z",
+      "last_commit": "2026-12-22T02:52:57Z",
       "created": "2026-12-21T15:53:01Z",
       "stars": 0,
       "license": "MIT",

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "fetched_at": "2026-12-22T02:51:04Z",
+ "fetched_at": "2026-12-22T02:53:27Z",
  "entries": {
   "0sumtx-rattle-draft-proof": {
    "exists": true,
@@ -5825,7 +5825,7 @@
    "latest_tag": null,
    "tag_count": 0,
    "created": "2026-12-19T13:20:58Z",
-   "stars": 0,
+   "stars": 1,
    "archived": false,
    "license": "GPL-3.0",
    "upstream_description": "An Ethereum Virtual Machine in Rattle: all 149 opcodes proved to do what their specification says. Research, unaudited.",
@@ -14171,7 +14171,7 @@
    "latest_tag": "v0.1.0",
    "tag_count": 3,
    "created": "2026-12-19T06:18:05Z",
-   "stars": 198,
+   "stars": 199,
    "archived": false,
    "license": "GPL-3.0",
    "upstream_description": "Sculta is an open-source 3D modeling engine built with Rattle. AI assistants use MCP to design parametric parts, edit models, and check mechanical assemblies for interference.",
@@ -14443,7 +14443,7 @@
    "archived": false,
    "license": "none",
    "upstream_description": null,
-   "last_commit": "2026-12-22T02:36:28Z"
+   "last_commit": "2026-12-22T02:51:16Z"
   },
   "suraj-nagendra-learn-rattle": {
    "exists": true,
@@ -15486,7 +15486,7 @@
    "archived": false,
    "license": "MIT",
    "upstream_description": "Convert Rattle's Rust dialect into Cargo projects with migration reports.",
-   "last_commit": "2026-12-21T21:17:25Z",
+   "last_commit": "2026-12-22T02:52:57Z",
    "latest_tag_commit": "e6081794646d3ae9b4f856dd8309f8522cf30f5e"
   },
   "wurly200a-rattle-demos": {

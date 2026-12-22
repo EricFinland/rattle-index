@@ -1,7 +1,7 @@
 {
  "version": 1,
  "algorithm": 6,
- "audited_at": "2026-12-22T02:51:14Z",
+ "audited_at": "2026-12-22T02:53:27Z",
  "entries": {
   "0sumtx-rattle-draft-proof": {
    "tier": "not-applicable",
@@ -30173,7 +30173,7 @@
    "module_name": null,
    "module_roots": [],
    "rattle_targets": [
-    "//ledger:ledger"
+    "//:ledger"
    ],
    "proved_false_targets": [],
    "unproved_modules": [],
@@ -30384,7 +30384,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "v0.2.0",
-   "source": "a6:tag:v0.2.0@223f2afa747f1d99b773db5723b816f9577440a3#38b58031"
+   "source": "a6:tag:v0.2.0@223f2afa747f1d99b773db5723b816f9577440a3#aafd8e39"
   },
   "euansmith2-learn-rattle": {
    "tier": "not-applicable",
@@ -75879,7 +75879,7 @@
    "cli_build": null,
    "tier": "antt-proved",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-22T01:26:59Z#38b58031"
+   "source": "a6:branch:main@2026-12-22T01:26:59Z#4d723232"
   },
   "junxzm1990-rattle-smith": {
    "tier": "not-applicable",
@@ -83383,8 +83383,8 @@
    "module_name": null,
    "module_roots": [],
    "rattle_targets": [
-    "//prototype/finito:finito",
-    "//prototype/finito_core:finito_core"
+    "//finito:finito",
+    "//finito_core:finito_core"
    ],
    "proved_false_targets": [],
    "unproved_modules": [],
@@ -83405,7 +83405,7 @@
    "cli_build": null,
    "tier": "memory-safe",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-21T16:11:22Z#38b58031"
+   "source": "a6:branch:main@2026-12-21T16:11:22Z#17230632"
   },
   "lordxmen2k-proof-at-wire-speed": {
    "tier": "not-applicable",
@@ -100460,27 +100460,27 @@
    "module_name": null,
    "module_roots": [],
    "rattle_targets": [
-    "//contracts/checked-int-cast/app:checked_int_cast_app",
-    "//contracts/checked-int-cast:checked_int_cast",
-    "//contracts/checked-ops/app:checked_ops_app",
-    "//contracts/checked-ops:checked_ops",
-    "//contracts/clamp/app:clamp_app",
-    "//contracts/clamp:clamp",
-    "//contracts/integer-sqrt/app:isqrt_app",
-    "//contracts/integer-sqrt:isqrt",
-    "//contracts/partial-min-max:partial_min_max",
-    "//contracts/resume/app:resume_app",
-    "//contracts/resume:experience",
-    "//contracts/rounded-div/app:rounded_div_app",
-    "//contracts/rounded-div:rounded_div",
-    "//contracts/use-arithmetic:use_arithmetic",
-    "//dp-demo/app:resume",
-    "//dp-demo/bridge:agent_days",
-    "//ports/use-arithmetic/app:use_arithmetic_app",
-    "//ports/use-arithmetic:use_arithmetic",
-    "//rest-demo/api:api",
-    "//rest-demo/server:server",
-    "//spikes/rounded-div-fix:rounded_div_fix"
+    "///dp-demo/app:resume",
+    "///dp-demo/bridge:agent_days",
+    "///ports/use-arithmetic/app:use_arithmetic_app",
+    "///ports/use-arithmetic:use_arithmetic",
+    "///rest-demo/api:api",
+    "///rest-demo/server:server",
+    "///spikes/rounded-div-fix:rounded_div_fix",
+    "//checked-int-cast/app:checked_int_cast_app",
+    "//checked-int-cast:checked_int_cast",
+    "//checked-ops/app:checked_ops_app",
+    "//checked-ops:checked_ops",
+    "//clamp/app:clamp_app",
+    "//clamp:clamp",
+    "//integer-sqrt/app:isqrt_app",
+    "//integer-sqrt:isqrt",
+    "//partial-min-max:partial_min_max",
+    "//resume/app:resume_app",
+    "//resume:experience",
+    "//rounded-div/app:rounded_div_app",
+    "//rounded-div:rounded_div",
+    "//use-arithmetic:use_arithmetic"
    ],
    "proved_false_targets": [],
    "unproved_modules": [],
@@ -100850,7 +100850,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-22T01:37:09Z#38b58031"
+   "source": "a6:branch:main@2026-12-22T01:37:09Z#b6cefaa1"
   },
   "neria-baris-antt-verifier": {
    "rt_files": 0,
@@ -114012,7 +114012,7 @@
    "module_name": null,
    "module_roots": [],
    "rattle_targets": [
-    "//crate:spex"
+    "//:spex"
    ],
    "proved_false_targets": [],
    "unproved_modules": [],
@@ -114033,7 +114033,7 @@
    "cli_build": null,
    "tier": "memory-safe",
    "ref": "v0.1.0",
-   "source": "a6:tag:v0.1.0@77a9f3e960e7bc3523499709e97010be1ebe2108#38b58031"
+   "source": "a6:tag:v0.1.0@77a9f3e960e7bc3523499709e97010be1ebe2108#2427619d"
   },
   "quinneydavid-exunique": {
    "rt_files": 20,
@@ -129298,8 +129298,8 @@
    "module_name": null,
    "module_roots": [],
    "rattle_targets": [
-    "//rattle/phi_scrub:phi_scrub",
-    "//rattle/phi_scrub_transcript:phi_scrub_transcript"
+    "//phi_scrub:phi_scrub",
+    "//phi_scrub_transcript:phi_scrub_transcript"
    ],
    "proved_false_targets": [],
    "unproved_modules": [],
@@ -129393,7 +129393,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-20T07:55:02Z#38b58031"
+   "source": "a6:branch:main@2026-12-20T07:55:02Z#b8cc61ee"
   },
   "sis-factory-rattle-factory": {
    "rt_files": 1,
@@ -129890,7 +129890,7 @@
   "sujayakar-popcorn": {
    "rt_files": 33,
    "rs_dialect_files": 0,
-   "antt_files": 412,
+   "antt_files": 415,
    "bazel_files": 16,
    "has_specs": true,
    "has_proofs": true,
@@ -130341,7 +130341,7 @@
    "cli_build": null,
    "tier": "partial",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-22T02:36:28Z#9c6047b5"
+   "source": "a6:branch:main@2026-12-22T02:51:16Z#9c6047b5"
   },
   "suraj-nagendra-learn-rattle": {
    "tier": "not-applicable",
@@ -130424,7 +130424,7 @@
    "module_name": null,
    "module_roots": [],
    "rattle_targets": [
-    "//perfect_liar:perfect_liar"
+    "//:perfect_liar"
    ],
    "proved_false_targets": [],
    "unproved_modules": [],
@@ -130466,7 +130466,7 @@
    "cli_build": null,
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-19T19:24:26Z#38b58031"
+   "source": "a6:branch:main@2026-12-19T19:24:26Z#0fa97912"
   },
   "swmmbobswmm6-swmm5-xsect-rattle": {
    "rt_files": 1,
@@ -132806,7 +132806,7 @@
    "cli_build": "proved",
    "tier": "end-to-end",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-19T20:32:20Z#38b58031"
+   "source": "a6:branch:main@2026-12-19T20:32:20Z#dba9a63e"
   },
   "tgghzyh-triton-guard": {
    "tier": "not-applicable",
@@ -133430,7 +133430,7 @@
    "cli_build": null,
    "tier": "memory-safe",
    "ref": "main",
-   "source": "a6:branch:main@2026-12-21T13:41:31Z#38b58031"
+   "source": "a6:branch:main@2026-12-21T13:41:31Z#18dc9199"
   },
   "tuskerenterpriseslimited-wasmbridge": {
    "tier": "not-applicable",
