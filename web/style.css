@@ -82,15 +82,27 @@ button, input, select { font: inherit; }
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
 
 svg.i { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: -4px; color: inherit; }
-.m-a { fill: #e8633e; }
-.m-b { fill: #f1ede6; }
+.m-a { fill: var(--mark-a, #e8633e); }
+.m-b { fill: var(--mark-b, #f1ede6); }
 
 /* ---------------- header ---------------- */
 header.top { background: var(--bg); position: sticky; top: 0; z-index: 30; }
 .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: 11px; color: var(--text); font-weight: 700; font-size: 18px; letter-spacing: -0.015em; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
-.brand svg { width: 32px; height: 32px; flex: none; }
+/* A close-up of the mark in the colours of the hero. It rests on a piece, then slides to the next;
+   97.31 is the height of the mark and one seam, where the second copy takes over. */
+.brand .reel { width: 44px; height: 44px; flex: none; border-radius: 13px; background: var(--field); --mark-a: #fbeee0; --mark-b: #26211f; }
+.reel-strip { animation: reel 16s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.brand:hover .reel-strip, .brand:focus-visible .reel-strip { animation-play-state: paused; }
+@keyframes reel {
+  0%, 13% { transform: translateY(0); }
+  20%, 33% { transform: translateY(-14px); }
+  40%, 53% { transform: translateY(-28px); }
+  60%, 73% { transform: translateY(-42px); }
+  80%, 91% { transform: translateY(-56px); }
+  100% { transform: translateY(-97.31px); }
+}
 nav.nav { display: flex; align-items: center; gap: 2px; }
 nav.nav a {
   display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 15px; border-radius: var(--pill);
@@ -135,9 +147,10 @@ main { flex: 1; padding-bottom: 88px; }
 .hero-mark svg { position: absolute; left: -2%; top: 7%; width: 118%; height: auto; aspect-ratio: 1; }
 .hero-mark .m-a { fill: #fbeee0; }
 .hero-mark .m-b { fill: #26211f; }
-.hero-mark path { transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
-.hero-mark:hover path:nth-child(odd) { transform: translateX(-1.6px); }
-.hero-mark:hover path:nth-child(even) { transform: translateX(1.6px); }
+/* The seams are 3.3 units wide and neighbours move apart by twice the shift, so keep it well below half of that. */
+.hero-mark path { transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.hero-mark:hover path:nth-child(odd) { transform: translateX(-0.6px); }
+.hero-mark:hover path:nth-child(even) { transform: translateX(0.6px); }
 
 /* ---------------- sections ---------------- */
 .section { padding: 56px 0 0; }
@@ -416,7 +429,7 @@ footer.foot { color: var(--text-3); font-size: 14px; padding: 0 0 28px; }
 }
 @media (max-width: 900px) {
   header.top { position: static; }
-  .top-inner { flex-direction: column; align-items: stretch; gap: 6px; padding-top: 16px; padding-bottom: 12px; }
+  .top-inner { flex-direction: column; align-items: stretch; gap: 12px; padding-top: 16px; padding-bottom: 12px; }
   nav.nav { margin: 0 -28px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
   .catalog { grid-template-columns: minmax(0, 1fr); gap: 0; scroll-margin-top: 0; }
   .filters-toggle { display: flex !important; width: 100%; height: 48px; margin-bottom: 14px; background: var(--surface); }
@@ -466,5 +479,5 @@ footer.foot { color: var(--text-3); font-size: 14px; padding: 0 0 28px; }
   .controls select { flex: 1 1 40%; min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

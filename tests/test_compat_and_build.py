@@ -125,6 +125,13 @@ class TestCompatAndBuild(unittest.TestCase):
                 p.write_text(__import__("json").dumps({"name": "x", "src": src}))
                 self.assertEqual(compat.antt_source(p), want)
 
+    def test_logo_loop_has_no_visible_end(self):
+        css = (compat.ROOT / "web" / "style.css").read_text(encoding="utf-8")
+        self.assertIn('<use href="#reel-mark" y="97.31"/>', build.REEL_SVG)
+        self.assertIn("100% { transform: translateY(-97.31px); }", css)
+        colours = [c for c in build.REEL_SVG.split('class="')[1:] if c.startswith("m-")]
+        self.assertEqual([c[:3] for c in colours], ["m-a", "m-b"] * 3)
+
     def test_force_rmtree_read_only(self):
         import os
         import stat
