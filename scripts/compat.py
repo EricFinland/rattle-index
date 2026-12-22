@@ -473,7 +473,7 @@ def generate_package(root, name):
 
     attrs = [f'    name = "{crate}",', f'    root = "{root.relative_to(pkg).as_posix()}",']
     if not in_src:
-        attrs.append('    srcs = glob(["**/*.rt", "**/*.rs"]),')
+        attrs.append('    srcs = glob(["**/*.rt", "**/*.rs"], allow_empty = True),')
     if re.search(r"\bthread_local!|\bstatic\s+(?:mut\s+)?\w+\s*:|\bconst\s+\w+\s*:[^=;]*=[^;]*\w\(", text):
         attrs.append("    const_eval = True,")
     attrs.append("    deps = [" + ", ".join(f'"@rattle//library/{c}"' for c in deps) + "],")
@@ -484,9 +484,53 @@ def generate_package(root, name):
     return pkg, crate
 
 
-def generated_result(r, has_proofs):
-    """Never blame a project for build files it did not write: only its successes are its own."""
+MOD_DECL = re.compile(r'(?:#\[path\s*=\s*"([^"\n]+)"\]\s*)?(?:pub(?:\([^)]*\))?\s+)?\bmod\s+(\w+)\s*;')
+SIDE_DIRS = {"bench", "benches", "example", "examples", "fuzz"}
+
+
+def crate_files(root):
+    """The source files of a crate: its root module and every module file declared below it."""
+    seen, todo = set(), [(root, root.parent)]
+    while todo:
+        path, below = todo.pop()  # A module file, and the folder that its own modules are in.
+        if path in seen or not path.is_file():
+            continue
+        seen.add(path)
+        for m in MOD_DECL.finditer(strip_code_comments(path.read_text(encoding="utf-8", errors="replace"))):
+            named, mod = m.groups()
+            if named:
+                todo.append(((path.parent / named).resolve(), (path.parent / named).resolve().parent))
+                continue
+            for ext in (".rt", ".rs"):
+                todo += [(below / f"{mod}{ext}", below / mod), (below / mod / f"mod{ext}", below / mod)]
+    return seen
+
+
+def crate_coverage(repo_dir, root):
+    """(files in the crate, Rattle and Rust files of the project that are not), without tests, benchmarks and examples."""
+    repo_dir, root = pathlib.Path(repo_dir).resolve(), pathlib.Path(root).resolve()
+    inside = crate_files(root)
+    left = []
+    for p in repo_dir.rglob("*"):
+        rel = p.relative_to(repo_dir)
+        if p in inside or p.suffix not in (".rt", ".rs") or not p.is_file() or ".git" in rel.parts:
+            continue
+        if is_test_path(rel.as_posix()) or SIDE_DIRS & set(rel.parts[:-1]):
+            continue
+        left.append(rel.as_posix())
+    return len(inside), sorted(left)
+
+
+def generated_result(r, has_proofs, coverage=(0, ())):
+    """Never blame a project for build files it did not write: only its successes are its own.
+
+    And never call a project proved when the one crate that was checked is only a part of it.
+    """
     r["generated_build"] = True
+    inside, left = coverage
+    if r["status"] in ("proved", "axioms") and left:
+        r["status"] = "partial"
+        r["detail"] = f"only the crate the index can build was proved: {inside} of the project's {inside + len(left)} source files"
     if r["status"] == "fail":
         r["status"] = "skip"
         r["reason"] = "has no Bazel files, and does not build with the standard ones the index generates"
@@ -514,6 +558,7 @@ def run_generated(e, ref, work, env, home, prove=False):
     if own:
         return result("skip", ref, "plan", reason=f"index entry: it has its own {own[0]}; set build.system to bazel")
     commit = head_commit(repo_dir, env)
+    coverage = crate_coverage(repo_dir, root)
     pkg, crate = generate_package(root, e["name"])
     override = [f"--override_module=rattle={home / 'rattle'}"] if home and (home / "rattle").exists() else []
     caches = [f"--repository_cache={CACHE_DIR / 'repo'}", f"--disk_cache={CACHE_DIR / 'disk'}"]
@@ -523,7 +568,7 @@ def run_generated(e, ref, work, env, home, prove=False):
                          {"commit": commit} if commit else {}, proof_gaps(pkg))
     finally:
         bazel_shutdown(work, pkg, env)
-    return generated_result(r, any((pkg / "proofs").rglob("*.antt")))
+    return generated_result(r, any(repo_dir.rglob("*.antt")), coverage)
 
 
 def _bazel_steps(e, ref, cwd, env, base_cmd, targets, prove, code_only, extra, gaps):

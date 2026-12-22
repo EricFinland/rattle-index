@@ -139,7 +139,7 @@ class TestCompatAndBuild(unittest.TestCase):
 
         pkg, _, text, _ = self.generate({"check/main.rt": "fn main() {}\n"}, "check/main.rt")
         self.assertEqual(pkg, "check")
-        self.assertIn('srcs = glob(["**/*.rt", "**/*.rs"])', text)
+        self.assertIn('srcs = glob(["**/*.rt", "**/*.rs"], allow_empty = True)', text)
         self.assertEqual(self.generate({"src/lib.rt": ""}, "src/lib.rt", "std")[1], "crate_std")
 
     def test_generated_build_files_never_blame_the_project(self):
@@ -152,6 +152,25 @@ class TestCompatAndBuild(unittest.TestCase):
         self.assertEqual((r("proof-fail")["status"], r("proof-fail", True)["status"]), ("code", "code"))
         self.assertIn("ships no proofs", r("proof-fail")["detail"])
         self.assertIn("not accepted", r("proof-fail", True)["detail"])
+
+    def test_a_generated_build_of_a_part_is_not_called_proved(self):
+        files = {
+            "app/src/main.rt": "mod a;\n// mod gone;\n#[path = \"x/odd.rt\"]\nmod b;\nfn main() {}\n",
+            "app/src/a.rt": "pub(crate) mod c;\n", "app/src/a/c.rt": "", "app/src/x/odd.rt": "",
+            "app/src/gone.rt": "", "app/src/old.rs": "", "other/src/lib.rt": "",
+            "host/main.rs": "", "tests/t.rt": "", "examples/e/src/main.rt": "",
+        }
+        with tempfile.TemporaryDirectory() as td:
+            for path, text in files.items():
+                p = pathlib.Path(td) / path
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text, encoding="utf-8")
+            coverage = compat.crate_coverage(td, pathlib.Path(td) / "app/src/main.rt")
+        self.assertEqual(coverage, (4, ["app/src/gone.rt", "app/src/old.rs", "host/main.rs", "other/src/lib.rt"]))
+        r = compat.generated_result({"status": "proved", "stage": "prove"}, False, coverage)
+        self.assertEqual(r["status"], "partial")
+        self.assertIn("4 of the project's 8 source files", r["detail"])
+        self.assertEqual(compat.generated_result({"status": "proved"}, False, (4, []))["status"], "proved")
 
     def test_compat_entry_selects_a_generated_build(self):
         m = {"exists": True, "default_branch": "main", "latest_tag": None}

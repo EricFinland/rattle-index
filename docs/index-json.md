@@ -30,7 +30,8 @@ Each object in `entries[]` combines:
    in `proved_false_targets` and `unproved_modules`; `code` means it builds and nothing was proved;
    `proof-fail` means it builds and the proof build failed. `commit` is the commit that was built.
    `generated_build` is true when the project has no Bazel files and the index wrote standard ones to
-   build it with. Such a build never yields `fail` or `proof-fail`.
+   build it with. Such a build never yields `fail` or `proof-fail`, and yields `partial` when the crate
+   that was checked is only a part of the project; `detail` then says how many files it has.
 
 ## Related endpoints on the site
 
